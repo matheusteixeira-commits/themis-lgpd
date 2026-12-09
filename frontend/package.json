@@ -1,0 +1,25 @@
+{
+  "name": "themis-lgpd-interface",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Interface web do Themis LGPD. O build vai para src/themis_lgpd/web/estatico.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "verificar": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "motion": "^15.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
+  }
+}
