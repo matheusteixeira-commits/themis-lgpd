@@ -25,6 +25,13 @@
   font-style: italic;
   font-display: swap;
 }
+/* Raleway 800 (fontsource, OFL, sem modificação): só na assinatura de Gilson Maciel, no rodapé. */
+@font-face {
+  font-family: "Raleway";
+  src: url("./fontes/Raleway-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
 @font-face {
   font-family: "Geist Mono";
   src: url("./fontes/GeistMono.woff2") format("woff2");
@@ -42,6 +49,7 @@
   --cor-cinza: #585f5a;
   --cor-nevoa: #b8c9c0;
   --cor-linha: #d9dcd7;
+  --cor-linha-verde: #0e4a33;
   --cor-alerta: #9b2c1d;
 
   --f-titulo: "Bricolage Grotesque", "Arial Narrow", sans-serif;
@@ -97,10 +105,36 @@ a {
   text-underline-offset: 3px;
 }
 
-.pagina {
+.conteudo {
   max-width: 1360px;
   margin: 0 auto;
-  padding: var(--e-6) var(--margem) var(--e-8);
+  padding: 0 var(--margem);
+}
+
+/* ------------------------------------------------------------ blocos verdes
+ * Um por dobra de tela: o topo com a capa, e o rodapé. No verde: texto papel, secundário em névoa,
+ * acento em esmeralda-clara (nunca esmeralda, que some no verde). */
+.verde {
+  background: var(--cor-verde);
+  color: var(--cor-papel);
+}
+.verde .dado {
+  color: var(--cor-nevoa);
+}
+.verde .dado b,
+.verde a,
+.verde a.dado {
+  color: var(--cor-esmeralda-clara);
+}
+.verde .losango {
+  background: var(--cor-esmeralda-clara);
+}
+.verde :focus-visible {
+  outline-color: var(--cor-esmeralda-clara);
+}
+.verde ::selection {
+  background: var(--cor-esmeralda-clara);
+  color: var(--cor-verde);
 }
 
 /* ------------------------------------------------------------ tipografia de apoio */
@@ -133,8 +167,11 @@ a {
   justify-content: space-between;
   align-items: baseline;
   gap: var(--e-5);
+  padding-top: var(--e-5);
   padding-bottom: 14px;
-  border-bottom: 2px solid var(--cor-preto);
+}
+header.verde {
+  border-bottom: 1px solid var(--cor-linha-verde);
 }
 .assinatura {
   font-family: var(--f-titulo);
@@ -147,7 +184,10 @@ a {
 /* Capa compacta: título numa linha em telas largas (ocupa ~80% da largura), para que a área de
  * trabalho apareça sem rolagem. */
 .capa {
-  padding: var(--e-6) 0 var(--e-5);
+  padding: var(--e-5) 0 var(--e-6);
+}
+.capa > .conteudo > .dado {
+  color: var(--cor-esmeralda-clara); /* etiqueta de pilar */
 }
 .capa h1 {
   font-family: var(--f-titulo);
@@ -167,18 +207,21 @@ a {
   text-wrap: pretty;
 }
 .apoio em {
-  color: var(--cor-cinza);
+  color: var(--cor-nevoa);
 }
+/* Aviso da demonstração, dentro do bloco verde do topo: separado por fio, sem caixa nem filete. */
 .aviso {
-  margin: var(--e-5) 0 0;
-  padding: var(--e-4) var(--e-5);
-  background: var(--cor-verde);
-  color: var(--cor-papel);
-  font-size: 16px;
+  margin: 0 0 var(--e-4);
+  padding-bottom: var(--e-4);
+  border-bottom: 1px solid var(--cor-linha-verde);
+  font-size: 17px;
 }
-.aviso .dado {
+.verde .aviso .dado {
   display: block;
   color: var(--cor-esmeralda-clara);
+}
+.area-de-trabalho {
+  padding-top: var(--e-5);
 }
 .erro {
   border-left: 3px solid var(--cor-alerta);
@@ -234,8 +277,7 @@ a {
 
 /* ------------------------------------------------------------ opções */
 .opcoes {
-  border-top: 1px solid var(--cor-linha);
-  padding-top: var(--e-4);
+  padding-top: 0;
 }
 .opcoes-linha {
   display: grid;
@@ -530,15 +572,14 @@ a {
 }
 
 /* ------------------------------------------------------------ rodapé */
-footer {
+.rodape-verde {
   margin-top: var(--e-9);
+  padding: var(--e-7) 0 var(--e-6);
 }
 .garantias {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: var(--e-5) var(--e-7);
-  border-top: 2px solid var(--cor-preto);
-  padding-top: 18px;
 }
 .garantias p {
   margin: 0;
@@ -548,18 +589,53 @@ footer {
 .garantias .dado {
   display: block;
   margin-bottom: var(--e-2);
+  color: var(--cor-esmeralda-clara);
+}
+.realizacao {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--e-3) var(--e-6);
+  margin-top: var(--e-7);
+  padding-top: var(--e-4);
+  border-top: 1px solid var(--cor-linha-verde);
+}
+.marcas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--e-4) var(--e-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* O arquivo da assinatura já traz o respiro (a altura do "m" em volta): não recortar. A margem
+ * negativa só alinha a parte visível com a coluna de texto (respiro lateral = 509/1773 da altura). */
+.marca-matheus {
+  --altura: 80px;
+  display: block;
+  height: var(--altura);
+  width: auto;
+  margin-left: calc(var(--altura) * -509 / 1773);
+}
+.marca-gilson {
+  font-family: "Raleway", var(--f-titulo);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cor-papel);
 }
 .rodape {
   display: flex;
   justify-content: space-between;
   gap: var(--e-5);
   flex-wrap: wrap;
-  margin-top: var(--e-7);
+  margin-top: var(--e-4);
   padding-top: 14px;
-  border-top: 1px solid var(--cor-linha);
-}
-.rodape a.dado {
-  color: var(--cor-esmeralda);
+  border-top: 1px solid var(--cor-linha-verde);
 }
 
 /* ------------------------------------------------------------ telas estreitas */
