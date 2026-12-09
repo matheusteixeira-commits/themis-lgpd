@@ -5,6 +5,16 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## Não publicado
 
+### Segurança — API local protegida contra páginas da web
+
+- A API passa a aceitar só os nomes de `THEMIS_HOSTS` no cabeçalho `Host` (padrão: o próprio
+  computador). Sem isso, uma página aberta no navegador podia usar *DNS rebinding* para chamar a API
+  em `127.0.0.1` e ler o resultado.
+- Requisições `POST` e `DELETE` com `Origin` de outro site são recusadas (403), salvo as origens de
+  `THEMIS_CORS_ORIGENS`.
+- Token de sessão opcional (`THEMIS_TOKEN_SESSAO`, cabeçalho `X-Themis-Sessao`) exigido em todas as
+  rotas `/v1`, para a interface de área de trabalho.
+
 ### Segurança — vazamentos fechados
 
 - Metadados de imagens incorporadas (EXIF com GPS e autor, XMP, comentários, miniaturas e vídeo

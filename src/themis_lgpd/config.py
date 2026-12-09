@@ -9,6 +9,9 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 
+#: Nomes do próprio computador, aceitos por padrão no cabeçalho ``Host`` da API.
+HOSTS_LOCAIS = ("127.0.0.1", "localhost", "::1")
+
 
 def _bool(nome: str, padrao: bool) -> bool:
     v = os.environ.get(nome)
@@ -45,6 +48,10 @@ class Config:
         docs: Publica a documentação interativa em ``/docs`` (``THEMIS_DOCS``).
         confiar_proxy: Usa o cabeçalho ``X-Forwarded-For`` para identificar o cliente; só deve ser
             ativado atrás de um proxy reverso confiável (``THEMIS_CONFIAR_PROXY``).
+        hosts: Nomes aceitos no cabeçalho ``Host`` da API (``THEMIS_HOSTS``); o padrão aceita só o
+            próprio computador. ``*`` desativa a verificação (somente atrás de um proxy que a faça).
+        token_sessao: Token exigido no cabeçalho ``X-Themis-Sessao`` em todas as rotas ``/v1``
+            (``THEMIS_TOKEN_SESSAO``); vazio desativa a exigência.
         usar_ner: Usa o modelo de linguagem no reconhecimento de nomes (``THEMIS_USAR_NER``).
         modelo_spacy: Pacote do modelo spaCy (``THEMIS_MODELO_SPACY``).
         processos: Processos de análise da API; com mais de um, cada análise roda num processo
@@ -67,6 +74,8 @@ class Config:
     cors_origens: tuple[str, ...]
     docs: bool
     confiar_proxy: bool
+    hosts: tuple[str, ...]
+    token_sessao: str
     usar_ner: bool
     modelo_spacy: str
     processos: int
@@ -90,6 +99,8 @@ def carregar() -> Config:
         cors_origens=tuple(_lista("THEMIS_CORS_ORIGENS")),
         docs=_bool("THEMIS_DOCS", not demo),
         confiar_proxy=_bool("THEMIS_CONFIAR_PROXY", False),
+        hosts=tuple(h.lower() for h in _lista("THEMIS_HOSTS")) or HOSTS_LOCAIS,
+        token_sessao=os.environ.get("THEMIS_TOKEN_SESSAO", "").strip(),
         usar_ner=_bool("THEMIS_USAR_NER", True),
         modelo_spacy=os.environ.get("THEMIS_MODELO_SPACY", "pt_core_news_lg"),
         processos=max(1, _int("THEMIS_PROCESSOS", 1)),

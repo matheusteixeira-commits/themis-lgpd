@@ -45,6 +45,8 @@ services:
       THEMIS_MAX_PAGINAS: "${THEMIS_MAX_PAGINAS:-10}"
       THEMIS_MAX_CARACTERES: "${THEMIS_MAX_CARACTERES:-20000}"
       THEMIS_PROCESSOS: "${THEMIS_PROCESSOS:-1}"
+      # Host aceitos: o próprio servidor, a rede interna da composição e o domínio público do Caddy.
+      THEMIS_HOSTS: "127.0.0.1,localhost,::1,api,${DOMINIO}"
     command: ["api", "--endereco", "0.0.0.0", "--porta", "8000"]
     ports: ["127.0.0.1:8000:8000"]
     read_only: true

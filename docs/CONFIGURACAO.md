@@ -63,6 +63,8 @@ A regra de cada perfil por categoria está em [TIPOS_DE_DADOS.md](TIPOS_DE_DADOS
 | `THEMIS_CORS_ORIGENS` | vazio | vazio | Origens autorizadas a chamar a API pelo navegador, separadas por vírgula. Vazio: CORS desativado |
 | `THEMIS_DOCS` | `true` | `false` | Publica a documentação interativa (`/docs` e `/openapi.json`) |
 | `THEMIS_CONFIAR_PROXY` | `false` | `false` | Usa o primeiro endereço de `X-Forwarded-For` como IP do cliente. Habilite somente atrás de proxy reverso confiável |
+| `THEMIS_HOSTS` | `127.0.0.1,localhost,::1` | `127.0.0.1,localhost,::1` | Nomes aceitos no cabeçalho `Host` da API (proteção contra *DNS rebinding*). Atrás de um proxy, inclua o domínio público; `*` desativa a verificação |
+| `THEMIS_TOKEN_SESSAO` | vazio | vazio | Token exigido no cabeçalho `X-Themis-Sessao` em todas as rotas `/v1` da API. Vazio: sem exigência |
 | `THEMIS_USAR_NER` | `true` | `true` | Usa o modelo de linguagem no reconhecimento de nomes |
 | `THEMIS_MODELO_SPACY` | `pt_core_news_lg` | `pt_core_news_lg` | Pacote do modelo spaCy |
 | `THEMIS_CONFIG` | vazio | vazio | Arquivo `themis.toml` da configuração do órgão |
