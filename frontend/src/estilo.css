@@ -69,6 +69,9 @@
 }
 
 html {
+  /* Barra de rolagem sempre reservada: no Windows ela ocupa espaço, e a página não pula quando um
+   * seletor trava a rolagem ou quando o conteúdo passa a rolar. */
+  scrollbar-gutter: stable;
   background: var(--cor-papel);
   color: var(--cor-preto);
   font-family: var(--f-texto);
@@ -150,7 +153,7 @@ a {
   font-family: var(--f-titulo);
   font-weight: 800;
   font-stretch: 75%;
-  font-size: clamp(40px, 5vw, 76px);
+  font-size: clamp(40px, 5.5vw, 84px); /* ~80% da largura acima de 720 px, sempre numa linha */
   line-height: 0.95;
   letter-spacing: -0.015em;
   margin: var(--e-2) 0 var(--e-4);
@@ -237,22 +240,24 @@ a {
 .opcoes-linha {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto;
-  gap: var(--e-5);
+  gap: var(--e-3) var(--e-5);
   align-items: start;
 }
 .mais-opcoes {
   margin-top: 26px;
 }
 .opcoes-descricao {
-  margin: var(--e-3) 0 0;
-  font-size: 15px;
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 17px;
   line-height: 1.5;
   color: var(--cor-cinza);
   max-width: 80%;
+  text-wrap: pretty;
 }
 .campo-detalhe {
   margin: 6px 0 0;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.45;
   color: var(--cor-cinza);
 }
@@ -302,6 +307,11 @@ a {
 .seletor-lista[data-ending-style] {
   opacity: 0;
   transform: scale(0.97);
+}
+/* Fechar é resposta do sistema: mais rápido que abrir. */
+.seletor-lista[data-ending-style],
+.popover[data-ending-style] {
+  transition-duration: 120ms;
 }
 .seletor-item {
   display: flex;
@@ -431,14 +441,30 @@ a {
   letter-spacing: 0.08em;
   opacity: 0.8;
 }
+.mais-opcoes {
+  position: relative;
+}
 .contagem {
+  position: absolute;
+  top: -9px;
+  right: -9px;
   font-family: var(--f-dado);
   font-size: 11px;
-  min-width: 20px;
-  padding: 2px 5px;
+  line-height: 1.6;
+  min-width: 18px;
+  padding: 0 4px;
   background: var(--cor-verde);
   color: var(--cor-papel);
   text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .acoes {
   display: flex;
@@ -481,17 +507,16 @@ a {
   text-transform: uppercase;
   margin-left: 6px;
 }
+/* O fio ocupa a lista toda e o clip-path recorta a aba ativa: muda de aba sem animar largura. */
 .abas-indicador {
   position: absolute;
   bottom: -1px;
   left: 0;
+  right: 0;
   height: 2px;
-  width: var(--active-tab-width);
-  translate: var(--active-tab-left) 0;
   background: var(--cor-verde);
-  transition:
-    translate 220ms var(--ease-out),
-    width 220ms var(--ease-out);
+  clip-path: inset(0 calc(100% - var(--active-tab-left) - var(--active-tab-width)) 0 var(--active-tab-left));
+  transition: clip-path 200ms var(--ease-out);
 }
 .painel {
   padding-top: var(--e-6);
@@ -547,6 +572,7 @@ footer {
   }
   .opcoes-linha {
     grid-template-columns: 1fr;
+    row-gap: var(--e-5);
   }
   .mais-opcoes {
     margin-top: 0;
@@ -555,6 +581,33 @@ footer {
   .topo .dado {
     display: none;
   }
+  /* Perfil, a descrição dele, o modo e "Mais opções", nessa ordem. */
+  .campo-perfil {
+    order: 1;
+  }
+  .opcoes-descricao {
+    order: 2;
+    max-width: none;
+    margin-top: calc(var(--e-3) - var(--e-5)); /* junto do campo que descreve */
+  }
+  .opcoes-linha > :not(.campo-perfil, .opcoes-descricao) {
+    order: 3;
+  }
+  .aba-detalhe {
+    display: none;
+  }
+}
+
+/* Ações de teclado não animam (data-teclado, ver main.tsx): seletores, abas e botões respondem na hora. */
+[data-teclado] .seletor-lista,
+[data-teclado] .popover,
+[data-teclado] .abas-indicador,
+[data-teclado] .seletor-seta,
+[data-teclado] .botao {
+  transition: none;
+}
+[data-teclado] .botao:active:not(:disabled) {
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,36 +1,79 @@
 """Interface web servida pela API (frontend React compilado em web/estatico)."""
 
+import html
+import importlib
+import json
+import re
+
 import pytest
 from fastapi.testclient import TestClient
 
 from themis_lgpd import web
-from themis_lgpd.api.app import app
 
 pytestmark = pytest.mark.skipif(not web.disponivel(), reason="build do frontend ausente (npm run build)")
 
 
-@pytest.fixture(scope="module")
-def cliente():
-    if not getattr(app.state, "interface_web", False):
-        web.montar(app)
-    return TestClient(app, base_url="http://127.0.0.1")  # Host local, exigido pelo PR 7
+def _app(monkeypatch, **env):
+    for k, v in env.items():
+        monkeypatch.setenv(k, str(v))
+    import themis_lgpd.api.app as modulo
+
+    modulo = importlib.reload(modulo)
+    web.montar(modulo.app)
+    return modulo
+
+
+@pytest.fixture
+def cliente(monkeypatch):
+    modulo = _app(monkeypatch, THEMIS_TOKEN_SESSAO="token-ficticio-de-teste", THEMIS_USAR_NER=0)
+    return TestClient(modulo.app, base_url="http://127.0.0.1")  # Host local, exigido pela API
+
+
+def _meta(pagina: str, nome: str) -> str:
+    return html.unescape(re.search(rf'<meta name="{nome}" content="([^"]*)"', pagina).group(1))
 
 
 def test_pagina_com_csp_sem_dominios_externos(cliente):
     r = cliente.get("/")
     assert r.status_code == 200 and "text/html" in r.headers["content-type"]
     csp = r.headers["content-security-policy"]
-    assert "script-src 'self'" in csp and "http" not in csp
+    assert "script-src 'self'" in csp and "http" not in csp and "data:" not in csp
     assert "https://" not in r.text  # nada de CDN na página
+    assert r.headers["cache-control"] == "no-store"  # a página leva o token de sessão
+
+
+def test_token_de_sessao_vai_na_pagina_e_e_exigido_pela_api(cliente):
+    pagina = cliente.get("/").text
+    assert _meta(pagina, "themis-sessao") == "token-ficticio-de-teste"
+    assert cliente.get("/v1/perfis").status_code == 401
+    assert cliente.get("/v1/perfis", headers={"X-Themis-Sessao": "token-ficticio-de-teste"}).status_code == 200
+
+
+def test_dados_iniciais_vao_na_pagina_com_escape(cliente):
+    dados = json.loads(_meta(cliente.get("/").text, "themis-dados"))
+    assert dados["saude"]["versao"] and dados["saude"]["demo"] is False
+    assert dados["catalogo"]["padrao"] in [p["nome"] for p in dados["catalogo"]["perfis"]]
+    assert "etiqueta" in dados["catalogo"]["modos"]
+    marcado = web.pagina("x", {"texto": '"><script>alert(1)</script>'})
+    assert "<script>alert(1)" not in marcado and "&lt;script&gt;" in marcado
+
+
+def test_fontes_pre_carregadas_existem_no_pacote(cliente):
+    pagina = cliente.get("/").text
+    fontes = re.findall(r'<link rel="preload" href="\./(assets/[^"]+\.woff2)" as="font"', pagina)
+    assert len(fontes) == 4
+    for caminho in fontes:
+        r = cliente.get("/" + caminho)
+        assert r.status_code == 200 and r.headers["content-security-policy"].startswith("default-src 'none'; script")
 
 
 def test_assets_servidos_pelo_pacote(cliente):
-    html = cliente.get("/").text
-    caminho = html.split('src="./', 1)[1].split('"', 1)[0]
+    pagina = cliente.get("/").text
+    caminho = pagina.split('src="./', 1)[1].split('"', 1)[0]
     r = cliente.get("/" + caminho)
     assert r.status_code == 200 and "javascript" in r.headers["content-type"]
     assert "fonts.googleapis" not in r.text
 
 
 def test_api_continua_com_csp_fechada(cliente):
-    assert cliente.get("/saude").headers["content-security-policy"].startswith("default-src 'none'")
+    assert cliente.get("/saude").headers["content-security-policy"].startswith("default-src 'none'; frame")

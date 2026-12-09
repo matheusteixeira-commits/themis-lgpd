@@ -19,8 +19,10 @@ export function Opcoes({ catalogo, demo, opcoes, mudar }: Props) {
 
   return (
     <section className="opcoes" aria-label="Opções de anonimização">
+      {/* Na tela larga, a descrição do perfil ocupa a linha de baixo; na estreita, vem logo após o Perfil. */}
       <div className="opcoes-linha">
         <Escolha
+          classe="campo-perfil"
           rotulo="Perfil"
           valor={opcoes.perfil}
           itens={perfis.map((p) => ({ value: p.nome, label: p.titulo }))}
@@ -34,8 +36,8 @@ export function Opcoes({ catalogo, demo, opcoes, mudar }: Props) {
           detalhe={catalogo?.modos[opcoes.modo]}
         />
         <MaisOpcoes opcoes={opcoes} mudar={mudar} />
+        {perfil && <p className="opcoes-descricao">{perfil.descricao}</p>}
       </div>
-      {perfil && <p className="opcoes-descricao">{perfil.descricao}</p>}
     </section>
   );
 }
@@ -48,10 +50,11 @@ function Escolha(props: {
   itens: Item[];
   aoMudar: (v: string) => void;
   detalhe?: string;
+  classe?: string;
 }) {
-  const { rotulo, valor, itens, aoMudar, detalhe } = props;
+  const { rotulo, valor, itens, aoMudar, detalhe, classe } = props;
   return (
-    <div className="campo">
+    <div className={classe ? `campo ${classe}` : "campo"}>
       <Select.Root items={itens} value={valor} onValueChange={(v) => v && aoMudar(v as string)}>
         <Select.Label className="rotulo">{rotulo}</Select.Label>
         <Select.Trigger className="seletor">
@@ -88,7 +91,16 @@ function MaisOpcoes({ opcoes, mudar }: Pick<Props, "opcoes" | "mudar">) {
   return (
     <Popover.Root>
       <Popover.Trigger className="botao botao-contorno mais-opcoes">
-        Mais opções{extras > 0 && <span className="contagem">{extras}</span>}
+        Mais opções
+        {/* Sobreposto ao canto do botão: aparecer não muda a largura dele nem empurra os campos ao lado. */}
+        {extras > 0 && (
+          <>
+            <span className="contagem" aria-hidden>
+              {extras}
+            </span>
+            <span className="so-leitor">, {extras === 1 ? "1 ativa" : `${extras} ativas`}</span>
+          </>
+        )}
         <Seta />
       </Popover.Trigger>
       <Popover.Portal>

@@ -1,10 +1,12 @@
 import { Tabs } from "@base-ui/react/tabs";
 import { useEffect, useState } from "react";
-import { api, type Catalogo, type Opcoes as OpcoesAnonimizacao, type Saude } from "./api";
+import { api, type Catalogo, dadosIniciais, type Opcoes as OpcoesAnonimizacao, type Saude } from "./api";
 import { Opcoes } from "./componentes/Opcoes";
 
+const INICIAIS = dadosIniciais();
+
 const OPCOES_INICIAIS: OpcoesAnonimizacao = {
-  perfil: "",
+  perfil: INICIAIS?.catalogo.padrao ?? "",
   modo: "etiqueta",
   preservar_agentes_publicos: false,
   permitir: [],
@@ -12,12 +14,13 @@ const OPCOES_INICIAIS: OpcoesAnonimizacao = {
 };
 
 export function App() {
-  const [saude, setSaude] = useState<Saude | null>(null);
-  const [catalogo, setCatalogo] = useState<Catalogo | null>(null);
+  const [saude, setSaude] = useState<Saude | null>(INICIAIS?.saude ?? null);
+  const [catalogo, setCatalogo] = useState<Catalogo | null>(INICIAIS?.catalogo ?? null);
   const [opcoes, setOpcoes] = useState<OpcoesAnonimizacao>(OPCOES_INICIAIS);
   const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => {
+    if (INICIAIS) return; // já vieram na página
     Promise.all([api.saude(), api.catalogo()])
       .then(([s, c]) => {
         setSaude(s);
@@ -68,7 +71,7 @@ export function App() {
         <Opcoes catalogo={catalogo} demo={!!saude?.demo} opcoes={opcoes} mudar={mudar} />
 
         <Tabs.Root defaultValue="texto" className="abas">
-          <Tabs.List className="abas-lista" aria-label="O que anonimizar">
+          <Tabs.List className="abas-lista" aria-label="O que anonimizar" activateOnFocus>
             <Tabs.Tab value="texto" className="aba">
               Texto
             </Tabs.Tab>
@@ -77,10 +80,11 @@ export function App() {
             </Tabs.Tab>
             <Tabs.Indicator className="abas-indicador" />
           </Tabs.List>
-          <Tabs.Panel value="texto" className="painel">
+          {/* Os painéis têm campos focáveis; o próprio painel sai da ordem do Tab. */}
+          <Tabs.Panel value="texto" className="painel" tabIndex={-1}>
             <FluxoTexto />
           </Tabs.Panel>
-          <Tabs.Panel value="arquivos" className="painel">
+          <Tabs.Panel value="arquivos" className="painel" tabIndex={-1}>
             <p className="em-breve">O envio de arquivos chega na próxima etapa.</p>
           </Tabs.Panel>
         </Tabs.Root>

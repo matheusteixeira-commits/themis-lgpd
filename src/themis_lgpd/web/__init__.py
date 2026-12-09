@@ -5,29 +5,86 @@ Na máquina do usuário não há Node nem CDN: a API entrega HTML, CSS, JS e fon
 
 A interface só é montada quando :func:`montar` é chamada (``themis interface``); a API usada por
 integrações (``themis api``) continua sem página nenhuma.
+
+Token de sessão: :func:`servir` gera um token aleatório a cada início do serviço e o entrega à página
+numa ``<meta name="themis-sessao">`` do ``index.html`` (servido com ``Cache-Control: no-store``, como
+toda resposta da API). A página o envia no cabeçalho ``X-Themis-Sessao``, exigido em todas as rotas
+``/v1`` (ver ``THEMIS_TOKEN_SESSAO``). Assim, outro programa ou outra página aberta no mesmo computador
+não consegue usar a API da interface. O token não é gravado em arquivo nem em log.
 """
 
 from __future__ import annotations
 
+import html
+import json
+import os
+import secrets
+from functools import cache
 from pathlib import Path
 
 from fastapi import FastAPI
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 #: Pasta com o build do frontend (``npm run build`` em ``frontend/``).
 ESTATICO = Path(__file__).with_name("estatico")
 
 #: Política de conteúdo da interface: só recursos do próprio servidor, nenhum domínio externo.
-#: ``img-src blob:`` serve às pré-visualizações de página geradas no navegador a partir da API.
+#: ``img-src blob:`` serve às páginas da pré-visualização: a imagem vem da API por ``fetch`` (que leva o
+#: token de sessão) e é exibida a partir de um ``blob:`` criado na própria página.
 CSP_INTERFACE = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; "
-                 "img-src 'self' data: blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; "
+                 "img-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; "
                  "frame-ancestors 'none'")
+
+#: Marcas do ``index.html`` onde o servidor escreve o token de sessão e os dados iniciais.
+_META_SESSAO = '<meta name="themis-sessao" content="" />'
+_META_DADOS = '<meta name="themis-dados" content="" />'
+#: Fontes usadas acima da dobra (todas as quatro: títulos, texto, itálico da capa e dados do
+#: cabeçalho), pré-carregadas para chegarem junto com o script e não trocarem depois de desenhadas.
+_FONTES_INICIAIS = ("BricolageGrotesque-", "SourceSerif4-", "GeistMono-")
 
 
 def disponivel() -> bool:
     """Informa se o build do frontend está presente no pacote."""
     return (ESTATICO / "index.html").is_file()
+
+
+@cache
+def _pagina_base() -> str:
+    pagina = (ESTATICO / "index.html").read_text(encoding="utf-8")
+    if _META_SESSAO not in pagina or _META_DADOS not in pagina:
+        raise RuntimeError("index.html da interface sem as marcas do token de sessão e dos dados iniciais.")
+    fontes = sorted(f.name for f in (ESTATICO / "assets").glob("*.woff2")
+                    if f.name.startswith(_FONTES_INICIAIS))
+    previa = "".join(f'<link rel="preload" href="./assets/{html.escape(n)}" as="font" type="font/woff2" crossorigin />'
+                     for n in fontes)
+    return pagina.replace("</head>", previa + "</head>", 1)
+
+
+def pagina(token: str, dados: dict | None = None) -> str:
+    """``index.html`` da interface com o token de sessão e os dados iniciais.
+
+    Os dados que não mudam durante a sessão (versão, demonstração, OCR, perfis e modos) vão na página,
+    para que a primeira renderização já tenha o layout final, sem saltos quando eles chegariam da API.
+
+    Args:
+        token: Token de sessão (vazio quando a API não exige token).
+        dados: Dados iniciais da interface, em JSON numa ``<meta>``; ``None`` deixa a página buscá-los.
+    """
+    texto = _pagina_base().replace(_META_SESSAO, f'<meta name="themis-sessao" content="{html.escape(token)}" />')
+    if dados is not None:
+        conteudo = html.escape(json.dumps(dados, ensure_ascii=False, separators=(",", ":")))
+        texto = texto.replace(_META_DADOS, f'<meta name="themis-dados" content="{conteudo}" />')
+    return texto
+
+
+def dados_iniciais() -> dict:
+    """Versão, demonstração, OCR, perfis e modos, como em ``/saude`` e ``/v1/perfis``."""
+    from ..api import app as api
+
+    saude = api.saude()
+    return {"saude": {"versao": saude["versao"], "demo": saude["demo"], "ocr": saude["ocr"]},
+            "catalogo": api.listar_perfis()}
 
 
 def montar(app: FastAPI) -> None:
@@ -38,9 +95,26 @@ def montar(app: FastAPI) -> None:
     """
     if not disponivel():
         raise RuntimeError("Interface não encontrada no pacote: rode `npm run build` em frontend/.")
+    from ..api.app import CFG
+
+    _pagina_base.cache_clear()
     app.state.interface_web = True
     app.mount("/assets", StaticFiles(directory=ESTATICO / "assets"), name="assets")
 
     @app.get("/", include_in_schema=False)
-    def pagina() -> Response:
-        return FileResponse(ESTATICO / "index.html", media_type="text/html; charset=utf-8")
+    def raiz() -> HTMLResponse:
+        return HTMLResponse(pagina(CFG.token_sessao, dados_iniciais()))
+
+
+def servir(endereco: str = "127.0.0.1", porta: int = 8501) -> None:
+    """Inicia a interface local: gera o token de sessão, monta a página e sobe o servidor.
+
+    O token é gerado antes de a API ser importada, porque a configuração é lida na importação.
+    """
+    import uvicorn
+
+    os.environ["THEMIS_TOKEN_SESSAO"] = secrets.token_urlsafe(32)
+    from ..api import app as api
+
+    montar(api.app)
+    uvicorn.run(api.app, host=endereco, port=porta, access_log=False, server_header=False, proxy_headers=False)
