@@ -54,6 +54,9 @@ class Config:
             segundos; depois disso é apagado (``THEMIS_TAREFA_TTL_S``).
         tarefa_timeout_s: Tempo máximo de processamento de uma tarefa assíncrona, em segundos
             (``THEMIS_TAREFA_TIMEOUT_S``).
+        max_resultados: Resultados guardados em memória para a revisão na interface (relatórios e
+            pré-visualização de páginas); acima disso, o usado há mais tempo é apagado
+            (``THEMIS_MAX_RESULTADOS``). Cada um expira após ``tarefa_ttl_s`` sem uso.
     """
 
     demo: bool
@@ -73,6 +76,7 @@ class Config:
     max_tarefas: int
     tarefa_ttl_s: int
     tarefa_timeout_s: int
+    max_resultados: int
 
 
 def carregar() -> Config:
@@ -96,4 +100,5 @@ def carregar() -> Config:
         max_tarefas=max(1, _int("THEMIS_MAX_TAREFAS", 2 if demo else 20)),
         tarefa_ttl_s=max(30, _int("THEMIS_TAREFA_TTL_S", 900)),
         tarefa_timeout_s=max(60, _int("THEMIS_TAREFA_TIMEOUT_S", 300 if demo else 3600)),
+        max_resultados=max(1, _int("THEMIS_MAX_RESULTADOS", 10 if demo else 20)),
     )

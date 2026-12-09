@@ -24,6 +24,11 @@
             "title": "Coluna Integral",
             "type": "array"
           },
+          "guardar": {
+            "default": false,
+            "title": "Guardar",
+            "type": "boolean"
+          },
           "modo": {
             "anyOf": [
               {
@@ -189,6 +194,44 @@
         "title": "Body_criar_tarefa_v1_tarefas_post",
         "type": "object"
       },
+      "Decisao": {
+        "description": "Decisão da revisão humana sobre um achado de ``/v1/analisar``, identificado por posição e tipo.",
+        "properties": {
+          "acao": {
+            "description": "`alertar` mantém o trecho e o sinaliza no relatório",
+            "enum": [
+              "tarjar",
+              "alertar"
+            ],
+            "title": "Acao",
+            "type": "string"
+          },
+          "fim": {
+            "exclusiveMinimum": 0.0,
+            "title": "Fim",
+            "type": "integer"
+          },
+          "inicio": {
+            "minimum": 0.0,
+            "title": "Inicio",
+            "type": "integer"
+          },
+          "tipo": {
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Tipo",
+            "type": "string"
+          }
+        },
+        "required": [
+          "inicio",
+          "fim",
+          "tipo",
+          "acao"
+        ],
+        "title": "Decisao",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -200,6 +243,133 @@
           }
         },
         "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "PedidoAnonimizar": {
+        "description": "Pedido de anonimização de texto, com as decisões da revisão humana (opcionais).",
+        "properties": {
+          "bloquear": {
+            "description": "Termos sempre tarjados",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 200,
+            "title": "Bloquear",
+            "type": "array"
+          },
+          "decisoes": {
+            "description": "Decisões da revisão: o texto é analisado de novo e cada decisão é reaplicada pelo par (inicio, fim, tipo). Achados que o perfil mantém não mudam.",
+            "items": {
+              "$ref": "#/components/schemas/Decisao"
+            },
+            "maxItems": 20000,
+            "title": "Decisoes",
+            "type": "array"
+          },
+          "guardar": {
+            "default": false,
+            "description": "Guarda o resultado em memória para os relatórios (`/v1/resultados/{id}`); a resposta traz `id_resultado`",
+            "title": "Guardar",
+            "type": "boolean"
+          },
+          "incluir_valores": {
+            "default": false,
+            "description": "Incluir os valores detectados na resposta",
+            "title": "Incluir Valores",
+            "type": "boolean"
+          },
+          "modo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Um de: etiqueta, tarja, mascara, pseudonimo, hmac; padrão: etiqueta",
+            "title": "Modo"
+          },
+          "perfil": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Perfil; padrão: o da configuração do órgão (lai)",
+            "title": "Perfil"
+          },
+          "permitir": {
+            "description": "Termos que nunca são tarjados",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 200,
+            "title": "Permitir",
+            "type": "array"
+          },
+          "preservar_agentes_publicos": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Mantém nomes acompanhados de cargo público",
+            "title": "Preservar Agentes Publicos"
+          },
+          "tarjar_tambem": {
+            "description": "Trechos adicionais a tarjar, somados à lista de bloqueio",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 200,
+            "title": "Tarjar Tambem",
+            "type": "array"
+          },
+          "texto": {
+            "maxLength": 500000,
+            "minLength": 1,
+            "title": "Texto",
+            "type": "string"
+          }
+        },
+        "required": [
+          "texto"
+        ],
+        "title": "PedidoAnonimizar",
+        "type": "object"
+      },
+      "PedidoRelatorio": {
+        "description": "Relatório de um resultado guardado.",
+        "properties": {
+          "confirmar_dados_pessoais": {
+            "default": false,
+            "description": "Obrigatório para `csv_interno`: confirma que o arquivo contém dados pessoais e é de uso interno. Indisponível na demonstração pública.",
+            "title": "Confirmar Dados Pessoais",
+            "type": "boolean"
+          },
+          "formato": {
+            "description": "`xlsx`, `json` e `nota` (TXT) não contêm os dados originais; `csv_interno` contém",
+            "enum": [
+              "xlsx",
+              "json",
+              "nota",
+              "csv_interno"
+            ],
+            "title": "Formato",
+            "type": "string"
+          }
+        },
+        "required": [
+          "formato"
+        ],
+        "title": "PedidoRelatorio",
         "type": "object"
       },
       "PedidoTexto": {
@@ -329,7 +499,7 @@
   "paths": {
     "/saude": {
       "get": {
-        "description": "Estado do serviço, versão, disponibilidade de OCR e configuração em uso.",
+        "description": "Estado do serviço, versão, disponibilidade de OCR, carga do modelo e configuração em uso.\n\n``modelo`` é ``sob_demanda`` (carregado na primeira análise), ``carregando``, ``pronto`` ou ``falhou``\n(ver :func:`iniciar_carga_do_modelo`).",
         "operationId": "saude_saude_get",
         "responses": {
           "200": {
@@ -383,13 +553,13 @@
     },
     "/v1/anonimizar": {
       "post": {
-        "description": "Anonimiza um texto e devolve o texto anonimizado, as entidades e a nota de tarjamento.",
+        "description": "Anonimiza um texto e devolve o texto anonimizado, as entidades e a nota de tarjamento.\n\nCom ``decisoes`` ou ``tarjar_tambem``, aplica a revisão humana feita sobre ``/v1/analisar``.",
         "operationId": "anonimizar_texto_v1_anonimizar_post",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PedidoTexto"
+                "$ref": "#/components/schemas/PedidoAnonimizar"
               }
             }
           },
@@ -420,7 +590,7 @@
     },
     "/v1/arquivos/anonimizar": {
       "post": {
-        "description": "Anonimiza um arquivo e devolve o arquivo gerado. Os totais e os avisos são informados nos cabeçalhos `X-Themis-Tarjados`, `X-Themis-Para-Revisar` e `X-Themis-Avisos` (codificado para URL). Campos do formulário (todos opcionais, exceto `arquivo`): `perfil`, `modo`, `permitir` e `bloquear` (repetíveis), `preservar_agentes_publicos`, `coluna_integral` (repetível; planilhas), `ocr`, `pdfa` (PDF/A-2b para PDFs), `regiao` (repetível; tarja manual em PDFs e imagens, `página:x0,y0,x1,y1` em porcentagem da página exibida, ex.: `1:10,70,45,85`) e `resposta` (`arquivo`, padrão, ou `json`, que devolve o arquivo em base64 com o relatório de tarjamento).",
+        "description": "Anonimiza um arquivo e devolve o arquivo gerado. Os totais e os avisos são informados nos cabeçalhos `X-Themis-Tarjados`, `X-Themis-Para-Revisar` e `X-Themis-Avisos` (codificado para URL). Campos do formulário (todos opcionais, exceto `arquivo`): `perfil`, `modo`, `permitir` e `bloquear` (repetíveis), `preservar_agentes_publicos`, `coluna_integral` (repetível; planilhas), `ocr`, `pdfa` (PDF/A-2b para PDFs), `regiao` (repetível; tarja manual em PDFs e imagens, `página:x0,y0,x1,y1` em porcentagem da página exibida, ex.: `1:10,70,45,85`) e `resposta` (`arquivo`, padrão, ou `json`, que devolve o arquivo em base64 com o relatório de tarjamento). Com `guardar=true`, o resultado fica em memória para a pré-visualização de páginas e os relatórios (`/v1/resultados/{id}`), e a resposta informa `id_resultado` e `paginas` (no JSON) ou os cabeçalhos `X-Themis-Resultado` e `X-Themis-Paginas`.",
         "operationId": "anonimizar_arquivo_rota_v1_arquivos_anonimizar_post",
         "requestBody": {
           "content": {
@@ -470,6 +640,128 @@
           }
         },
         "summary": "Listar Perfis"
+      }
+    },
+    "/v1/resultados/{id_resultado}": {
+      "delete": {
+        "description": "Apaga da memória um resultado guardado (a interface o faz ao começar outro documento).",
+        "operationId": "apagar_resultado_v1_resultados__id_resultado__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id_resultado",
+            "required": true,
+            "schema": {
+              "title": "Id Resultado",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Apagar Resultado"
+      }
+    },
+    "/v1/resultados/{id_resultado}/paginas/{numero}": {
+      "get": {
+        "description": "Página ``numero`` (a partir de 1) do arquivo gerado, em PNG, para a pré-visualização e o desenho de regiões.\n\nSó PDFs e imagens PNG e TIFF têm páginas; a resposta de ``guardar`` informa quantas. A página é\ndesenhada na orientação exibida, na escala 1,3 dos PDFs (1 ponto = 1,3 pixel).",
+        "operationId": "pagina_do_resultado_v1_resultados__id_resultado__paginas__numero__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id_resultado",
+            "required": true,
+            "schema": {
+              "title": "Id Resultado",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "numero",
+            "required": true,
+            "schema": {
+              "minimum": 1,
+              "title": "Numero",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/png": {}
+            },
+            "description": "Página em PNG"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Pagina Do Resultado"
+      }
+    },
+    "/v1/resultados/{id_resultado}/relatorio": {
+      "post": {
+        "description": "Relatório de tarjamento de um resultado guardado (XLSX, JSON ou nota em TXT).\n\n``csv_interno`` traz os valores originais: exige ``confirmar_dados_pessoais`` e é recusado na\ndemonstração pública (403).",
+        "operationId": "relatorio_do_resultado_v1_resultados__id_resultado__relatorio_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id_resultado",
+            "required": true,
+            "schema": {
+              "title": "Id Resultado",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PedidoRelatorio"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Arquivo do relatório (XLSX, JSON, TXT ou CSV)"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Relatorio Do Resultado"
       }
     },
     "/v1/tarefas": {

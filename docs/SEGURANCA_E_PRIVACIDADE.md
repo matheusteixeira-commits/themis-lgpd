@@ -370,7 +370,10 @@ padrão e sem credenciais, cabeçalhos `Cache-Control: no-store`, `X-Content-Typ
 `Referrer-Policy`, `X-Frame-Options` e CSP; erros de validação sem eco da entrada; documentação
 interativa desativável. Tarefas assíncronas: identificador aleatório de 192 bits, visível apenas para
 a chave de API que criou a tarefa; arquivo e resultado só em memória, apagados após o download, a
-exclusão ou o prazo `THEMIS_TAREFA_TTL_S`; quantidade limitada (`THEMIS_MAX_TAREFAS`). Com processos
+exclusão ou o prazo `THEMIS_TAREFA_TTL_S`; quantidade limitada (`THEMIS_MAX_TAREFAS`). Resultados
+guardados para a revisão na interface (`guardar`): mesmas regras, apagados pela exclusão, após
+`THEMIS_TAREFA_TTL_S` sem uso ou acima de `THEMIS_MAX_RESULTADOS`; o relatório com os valores
+originais exige confirmação explícita no pedido e não existe na demonstração. Com processos
 de trabalho (`THEMIS_PROCESSOS`), o conteúdo transita apenas entre processos da mesma máquina, em
 memória. Detalhes em [API.md](API.md).
 

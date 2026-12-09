@@ -5,6 +5,18 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## Não publicado
 
+### API para a nova interface
+
+- `/v1/anonimizar` aceita as decisões da revisão humana (`decisoes`, com `inicio`, `fim`, `tipo` e
+  `acao`) e trechos adicionais (`tarjar_tambem`), com o mesmo resultado da etapa "gerar" da interface:
+  nova análise com os trechos extras e reaplicação de cada decisão.
+- Resultados guardados em memória para a revisão (`guardar`): páginas do arquivo gerado em PNG
+  (`GET /v1/resultados/{id}/paginas/{n}`) e relatórios para download (`POST /v1/resultados/{id}/relatorio`:
+  XLSX, JSON, nota de tarjamento e, fora da demonstração e com confirmação explícita, o CSV interno com
+  os valores). Expiram após `THEMIS_TAREFA_TTL_S` sem uso; no máximo `THEMIS_MAX_RESULTADOS`.
+- `/saude` informa a carga do modelo de linguagem (`modelo`: `sob_demanda`, `carregando`, `pronto` ou
+  `falhou`); a interface local poderá carregá-lo em segundo plano ao iniciar.
+
 ### Segurança — vazamentos fechados
 
 - Metadados de imagens incorporadas (EXIF com GPS e autor, XMP, comentários, miniaturas e vídeo

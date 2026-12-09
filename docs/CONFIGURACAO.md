@@ -68,7 +68,8 @@ A regra de cada perfil por categoria está em [TIPOS_DE_DADOS.md](TIPOS_DE_DADOS
 | `THEMIS_CONFIG` | vazio | vazio | Arquivo `themis.toml` da configuração do órgão |
 | `THEMIS_PROCESSOS` | `1` | `1` | Processos de análise da API (`themis api --processos`); com mais de um, cada análise roda num processo de trabalho, com o próprio modelo (cerca de 1 GB por processo). A concorrência passa a ser o maior entre este valor e `THEMIS_CONCORRENCIA` |
 | `THEMIS_MAX_TAREFAS` | `20` | `2` | Tarefas assíncronas (`/v1/tarefas`) mantidas em memória ao mesmo tempo, incluídas as concluídas ainda não baixadas; acima disso, 503 |
-| `THEMIS_TAREFA_TTL_S` | `900` | `900` | Tempo, em segundos, em que o resultado de uma tarefa concluída aguarda o download antes de ser apagado da memória |
+| `THEMIS_TAREFA_TTL_S` | `900` | `900` | Tempo, em segundos, em que o resultado de uma tarefa concluída aguarda o download antes de ser apagado da memória; também o prazo, sem uso, de um resultado guardado para a revisão |
+| `THEMIS_MAX_RESULTADOS` | `20` | `10` | Resultados guardados em memória para a revisão na interface (`guardar` em `/v1/anonimizar` e `/v1/arquivos/anonimizar`); acima disso, o usado há mais tempo é apagado |
 | `THEMIS_TAREFA_TIMEOUT_S` | `3600` | `300` | Tempo máximo de processamento de uma tarefa assíncrona, em segundos |
 | `THEMIS_SOFFICE` | vazio | vazio | Executável do LibreOffice usado para converter `.doc`, `.xls`, `.ppt` e `.rtf` (também na CLI). Vazio: procura no `PATH` e nos locais de instalação padrão |
 
