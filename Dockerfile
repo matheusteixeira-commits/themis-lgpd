@@ -1,6 +1,6 @@
 # Themis LGPD — imagem para uso local, servidor do órgão ou demonstração pública (atrás do proxy em deploy/).
 # Roda 100% offline depois de construída: o modelo de linguagem e o OCR vêm dentro da imagem.
-FROM python:3.11-slim-bookworm@sha256:a83ba18aef0f865b1a4a611c2cf460fe446f2795673bbb9fe43be570439e3b39
+FROM python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -11,7 +11,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 # OCR em português pelo Tesseract (Apache-2.0). O RapidOCR, alternativa para quem não pode instalar o
 # Tesseract, não entra na imagem: o ONNX Runtime e os modelos somariam centenas de megabytes sem ganho.
+# O upgrade aplica as correções de segurança do Debian publicadas depois da imagem base fixada acima.
 RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
  && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-por \
  && rm -rf /var/lib/apt/lists/*
 
