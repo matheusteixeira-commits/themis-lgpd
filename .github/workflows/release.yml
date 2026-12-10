@@ -84,6 +84,9 @@ jobs:
           /tmp/sbom/bin/pip install -q -r requirements/producao.txt dist/*.whl
           cyclonedx-py environment /tmp/sbom/bin/python --output-format JSON --output-file dist/themis-lgpd.cdx.json
           python -c "import json; d = json.load(open('dist/themis-lgpd.cdx.json')); print(len(d['components']), 'componentes no SBOM')"
+      - name: Resumos SHA-256 publicados com a versão
+        run: |
+          cd dist && sha256sum *.whl *.tar.gz *.cdx.json > SHA256SUMS.txt && cat SHA256SUMS.txt
       - name: Atestado de proveniência (SLSA)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
@@ -110,8 +113,8 @@ jobs:
         with:
           name: dist
           path: dist/
-      - name: Somente os pacotes (o SBOM acompanha a release no GitHub)
-        run: rm -f dist/*.cdx.json
+      - name: Somente os pacotes (o SBOM e os resumos acompanham a release no GitHub)
+        run: rm -f dist/*.cdx.json dist/SHA256SUMS.txt
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
 
   imagem:

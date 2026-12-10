@@ -18,15 +18,41 @@ públicos —, há um pacote portátil: uma pasta com o Python incorporável ofi
 modelo de linguagem e o Themis, que funciona a partir de qualquer local (disco, pen drive, pasta de
 rede) e não altera nada no Windows.
 
-1. Baixe `themis-lgpd-<versão>-windows-x64.zip` (artefato do workflow "Pacote portátil para Windows"
-   ou anexo da versão publicada) e extraia-o.
-2. Dê dois cliques em `Iniciar Themis.bat`: o navegador abre a interface em `http://127.0.0.1:8501`.
+1. Baixe `themis-lgpd-<versão>-windows-x64.zip` (anexo da versão publicada ou artefato do workflow
+   "Pacote portátil para Windows") e confira o resumo SHA-256 (veja abaixo). Extraia-o numa pasta de
+   caminho curto, como `C:\Themis` ou `Downloads`.
+2. Dê dois cliques em `Iniciar Themis.bat`: o Themis abre numa janela própria. Fechar a janela encerra
+   o Themis.
 3. Para a linha de comando, use `themis.bat` na mesma pasta (`themis.bat anonimizar documento.pdf`).
+
+A janela é o `themis app`: o servidor da interface sobe numa porta livre de `127.0.0.1`, e a página
+abre no **WebView2**, o componente do Windows que desenha páginas com o motor do Edge (já presente no
+Windows 10 atualizado e no Windows 11). A janela usa o modo privado: nada de cache, cookies ou
+armazenamento fica gravado depois de fechá-la. Os arquivos baixados vão para a pasta de downloads. Sem o
+WebView2, o Themis abre no navegador padrão, e a janela preta do `Iniciar Themis.bat` fica aberta:
+fechá-la encerra o Themis.
+
+### Aviso do Windows e conferência do pacote
+
+O pacote não é assinado digitalmente nesta versão. Por isso, na primeira abertura, o Windows pode
+mostrar **"O Windows protegeu o computador"** (SmartScreen). Isso não indica problema no arquivo, só que
+ele não tem assinatura reconhecida: clique em **Mais informações** e em **Executar assim mesmo**.
+
+Antes disso, confira que o arquivo baixado é exatamente o publicado. Cada versão traz, ao lado do
+pacote, o arquivo `themis-lgpd-<versão>-windows-x64.zip.sha256` com o resumo SHA-256. No PowerShell:
+
+```powershell
+Get-FileHash .\themis-lgpd-<versão>-windows-x64.zip -Algorithm SHA256
+```
+
+O valor mostrado deve ser igual ao do arquivo `.sha256`. Os pacotes Python da versão (roda e sdist) têm
+os resumos em `SHA256SUMS.txt`, anexo à mesma versão.
 
 O OCR usa o RapidOCR incluído; nenhum outro programa precisa ser instalado. O pacote é montado por
 `scripts/empacotar_windows.py`, que confere o Python incorporável pelo resumo publicado pelo
 python.org, e verificado a cada alteração no CI por `scripts/verificar_pacote_windows.py`, que o
-executa sem nenhum Python no `PATH` e anonimiza os exemplos fictícios de `exemplos/`.
+executa sem nenhum Python no `PATH`, anonimiza os exemplos fictícios de `exemplos/` pela linha de
+comando e pela janela (com a rede cortada para ela) e confere que fechar a janela encerra o Themis.
 
 ## Instalação com pip
 
@@ -50,8 +76,9 @@ O pacote base contém apenas o motor de texto. Os recursos adicionais são insta
 | `arquivos` | pdfplumber, pdfminer.six, pypdfium2, pikepdf, ReportLab, Pillow, python-docx, openpyxl, OpenCV (headless) | PDF, DOCX, XLSX e imagens; detecção de QR codes |
 | `ocr` | RapidOCR e ONNX Runtime (modelo multilíngue incluído no pacote) | OCR sem instalar o Tesseract |
 | `api` | FastAPI, Starlette, Uvicorn, python-multipart | `themis api` e `themis interface` |
+| `app` | `api` e, no Windows, pywebview | `themis app` (janela própria no Windows) |
 | `ml` | presidio-analyzer com GLiNER (PyTorch) | Reconhecedor neural opcional |
-| `completo` | `arquivos`, `ocr` e `api` | Uso geral |
+| `completo` | `arquivos`, `ocr`, `api` e `app` | Uso geral |
 | `dev` | `completo`, pytest, pytest-cov, httpx, ruff, Faker, pip-audit, bandit | Desenvolvimento |
 
 Exemplos:

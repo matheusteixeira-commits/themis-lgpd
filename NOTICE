@@ -22,6 +22,8 @@ Componentes e dados de terceiros
 - Interface web (src/themis_lgpd/web/estatico, compilada de frontend/): React e React DOM (MIT) e
   Base UI (@base-ui/react, MIT), empacotados no script da página; as licenças acompanham o
   package-lock.json de frontend/.
+- pywebview (BSD-3-Clause), pythonnet e clr_loader (MIT), bottle e proxy_tools (MIT): janela do
+  `themis app` no Windows, desenhada pelo WebView2 da Microsoft (componente do Windows, não distribuído).
 - Fontes da interface web (frontend/src/fontes, empacotadas em src/themis_lgpd/web/estatico): Bricolage
   Grotesque, Source Serif 4 e Geist Mono, e Raleway 800 (arquivo latino do @fontsource/raleway 5.3.1,
   sem modificação), todas sob a SIL Open Font License 1.1 (OFL.txt e OFL-Raleway.txt na mesma pasta).

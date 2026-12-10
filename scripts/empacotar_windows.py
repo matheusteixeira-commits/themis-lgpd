@@ -6,7 +6,8 @@ rede):
 * o Python incorporável oficial (python.org), isolado — não lê nem altera nenhum Python instalado;
 * as dependências nas versões testadas de ``requirements/producao.txt``, o modelo de linguagem
   ``pt_core_news_lg`` e o Themis;
-* ``Iniciar Themis.bat``, que abre a interface web no navegador, e ``themis.bat``, para a linha de comando;
+* ``Iniciar Themis.bat``, que abre o Themis numa janela própria (``themis app``, WebView2), e ``themis.bat``,
+  para a linha de comando;
 * a interface web compilada (``themis_lgpd/web/estatico``), servida pelo próprio pacote, sem internet.
 
 O OCR usa o RapidOCR incluído; nenhum programa externo precisa ser instalado.
@@ -40,11 +41,12 @@ MODELO = ("pt_core_news_lg @ https://github.com/explosion/spacy-models/releases/
 API_PYTHON = "https://www.python.org/api/v2/downloads"
 
 THEMIS_BAT = r"""@echo off
-rem Themis LGPD - interface web local (http://127.0.0.1:8501), aberta no navegador padrao.
-rem Feche esta janela para encerrar. Nada e enviado para fora deste computador.
+rem Themis LGPD - abre o Themis numa janela propria (WebView2 do Windows). Fechar a janela encerra tudo.
+rem Sem o WebView2, abre no navegador padrao, e esta janela preta fica aberta: feche-a para encerrar.
+rem Nada e enviado para fora deste computador.
 setlocal
 set "PYTHONUTF8=1"
-"%~dp0python\python.exe" -m themis_lgpd.cli interface --porta 8501 %*
+"%~dp0python\python.exe" -m themis_lgpd.cli app --ocultar-console %*
 """
 
 CLI_BAT = r"""@echo off
@@ -59,11 +61,19 @@ LEIA_ME = """Themis LGPD {versao} — pacote portátil para Windows (64 bits)
 Anonimização de documentos públicos (LGPD/LAI). Todo o processamento ocorre neste computador: nada é
 enviado para a internet, e nada é instalado no Windows.
 
-INTERFACE WEB
+ABRIR
   Extraia o pacote numa pasta de caminho curto (por exemplo, C:\\Themis ou a pasta Downloads): o
   Windows limita os caminhos de arquivo a 260 caracteres.
-  Dê dois cliques em "Iniciar Themis.bat". O navegador abre em http://127.0.0.1:8501 (a primeira abertura leva
-  alguns segundos). Para encerrar, feche a janela preta.
+  Dê dois cliques em "Iniciar Themis.bat". O Themis abre numa janela própria (a primeira abertura leva
+  alguns segundos); para encerrar, feche a janela. Sem o WebView2 do Windows (já presente no Windows 10
+  atualizado e no Windows 11), ele abre no navegador padrão; nesse caso, feche a janela preta para encerrar.
+
+AVISO DO WINDOWS (SMARTSCREEN)
+  Este pacote não é assinado digitalmente. Na primeira abertura, o Windows pode mostrar "O Windows
+  protegeu o computador": clique em "Mais informações" e em "Executar assim mesmo". Antes, confira que o
+  arquivo baixado é o publicado: no PowerShell,
+    Get-FileHash themis-lgpd-{versao}-windows-x64.zip -Algorithm SHA256
+  deve mostrar o mesmo resumo do arquivo .sha256 publicado junto com o pacote.
 
 LINHA DE COMANDO
   Abra o Prompt de Comando nesta pasta e use themis.bat, por exemplo:
@@ -179,6 +189,13 @@ def montar(saida: Path, compactar: bool = True) -> Path:
             if f.is_file():
                 z.write(f, f.relative_to(saida))
     print(f"pacote {destino}: {destino.stat().st_size / 2**20:.0f} MB")
+    # O pacote não é assinado: o resumo SHA-256 publicado ao lado dele permite conferir o download.
+    resumo = hashlib.sha256()
+    with open(destino, "rb") as f:
+        for bloco in iter(lambda: f.read(1 << 20), b""):
+            resumo.update(bloco)
+    (saida / f"{nome}.zip.sha256").write_text(f"{resumo.hexdigest()}  {destino.name}\n", encoding="ascii")
+    print(f"SHA-256 {resumo.hexdigest()}")
     return destino
 
 
