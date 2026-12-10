@@ -20,6 +20,10 @@ programa a partir de uma semente fixa.
 | `base/paginas.jsonl` | nos PDFs: cada linha desenhada, com posição e o papel de cada letra |
 | `base/RESUMO.json` | contagens por categoria, forma, formato e tipo de isca |
 | `base/CONGELAMENTO.json` | semente, versões das bibliotecas e SHA-256 de cada arquivo |
+| `medir.py` | executa o Themis sobre a base e mede o resultado (etapa 4) |
+| `resultados/<perfil>/` | resumo por categoria, casos, falhas, iscas tarjadas, falsos positivos e documentos |
+| `resultados/controle/` | controle negativo: a medição aplicada aos originais, sem o Themis |
+| `saida/` | arquivos gerados pelo Themis (não versionados; recriados pela execução) |
 
 ## Reprodução
 
@@ -31,6 +35,25 @@ python benchmark/lancamento/gerar.py --verificar  # confere hashes, dígitos, do
 
 Com as mesmas versões de bibliotecas registradas em `CONGELAMENTO.json`, a geração reproduz a base byte
 a byte (datas internas dos arquivos fixadas em 1º/1/2026).
+
+Medição:
+
+```bash
+python benchmark/lancamento/medir.py --controle   # a medição aplicada aos originais: nada pode sair tarjado
+python benchmark/lancamento/medir.py              # perfil lai na base inteira e ouvidoria (reidentificação)
+```
+
+A execução retoma de onde parou: documento já processado em `saida/<perfil>/` não é processado de novo.
+Para uma execução nova, apague `saida/<perfil>/`.
+
+Cada processo carrega o modelo de linguagem e o OCR (cerca de 1 GB, mais os picos do OCR). O padrão é
+um processo; use `--processos N` só com memória livre de sobra. Falta de memória aparece como erro do
+documento (`MemoryError`, `ONNXRuntimeError: bad allocation`) e invalida a medida: refaça a execução.
+
+O controle negativo existe porque a conferência por imagem pode errar para o lado do Themis: numa letra
+estreita (I, l, i), uma caixa justa é quase só a haste, escura por si. Por isso a caixa de cada letra
+tem largura mínima de 0,45 vez o corpo da fonte, e o controle confirma que, nos originais, nenhuma letra
+é dada como coberta.
 
 ## Desenho
 
@@ -159,6 +182,27 @@ As regras foram aprovadas na etapa 2 do plano:
 - **Iscas:** uma isca está preservada se nenhuma letra ou dígito dela foi tarjado.
 - **Perfil:** `lai`, o padrão. As categorias de reidentificação também são medidas no perfil
   `ouvidoria`.
+
+**Duas leituras dos sensíveis.** A contagem oficial é a regra estrita acima. Para os casos tarjados só
+em parte, `resumo.json` traz também, por categoria, o que ficou visível (`parciais_o_que_ficou_visivel`,
+com as tarjas como █): "de origem █" não revela o dado; "█ do sétimo dia" revela. Cada falha, em
+`falhas.jsonl`, traz o mesmo no campo `visto`.
+
+**Histórico da medição (etapa 4).** Registrado para que se saiba o que mudou depois dos primeiros números:
+
+1. A primeira execução, com três processos, esgotou a memória da máquina (313 documentos com erro de
+   memória) e foi descartada por inteiro. A execução válida usou um processo. Os 8 documentos que ainda
+   falharam por falta de memória foram reprocessados com `--refazer-memoria`; todos passaram. A lista
+   fica em `saida/lai/reprocessados.json` e no resumo.
+2. A busca na camada de texto dos PDFs passou a distinguir maiúsculas ("AMARELO", dado do caso, era
+   achado em "Ipê Amarelo", trecho público). Efeito: 4 casos deixaram de contar como vazados, todos
+   conferidos um a um.
+3. A ligação entre um caso e o que o Themis detectou, usada só para a razão provável, passou a exigir
+   que a parte comum cubra 60% do trecho ("@example.net" ligava dois e-mails diferentes). Não altera
+   nenhuma contagem.
+4. "Sinalizado" segue a regra aprovada: qualquer alerta cujo valor esteja dentro do caso. O tipo do
+   alerta fica registrado, para separar o alerta de quase-identificador do aviso sobre nome de lugar.
+5. Foram acrescentados o campo `visto` e a tabela do que ficou visível (segunda leitura).
 
 **Base congelada.** A base foi congelada (`CONGELAMENTO.json`) antes da primeira execução do Themis sobre
 ela e não é usada para ajustar regras. Se o Themis for corrigido depois da medição, a nova medida usa
