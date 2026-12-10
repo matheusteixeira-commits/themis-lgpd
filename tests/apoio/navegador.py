@@ -4,7 +4,7 @@
 def abrir_pagina(navegador, url: str, **contexto):
     """Página da interface que registra em ``problemas`` erros de console, violações de CSP, diálogos e
     pedidos para fora da máquina."""
-    ctx = navegador.new_context(accept_downloads=True, viewport={"width": 1400, "height": 1000}, **contexto)
+    ctx = navegador.new_context(**{"accept_downloads": True, "viewport": {"width": 1400, "height": 1000}, **contexto})
     p = ctx.new_page()
     p.problemas = []
     p.on("console", lambda m: m.type == "error" and p.problemas.append(f"console: {m.text}"))

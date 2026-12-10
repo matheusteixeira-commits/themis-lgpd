@@ -482,6 +482,9 @@ header.verde {
   .seletor:hover {
     border-color: var(--cor-preto);
   }
+  .aba:not([data-active]):hover {
+    color: var(--cor-preto);
+  }
 }
 .passo {
   font-family: var(--f-dado);
@@ -516,9 +519,22 @@ header.verde {
 }
 .acoes {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--e-4);
   margin-top: var(--e-4);
+}
+/* Rótulo que troca durante o processamento (RotuloTroca.tsx): os dois textos na mesma célula, com a
+ * largura do maior, para que o botão não mude de tamanho no clique nem quando o pedido termina. */
+.rotulo-troca {
+  display: inline-grid;
+  justify-items: center;
+}
+.rotulo-troca > span {
+  grid-area: 1 / 1;
+}
+.rotulo-troca > [data-oculto] {
+  visibility: hidden;
 }
 
 /* ------------------------------------------------------------ abas */
@@ -751,6 +767,10 @@ header.verde {
   text-underline-offset: 3px;
   cursor: pointer;
   padding: 6px 0;
+  transition: transform 160ms var(--ease-out);
+}
+.botao-texto:active:not(:disabled) {
+  transform: scale(0.97);
 }
 .botao-texto:focus-visible {
   outline: 2px solid var(--cor-esmeralda);
@@ -932,6 +952,7 @@ header.verde {
   border-color: var(--cor-linha);
   color: var(--cor-cinza);
   cursor: not-allowed;
+  transform: none;
 }
 .soltar-texto {
   font-size: 16px;
@@ -941,6 +962,10 @@ header.verde {
   flex-basis: 100%;
   margin: 0;
   color: var(--cor-cinza);
+}
+.soltar-nota {
+  flex-basis: 100%;
+  margin: calc(var(--e-3) * -1) 0 0;
 }
 .escolhidos {
   list-style: none;
@@ -1063,6 +1088,11 @@ header.verde {
   display: block;
   width: 100%;
   height: 100%;
+  transition: opacity 150ms ease;
+}
+/* Enquanto a próxima página chega, a anterior fica esmaecida: o quadro não fica vazio nem muda de tamanho. */
+.previa-folha[aria-busy="true"] canvas {
+  opacity: 0.4;
 }
 .previa-camada {
   position: absolute;
@@ -1141,6 +1171,8 @@ header.verde {
   color: var(--cor-ambar-texto);
   white-space: nowrap;
 }
+/* Situação das mudanças: sempre presente; âmbar quando há o que aplicar. O botão guarda o lugar mesmo
+ * escondido, para que nada abaixo se mova quando as mudanças são aplicadas. */
 .pendente {
   display: flex;
   flex-wrap: wrap;
@@ -1148,12 +1180,20 @@ header.verde {
   gap: var(--e-3) var(--e-5);
   margin-top: var(--e-6);
   padding-left: var(--e-3);
-  border-left: 3px solid var(--cor-ambar-traco);
+  border-left: 3px solid var(--cor-linha);
+  color: var(--cor-cinza);
+}
+.pendente[data-ativo] {
+  border-left-color: var(--cor-ambar-traco);
+  color: var(--cor-preto);
 }
 .pendente p {
   flex: 1 1 420px;
   margin: 0;
   font-size: 16px;
+}
+.pendente > [data-oculto] {
+  visibility: hidden;
 }
 .baixar-arquivo {
   margin-top: var(--e-6);
@@ -1300,28 +1340,43 @@ header.verde {
   .aba-detalhe {
     display: none;
   }
+  /* O estado do modelo vai para a linha de baixo: ao sumir, não puxa o botão ao lado para cima. */
+  .acoes .estado-modelo {
+    flex-basis: 100%;
+  }
 }
 
-/* Ações de teclado não animam (data-teclado, ver main.tsx): seletores, abas e botões respondem na hora. */
-[data-teclado] .seletor-lista,
-[data-teclado] .popover,
-[data-teclado] .abas-indicador,
-[data-teclado] .seletor-seta,
-[data-teclado] .chave-botao,
-[data-teclado] .botao {
-  transition: none;
+/* Ações de teclado não animam (data-teclado, ver main.tsx): seletores, abas, campos, chaves e botões
+ * respondem na hora, sem exceção (por isso o !important, acima de qualquer regra de componente). O
+ * primeiro clique ou toque devolve as transições. */
+[data-teclado] *,
+[data-teclado] *::before,
+[data-teclado] *::after {
+  transition: none !important;
 }
-[data-teclado] .botao:active:not(:disabled) {
+[data-teclado] .botao:active,
+[data-teclado] .botao-texto:active {
   transform: none;
 }
 
+/* Movimento reduzido: menos e mais suave, não zero. Saem os deslocamentos e as escalas; ficam as
+ * mudanças de cor e de opacidade, que ajudam a perceber o que mudou. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0ms !important;
-  }
-  .botao:active:not(:disabled) {
+  .seletor-lista[data-starting-style],
+  .seletor-lista[data-ending-style],
+  .popover[data-starting-style],
+  .popover[data-ending-style] {
     transform: none;
+  }
+  .botao:active:not(:disabled),
+  .botao-texto:active:not(:disabled) {
+    transform: none;
+  }
+  .chave-botao {
+    transition: background-color 150ms ease;
+  }
+  .abas-indicador,
+  .seletor-seta {
+    transition: none;
   }
 }

@@ -836,7 +836,8 @@ async def pagina_do_resultado(request: Request, id_resultado: str, numero: int =
 def resumo_do_resultado(request: Request, id_resultado: str):
     """Resumo de um resultado guardado, para a revisão na interface.
 
-    Traz os totais, os avisos, o número de páginas da pré-visualização e os achados tarjados ou
+    Traz os totais, os avisos, o número de páginas da pré-visualização com a largura e a altura de cada
+    uma em pixels (``tamanhos``, para reservar o espaço antes de a imagem chegar) e os achados tarjados ou
     sinalizados, um por par (trecho, tipo), com o trecho encontrado em ``valor`` e o número de
     ocorrências: é o que a pessoa revisa, e os trechos que ela desmarcar voltam em ``permitir`` na
     execução seguinte. Em ZIPs (inclusive o de ``/v1/arquivos/lote``), ``arquivos`` traz a situação de
@@ -859,6 +860,8 @@ def resumo_do_resultado(request: Request, id_resultado: str):
         "nome": g.nome,
         "formato": g.arquivo.formato if g.arquivo else None,
         "paginas": g.paginas,
+        "tamanhos": [list(t) for t in previa.tamanhos(g.arquivo.dados, g.arquivo.formato)]
+        if g.arquivo is not None and g.paginas else [],
         "tarjados": sum(len(r.tarjadas) for r in g.resultados),
         "para_revisar": sum(len(r.alertas) for r in g.resultados),
         "avisos": g.arquivo.avisos if g.arquivo else [a for r in g.resultados for a in r.avisos],

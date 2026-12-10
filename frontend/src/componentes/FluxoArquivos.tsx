@@ -1,4 +1,4 @@
-import { type DragEvent, useEffect, useId, useMemo, useRef, useState } from "react";
+import { type DragEvent, useLayoutEffect, useId, useMemo, useRef, useState } from "react";
 import {
   type Achado,
   api,
@@ -16,6 +16,7 @@ import { EstadoDoModelo } from "./FluxoTexto";
 import { fundamento } from "./Marcas";
 import { Previa, type Regiao, regiaoParaApi } from "./Previa";
 import { Relatorios } from "./Relatorios";
+import { RotuloTroca } from "./RotuloTroca";
 
 type Props = {
   opcoes: Opcoes;
@@ -67,7 +68,8 @@ export function FluxoArquivos({ opcoes, demo, ocr, modelo, qualidade, limites }:
   const focar = useRef(false);
   const guardar = useResultadoGuardado();
 
-  useEffect(() => {
+  // Antes da pintura: a rolagem até o título acontece no mesmo quadro do conteúdo novo.
+  useLayoutEffect(() => {
     if (focar.current) titulo.current?.focus();
     focar.current = false;
   });
@@ -90,7 +92,7 @@ export function FluxoArquivos({ opcoes, demo, ocr, modelo, qualidade, limites }:
   const permitir = registro.filter((a) => a.acao === "tarjar" && tarjar[chaveDo(a)] === false).map((a) => a.valor);
   const agora: Enviado = { opcoes: JSON.stringify(opcoes), permitir: JSON.stringify(permitir), regioes };
   const aplicadas = useMemo(() => new Set(execucao?.enviado.regioes.map(regiaoParaApi)), [execucao]);
-  const pendencias = execucao && !execucao.lote ? mudancas(execucao.enviado, agora) : [];
+  const pendencias = execucao ? mudancas(execucao.enviado, agora) : [];
 
   const escolher = (lista: File[]) => {
     pedido.current?.abort();
@@ -166,7 +168,10 @@ export function FluxoArquivos({ opcoes, demo, ocr, modelo, qualidade, limites }:
           e.preventDefault();
           setArrastando(true);
         }}
-        onDragLeave={() => setArrastando(false)}
+        onDragLeave={(e) => {
+          // Passar por cima do botão ou do texto dentro da área também dispara dragleave: só sair dela conta.
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setArrastando(false);
+        }}
         onDrop={soltar}
       >
         <input
@@ -189,6 +194,12 @@ export function FluxoArquivos({ opcoes, demo, ocr, modelo, qualidade, limites }:
         <p id={`${id}-limites`} className="dado soltar-limites">
           PDF, Office, ODF, HTML, e-mail, imagem e ZIP · até {maxMb} MB por envio · até {maxArquivos} arquivos
           {limites?.max_paginas ? <> · PDFs com até {limites.max_paginas} páginas</> : null}
+        </p>
+        {/* Texto fixo, e não um aviso que surge no clique: nada abaixo do botão se move ao processar. */}
+        <p className="nota-apoio soltar-nota">
+          {ocr === false
+            ? "O OCR não está disponível nesta instalação: PDFs digitalizados e imagens não terão o texto reconhecido."
+            : "PDFs digitalizados e imagens passam por OCR e podem levar alguns minutos."}
         </p>
       </div>
 
@@ -216,11 +227,6 @@ export function FluxoArquivos({ opcoes, demo, ocr, modelo, qualidade, limites }:
           {problema}
         </p>
       )}
-      {ocr === false && (
-        <p className="nota-apoio">
-          O OCR não está disponível nesta instalação: PDFs digitalizados e imagens não terão o texto reconhecido.
-        </p>
-      )}
 
       <div className="acoes">
         <button
@@ -230,13 +236,14 @@ export function FluxoArquivos({ opcoes, demo, ocr, modelo, qualidade, limites }:
           aria-busy={ocupado}
           onClick={anonimizar}
         >
-          {ocupado ? "Processando…" : lote ? `Anonimizar ${arquivos.length} arquivos` : "Anonimizar arquivo"}
+          <RotuloTroca
+            ocupado={ocupado}
+            normal={lote ? `Anonimizar ${arquivos.length} arquivos` : "Anonimizar arquivo"}
+            durante="Processando…"
+          />
         </button>
         <EstadoDoModelo modelo={modelo} />
       </div>
-      {ocupado && (
-        <p className="nota-apoio">PDFs digitalizados e imagens passam por OCR e podem demorar alguns minutos.</p>
-      )}
       {lote && !execucao && (
         <p className="nota-apoio">
           O resultado é um ZIP com os arquivos anonimizados e o manifesto. Para revisar trecho a trecho ou tarjar
@@ -272,6 +279,7 @@ export function FluxoArquivos({ opcoes, demo, ocr, modelo, qualidade, limites }:
                 <Previa
                   idResultado={execucao.gerado.id}
                   paginas={execucao.resumo.paginas}
+                  tamanhos={execucao.resumo.tamanhos}
                   regioes={regioes}
                   aplicadas={aplicadas}
                   adicionar={(r) =>
@@ -291,23 +299,28 @@ export function FluxoArquivos({ opcoes, demo, ocr, modelo, qualidade, limites }:
             </>
           )}
 
-          {pendencias.length > 0 && (
-            <div className="pendente" role="status">
-              <p>
-                Há mudanças ainda não aplicadas ({pendencias.map((p) => NOMES[p]).join(", ")}): anonimize o arquivo de
-                novo para gerá-lo com elas. O arquivo para baixar ainda é o anterior.
-              </p>
-              <button
-                type="button"
-                className="botao botao-primario"
-                disabled={ocupado}
-                aria-busy={ocupado}
-                onClick={anonimizar}
-              >
-                {ocupado ? "Processando…" : "Anonimizar de novo"}
-              </button>
-            </div>
-          )}
+          {/* Sempre presente, com o botão reservando o lugar: quando as mudanças são aplicadas, o botão de
+              baixar não sobe para onde estava o "Anonimizar de novo". */}
+          <div className="pendente" data-ativo={pendencias.length > 0 || undefined}>
+            <p role="status">
+              {pendencias.length > 0
+                ? `Há mudanças ainda não aplicadas (${pendencias.map((p) => NOMES[p]).join(", ")}): anonimize de novo ` +
+                  `para incluí-las. ${execucao.lote ? "O ZIP" : "O arquivo"} para baixar ainda é o anterior.`
+                : execucao.lote
+                  ? "Sem mudanças pendentes: o ZIP para baixar segue as opções acima."
+                  : "Sem mudanças pendentes: o arquivo para baixar segue as opções, as regiões e a revisão acima."}
+            </p>
+            <button
+              type="button"
+              className="botao botao-primario"
+              disabled={ocupado || pendencias.length === 0}
+              data-oculto={pendencias.length === 0 || undefined}
+              aria-busy={ocupado}
+              onClick={anonimizar}
+            >
+              <RotuloTroca ocupado={ocupado} normal="Anonimizar de novo" durante="Processando…" />
+            </button>
+          </div>
 
           <div className="acoes baixar-arquivo">
             <button
@@ -424,7 +437,9 @@ function TabelaArquivo({
                       aria-label={`Tarjar ${a.rotulo}: ${curto}`}
                     />
                   ) : (
-                    <span className="alerta-rotulo">? alerta</span>
+                    <span className="alerta-rotulo">
+                      <span aria-hidden>?</span> alerta
+                    </span>
                   )}
                 </td>
                 <td data-rotulo="Tipo">{a.rotulo}</td>
@@ -480,7 +495,7 @@ function ResultadoLote({ execucao, qualidade }: { execucao: Execucao; qualidade?
                 {a.arquivo}
               </td>
               <td data-rotulo="Situação">
-                {a.situacao === "anonimizado" ? "✓ anonimizado" : "■ removido"}
+                <span aria-hidden>{a.situacao === "anonimizado" ? "✓" : "■"}</span> {a.situacao}
               </td>
               <td data-rotulo="Motivo" className="fundamento">
                 {a.motivo ?? ""}

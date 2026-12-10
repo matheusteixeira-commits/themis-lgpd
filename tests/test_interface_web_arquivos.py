@@ -65,7 +65,11 @@ def _linha_da_data() -> tuple[float, float, float, float]:
 
 
 def _arrastar(p, x0: float, y0: float, x1: float, y1: float):
-    caixa = p.get_by_test_id("camada-regioes").bounding_box()
+    camada = p.get_by_test_id("camada-regioes")
+    caixa = camada.bounding_box()
+    # A página pode ser mais alta que a janela: rola até o meio do arrasto ficar no centro da tela.
+    p.evaluate("y => scrollBy(0, y - innerHeight / 2)", caixa["y"] + caixa["height"] * (y0 + y1) / 2)
+    caixa = camada.bounding_box()
     ponto = lambda fx, fy: (caixa["x"] + caixa["width"] * fx, caixa["y"] + caixa["height"] * fy)  # noqa: E731
     p.mouse.move(*ponto(x0, y0))
     p.mouse.down()
@@ -111,7 +115,8 @@ def test_pdf_com_regiao_desenhada_e_revisao(pagina, tmp_path):
 
     p.get_by_role("button", name="Anonimizar de novo").click()
     sync_api.expect(numeros).to_contain_text("1 região à mão", timeout=120_000)
-    sync_api.expect(pendente).to_have_count(0)
+    sync_api.expect(pendente).to_contain_text("Sem mudanças pendentes")
+    sync_api.expect(p.get_by_role("button", name="Anonimizar de novo")).to_be_hidden()
     sync_api.expect(regioes).to_contain_text("aplicada")
     # O e-mail continua na tabela, desmarcado, para poder voltar à tarja.
     sync_api.expect(p.get_by_role("checkbox", name=f"Tarjar E-mail: {EMAIL}")).not_to_be_checked()
