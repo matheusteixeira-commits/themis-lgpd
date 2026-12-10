@@ -160,7 +160,24 @@ def test_processos_de_trabalho(monkeypatch):
             modulo._POOL.shutdown()
 
 
+def _versao_travada(pacote: str) -> str | None:
+    """Versão de ``pacote`` fixada em ``requirements/producao.txt`` (``None`` se não estiver fixada)."""
+    for linha in (RAIZ / "requirements" / "producao.txt").read_text(encoding="utf-8").splitlines():
+        nome, _, versao = linha.split("#")[0].strip().partition("==")
+        if nome.split("[")[0].strip().lower() == pacote and versao:
+            return versao.strip()
+    return None
+
+
 def test_openapi_versionado_esta_sincronizado():
+    # A especificação é gerada pela FastAPI e muda de uma versão para outra. Ela é comparada só com a
+    # versão travada da produção (job "versões travadas" do CI); com outra versão instalada, como nos
+    # jobs que instalam as dependências mais recentes, a comparação não diz nada sobre o Themis.
+    import fastapi
+
+    travada = _versao_travada("fastapi")
+    if travada and fastapi.__version__ != travada:
+        pytest.skip(f"FastAPI {fastapi.__version__} instalada; a especificação é gerada com a {travada}")
     r = subprocess.run([sys.executable, str(RAIZ / "scripts" / "gerar_openapi.py"), "--verificar"],  # noqa: S603
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
