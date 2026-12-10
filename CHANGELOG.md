@@ -27,6 +27,23 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 - `/saude` informa a carga do modelo de linguagem (`modelo`: `sob_demanda`, `carregando`, `pronto` ou
   `falhou`); a interface local poderá carregá-lo em segundo plano ao iniciar.
 
+### Nova interface — fluxo de texto
+
+- Colar → **1 · Analisar** (também com Ctrl+Enter) → **2 · Revise**: texto com as marcas (tarjar,
+  alerta e mantido, cada uma com símbolo, sublinhado e rótulo do tipo, e não só cor), legenda e tabela
+  em que desmarcar um achado o deixa como alerta → "Tarjar também" → **3 · Gerar versão anonimizada**
+  → resultado com as substituições destacadas, avisos, texto em TXT e relatórios (XLSX, JSON, nota e,
+  fora da demonstração e com confirmação, o CSV interno).
+- O aviso de revisão humana mostra a taxa de escape medida no conjunto de referência (documentos com
+  algum dado que escapou e recall por dado) e os tipos que mais escapam; os números vêm de
+  `themis_lgpd.qualidade` e um teste os confere com o benchmark.
+- A interface carrega o modelo de linguagem em segundo plano ao iniciar e mostra "Preparando o modelo
+  de linguagem…" sem travar a digitação.
+- Posições dos achados convertidas de caracteres Unicode para o JavaScript: emojis e outros caracteres
+  fora do plano básico não deslocam as marcas.
+- Testes no navegador (Playwright) do fluxo inteiro, inclusive um texto com `<img src=x onerror=…>`
+  que aparece escapado.
+
 ### Segurança — vazamentos fechados
 
 - Metadados de imagens incorporadas (EXIF com GPS e autor, XMP, comentários, miniaturas e vídeo

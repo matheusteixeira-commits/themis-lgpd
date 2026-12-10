@@ -79,12 +79,16 @@ def pagina(token: str, dados: dict | None = None) -> str:
 
 
 def dados_iniciais() -> dict:
-    """Versão, demonstração, OCR, perfis e modos, como em ``/saude`` e ``/v1/perfis``."""
+    """Versão, demonstração, OCR, carga do modelo, perfis e modos (como em ``/saude`` e ``/v1/perfis``) e a
+    qualidade medida, mostrada no aviso de revisão humana."""
+    from .. import qualidade
     from ..api import app as api
 
     saude = api.saude()
-    return {"saude": {"versao": saude["versao"], "demo": saude["demo"], "ocr": saude["ocr"]},
-            "catalogo": api.listar_perfis()}
+    return {"saude": {"versao": saude["versao"], "demo": saude["demo"], "ocr": saude["ocr"],
+                      "modelo": saude["modelo"]},
+            "catalogo": api.listar_perfis(), "qualidade": qualidade.resumo(),
+            "limites": {"max_caracteres": api.CFG.max_caracteres}}
 
 
 def montar(app: FastAPI) -> None:
@@ -117,4 +121,5 @@ def servir(endereco: str = "127.0.0.1", porta: int = 8501) -> None:
     from ..api import app as api
 
     montar(api.app)
+    api.iniciar_carga_do_modelo()  # a página abre já; a primeira análise espera o modelo, se preciso
     uvicorn.run(api.app, host=endereco, port=porta, access_log=False, server_header=False, proxy_headers=False)

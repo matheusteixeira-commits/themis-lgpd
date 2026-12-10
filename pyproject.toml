@@ -66,6 +66,7 @@ dev = [
     "bandit>=1.7.10",
     "segno>=1.6",
     "python-pptx>=1.0",
+    "playwright>=1.49",
 ]
 
 [project.scripts]

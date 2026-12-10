@@ -1,6 +1,7 @@
 import { Tabs } from "@base-ui/react/tabs";
 import { useEffect, useState } from "react";
 import { api, type Catalogo, dadosIniciais, type Opcoes as OpcoesAnonimizacao, type Saude } from "./api";
+import { FluxoTexto } from "./componentes/FluxoTexto";
 import { Opcoes } from "./componentes/Opcoes";
 import logoMatheus from "./marcas/matheus-oliveira-negativa-losango-amarelo.svg";
 
@@ -30,6 +31,19 @@ export function App() {
       })
       .catch(() => setErro("Não foi possível falar com o serviço local do Themis."));
   }, []);
+
+  // Enquanto o modelo de linguagem carrega em segundo plano, a página consulta o estado a cada 2 s.
+  const modelo = saude?.modelo;
+  useEffect(() => {
+    if (modelo !== "carregando") return;
+    const relogio = setInterval(() => {
+      api
+        .saude()
+        .then(setSaude)
+        .catch(() => undefined);
+    }, 2000);
+    return () => clearInterval(relogio);
+  }, [modelo]);
 
   const mudar = (parcial: Partial<OpcoesAnonimizacao>) => setOpcoes((o) => ({ ...o, ...parcial }));
 
@@ -88,7 +102,13 @@ export function App() {
             </Tabs.List>
             {/* Os painéis têm campos focáveis; o próprio painel sai da ordem do Tab. */}
             <Tabs.Panel value="texto" className="painel" tabIndex={-1}>
-              <FluxoTexto />
+              <FluxoTexto
+                opcoes={opcoes}
+                demo={!!saude?.demo}
+                modelo={modelo}
+                qualidade={INICIAIS?.qualidade}
+                maxCaracteres={INICIAIS?.limites?.max_caracteres}
+              />
             </Tabs.Panel>
             <Tabs.Panel value="arquivos" className="painel" tabIndex={-1}>
               <p className="em-breve">O envio de arquivos chega na próxima etapa.</p>
@@ -136,31 +156,6 @@ export function App() {
           </div>
         </div>
       </footer>
-    </>
-  );
-}
-
-/** Etapa 1 da migração: só o campo e o botão. A revisão trecho a trecho entra na etapa 2. */
-function FluxoTexto() {
-  const [texto, setTexto] = useState("");
-  return (
-    <>
-      <label className="rotulo" htmlFor="texto">
-        Cole o texto
-      </label>
-      <textarea
-        id="texto"
-        className="area"
-        rows={7}
-        value={texto}
-        onChange={(e) => setTexto(e.target.value)}
-        placeholder="Ex.: Eu, Maria Aparecida Souza, CPF 529.982.247-25, moradora da QNM 12 Conjunto B Casa 4, solicito cópia do processo 00410.002123/2024-11…"
-      />
-      <div className="acoes">
-        <button type="button" className="botao botao-primario" disabled={!texto.trim()}>
-          <span className="passo">1</span> Analisar
-        </button>
-      </div>
     </>
   );
 }
