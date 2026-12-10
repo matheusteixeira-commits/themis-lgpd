@@ -123,7 +123,7 @@ def test_pdf_com_regiao_desenhada_e_revisao(pagina, tmp_path):
     texto = _texto_do_pdf(caminho)
     assert CPF not in texto and "Maria Aparecida" not in texto
     assert "novembro" not in texto  # coberto pela região desenhada
-    assert "exemplo.com" in texto  # o e-mail desmarcado ficou
+    assert EMAIL in texto  # o e-mail desmarcado ficou
 
     with p.expect_download() as d:
         p.get_by_role("button", name="Relatório (JSON)").click()
