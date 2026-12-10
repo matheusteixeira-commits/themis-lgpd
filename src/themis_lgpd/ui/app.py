@@ -29,7 +29,7 @@ import streamlit as st
 from themis_lgpd import __version__, relatorio
 from themis_lgpd.config import carregar
 from themis_lgpd.configuracao import carregar as carregar_orgao
-from themis_lgpd.formatos import ArquivoInvalido, FalhaOCR, VazamentoDetectado, anonimizar_arquivo
+from themis_lgpd.formatos import ArquivoInvalido, FalhaOCR, VazamentoDetectado, anonimizar_arquivo, previa
 from themis_lgpd.formatos.regioes import Regiao
 from themis_lgpd.lote import EXTENSOES
 from themis_lgpd.motor import Anonimizador
@@ -182,7 +182,7 @@ with aba_texto:
 
 # ------------------------------------------------------------------ arquivo
 #: Formatos gerados com páginas, que têm pré-visualização e admitem tarja manual por região.
-_COM_PAGINAS = {"pdf", "png", "tiff"}
+_COM_PAGINAS = previa.COM_PAGINAS
 #: Arquivos aceitos num único envio.
 MAX_ARQUIVOS = 10 if CFG.demo else 50
 _LIMITES = {"limite_bytes": CFG.max_mb * 1024 * 1024, "limite_paginas": CFG.max_paginas}
@@ -190,35 +190,12 @@ _LIMITES = {"limite_bytes": CFG.max_mb * 1024 * 1024, "limite_paginas": CFG.max_
 
 def _paginas(res) -> int:
     """Número de páginas do arquivo gerado que podem ser pré-visualizadas (0 quando não há)."""
-    if res.formato == "pdf":
-        import pypdfium2 as pdfium
-
-        doc = pdfium.PdfDocument(res.dados)
-        total = len(doc)
-        doc.close()
-        return total
-    if res.formato in ("png", "tiff"):
-        from PIL import Image
-
-        with Image.open(io.BytesIO(res.dados)) as img:
-            return getattr(img, "n_frames", 1)
-    return 0
+    return previa.paginas(res.dados, res.formato)
 
 
 def _pagina(res, indice: int):
     """Página do arquivo gerado como imagem, para a pré-visualização."""
-    if res.formato == "pdf":
-        import pypdfium2 as pdfium
-
-        doc = pdfium.PdfDocument(res.dados)
-        img = doc[indice].render(scale=1.3).to_pil().convert("RGB")
-        doc.close()
-        return img
-    from PIL import Image
-
-    with Image.open(io.BytesIO(res.dados)) as img:
-        img.seek(indice)
-        return img.convert("RGB")
+    return previa.pagina(res.dados, res.formato, indice)
 
 
 def _contornos(img, regioes: list[Regiao]):

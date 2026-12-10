@@ -54,6 +54,8 @@ def test_dados_iniciais_vao_na_pagina_com_escape(cliente):
     assert dados["saude"]["versao"] and dados["saude"]["demo"] is False
     assert dados["catalogo"]["padrao"] in [p["nome"] for p in dados["catalogo"]["perfis"]]
     assert "etiqueta" in dados["catalogo"]["modos"]
+    assert dados["saude"]["modelo"] in {"sob_demanda", "carregando", "pronto", "falhou"}
+    assert dados["qualidade"]["documentos"] > 0 and len(dados["qualidade"]["atencao"]) == 3
     marcado = web.pagina("x", {"texto": '"><script>alert(1)</script>'})
     assert "<script>alert(1)" not in marcado and "&lt;script&gt;" in marcado
 

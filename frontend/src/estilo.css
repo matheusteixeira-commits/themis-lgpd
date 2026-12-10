@@ -51,6 +51,12 @@
   --cor-linha: #d9dcd7;
   --cor-linha-verde: #0e4a33;
   --cor-alerta: #9b2c1d;
+  /* Marcas da revisão: tarjar (vermelho sóbrio), alertar (âmbar), manter (esmeralda). */
+  --cor-tarjar-fundo: #f4e0db;
+  --cor-ambar-fundo: #f6eacd;
+  --cor-ambar-traco: #a86b00;
+  --cor-ambar-texto: #7a4f00;
+  --cor-manter-fundo: #dde9e2;
 
   --f-titulo: "Bricolage Grotesque", "Arial Narrow", sans-serif;
   --f-texto: "Source Serif 4", Georgia, serif;
@@ -569,6 +575,326 @@ header.verde {
 .em-breve {
   color: var(--cor-cinza);
   font-style: italic;
+}
+
+/* ------------------------------------------------------------ fluxo de texto */
+.estado-modelo {
+  font-size: 15px;
+  color: var(--cor-cinza);
+}
+.estado-modelo:empty {
+  display: none;
+}
+.nota-apoio {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--cor-cinza);
+  margin: var(--e-3) 0 0;
+}
+.desatualizado {
+  border-left: 3px solid var(--cor-ambar-traco);
+  padding-left: var(--e-3);
+  color: var(--cor-preto);
+}
+/* Cada passo abre com fio de 2 px, como um grupo novo. */
+.passo-bloco {
+  margin-top: var(--e-7);
+  padding-top: var(--e-5);
+  border-top: 2px solid var(--cor-preto);
+}
+.passo-titulo {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--e-5);
+}
+.passo-titulo:focus-visible {
+  outline: none;
+}
+.passo-numero {
+  color: var(--cor-verde);
+}
+.subtitulo {
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 17px;
+  margin: var(--e-6) 0 var(--e-3);
+}
+.rotulo-espacado {
+  margin-top: var(--e-6);
+}
+
+.aviso-revisao {
+  margin: 0 0 var(--e-5);
+  padding-top: var(--e-3);
+  border-top: 2px solid var(--cor-alerta);
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 80%;
+}
+.aviso-revisao > .dado {
+  color: var(--cor-alerta);
+  margin: 0 0 var(--e-2);
+}
+.aviso-revisao p {
+  margin: 0 0 var(--e-2);
+}
+.aviso-revisao ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+.aviso-revisao li .dado {
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+/* Texto com marcas: a ação nunca depende só da cor (sublinhado, símbolo e rótulo do tipo). */
+.texto-marcado {
+  font-size: 18px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 520px;
+  overflow-y: auto;
+  padding: var(--e-4) var(--e-5);
+  background: var(--cor-papel-claro);
+  border: 1px solid var(--cor-linha);
+}
+.marca {
+  color: var(--cor-preto);
+  padding: 0 2px;
+  border-bottom: 2px solid;
+}
+.marca-tarjar {
+  background: var(--cor-tarjar-fundo);
+  border-bottom-color: var(--cor-alerta);
+}
+.marca-alertar {
+  background: var(--cor-ambar-fundo);
+  border-bottom: 2px dashed var(--cor-ambar-traco);
+}
+.marca-manter {
+  background: var(--cor-manter-fundo);
+  border-bottom: 2px dotted var(--cor-esmeralda);
+}
+.marca-substituida {
+  background: var(--cor-verde);
+  color: var(--cor-papel);
+  border-bottom-color: var(--cor-verde);
+}
+.marca-rotulo {
+  font-family: var(--f-dado);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  margin-left: 3px;
+  white-space: nowrap;
+}
+.marca-tarjar + .marca-rotulo {
+  color: var(--cor-alerta);
+}
+.marca-alertar + .marca-rotulo {
+  color: var(--cor-ambar-texto);
+}
+.marca-manter + .marca-rotulo {
+  color: var(--cor-esmeralda);
+}
+
+.legenda {
+  margin-top: var(--e-3);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.legenda ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2) var(--e-5);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--e-2);
+}
+.legenda .marca {
+  padding: 0 5px;
+}
+.legenda-sublinhado {
+  color: var(--cor-cinza);
+}
+.legenda p {
+  margin: 0;
+  color: var(--cor-cinza);
+}
+
+/* Tabela de revisão */
+.revisao {
+  margin-top: var(--e-6);
+}
+.revisao-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--e-2) var(--e-5);
+  margin-bottom: var(--e-2);
+}
+.revisao-topo .dado {
+  margin: 0;
+}
+.revisao-todos {
+  display: flex;
+  gap: var(--e-4);
+}
+.botao-texto {
+  all: unset;
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--cor-esmeralda);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.botao-texto:focus-visible {
+  outline: 2px solid var(--cor-esmeralda);
+  outline-offset: 2px;
+}
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.tabela th {
+  font-family: var(--f-dado);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-cinza);
+  text-align: left;
+  padding: var(--e-2) var(--e-3) var(--e-2) 0;
+  border-bottom: 1px solid var(--cor-preto);
+}
+.tabela td {
+  padding: 10px var(--e-3) 10px 0;
+  border-bottom: 1px solid var(--cor-linha);
+  vertical-align: top;
+}
+.tabela .numero {
+  text-align: right;
+  font-family: var(--f-dado);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  padding-right: 0;
+}
+.tabela input[type="checkbox"] {
+  accent-color: var(--cor-verde);
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+}
+.tabela .trecho {
+  overflow-wrap: anywhere;
+}
+.tabela .fundamento {
+  color: var(--cor-cinza);
+  font-size: 15px;
+}
+.tabela tr[data-acao="alertar"] .trecho {
+  text-decoration: underline dashed var(--cor-ambar-traco);
+  text-underline-offset: 4px;
+}
+.mantido {
+  font-size: 14px;
+  color: var(--cor-esmeralda);
+  white-space: nowrap;
+}
+
+/* Resultado */
+.resultado-numeros {
+  margin: calc(var(--e-3) * -1) 0 var(--e-4);
+}
+.avisos {
+  list-style: none;
+  padding: 0;
+  margin: var(--e-4) 0 0;
+  font-size: 16px;
+}
+.avisos li {
+  border-left: 3px solid var(--cor-ambar-traco);
+  padding: 2px 0 2px var(--e-3);
+  margin-bottom: var(--e-2);
+}
+.relatorios-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+}
+.interno {
+  margin-top: var(--e-5);
+  border-top: 1px solid var(--cor-linha);
+  padding-top: var(--e-3);
+}
+.interno summary {
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.interno summary:focus-visible {
+  outline: 2px solid var(--cor-esmeralda);
+  outline-offset: 2px;
+}
+.interno-aviso {
+  color: var(--cor-alerta);
+  font-size: 16px;
+  margin: var(--e-3) 0;
+}
+.interno .caixa {
+  margin-bottom: var(--e-3);
+}
+
+@media (max-width: 720px) {
+  .passo-titulo {
+    font-size: 32px;
+  }
+  .aviso-revisao {
+    max-width: none;
+  }
+  .texto-marcado {
+    padding: var(--e-3) var(--e-4);
+    max-height: 420px;
+  }
+  /* Na tela estreita, cada achado vira um bloco com os rótulos das colunas. */
+  .tabela thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tabela tr {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2px var(--e-3);
+    padding: var(--e-3) 0;
+    border-bottom: 1px solid var(--cor-linha);
+  }
+  .tabela td {
+    padding: 0;
+    border: 0;
+  }
+  .tabela td.numero {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .tabela td[data-rotulo="Trecho"],
+  .tabela td[data-rotulo="Motivo / base legal"] {
+    grid-column: 1 / -1;
+  }
 }
 
 /* ------------------------------------------------------------ rodapé */
