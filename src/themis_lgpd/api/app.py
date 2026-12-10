@@ -31,11 +31,14 @@ import asyncio
 import base64
 import hashlib
 import hmac
+import io
+import json
 import logging
 import multiprocessing
 import secrets
 import threading
 import time
+import zipfile
 from collections import defaultdict, deque
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
@@ -54,6 +57,7 @@ from .. import __version__, relatorio
 from ..catalogo import CATEGORIAS, TIPOS
 from ..config import carregar
 from ..formatos import ArquivoInvalido, FalhaOCR, ResultadoArquivo, VazamentoDetectado, previa
+from ..formatos.compactado import MANIFESTO
 from ..formatos.regioes import interpretar
 from ..motor import Resultado
 from ..operadores import MODOS
@@ -394,11 +398,10 @@ class _PedidoArquivo:
     resposta: str
 
 
-async def _pedido_arquivo(arquivo: UploadFile, perfil: str | None, modo: str | None, permitir: list[str],
-                          bloquear: list[str], preservar_agentes_publicos: bool | None, coluna_integral: list[str],
-                          ocr: bool, resposta: str, pdfa: bool = False, regiao: list[str] | None = None
-                          ) -> _PedidoArquivo:
-    """Valida as opções de um envio de arquivo e lê o arquivo, respeitando o limite de tamanho."""
+def _opcoes_de_arquivo(perfil: str | None, modo: str | None, permitir: list[str], bloquear: list[str],
+                       preservar_agentes_publicos: bool | None, coluna_integral: list[str], ocr: bool, resposta: str,
+                       pdfa: bool = False, regiao: list[str] | None = None) -> tuple[Opcoes, dict]:
+    """Valida as opções de um envio de arquivos: as de anonimização e as do arquivo (limites, OCR, regiões)."""
     try:
         op = Opcoes(perfil=perfil, modo=modo, permitir=permitir, bloquear=bloquear,
                     preservar_agentes_publicos=preservar_agentes_publicos)
@@ -415,12 +418,21 @@ async def _pedido_arquivo(arquivo: UploadFile, perfil: str | None, modo: str | N
         regioes = [interpretar(r) for r in regiao or []]
     except ValueError as erro:
         raise HTTPException(status_code=422, detail=f"Requisição inválida: {erro}.") from erro
+    return op, {"limite_bytes": CFG.max_mb * 1024 * 1024, "limite_paginas": CFG.max_paginas,
+                "ocr": ocr and ORGAO.ocr, "colunas_integrais": coluna_integral or None, "pdfa": pdfa,
+                "regioes": regioes}
+
+
+async def _pedido_arquivo(arquivo: UploadFile, perfil: str | None, modo: str | None, permitir: list[str],
+                          bloquear: list[str], preservar_agentes_publicos: bool | None, coluna_integral: list[str],
+                          ocr: bool, resposta: str, pdfa: bool = False, regiao: list[str] | None = None
+                          ) -> _PedidoArquivo:
+    """Valida as opções de um envio de arquivo e lê o arquivo, respeitando o limite de tamanho."""
+    op, opcoes_arquivo = _opcoes_de_arquivo(perfil, modo, permitir, bloquear, preservar_agentes_publicos,
+                                            coluna_integral, ocr, resposta, pdfa, regiao)
     dados = await arquivo.read(CFG.max_mb * 1024 * 1024 + 1)
     if len(dados) > CFG.max_mb * 1024 * 1024:
         raise HTTPException(status_code=413, detail=f"Arquivo maior que {CFG.max_mb} MB.")
-    opcoes_arquivo = {"limite_bytes": CFG.max_mb * 1024 * 1024, "limite_paginas": CFG.max_paginas,
-                      "ocr": ocr and ORGAO.ocr, "colunas_integrais": coluna_integral or None, "pdfa": pdfa,
-                      "regioes": regioes}
     return _PedidoArquivo(dados, arquivo.filename or "documento", op, opcoes_arquivo, resposta)
 
 
@@ -625,6 +637,51 @@ async def anonimizar_arquivo_rota(
     return _resposta_arquivo(res, pedido.resposta, guardado)
 
 
+@app.post("/v1/arquivos/lote", dependencies=[Depends(exigir_chave)],
+          description="Anonimiza vários arquivos enviados juntos (campo `arquivos`, repetível) e devolve um ZIP com os "
+                      "arquivos gerados e o manifesto `manifesto_anonimizacao.json`, como no envio de um ZIP. São "
+                      "aceitos até `THEMIS_MAX_ARQUIVOS` arquivos (50; 10 na demonstração), que juntos respeitam "
+                      "`THEMIS_MAX_MB`. Totais e avisos vêm nos mesmos cabeçalhos de `/v1/arquivos/anonimizar`. "
+                      "Demais campos: `perfil`, `modo`, `permitir`, `bloquear`, `preservar_agentes_publicos`, "
+                      "`coluna_integral`, `ocr`, `pdfa` e `guardar`; a tarja por região vale só para um arquivo."
+                      + _CAMPO_GUARDAR)
+async def anonimizar_lote_rota(
+    request: Request,
+    arquivos: list[UploadFile] = File(...),
+    perfil: str | None = Form(None),
+    modo: str | None = Form(None),
+    permitir: list[str] = Form([]),
+    bloquear: list[str] = Form([]),
+    preservar_agentes_publicos: bool | None = Form(None),
+    coluna_integral: list[str] = Form([]),
+    ocr: bool = Form(True),
+    pdfa: bool = Form(False),
+    guardar: bool = Form(False),
+):
+    """Anonimiza vários arquivos e devolve um ZIP com os arquivos gerados e o manifesto."""
+    op, opcoes_arquivo = _opcoes_de_arquivo(perfil, modo, permitir, bloquear, preservar_agentes_publicos,
+                                            coluna_integral, ocr, "arquivo", pdfa)
+    if len(arquivos) > CFG.max_arquivos:
+        raise HTTPException(status_code=422, detail=f"Envie no máximo {CFG.max_arquivos} arquivos por vez (ou um ZIP).")
+    limite = CFG.max_mb * 1024 * 1024
+    lidos: list[tuple[str, bytes]] = []
+    total = 0
+    for arquivo in arquivos:
+        dados = await arquivo.read(limite - total + 1)
+        total += len(dados)
+        if total > limite:
+            raise HTTPException(status_code=413, detail=f"Os arquivos somam mais de {CFG.max_mb} MB.")
+        lidos.append((arquivo.filename or "documento", dados))
+    opcoes_arquivo.pop("regioes")
+    try:
+        res = await _executar(trabalho.anonimizar_lote, op.sobrepor(), lidos, opcoes_arquivo,
+                              limite_s=CFG.tarefa_timeout_s)
+    except _ERROS_PREVISTOS as erro:
+        raise HTTPException(status_code=_STATUS_ERRO[type(erro)], detail=str(erro)) from erro
+    guardado = _guardar(request, res.resultados, res.nome, res) if guardar else None
+    return _resposta_arquivo(res, "arquivo", guardado)
+
+
 # ------------------------------------------------------------------ tarefas assíncronas
 @dataclass
 class _Tarefa:
@@ -773,6 +830,41 @@ async def pagina_do_resultado(request: Request, id_resultado: str, numero: int =
         raise HTTPException(status_code=404, detail="Página inexistente.")
     png = await _executar(previa.pagina_png, g.arquivo.dados, g.arquivo.formato, numero - 1)
     return Response(png, media_type="image/png")
+
+
+@app.get("/v1/resultados/{id_resultado}", dependencies=[Depends(exigir_chave)])
+def resumo_do_resultado(request: Request, id_resultado: str):
+    """Resumo de um resultado guardado, para a revisão na interface.
+
+    Traz os totais, os avisos, o número de páginas da pré-visualização e os achados tarjados ou
+    sinalizados, um por par (trecho, tipo), com o trecho encontrado em ``valor`` e o número de
+    ocorrências: é o que a pessoa revisa, e os trechos que ela desmarcar voltam em ``permitir`` na
+    execução seguinte. Em ZIPs (inclusive o de ``/v1/arquivos/lote``), ``arquivos`` traz a situação de
+    cada arquivo, como no manifesto.
+    """
+    g = _obter_resultado(id_resultado, request)
+    achados: dict[tuple[str, str], dict] = {}
+    for e in [e for r in g.resultados for e in r.tarjadas] + [e for r in g.resultados for e in r.alertas]:
+        achado = achados.setdefault((e.valor, e.tipo), {
+            "valor": e.valor, "tipo": e.tipo, "rotulo": e.rotulo, "acao": e.acao, "base_legal": e.base_legal,
+            "motivo": e.motivo, "ocorrencias": 0})
+        achado["ocorrencias"] += 1
+    arquivos = None
+    if g.arquivo is not None and g.arquivo.formato == "zip":
+        with zipfile.ZipFile(io.BytesIO(g.arquivo.dados)) as z:
+            manifesto = json.loads(z.read(MANIFESTO))
+        arquivos = [{"arquivo": a["arquivo"], "situacao": a["situacao"], "formato": a.get("formato"),
+                     "tarjados": a.get("tarjados", 0), "motivo": a.get("motivo")} for a in manifesto["arquivos"]]
+    return {
+        "nome": g.nome,
+        "formato": g.arquivo.formato if g.arquivo else None,
+        "paginas": g.paginas,
+        "tarjados": sum(len(r.tarjadas) for r in g.resultados),
+        "para_revisar": sum(len(r.alertas) for r in g.resultados),
+        "avisos": g.arquivo.avisos if g.arquivo else [a for r in g.resultados for a in r.avisos],
+        "achados": list(achados.values()),
+        "arquivos": arquivos,
+    }
 
 
 @app.post("/v1/resultados/{id_resultado}/relatorio", dependencies=[Depends(exigir_chave)],

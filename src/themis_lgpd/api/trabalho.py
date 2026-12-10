@@ -13,8 +13,10 @@ segunda cópia do modelo.
 
 from __future__ import annotations
 
+import io
 import logging
 import threading
+import zipfile
 from collections.abc import Iterable
 from functools import cache
 
@@ -82,6 +84,38 @@ def analisar_texto(sobrepor: dict, texto: str) -> list[Entidade]:
 
 def anonimizar_arquivo(sobrepor: dict, dados: bytes, nome: str, opcoes: dict) -> ResultadoArquivo:
     return _anonimizar_arquivo(dados, nome, anonimizador(sobrepor), **opcoes)
+
+
+#: Nome do ZIP gerado a partir de vários arquivos enviados juntos.
+NOME_LOTE = "documentos_anonimizados.zip"
+
+
+def anonimizar_lote(sobrepor: dict, arquivos: list[tuple[str, bytes]], opcoes: dict) -> ResultadoArquivo:
+    """Anonimiza vários arquivos enviados juntos, como um ZIP: um arquivo gerado e um manifesto por arquivo.
+
+    Os arquivos são reunidos num ZIP em memória, sem compressão, e passam pelo mesmo caminho de um ZIP
+    enviado (:func:`themis_lgpd.formatos.compactado.anonimizar_zip`). Nomes repetidos ganham um sufixo.
+
+    Args:
+        sobrepor: Opções da requisição (ver :func:`anonimizador`).
+        arquivos: ``(nome, conteúdo)`` de cada arquivo.
+        opcoes: Limites e opções de arquivo (``limite_bytes``, ``limite_paginas``, ``ocr``,
+            ``colunas_integrais`` e ``pdfa``).
+    """
+    from ..formatos.compactado import anonimizar_zip
+
+    pacote, usados = io.BytesIO(), set()
+    with zipfile.ZipFile(pacote, "w", zipfile.ZIP_STORED) as z:
+        for nome, dados in arquivos:
+            base = nome.replace("\\", "/").rsplit("/", 1)[-1] or "documento"
+            raiz, ponto, extensao = base.rpartition(".")
+            candidato, n = base, 1
+            while candidato.lower() in usados:
+                n += 1
+                candidato = f"{raiz} ({n}){ponto}{extensao}" if raiz else f"{base} ({n})"
+            usados.add(candidato.lower())
+            z.writestr(candidato, dados)
+    return anonimizar_zip(pacote.getvalue(), anonimizador(sobrepor), NOME_LOTE, **opcoes)
 
 
 # ------------------------------------------------------------------ carga do modelo

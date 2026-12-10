@@ -29,11 +29,11 @@ from fastapi.staticfiles import StaticFiles
 #: Pasta com o build do frontend (``npm run build`` em ``frontend/``).
 ESTATICO = Path(__file__).with_name("estatico")
 
-#: Política de conteúdo da interface: só recursos do próprio servidor, nenhum domínio externo.
-#: ``img-src blob:`` serve às páginas da pré-visualização: a imagem vem da API por ``fetch`` (que leva o
-#: token de sessão) e é exibida a partir de um ``blob:`` criado na própria página.
+#: Política de conteúdo da interface: só recursos do próprio servidor, nenhum domínio externo. As páginas
+#: da pré-visualização vêm da API por ``fetch`` (que leva o token de sessão) e são desenhadas num
+#: ``<canvas>``, o que dispensa ``img-src blob:``.
 CSP_INTERFACE = ("default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; "
-                 "img-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; "
+                 "img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; "
                  "frame-ancestors 'none'")
 
 #: Marcas do ``index.html`` onde o servidor escreve o token de sessão e os dados iniciais.
@@ -79,16 +79,18 @@ def pagina(token: str, dados: dict | None = None) -> str:
 
 
 def dados_iniciais() -> dict:
-    """Versão, demonstração, OCR, carga do modelo, perfis e modos (como em ``/saude`` e ``/v1/perfis``) e a
-    qualidade medida, mostrada no aviso de revisão humana."""
+    """Versão, demonstração, OCR, carga do modelo, perfis e modos (como em ``/saude`` e ``/v1/perfis``), a
+    qualidade medida, mostrada no aviso de revisão humana, e os limites de texto e de arquivos."""
     from .. import qualidade
     from ..api import app as api
+    from ..lote import EXTENSOES
 
-    saude = api.saude()
+    saude, cfg = api.saude(), api.CFG
     return {"saude": {"versao": saude["versao"], "demo": saude["demo"], "ocr": saude["ocr"],
                       "modelo": saude["modelo"]},
             "catalogo": api.listar_perfis(), "qualidade": qualidade.resumo(),
-            "limites": {"max_caracteres": api.CFG.max_caracteres}}
+            "limites": {"max_caracteres": cfg.max_caracteres, "max_mb": cfg.max_mb, "max_paginas": cfg.max_paginas,
+                        "max_arquivos": cfg.max_arquivos, "extensoes": sorted(EXTENSOES)}}
 
 
 def montar(app: FastAPI) -> None:

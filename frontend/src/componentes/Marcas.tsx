@@ -15,7 +15,7 @@ export const ACOES: Record<Acao, Apresentacao> = {
 };
 
 /** Base legal e motivo de um achado, em uma linha. */
-export function fundamento(e: Entidade): string {
+export function fundamento(e: Pick<Entidade, "base_legal" | "motivo">): string {
   return e.motivo ? `${e.base_legal} (${e.motivo})` : e.base_legal;
 }
 

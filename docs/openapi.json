@@ -101,6 +101,95 @@
         "title": "Body_anonimizar_arquivo_rota_v1_arquivos_anonimizar_post",
         "type": "object"
       },
+      "Body_anonimizar_lote_rota_v1_arquivos_lote_post": {
+        "properties": {
+          "arquivos": {
+            "items": {
+              "contentMediaType": "application/octet-stream",
+              "type": "string"
+            },
+            "title": "Arquivos",
+            "type": "array"
+          },
+          "bloquear": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Bloquear",
+            "type": "array"
+          },
+          "coluna_integral": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Coluna Integral",
+            "type": "array"
+          },
+          "guardar": {
+            "default": false,
+            "title": "Guardar",
+            "type": "boolean"
+          },
+          "modo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modo"
+          },
+          "ocr": {
+            "default": true,
+            "title": "Ocr",
+            "type": "boolean"
+          },
+          "pdfa": {
+            "default": false,
+            "title": "Pdfa",
+            "type": "boolean"
+          },
+          "perfil": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Perfil"
+          },
+          "permitir": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Permitir",
+            "type": "array"
+          },
+          "preservar_agentes_publicos": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preservar Agentes Publicos"
+          }
+        },
+        "required": [
+          "arquivos"
+        ],
+        "title": "Body_anonimizar_lote_rota_v1_arquivos_lote_post",
+        "type": "object"
+      },
       "Body_criar_tarefa_v1_tarefas_post": {
         "properties": {
           "arquivo": {
@@ -627,6 +716,43 @@
         "summary": "Anonimizar Arquivo Rota"
       }
     },
+    "/v1/arquivos/lote": {
+      "post": {
+        "description": "Anonimiza vários arquivos enviados juntos (campo `arquivos`, repetível) e devolve um ZIP com os arquivos gerados e o manifesto `manifesto_anonimizacao.json`, como no envio de um ZIP. São aceitos até `THEMIS_MAX_ARQUIVOS` arquivos (50; 10 na demonstração), que juntos respeitam `THEMIS_MAX_MB`. Totais e avisos vêm nos mesmos cabeçalhos de `/v1/arquivos/anonimizar`. Demais campos: `perfil`, `modo`, `permitir`, `bloquear`, `preservar_agentes_publicos`, `coluna_integral`, `ocr`, `pdfa` e `guardar`; a tarja por região vale só para um arquivo. Com `guardar=true`, o resultado fica em memória para a pré-visualização de páginas e os relatórios (`/v1/resultados/{id}`), e a resposta informa `id_resultado` e `paginas` (no JSON) ou os cabeçalhos `X-Themis-Resultado` e `X-Themis-Paginas`.",
+        "operationId": "anonimizar_lote_rota_v1_arquivos_lote_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_anonimizar_lote_rota_v1_arquivos_lote_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Anonimizar Lote Rota"
+      }
+    },
     "/v1/perfis": {
       "get": {
         "description": "Perfis de anonimização (do Themis e do órgão) e modos de saída.",
@@ -675,6 +801,42 @@
           }
         },
         "summary": "Apagar Resultado"
+      },
+      "get": {
+        "description": "Resumo de um resultado guardado, para a revisão na interface.\n\nTraz os totais, os avisos, o número de páginas da pré-visualização e os achados tarjados ou\nsinalizados, um por par (trecho, tipo), com o trecho encontrado em ``valor`` e o número de\nocorrências: é o que a pessoa revisa, e os trechos que ela desmarcar voltam em ``permitir`` na\nexecução seguinte. Em ZIPs (inclusive o de ``/v1/arquivos/lote``), ``arquivos`` traz a situação de\ncada arquivo, como no manifesto.",
+        "operationId": "resumo_do_resultado_v1_resultados__id_resultado__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id_resultado",
+            "required": true,
+            "schema": {
+              "title": "Id Resultado",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Resumo Do Resultado"
       }
     },
     "/v1/resultados/{id_resultado}/paginas/{numero}": {

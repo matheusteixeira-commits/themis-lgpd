@@ -50,6 +50,41 @@ export type ResultadoTexto = {
 };
 
 export type Decisao = { inicio: number; fim: number; tipo: string; acao: "tarjar" | "alertar" };
+
+/** Achado de um arquivo, um por par (trecho, tipo). `valor` é o trecho encontrado no documento. */
+export type Achado = {
+  valor: string;
+  tipo: string;
+  rotulo: string;
+  acao: "tarjar" | "alertar";
+  base_legal: string;
+  motivo: string | null;
+  ocorrencias: number;
+};
+
+/** Situação de um arquivo num ZIP gerado, como no manifesto. */
+export type ArquivoDoLote = {
+  arquivo: string;
+  situacao: string;
+  formato: string | null;
+  tarjados: number;
+  motivo: string | null;
+};
+
+/** Resumo de um resultado guardado (`GET /v1/resultados/{id}`). */
+export type Resumo = {
+  nome: string;
+  formato: string | null;
+  paginas: number;
+  tarjados: number;
+  para_revisar: number;
+  avisos: string[];
+  achados: Achado[];
+  arquivos: ArquivoDoLote[] | null;
+};
+
+/** Arquivo gerado, guardado no servidor local para a pré-visualização e os relatórios. */
+export type ArquivoGerado = { id: string; nome: string; dados: Blob };
 export type FormatoRelatorio = "xlsx" | "json" | "nota" | "csv_interno";
 
 export type Opcoes = {
@@ -103,6 +138,24 @@ function nomeDoArquivo(resposta: Response, padrao: string): string {
   }
 }
 
+/** Opções de anonimização num formulário multipart, com os campos repetíveis um a um. */
+function formulario(opcoes: Opcoes, permitir: string[], bloquear: string[]): FormData {
+  const f = new FormData();
+  f.set("perfil", opcoes.perfil);
+  f.set("modo", opcoes.modo);
+  f.set("preservar_agentes_publicos", String(opcoes.preservar_agentes_publicos));
+  for (const t of new Set([...opcoes.permitir, ...permitir])) f.append("permitir", t);
+  for (const t of new Set([...opcoes.bloquear, ...bloquear])) f.append("bloquear", t);
+  f.set("guardar", "true");
+  return f;
+}
+
+async function enviarArquivos(caminho: string, corpo: FormData, padrao: string, sinal?: AbortSignal) {
+  const resposta = await chamar(caminho, { method: "POST", body: corpo, signal: sinal });
+  const id = resposta.headers.get("X-Themis-Resultado") ?? "";
+  return { id, nome: nomeDoArquivo(resposta, padrao), dados: await resposta.blob() } satisfies ArquivoGerado;
+}
+
 async function pedir<T>(caminho: string, init?: RequestInit): Promise<T> {
   return (await chamar(caminho, init)).json() as Promise<T>;
 }
@@ -136,6 +189,32 @@ export const api = {
     });
     return { nome: nomeDoArquivo(resposta, `relatorio.${formato}`), dados: await resposta.blob() };
   },
+  /**
+   * Um arquivo. `permitir` e `bloquear` somam-se às listas das opções (decisões da revisão); `regioes`
+   * vão no formato da API, `página:x0,y0,x1,y1` em porcentagem.
+   */
+  anonimizarArquivo: (
+    arquivo: File,
+    opcoes: Opcoes,
+    revisao: { permitir: string[]; bloquear: string[]; regioes: string[] },
+    sinal?: AbortSignal,
+  ) => {
+    const corpo = formulario(opcoes, revisao.permitir, revisao.bloquear);
+    for (const r of revisao.regioes) corpo.append("regiao", r);
+    corpo.set("arquivo", arquivo);
+    return enviarArquivos("/v1/arquivos/anonimizar", corpo, "documento_anonimizado", sinal);
+  },
+  /** Vários arquivos: um ZIP com os arquivos gerados e o manifesto. */
+  anonimizarLote: (arquivos: File[], opcoes: Opcoes, sinal?: AbortSignal) => {
+    const corpo = formulario(opcoes, [], []);
+    for (const a of arquivos) corpo.append("arquivos", a);
+    return enviarArquivos("/v1/arquivos/lote", corpo, "documentos_anonimizados.zip", sinal);
+  },
+  resumo: (id: string, sinal?: AbortSignal) =>
+    pedir<Resumo>(`/v1/resultados/${encodeURIComponent(id)}`, { signal: sinal }),
+  /** Página (a partir de 1) do arquivo gerado, em PNG. */
+  pagina: async (id: string, numero: number, sinal?: AbortSignal) =>
+    (await chamar(`/v1/resultados/${encodeURIComponent(id)}/paginas/${numero}`, { signal: sinal })).blob(),
   /** Descarta um resultado guardado (texto anonimizado e relatórios) antes de ele expirar. */
   descartar: (id: string, aoSair = false) =>
     chamar(`/v1/resultados/${encodeURIComponent(id)}`, { method: "DELETE", keepalive: aoSair }).then(() => undefined),
@@ -145,7 +224,13 @@ export type DadosIniciais = {
   saude: Saude;
   catalogo: Catalogo;
   qualidade?: Qualidade;
-  limites?: { max_caracteres: number };
+  limites?: {
+    max_caracteres: number;
+    max_mb?: number;
+    max_paginas?: number;
+    max_arquivos?: number;
+    extensoes?: string[];
+  };
 };
 
 /**
