@@ -6,6 +6,10 @@ Proteções aplicadas por padrão:
   simultâneas e de tempo de processamento (HTTP 503);
 * chave de API opcional (cabeçalho ``X-API-Key``), comparada em tempo constante;
 * CORS fechado, a menos que origens sejam configuradas, e sem credenciais;
+* proteção contra páginas da web abertas no mesmo computador: o cabeçalho ``Host`` precisa ser um nome
+  autorizado (``THEMIS_HOSTS``; por padrão, só o próprio computador), o que impede o *DNS rebinding*;
+  requisições que alteram estado com ``Origin`` de outro site são recusadas (HTTP 403); e, com
+  ``THEMIS_TOKEN_SESSAO``, toda rota ``/v1`` exige o token no cabeçalho ``X-Themis-Sessao``;
 * respostas com ``Cache-Control: no-store`` e cabeçalhos de segurança;
 * nenhum conteúdo enviado é devolvido em mensagens de erro nem registrado em log — inclusive pelo
   servidor ASGI, cujos registros de exceção são reduzidos ao tipo do erro (ver :class:`_SemConteudo`);
@@ -88,7 +92,7 @@ app = FastAPI(
 )
 if CFG.cors_origens:
     app.add_middleware(CORSMiddleware, allow_origins=list(CFG.cors_origens), allow_credentials=False,
-                       allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type", "X-API-Key"])
+                       allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type", "X-API-Key", "X-Themis-Sessao"])
 
 _SEMAFORO = asyncio.Semaphore(max(1, CFG.concorrencia, CFG.processos))
 _JANELAS: dict[str, deque] = defaultdict(deque)
@@ -127,9 +131,43 @@ def _cliente(request: Request) -> str:
     return request.client.host if request.client else "?"
 
 
+def _nome_do_host(valor: str) -> str:
+    """Nome de um valor ``host[:porta]`` (inclusive ``[::1]:8000``), em minúsculas."""
+    valor = valor.strip().lower()
+    if valor.startswith("["):
+        return valor[1:].split("]", 1)[0]
+    return valor.rsplit(":", 1)[0] if valor.count(":") == 1 else valor
+
+
+def _origem_recusada(request: Request) -> bool:
+    """Requisição que altera estado vinda de outro site.
+
+    O navegador envia ``Origin`` nas requisições ``POST`` e ``DELETE``. Sem ``Origin`` a requisição não
+    vem de uma página (CLI, ``curl``, sistemas do órgão) e é aceita. Com ``Origin``, ela só é aceita
+    se for a própria API (mesmo endereço do cabeçalho ``Host``) ou uma origem de ``THEMIS_CORS_ORIGENS``.
+    """
+    if request.method in {"GET", "HEAD", "OPTIONS"}:
+        return False
+    origem = request.headers.get("origin")
+    if origem is None:
+        return False
+    if origem in CFG.cors_origens:
+        return False
+    esquema, _, endereco = origem.partition("://")
+    return not (esquema in {"http", "https"} and endereco.lower() == request.headers.get("host", "").lower())
+
+
 @app.middleware("http")
 async def protecoes(request: Request, call_next):
-    """Limites de tamanho e de taxa, e cabeçalhos de segurança em todas as respostas."""
+    """Host, origem e token de sessão; limites de tamanho e de taxa; cabeçalhos de segurança."""
+    if "*" not in CFG.hosts and _nome_do_host(request.headers.get("host", "")) not in CFG.hosts:
+        return JSONResponse({"erro": "Endereço não autorizado."}, status_code=400)
+    if _origem_recusada(request):
+        return JSONResponse({"erro": "Origem não autorizada."}, status_code=403)
+    if CFG.token_sessao and request.url.path.startswith("/v1") and request.method != "OPTIONS":
+        enviado = request.headers.get("x-themis-sessao", "")
+        if not hmac.compare_digest(enviado.encode(), CFG.token_sessao.encode()):
+            return JSONResponse({"erro": "Sessão inválida."}, status_code=401)
     limite = CFG.max_mb * 1024 * 1024 + 64 * 1024  # folga para o envelope multipart
     tamanho = request.headers.get("content-length")
     if tamanho and tamanho.isdigit() and int(tamanho) > limite:

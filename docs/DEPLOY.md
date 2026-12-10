@@ -116,7 +116,7 @@ passa a ficar dentro de um bloco `handle`):
 	}
 ```
 
-e defina `THEMIS_CONFIAR_PROXY=true` no serviço `api`, para que o limite de requisições use o IP
+e defina `THEMIS_CONFIAR_PROXY=true` no serviço `api` (o domínio já está em `THEMIS_HOSTS` na composição), para que o limite de requisições use o IP
 informado pelo Caddy em `X-Forwarded-For`. Ver [API.md](API.md).
 
 ## Uso interno sem demonstração

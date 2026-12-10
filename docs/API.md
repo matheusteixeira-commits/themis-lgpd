@@ -37,6 +37,28 @@ export THEMIS_CHAVES_API="$(openssl rand -hex 32),$(openssl rand -hex 32)"
 curl -H "X-API-Key: ${THEMIS_CHAVE}" ...
 ```
 
+### Proteção contra páginas da web no mesmo computador
+
+Uma API sem chave em `127.0.0.1` pode ser alcançada por qualquer página aberta no navegador do mesmo
+computador. Três verificações impedem que essa página use a API ou leia o que foi anonimizado:
+
+- **Host:** o cabeçalho `Host` precisa ser um dos nomes de `THEMIS_HOSTS` (padrão: `127.0.0.1`,
+  `localhost` e `::1`); caso contrário, 400. Isso impede o *DNS rebinding*, em que um domínio
+  externo passa a apontar para `127.0.0.1`. Atrás de um proxy, inclua o domínio público, por exemplo
+  `THEMIS_HOSTS=themis.exemplo.gov.br`; `*` desativa a verificação.
+- **Origem:** requisições `POST` e `DELETE` com cabeçalho `Origin` só são aceitas se a origem for a
+  própria API ou estiver em `THEMIS_CORS_ORIGENS`; caso contrário, 403. Requisições sem `Origin`
+  (CLI, `curl`, sistemas do órgão) não são afetadas.
+- **Token de sessão:** com `THEMIS_TOKEN_SESSAO` definida, toda rota `/v1` exige o cabeçalho
+  `X-Themis-Sessao` com o mesmo valor (comparação em tempo constante); caso contrário, 401. O
+  aplicativo de área de trabalho gera um token aleatório a cada abertura e o entrega à interface,
+  de modo que nenhum outro programa ou página o conhece.
+
+```bash
+export THEMIS_TOKEN_SESSAO="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+curl -H "X-Themis-Sessao: ${THEMIS_TOKEN_SESSAO}" http://127.0.0.1:8000/v1/perfis
+```
+
 ## Rotas
 
 | Método | Rota | Autenticação | Descrição |
@@ -230,7 +252,10 @@ lista `detalhes`.
 
 | Código | Situação | Corpo |
 |---|---|---|
+| 400 | Cabeçalho `Host` fora de `THEMIS_HOSTS` | `{"erro": "Endereço não autorizado."}` |
 | 401 | Chave de API ausente ou inválida | `{"erro": "Chave de API ausente ou inválida."}` |
+| 401 | Token de sessão ausente ou inválido (com `THEMIS_TOKEN_SESSAO`) | `{"erro": "Sessão inválida."}` |
+| 403 | `POST` ou `DELETE` com `Origin` de outro site | `{"erro": "Origem não autorizada."}` |
 | 413 | Corpo maior que `THEMIS_MAX_MB` (verificado pelo cabeçalho `Content-Length`) | `{"erro": "Requisição maior que N MB."}` |
 | 413 | Arquivo maior que `THEMIS_MAX_MB` | `{"erro": "Arquivo maior que N MB."}` |
 | 422 | Parâmetros inválidos (perfil ou modo inexistente, texto vazio ou longo demais), em qualquer rota | `{"erro": "Requisição inválida.", "detalhes": [{"campo": "body.perfil", "erro": "..."}]}` |
@@ -269,7 +294,7 @@ proxy, pois o cabeçalho pode ser forjado pelo cliente.
   `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` e `Content-Security-Policy` restritiva
   (exceto em `/docs`).
 - CORS desativado por padrão; com `THEMIS_CORS_ORIGENS`, somente as origens listadas, sem credenciais,
-  com os métodos `GET` e `POST` e os cabeçalhos `Content-Type` e `X-API-Key`.
+  com os métodos `GET`, `POST` e `DELETE` e os cabeçalhos `Content-Type`, `X-API-Key` e `X-Themis-Sessao`.
 - Exceções inesperadas são registradas apenas pelo tipo, sem mensagem; o cliente recebe mensagem
   genérica. Os registros de exceção do Uvicorn passam pelo mesmo filtro e também são reduzidos ao
   tipo do erro, sem rastreamento.
@@ -278,5 +303,5 @@ proxy, pois o cabeçalho pode ser forjado pelo cliente.
 ## Implantação
 
 Para expor a API publicamente, use um proxy reverso com HTTPS, defina `THEMIS_CHAVES_API` e
-`THEMIS_CONFIAR_PROXY=true`, e restrinja `THEMIS_CORS_ORIGENS` às origens necessárias. Ver
+`THEMIS_CONFIAR_PROXY=true`, inclua o domínio público em `THEMIS_HOSTS`, e restrinja `THEMIS_CORS_ORIGENS` às origens necessárias. Ver
 [DEPLOY.md](DEPLOY.md#api).
