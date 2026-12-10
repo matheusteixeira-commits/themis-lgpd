@@ -2,7 +2,7 @@ import { Tabs } from "@base-ui/react/tabs";
 import { useEffect, useState } from "react";
 import { api, type Catalogo, dadosIniciais, type Opcoes as OpcoesAnonimizacao, type Saude } from "./api";
 import { Opcoes } from "./componentes/Opcoes";
-import logoMatheus from "./marcas/matheus-oliveira-negativa.svg";
+import logoMatheus from "./marcas/matheus-oliveira-negativa-losango-amarelo.svg";
 
 const INICIAIS = dadosIniciais();
 
@@ -113,13 +113,16 @@ export function App() {
             <span className="dado">Realização</span>
             <ul className="marcas">
               <li>
-                {/* Arquivo oficial da assinatura (horizontal, versão negativa, para o verde), com a área de respiro. */}
+                {/* Arquivo oficial da assinatura (horizontal, negativa), com o losango em amarelo a pedido do autor. */}
                 <img src={logoMatheus} width={6519} height={1773} alt="matheus oliveira" className="marca-matheus" />
               </li>
               <li>
-                {/* Assinatura de Gilson Maciel na variante monocromática do próprio site dele. */}
+                {/* Assinatura de Gilson Maciel, com o ponto rubi do próprio site dele. */}
                 <span className="marca-gilson">
-                  Gilson Maciel<span aria-hidden>.</span>
+                  Gilson Maciel
+                  <span className="marca-gilson-ponto" aria-hidden>
+                    .
+                  </span>
                 </span>
               </li>
             </ul>

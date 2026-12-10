@@ -628,6 +628,10 @@ header.verde {
   white-space: nowrap;
   color: var(--cor-papel);
 }
+/* Ponto rubi da assinatura do Gilson: o rubi claro da paleta dele, porque o rubi base some no verde. */
+.marca-gilson-ponto {
+  color: #e86a74;
+}
 .rodape {
   display: flex;
   justify-content: space-between;
