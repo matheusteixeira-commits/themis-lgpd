@@ -20,6 +20,12 @@ Componentes e dados de terceiros
   ReportLab (BSD), Pillow (MIT-CMU), python-docx (MIT), openpyxl (MIT): leitura e escrita de arquivos.
 - LibreOffice (MPL-2.0): conversão de DOC, XLS, PPT e RTF, quando instalado; não é distribuído.
 - streamlit-image-coordinates (MIT): marcação de regiões com o mouse na interface.
+- Fontes da interface web (frontend/src/fontes, empacotadas em src/themis_lgpd/web/estatico): Bricolage
+  Grotesque, Source Serif 4 e Geist Mono, e Raleway 800 (arquivo latino do @fontsource/raleway 5.3.1,
+  sem modificação), todas sob a SIL Open Font License 1.1 (OFL.txt e OFL-Raleway.txt na mesma pasta).
+- Assinaturas no rodapé da interface: "matheus oliveira" (arquivo da versão negativa do design system do
+  autor, com o losango em amarelo) e "Gilson Maciel" (letreiro do autor, com o ponto rubi). Identificam
+  os autores; o uso delas fora do Themis LGPD depende da autorização de cada um.
 - Benchmark: o conjunto EliMC/esic-ner (CC BY 4.0) é baixado sob demanda e não é redistribuído. Os
   arquivos de resultado por documento em benchmark/treino contêm só contagens e o resumo SHA-256 de
   cada texto, sem trechos do conjunto.

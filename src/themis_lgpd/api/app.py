@@ -189,7 +189,12 @@ async def protecoes(request: Request, call_next):
     resposta.headers["X-Content-Type-Options"] = "nosniff"
     resposta.headers["Referrer-Policy"] = "no-referrer"
     resposta.headers["X-Frame-Options"] = "DENY"
-    if not request.url.path.startswith("/docs"):  # a página /docs precisa carregar seus próprios recursos
+    caminho = request.url.path
+    if getattr(request.app.state, "interface_web", False) and (caminho == "/" or caminho.startswith("/assets/")):
+        from ..web import CSP_INTERFACE
+
+        resposta.headers["Content-Security-Policy"] = CSP_INTERFACE  # só recursos do próprio servidor
+    elif not caminho.startswith("/docs"):  # a página /docs precisa carregar seus próprios recursos
         resposta.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
     return resposta
 

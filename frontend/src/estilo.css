@@ -1,0 +1,702 @@
+/* Themis LGPD no design system "matheus oliveira".
+ * Papel, preto e verde; Bricolage Grotesque (títulos, rótulos, botões), Source Serif 4 (texto),
+ * Geist Mono (dados). Sem cantos arredondados e sem sombras: a hierarquia vem da tipografia e dos fios.
+ * Movimento: só o que dá resposta ao gesto, com curvas de saída fortes e abaixo de 250 ms.
+ */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./fontes/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("./fontes/SourceSerif4.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("./fontes/SourceSerif4-Italico.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+/* Raleway 800 (fontsource, OFL, sem modificação): só na assinatura de Gilson Maciel, no rodapé. */
+@font-face {
+  font-family: "Raleway";
+  src: url("./fontes/Raleway-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fontes/GeistMono.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  --cor-papel: #f3f1ec;
+  --cor-papel-claro: #faf9f6;
+  --cor-preto: #0f1110;
+  --cor-verde: #0b5c3d;
+  --cor-esmeralda: #083d29;
+  --cor-esmeralda-clara: #4cebae;
+  --cor-cinza: #585f5a;
+  --cor-nevoa: #b8c9c0;
+  --cor-linha: #d9dcd7;
+  --cor-linha-verde: #0e4a33;
+  --cor-alerta: #9b2c1d;
+
+  --f-titulo: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --f-texto: "Source Serif 4", Georgia, serif;
+  --f-dado: "Geist Mono", ui-monospace, monospace;
+
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 24px;
+  --e-6: 32px;
+  --e-7: 48px;
+  --e-8: 64px;
+  --e-9: 96px;
+  --margem: 56px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Barra de rolagem sempre reservada: no Windows ela ocupa espaço, e a página não pula quando um
+   * seletor trava a rolagem ou quando o conteúdo passa a rolar. */
+  scrollbar-gutter: stable;
+  background: var(--cor-papel);
+  color: var(--cor-preto);
+  font-family: var(--f-texto);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+body {
+  margin: 0;
+}
+::selection {
+  background: var(--cor-verde);
+  color: var(--cor-papel);
+}
+:focus-visible {
+  outline: 2px solid var(--cor-esmeralda);
+  outline-offset: 3px;
+}
+a {
+  color: var(--cor-esmeralda);
+  text-underline-offset: 3px;
+}
+
+.conteudo {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 var(--margem);
+}
+
+/* ------------------------------------------------------------ blocos verdes
+ * Um por dobra de tela: o topo com a capa, e o rodapé. No verde: texto papel, secundário em névoa,
+ * acento em esmeralda-clara (nunca esmeralda, que some no verde). */
+.verde {
+  background: var(--cor-verde);
+  color: var(--cor-papel);
+}
+.verde .dado {
+  color: var(--cor-nevoa);
+}
+.verde .dado b,
+.verde a,
+.verde a.dado {
+  color: var(--cor-esmeralda-clara);
+}
+.verde .losango {
+  background: var(--cor-esmeralda-clara);
+}
+.verde :focus-visible {
+  outline-color: var(--cor-esmeralda-clara);
+}
+.verde ::selection {
+  background: var(--cor-esmeralda-clara);
+  color: var(--cor-verde);
+}
+
+/* ------------------------------------------------------------ tipografia de apoio */
+.dado {
+  font-family: var(--f-dado);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-cinza);
+  font-variant-numeric: tabular-nums;
+}
+.dado b {
+  font-weight: 500;
+  color: var(--cor-esmeralda);
+}
+.losango {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.07em;
+  background: var(--cor-esmeralda);
+  transform: rotate(45deg) translateY(-0.04em);
+}
+
+/* ------------------------------------------------------------ cabeçalho e capa */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--e-5);
+  padding-top: var(--e-5);
+  padding-bottom: 14px;
+}
+header.verde {
+  border-bottom: 1px solid var(--cor-linha-verde);
+}
+.assinatura {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+/* Capa compacta: título numa linha em telas largas (ocupa ~80% da largura), para que a área de
+ * trabalho apareça sem rolagem. */
+.capa {
+  padding: var(--e-5) 0 var(--e-6);
+}
+.capa > .conteudo > .dado {
+  color: var(--cor-esmeralda-clara); /* etiqueta de pilar */
+}
+.capa h1 {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: clamp(40px, 5.5vw, 84px); /* ~80% da largura acima de 720 px, sempre numa linha */
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  margin: var(--e-2) 0 var(--e-4);
+  text-wrap: balance;
+}
+.apoio {
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.5;
+  max-width: 80%;
+  margin: 0;
+  text-wrap: pretty;
+}
+.apoio em {
+  color: var(--cor-nevoa);
+}
+/* Aviso da demonstração, dentro do bloco verde do topo: separado por fio, sem caixa nem filete. */
+.aviso {
+  margin: 0 0 var(--e-4);
+  padding-bottom: var(--e-4);
+  border-bottom: 1px solid var(--cor-linha-verde);
+  font-size: 17px;
+}
+.verde .aviso .dado {
+  display: block;
+  color: var(--cor-esmeralda-clara);
+}
+.area-de-trabalho {
+  padding-top: var(--e-5);
+}
+.erro {
+  border-left: 3px solid var(--cor-alerta);
+  padding: var(--e-3) var(--e-4);
+  background: var(--cor-papel-claro);
+}
+
+/* ------------------------------------------------------------ campos */
+.rotulo {
+  display: block;
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.2;
+  margin-bottom: var(--e-2);
+}
+.rotulo small {
+  font-family: var(--f-dado);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-cinza);
+  margin-left: 6px;
+}
+.area {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--cor-preto);
+  background: var(--cor-papel-claro);
+  border: 1px solid var(--cor-cinza);
+  border-radius: 0;
+  padding: var(--e-4) var(--e-5);
+  transition: border-color 150ms ease;
+}
+.area:focus {
+  outline: none;
+  border-color: var(--cor-esmeralda);
+  box-shadow: inset 0 0 0 1px var(--cor-esmeralda);
+}
+.area::placeholder {
+  color: var(--cor-cinza);
+  font-style: italic;
+}
+.area-pequena {
+  font-size: 16px;
+  padding: var(--e-3) var(--e-4);
+  margin-bottom: var(--e-4);
+}
+
+/* ------------------------------------------------------------ opções */
+.opcoes {
+  padding-top: 0;
+}
+.opcoes-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto;
+  gap: var(--e-3) var(--e-5);
+  align-items: start;
+}
+.mais-opcoes {
+  margin-top: 26px;
+}
+.opcoes-descricao {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--cor-cinza);
+  max-width: 80%;
+  text-wrap: pretty;
+}
+.campo-detalhe {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--cor-cinza);
+}
+.seletor {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--e-4);
+  font-family: var(--f-texto);
+  font-size: 17px;
+  background: var(--cor-papel-claro);
+  border: 1px solid var(--cor-cinza);
+  cursor: default;
+  transition: border-color 150ms ease;
+}
+.seletor:focus-visible {
+  outline: 2px solid var(--cor-esmeralda);
+  outline-offset: 2px;
+}
+.seletor[data-popup-open] .seletor-seta {
+  transform: rotate(180deg);
+}
+.seletor-seta {
+  display: flex;
+  transition: transform 200ms var(--ease-out);
+}
+.seletor-posicao,
+.popover-posicao {
+  z-index: 10;
+}
+.seletor-lista {
+  min-width: var(--anchor-width);
+  background: var(--cor-papel-claro);
+  border: 1px solid var(--cor-preto);
+  padding: 4px 0;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+.seletor-lista[data-starting-style],
+.seletor-lista[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+/* Fechar é resposta do sistema: mais rápido que abrir. */
+.seletor-lista[data-ending-style],
+.popover[data-ending-style] {
+  transition-duration: 120ms;
+}
+.seletor-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-4);
+  padding: 10px var(--e-4);
+  font-size: 17px;
+  cursor: default;
+  outline: none;
+}
+.seletor-item[data-highlighted] {
+  background: var(--cor-verde);
+  color: var(--cor-papel);
+}
+.seletor-item[data-highlighted] .losango {
+  background: var(--cor-esmeralda-clara);
+}
+.seletor-marca .losango {
+  width: 8px;
+  height: 8px;
+  margin: 0;
+}
+
+.popover {
+  width: min(420px, calc(100vw - 40px));
+  background: var(--cor-papel-claro);
+  border: 1px solid var(--cor-preto);
+  padding: var(--e-5);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+.popover[data-starting-style],
+.popover[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+.popover-titulo {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 24px;
+  line-height: 1;
+  margin: 0 0 var(--e-5);
+}
+.caixa {
+  display: flex;
+  gap: var(--e-3);
+  align-items: flex-start;
+  margin-bottom: var(--e-5);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.caixa input {
+  accent-color: var(--cor-verde);
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.caixa small {
+  display: block;
+  color: var(--cor-cinza);
+  font-size: 14px;
+}
+
+/* ------------------------------------------------------------ botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 var(--e-5);
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+  border: 1px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+.botao:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.botao:disabled {
+  cursor: not-allowed;
+}
+.botao-primario {
+  background: var(--cor-verde);
+  color: var(--cor-papel);
+}
+.botao-primario:disabled {
+  background: var(--cor-linha);
+  color: var(--cor-cinza);
+}
+.botao-contorno {
+  background: transparent;
+  color: var(--cor-preto);
+  border-color: var(--cor-preto);
+}
+.botao-contorno[data-popup-open] {
+  background: var(--cor-preto);
+  color: var(--cor-papel);
+}
+@media (hover: hover) and (pointer: fine) {
+  .botao-primario:hover:not(:disabled) {
+    background: var(--cor-esmeralda);
+  }
+  .botao-contorno:hover {
+    background: var(--cor-preto);
+    color: var(--cor-papel);
+  }
+  .seletor:hover {
+    border-color: var(--cor-preto);
+  }
+}
+.passo {
+  font-family: var(--f-dado);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+.mais-opcoes {
+  position: relative;
+}
+.contagem {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  font-family: var(--f-dado);
+  font-size: 11px;
+  line-height: 1.6;
+  min-width: 18px;
+  padding: 0 4px;
+  background: var(--cor-verde);
+  color: var(--cor-papel);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: var(--e-4);
+  margin-top: var(--e-4);
+}
+
+/* ------------------------------------------------------------ abas */
+.abas {
+  margin-top: var(--e-6);
+}
+.abas-lista {
+  position: relative;
+  display: flex;
+  gap: var(--e-6);
+  border-bottom: 1px solid var(--cor-linha);
+}
+.aba {
+  all: unset;
+  padding: 0 0 var(--e-3);
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--cor-cinza);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+.aba[data-active] {
+  color: var(--cor-preto);
+}
+.aba:focus-visible {
+  outline: 2px solid var(--cor-esmeralda);
+  outline-offset: 4px;
+}
+.aba-detalhe {
+  font-family: var(--f-dado);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-left: 6px;
+}
+/* O fio ocupa a lista toda e o clip-path recorta a aba ativa: muda de aba sem animar largura. */
+.abas-indicador {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--cor-verde);
+  clip-path: inset(0 calc(100% - var(--active-tab-left) - var(--active-tab-width)) 0 var(--active-tab-left));
+  transition: clip-path 200ms var(--ease-out);
+}
+.painel {
+  padding-top: var(--e-6);
+}
+.painel:focus-visible {
+  outline: none;
+}
+.em-breve {
+  color: var(--cor-cinza);
+  font-style: italic;
+}
+
+/* ------------------------------------------------------------ rodapé */
+.rodape-verde {
+  margin-top: var(--e-9);
+  padding: var(--e-7) 0 var(--e-6);
+}
+.garantias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--e-5) var(--e-7);
+}
+.garantias p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.garantias .dado {
+  display: block;
+  margin-bottom: var(--e-2);
+  color: var(--cor-esmeralda-clara);
+}
+.realizacao {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--e-3) var(--e-6);
+  margin-top: var(--e-7);
+  padding-top: var(--e-4);
+  border-top: 1px solid var(--cor-linha-verde);
+}
+.marcas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--e-4) var(--e-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* O arquivo da assinatura já traz o respiro (a altura do "m" em volta): não recortar. A margem
+ * negativa só alinha a parte visível com a coluna de texto (respiro lateral = 509/1773 da altura). */
+.marca-matheus {
+  --altura: 80px;
+  display: block;
+  height: var(--altura);
+  width: auto;
+  margin-left: calc(var(--altura) * -509 / 1773);
+}
+.marca-gilson {
+  font-family: "Raleway", var(--f-titulo);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cor-papel);
+}
+/* Ponto rubi da assinatura do Gilson: o rubi claro da paleta dele, porque o rubi base some no verde. */
+.marca-gilson-ponto {
+  color: #e86a74;
+}
+.rodape {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e-5);
+  flex-wrap: wrap;
+  margin-top: var(--e-4);
+  padding-top: 14px;
+  border-top: 1px solid var(--cor-linha-verde);
+}
+
+/* ------------------------------------------------------------ telas estreitas */
+@media (max-width: 720px) {
+  :root {
+    --margem: 20px;
+  }
+  .apoio {
+    max-width: none;
+  }
+  .opcoes-linha {
+    grid-template-columns: 1fr;
+    row-gap: var(--e-5);
+  }
+  .mais-opcoes {
+    margin-top: 0;
+    justify-self: start;
+  }
+  .topo .dado {
+    display: none;
+  }
+  /* Perfil, a descrição dele, o modo e "Mais opções", nessa ordem. */
+  .campo-perfil {
+    order: 1;
+  }
+  .opcoes-descricao {
+    order: 2;
+    max-width: none;
+    margin-top: calc(var(--e-3) - var(--e-5)); /* junto do campo que descreve */
+  }
+  .opcoes-linha > :not(.campo-perfil, .opcoes-descricao) {
+    order: 3;
+  }
+  .aba-detalhe {
+    display: none;
+  }
+}
+
+/* Ações de teclado não animam (data-teclado, ver main.tsx): seletores, abas e botões respondem na hora. */
+[data-teclado] .seletor-lista,
+[data-teclado] .popover,
+[data-teclado] .abas-indicador,
+[data-teclado] .seletor-seta,
+[data-teclado] .botao {
+  transition: none;
+}
+[data-teclado] .botao:active:not(:disabled) {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+  }
+  .botao:active:not(:disabled) {
+    transform: none;
+  }
+}

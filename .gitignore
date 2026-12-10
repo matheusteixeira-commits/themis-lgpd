@@ -45,3 +45,7 @@ saida/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Frontend (o build vai para o pacote no CI)
+frontend/node_modules/
+src/themis_lgpd/web/estatico/
