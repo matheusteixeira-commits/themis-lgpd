@@ -21,8 +21,96 @@ para dados brasileiros, escritos como reconhecedores do Presidio; normalização
 posições; política de decisão que equilibra LGPD e LAI; remoção efetiva do conteúdo tarjado em
 arquivos; e verificação independente de cada arquivo gerado.
 
-> **Ferramenta de apoio.** O Themis reduz o trabalho e o risco do tarjamento, mas não substitui a
-> revisão humana antes da publicação.
+> [!WARNING]
+> **A revisão humana é obrigatória.** O Themis reduz o trabalho e o risco do tarjamento, mas não encontra
+> todos os dados pessoais. No conjunto de referência (120 documentos oficiais fictícios, nunca usados no
+> desenvolvimento), ele tarjou **93,6%** dos dados pessoais, e **metade dos documentos ainda ficou com
+> algum dado visível**. Os pontos fracos são dados sensíveis descritos por perífrase (59% tarjados),
+> quase-identificadores que reidentificam a pessoa quando combinados (54%) e saúde em linguagem leiga
+> (89%). Leia o documento inteiro antes de publicar.
+
+## Instale na sua máquina
+
+O uso real é sempre local: o documento é processado no seu computador e nada sai dele. A
+[demonstração pública](https://themis.matheustoliveira.com.br) serve só para conhecer a ferramenta,
+com dados fictícios.
+
+### Windows: pacote portátil
+
+Sem instalação, sem administrador e sem Python: uma pasta que funciona a partir de qualquer local.
+
+1. Baixe `themis-lgpd-<versão>-windows-x64.zip` e o `.sha256` dele na
+   [página de versões](https://github.com/matheusteixeira-commits/themis-lgpd/releases/latest) e confira o resumo (veja abaixo).
+2. Extraia numa pasta de caminho curto, como `C:\Themis`.
+3. Dê dois cliques em `Iniciar Themis.bat`. O Themis abre numa janela própria; fechar a janela encerra
+   tudo.
+
+O pacote não é assinado digitalmente. Na primeira abertura, o Windows pode mostrar "O Windows protegeu
+o computador": clique em **Mais informações** e em **Executar assim mesmo**. Detalhes em
+[docs/INSTALACAO.md](https://github.com/matheusteixeira-commits/themis-lgpd/blob/main/docs/INSTALACAO.md#pacote-portátil-para-windows).
+
+### Docker
+
+A imagem traz o modelo de linguagem e o OCR, roda sem root e é assinada:
+
+```bash
+docker run --rm -p 127.0.0.1:8501:8501 ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.0
+# abra http://127.0.0.1:8501
+```
+
+### pip
+
+Requer Python 3.11 ou mais recente:
+
+```bash
+pip install "themis-lgpd[completo]"
+python -m spacy download pt_core_news_lg
+themis app            # Windows: janela própria; em outros sistemas, abre no navegador
+themis interface      # qualquer sistema: http://127.0.0.1:8501 no navegador
+```
+
+Para PDFs digitalizados e imagens, instale também o Tesseract com o idioma português ou use o RapidOCR
+incluído no extra `completo`. Detalhes em [docs/INSTALACAO.md](https://github.com/matheusteixeira-commits/themis-lgpd/blob/main/docs/INSTALACAO.md).
+
+## Confira que nada sai da sua máquina
+
+Não é preciso confiar: dá para conferir.
+
+- **Sem rede:** desligue o Wi-Fi e o cabo e use o Themis normalmente. A interface, a análise, o OCR e
+  os relatórios continuam funcionando, porque tudo vem do próprio pacote. A página da interface proíbe,
+  pela política de segurança de conteúdo (`default-src 'none'`), qualquer script, fonte ou imagem de
+  outro endereço, e não há telemetria. O teste `tests/test_offline.py` bloqueia a rede e confirma que
+  nenhuma conexão é tentada.
+- **Docker sem rede:** o contêiner roda com a rede desligada.
+
+  ```bash
+  echo "Eu, Maria Souza, CPF 529.982.247-25" \
+    | docker run --rm -i --network none ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.0 anonimizar -
+  docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/dados" \
+    ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.0 anonimizar /dados/despacho.pdf -o /dados/saida
+  ```
+
+- **SHA-256:** cada versão publica o resumo de cada arquivo: o `.sha256` do pacote do Windows e o
+  `SHA256SUMS.txt` dos pacotes Python. Compare com o arquivo baixado:
+
+  ```powershell
+  Get-FileHash .\themis-lgpd-1.1.0-windows-x64.zip -Algorithm SHA256    # Windows
+  ```
+
+  ```bash
+  sha256sum -c SHA256SUMS.txt                                           # Linux e macOS
+  ```
+
+- **Assinatura da imagem:** a imagem é assinada com cosign pela identidade do workflow de publicação
+  deste repositório, sem chave guardada:
+
+  ```bash
+  cosign verify ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.0 \
+    --certificate-identity-regexp '^https://github.com/matheusteixeira-commits/themis-lgpd/\.github/workflows/release\.yml@refs/tags/v' \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com
+  ```
+
+  A versão também traz o SBOM (lista de componentes) e o atestado de proveniência SLSA de cada pacote.
 
 ## Recursos
 
@@ -46,9 +134,11 @@ arquivos; e verificação independente de cada arquivo gerado.
   arquivo pelo seu formato, nomes analisados, manifesto); DOC, XLS, PPT e RTF com o LibreOffice; PDF gerado
   pesquisável e acessível (rótulos das tarjas para leitores de tela, idioma declarado) e, opcionalmente,
   em PDF/A-2b para arquivamento, validado pelo veraPDF.
-- **Revisão humana** na interface web: pré-visualização de todas as páginas, tarja manual por região
-  (assinaturas, fotos, carimbos) com o mouse ou por coordenadas, vários arquivos por envio (ZIP com
-  manifesto) e marcações acessíveis a leitores de tela; relatório e nota de tarjamento com base legal.
+- **Revisão humana** na interface, numa janela própria no Windows (`themis app`) ou no navegador
+  (`themis interface`): análise, revisão e geração em passos separados; pré-visualização de todas as
+  páginas; tarja manual por região (assinaturas, fotos, carimbos) com o mouse ou por coordenadas; vários
+  arquivos por envio (ZIP com manifesto); marcas que não dependem da cor e acessíveis a leitores de
+  tela; relatório e nota de tarjamento com base legal.
 - **Quatro interfaces:** interface web, linha de comando, biblioteca Python e API HTTP (com tarefas
   assíncronas para documentos longos e especificação OpenAPI versionada).
 - **Lotes com cadeia de custódia:** pastas inteiras, em paralelo, com a árvore preservada, manifesto
@@ -57,24 +147,13 @@ arquivos; e verificação independente de cada arquivo gerado.
   aplicado igualmente pela linha de comando, pela API e pela interface.
 - **Operação sem internet:** nenhuma telemetria, nenhum serviço externo, nenhum download automático.
 
-## Início rápido
+## Uso
 
-```bash
-pip install "themis-lgpd[completo]"
-python -m spacy download pt_core_news_lg
-```
-
-Requer Python 3.11 ou mais recente. Sem Python e sem permissão de administrador, use o
-[pacote portátil para Windows](https://github.com/matheusteixeira-commits/themis-lgpd/blob/main/docs/INSTALACAO.md#pacote-portátil-para-windows).
-Para PDFs digitalizados e imagens, instale também o Tesseract com o idioma português ou use o
-RapidOCR incluído no extra `completo`. Detalhes em
-[docs/INSTALACAO.md](https://github.com/matheusteixeira-commits/themis-lgpd/blob/main/docs/INSTALACAO.md).
-
-**Interface web**, com revisão humana:
-
-```bash
-themis interface                                # http://127.0.0.1:8501
-```
+**Interface**, com revisão humana: `themis app` ou `themis interface`.
+1. Cole o texto ou envie arquivos.
+2. Revise as marcas: ■ tarjar, ? alerta, ✓ manter.
+3. Marque regiões à mão (assinaturas, fotos, carimbos).
+4. Baixe o resultado e o relatório de tarjamento com a base legal.
 
 **Linha de comando:**
 
@@ -109,13 +188,6 @@ open(resultado.nome, "wb").write(resultado.dados)
 themis api                                      # http://127.0.0.1:8000/docs
 curl -s http://127.0.0.1:8000/v1/anonimizar -H "Content-Type: application/json" \
      -d '{"texto": "Ana Lima, CPF 529.982.247-25", "perfil": "lai"}'
-```
-
-**Docker**, com modelo de linguagem e OCR incluídos:
-
-```bash
-docker build -t themis-lgpd .
-docker run --rm -p 127.0.0.1:8501:8501 themis-lgpd
 ```
 
 Referência completa: [docs/GUIA_DE_USO.md](https://github.com/matheusteixeira-commits/themis-lgpd/blob/main/docs/GUIA_DE_USO.md) e [docs/API.md](https://github.com/matheusteixeira-commits/themis-lgpd/blob/main/docs/API.md).
@@ -162,6 +234,22 @@ Regras por categoria e catálogo de tipos: [docs/TIPOS_DE_DADOS.md](https://gith
 
 ## Resultados
 
+**Documentos oficiais**: o conjunto de referência, com 120 documentos fictícios, anotação dupla cega e
+erros nunca examinados durante o desenvolvimento.
+
+| Métrica | Themis 1.1.0 |
+|---|---|
+| Dados pessoais tarjados (recall) | **93,6%** |
+| Precisão das tarjas | **93,5%** |
+| Trechos públicos preservados | **96,5%** |
+| Documentos com algum dado visível | **50,0%** |
+| Nomes / documentos pessoais / endereços tarjados | 98,9% / 96,1% / 91,9% |
+| Saúde / dados sensíveis / quase-identificadores tarjados | 88,5% / 59,3% / 53,8% |
+
+O CI falha se o recall, a precisão ou a preservação caírem cerca de um ponto abaixo desses valores.
+
+**Outros conjuntos**, com a comparação com o Presidio sem o Themis:
+
 | Conjunto | Métrica | Themis | Presidio puro (pt) |
 |---|---|---|---|
 | esic-ner (975 pedidos, CC BY 4.0) | Entidades pessoais tarjadas | **94,6%** | 53,3% |
@@ -197,6 +285,8 @@ Para relatar uma vulnerabilidade, consulte [SECURITY.md](https://github.com/math
 
 ## Limitações
 
+- Metade dos documentos do conjunto de referência ainda tem algum dado visível. Os que mais escapam são
+  dados sensíveis descritos por perífrase, quase-identificadores e saúde em linguagem leiga.
 - Manuscritos, assinaturas, rostos e carimbos não são detectados.
 - Nomes incomuns sem contexto, em texto todo em minúsculas, podem não ser detectados.
 - Dados sensíveis são reconhecidos por vocabulário; sinônimos raros e medicamentos fora da seleção da

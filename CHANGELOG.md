@@ -115,6 +115,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
   - os testes no navegador rodam no CI, com o Chromium do Playwright no Linux e o Edge e o Chrome dos
     runners no Windows e no macOS.
 
+### Documentação — README com a instalação local primeiro
+
+- O aviso de revisão humana abre o README, com os números do conjunto de referência: 93,6% dos dados
+  tarjados e metade dos documentos ainda com algum dado visível, mais as categorias que mais escapam.
+- Instalação local primeiro: pacote portátil do Windows, Docker e pip.
+- Nova seção "Confira que nada sai da sua máquina": uso sem rede, `docker run --network none`, resumos
+  SHA-256 e `cosign verify`.
+- Resultados abrem com o conjunto de referência de documentos oficiais.
+
 ### Adicionado — `themis app`, o Themis numa janela própria no Windows
 
 - `themis app` sobe o servidor da interface numa porta livre de `127.0.0.1` e abre a página numa janela
