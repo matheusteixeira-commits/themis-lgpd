@@ -45,8 +45,12 @@ repositório.
    gera o SBOM CycloneDX, emite os atestados de proveniência, publica no PyPI (após a aprovação no
    ambiente `pypi`), publica a imagem no GHCR, assina-a com cosign e emite o atestado da imagem. O
    workflow do pacote portátil para Windows gera o `.zip` como artefato da mesma tag.
-6. Crie a release no GitHub a partir da tag, com o trecho do CHANGELOG, e anexe o SBOM
-   (`themis-lgpd.cdx.json`, artefato `dist`) e o pacote portátil para Windows.
+6. Crie a release no GitHub a partir da tag, com o trecho do CHANGELOG, e anexe:
+   - o SBOM (`themis-lgpd.cdx.json`) e os resumos `SHA256SUMS.txt`, do artefato `dist`;
+   - o pacote portátil para Windows com o resumo dele (`.zip` e `.zip.sha256`, do artefato do workflow
+     "Pacote portátil para Windows").
+
+   O pacote portátil não é assinado: os resumos publicados são a forma de conferir o download.
 7. Volte a versão de desenvolvimento para a próxima (`1.2.0.dev0`).
 
 ## Verificação pelos usuários

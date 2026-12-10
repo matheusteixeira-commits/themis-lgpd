@@ -3,7 +3,13 @@
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto adota
 [versionamento semântico](https://semver.org/lang/pt-BR/).
 
-## Não publicado
+## 1.1.0 — 2026-12-23
+
+Destaques:
+- **Nova interface,** no lugar do Streamlit. Funciona no navegador (`themis interface`) ou numa janela própria no Windows (`themis app`), com revisão acessível, pré-visualização, tarja manual por região e vários arquivos por envio.
+- **Proteção da API local** contra páginas da web.
+- **Pacote portátil para Windows** que abre a janela, com resumos SHA-256 publicados.
+- **README** com a instalação local primeiro.
 
 ### Segurança — API local protegida contra páginas da web
 
