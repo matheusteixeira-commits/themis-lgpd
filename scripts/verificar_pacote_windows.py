@@ -165,19 +165,25 @@ def verificar_janela(python: Path, exemplos: Path, env: dict) -> bool:
     problemas: list[str] = []
     try:
         with sync_playwright() as pw:
+            # A porta de depuração responde antes de a janela ter uma página: reconecta até ela existir.
             for _ in range(240):
                 try:
                     navegador = pw.chromium.connect_over_cdp(f"http://127.0.0.1:{depuracao}")
-                    break
                 except Exception:  # noqa: BLE001 - a janela ainda está abrindo
-                    if proc.poll() is not None:
-                        print("o aplicativo terminou ao abrir:", proc.stdout.read(), sep="\n")
-                        return False
-                    time.sleep(0.5)
+                    navegador = None
+                paginas = [pg for c in navegador.contexts for pg in c.pages] if navegador else []
+                if paginas:
+                    break
+                if navegador:
+                    navegador.close()
+                if proc.poll() is not None:
+                    print("o aplicativo terminou ao abrir:", proc.stdout.read(), sep="\n")
+                    return False
+                time.sleep(0.5)
             else:
-                print("a janela do aplicativo não abriu (porta de depuração do WebView2 sem resposta)")
+                print("a janela do aplicativo não abriu (porta de depuração do WebView2 sem página)")
                 return False
-            p = navegador.contexts[0].pages[0]
+            p = paginas[0]
             p.wait_for_url("http://127.0.0.1:*/", timeout=60_000)  # a janela abre antes de navegar até a página
             local = p.url.split("/")[2]
             p.on("console", lambda m: m.type == "error" and problemas.append(f"console: {m.text}"))
