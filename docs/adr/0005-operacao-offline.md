@@ -24,11 +24,20 @@ Depois de instalado, o Themis não faz nenhuma requisição de rede:
 - os reconhecedores de e-mail e URL do Presidio não são registrados; o Themis tem reconhecedores
   próprios para esses tipos, sem consulta externa;
 - a interface é iniciada com `gatherUsageStats=false` e sem recursos externos (fontes, imagens,
-  scripts);
-- o OCR é local (Tesseract ou RapidOCR);
+  scripts), pelo lançador `themis_lgpd.ui.iniciar`, que desativa as consultas do Streamlit ao IP
+  externo (`checkip.amazonaws.com`) e ao IP da rede local (socket para `8.8.8.8`), feitas quando o
+  servidor escuta em `0.0.0.0` sem navegador, como no contêiner;
+- o OCR é local (Tesseract ou RapidOCR); o RapidOCR recebe o caminho de cada modelo incluído no
+  pacote, o que impede o download automático (sem os modelos, o OCR fica indisponível e a página é
+  recusada), e a telemetria do ONNX Runtime (eventos ETW no Windows) é desligada;
 - a imagem Docker inclui o modelo de linguagem e o Tesseract;
 - o teste `tests/test_offline.py` bloqueia o acesso à rede e confirma que nenhuma conexão é tentada
-  durante a carga do motor e a anonimização.
+  durante a carga do motor, a anonimização, o OCR (inclusive sem os modelos) e as consultas de
+  endereço da interface.
+
+Em 2026-12-09, a revisão feita para a bateria de testes de lançamento encontrou as consultas de
+endereço do Streamlit e o download de modelos do RapidOCR, que contrariavam esta decisão e não eram
+cobertos pelo teste; ambos foram corrigidos.
 
 O reconhecedor GLiNER é a única exceção: opcional, ativado explicitamente e dependente do download do
 modelo na primeira execução.

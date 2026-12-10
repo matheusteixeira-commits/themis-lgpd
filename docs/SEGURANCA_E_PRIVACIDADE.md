@@ -7,7 +7,9 @@ siga a [política de segurança](../SECURITY.md).
 ## Princípios
 
 1. **Processamento local.** Nenhum conteúdo sai da máquina. Não há telemetria, chamada a serviços
-   externos nem download automático de modelos (ver [ADR 0005](adr/0005-operacao-offline.md)).
+   externos nem download automático de modelos (ver [ADR 0005](adr/0005-operacao-offline.md)). O
+   documento não é gravado em disco fora dos arquivos que o usuário pede, com uma exceção: os
+   formatos convertidos pelo LibreOffice (ver adiante).
 2. **Remoção efetiva.** O que é tarjado deixa de existir no arquivo gerado; não é apenas encoberto
    (ver [ADR 0002](adr/0002-tarja-por-rasterizacao-em-pdf.md)).
 3. **Falha fechada.** Diante de dúvida sobre um identificador, o Themis tarja; diante de dúvida sobre o
@@ -202,6 +204,15 @@ perfil de usuário temporário descartado ao final (macros não são habilitadas
 segundos. Sem o LibreOffice, o arquivo é recusado com orientação. O executável é procurado em
 `THEMIS_SOFFICE`, no `PATH` e nos locais de instalação padrão do Windows e do macOS.
 
+**Cópia temporária em disco.** O LibreOffice só converte a partir de um arquivo: o original, ainda
+**sem tarja**, é gravado numa pasta `themis-conversao-*` dentro da pasta temporária do sistema
+(`TEMP` no Windows, `TMPDIR` no Linux e no macOS) e apagado ao fim da conversão. Se o processo for
+encerrado à força, a pasta pode sobrar; ela é apagada na conversão seguinte, quando estiver sem
+modificação há mais de seis minutos (o dobro do tempo máximo, para não atingir uma conversão em
+curso). Quem não puder aceitar essa cópia deve salvar o arquivo como DOCX, XLSX, PPTX ou PDF antes,
+ou apontar `TEMP`/`TMPDIR` para um volume cifrado. É o único caso em que o conteúdo do documento é
+gravado em disco fora dos arquivos de saída.
+
 Documentos `.docm` e `.dotx` são gravados como `.docx` comum.
 
 ### XLSX
@@ -354,15 +365,20 @@ catálogo original não podem ser redefinidos.
 ## Interface e API
 
 **Interface (Streamlit):** todo o conteúdo dos documentos é exibido com escape de HTML; telemetria
-desativada (`gatherUsageStats=false`); proteção XSRF ativa; detalhes de erro ocultos; observação de
-arquivos desativada. Na demonstração pública, o limite é de 40 análises por sessão por hora, o modo
+desativada (`gatherUsageStats=false`); consultas de endereço desativadas (o Streamlit, iniciado em
+`0.0.0.0` e sem navegador, como no contêiner, consultaria `checkip.amazonaws.com` e abriria um socket
+para `8.8.8.8`; o lançador `themis_lgpd.ui.iniciar` as substitui por funções sem rede); proteção XSRF
+ativa; detalhes de erro ocultos; observação de arquivos desativada. Os arquivos enviados ficam em
+memória. Na demonstração pública, o limite é de 40 análises por sessão por hora, o modo
 `hmac` e o relatório com valores ficam indisponíveis e uma faixa orienta a não enviar documentos reais.
 O componente de marcação de regiões com o mouse (`streamlit-image-coordinates`) é servido pelo
 próprio servidor da interface e recebe a página como imagem embutida (`data:`), sem nenhum recurso
 externo. Vários arquivos enviados de uma vez são processados em memória como um ZIP, com as mesmas
 proteções descritas em [ZIP](#zip-exportação-de-processos).
 
-**API (FastAPI):** limite de corpo (413), limite de requisições por IP por minuto (429), concorrência e
+**API (FastAPI):** limite de corpo (413); arquivo enviado mantido em memória (o Starlette gravaria em
+disco, sem tarja, todo arquivo acima de 1 MB) e envio de arquivo sem `Content-Length` recusado (411),
+para que nenhum excedente chegue ao disco; limite de requisições por IP por minuto (429), concorrência e
 tempo máximos (503; após o tempo limite, a vaga só é liberada quando a análise termina de fato, de
 modo que o número de análises em execução nunca excede o configurado), OCR indisponível (503), chave
 de API opcional com comparação em tempo constante (401), CORS fechado por
