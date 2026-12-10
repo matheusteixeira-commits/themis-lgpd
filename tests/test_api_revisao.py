@@ -225,6 +225,32 @@ def test_previa_de_tiff_com_varias_paginas():
     assert previa.paginas(b"", "docx") == 0
 
 
+def test_tamanhos_das_paginas_conferem_com_a_previa():
+    """A interface reserva o espaço de cada página com estes tamanhos: devem ser os da imagem desenhada."""
+    import pypdfium2 as pdfium
+
+    from themis_lgpd.formatos import previa
+
+    doc = pdfium.PdfDocument.new()
+    doc.new_page(595, 842)  # A4 em pé
+    doc.new_page(612, 792).set_rotation(90)  # carta, deitada pela rotação
+    buf = io.BytesIO()
+    doc.save(buf)
+    doc.close()
+    pdf = buf.getvalue()
+    tamanhos = previa.tamanhos(pdf, "pdf")
+    assert len(tamanhos) == previa.paginas(pdf, "pdf") == 2
+    assert tamanhos[1][0] > tamanhos[1][1]  # deitada
+    for i, (largura, altura) in enumerate(tamanhos):
+        with Image.open(io.BytesIO(previa.pagina_png(pdf, "pdf", i))) as img:
+            assert abs(img.width - largura) <= 1 and abs(img.height - altura) <= 1
+
+    tiff = io.BytesIO()
+    Image.new("RGB", (40, 30)).save(tiff, "TIFF", save_all=True, append_images=[Image.new("RGB", (20, 50))])
+    assert previa.tamanhos(tiff.getvalue(), "tiff") == [(40, 30), (20, 50)]
+    assert previa.tamanhos(b"", "docx") == []
+
+
 # ------------------------------------------------------------------ carga do modelo
 @pytest.fixture
 def carga(monkeypatch):

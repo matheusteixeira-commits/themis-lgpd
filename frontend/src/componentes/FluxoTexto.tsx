@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useEffect, useRef, useState } from "react";
+import { type KeyboardEvent, useLayoutEffect, useRef, useState } from "react";
 import {
   type Acao,
   api,
@@ -15,6 +15,7 @@ import { trecho } from "../posicoes";
 import { AvisoRevisao } from "./AvisoRevisao";
 import { fundamento, Legenda, TextoResultado, TextoRevisao } from "./Marcas";
 import { Relatorios } from "./Relatorios";
+import { RotuloTroca } from "./RotuloTroca";
 
 type Props = {
   opcoes: Opcoes;
@@ -66,7 +67,9 @@ export function FluxoTexto({ opcoes, demo, modelo, qualidade, maxCaracteres }: P
   const revisao = JSON.stringify([acoes, linhas(manuais)]);
   const saidaValida = analiseValida && saida?.assinatura === assinatura ? saida : null;
 
-  useEffect(() => {
+  // Antes da pintura: a rolagem até o título acontece no mesmo quadro do conteúdo novo, sem um quadro
+  // intermediário com o conteúdo deslocado.
+  useLayoutEffect(() => {
     if (focar.current === "revisao") tituloRevisao.current?.focus();
     if (focar.current === "resultado") tituloResultado.current?.focus();
     focar.current = null;
@@ -167,7 +170,8 @@ export function FluxoTexto({ opcoes, demo, modelo, qualidade, maxCaracteres }: P
           aria-busy={ocupado === "analisar"}
           onClick={analisar}
         >
-          <span className="passo">1</span> {ocupado === "analisar" ? "Analisando…" : "Analisar"}
+          <span className="passo">1</span>{" "}
+          <RotuloTroca ocupado={ocupado === "analisar"} normal="Analisar" durante="Analisando…" />
         </button>
         <span id="texto-atalho" className="dado">
           Ctrl+Enter
@@ -184,11 +188,14 @@ export function FluxoTexto({ opcoes, demo, modelo, qualidade, maxCaracteres }: P
         </p>
       )}
 
-      {analise && !analiseValida && (
-        <p className="nota-apoio desatualizado">
-          O texto ou as opções mudaram desde a análise. Analise de novo para revisar.
-        </p>
-      )}
+      {/* Região viva sempre presente: o aviso que aparece dentro dela é lido pelos leitores de tela. */}
+      <div role="status">
+        {analise && !analiseValida && (
+          <p className="nota-apoio desatualizado">
+            O texto ou as opções mudaram desde a análise. Analise de novo para revisar.
+          </p>
+        )}
+      </div>
 
       {analiseValida && (
         <section className="passo-bloco" aria-labelledby="titulo-revisao">
@@ -233,7 +240,8 @@ export function FluxoTexto({ opcoes, demo, modelo, qualidade, maxCaracteres }: P
               aria-busy={ocupado === "gerar"}
               onClick={gerar}
             >
-              <span className="passo">3</span> {ocupado === "gerar" ? "Gerando…" : "Gerar versão anonimizada"}
+              <span className="passo">3</span>{" "}
+              <RotuloTroca ocupado={ocupado === "gerar"} normal="Gerar versão anonimizada" durante="Gerando…" />
             </button>
           </div>
         </section>
@@ -248,11 +256,13 @@ export function FluxoTexto({ opcoes, demo, modelo, qualidade, maxCaracteres }: P
             <b>{saidaValida.resultado.estatisticas.tarjadas}</b> tarjados ·{" "}
             <b>{saidaValida.resultado.estatisticas.alertas}</b> alertas
           </p>
-          {saidaValida.revisao !== revisao && (
-            <p className="nota-apoio desatualizado">
-              A revisão mudou depois desta versão. Gere de novo para aplicar as mudanças.
-            </p>
-          )}
+          <div role="status">
+            {saidaValida.revisao !== revisao && (
+              <p className="nota-apoio desatualizado">
+                A revisão mudou depois desta versão. Gere de novo para aplicar as mudanças.
+              </p>
+            )}
+          </div>
           <TextoResultado
             texto={saidaValida.resultado.texto_anonimizado}
             entidades={saidaValida.resultado.entidades}
@@ -352,7 +362,9 @@ function TabelaRevisao({
               <tr key={i} data-acao={acoes[i]}>
                 <td data-rotulo="Tarjar">
                   {acoes[i] === "manter" ? (
-                    <span className="mantido">✓ mantido pelo perfil</span>
+                    <span className="mantido">
+                      <span aria-hidden>✓</span> mantido pelo perfil
+                    </span>
                   ) : (
                     <input
                       type="checkbox"

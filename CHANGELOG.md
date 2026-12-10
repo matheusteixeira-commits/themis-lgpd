@@ -64,6 +64,30 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
   rubrica, para o OCR e a tarja por região.
 - Testes no navegador com os PDFs e as imagens fictícios de `exemplos/`.
 
+### Nova interface — acabamento e acessibilidade
+
+- Nada se move sem ação de quem usa:
+  - os botões mantêm a largura quando o rótulo muda para "Analisando…", "Gerando…" ou "Processando…";
+  - o botão Analisar não sobe quando o modelo de linguagem termina de carregar;
+  - a página da pré-visualização não desce ao ligar a tarja de regiões;
+  - o botão de baixar não sobe quando as mudanças pendentes são aplicadas;
+  - o quadro da pré-visualização já tem a proporção da página antes de a imagem chegar.
+- API: `GET /v1/resultados/{id}` informa a largura e a altura de cada página da pré-visualização
+  (`tamanhos`).
+- Ações de teclado não animam. Com movimento reduzido, saem deslocamentos e escalas, e ficam as mudanças
+  de cor e de opacidade.
+- O desenho de regiões ignora um segundo toque durante o arrasto e não renderiza a pré-visualização a
+  cada movimento do ponteiro.
+- Leitores de tela:
+  - anúncios ao marcar ou remover regiões, ao trocar de página e quando a análise ou a revisão ficam
+    desatualizadas;
+  - os símbolos (■, □, ✓, ?, ‹, ›) não são lidos;
+  - as listas dos seletores e o popover ficam dentro do conteúdo principal.
+- Testes no navegador com o axe-core (WCAG 2.2 AA e boas práticas) em cada estado, em 1400 e 390 px,
+  mais testes de ordem do Tab, foco visível, regiões vivas, largura dos botões e movimento.
+- A dependência `motion`, que não era usada, saiu do frontend; o `axe-core` entra só como dependência de
+  desenvolvimento.
+
 ### Segurança — vazamentos fechados
 
 - Metadados de imagens incorporadas (EXIF com GPS e autor, XMP, comentários, miniaturas e vídeo

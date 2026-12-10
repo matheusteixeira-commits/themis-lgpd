@@ -35,6 +35,33 @@ def paginas(dados: bytes, formato: str) -> int:
     return 0
 
 
+def tamanhos(dados: bytes, formato: str) -> list[tuple[int, int]]:
+    """Largura e altura, em pixels, de cada página na pré-visualização (vazia quando o formato não tem páginas).
+
+    Com elas a interface reserva o espaço de cada página antes de a imagem chegar, sem que o layout pule
+    em páginas fora do A4, deitadas ou digitalizadas.
+    """
+    if formato == "pdf":
+        import pypdfium2 as pdfium
+
+        doc = pdfium.PdfDocument(dados)
+        try:
+            # get_size já considera a rotação da página, como a renderização.
+            return [tuple(max(1, round(v * ESCALA_PDF)) for v in doc[i].get_size()) for i in range(len(doc))]
+        finally:
+            doc.close()
+    if formato in ("png", "tiff"):
+        from PIL import Image
+
+        with Image.open(io.BytesIO(dados)) as img:
+            lista = []
+            for i in range(getattr(img, "n_frames", 1)):
+                img.seek(i)
+                lista.append(img.size)
+            return lista
+    return []
+
+
 def pagina(dados: bytes, formato: str, indice: int):
     """Página ``indice`` (a partir de 0) como imagem RGB do Pillow.
 

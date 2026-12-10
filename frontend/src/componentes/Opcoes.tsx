@@ -1,6 +1,6 @@
 import { Popover } from "@base-ui/react/popover";
 import { Select } from "@base-ui/react/select";
-import { useId } from "react";
+import { type RefObject, useId } from "react";
 import type { Catalogo, Opcoes as OpcoesAnonimizacao } from "../api";
 
 type Props = {
@@ -8,10 +8,12 @@ type Props = {
   demo: boolean;
   opcoes: OpcoesAnonimizacao;
   mudar: (parcial: Partial<OpcoesAnonimizacao>) => void;
+  /** Onde as listas e o popover são montados: dentro do <main>, para ficarem num landmark. */
+  camada?: RefObject<HTMLDivElement | null>;
 };
 
 /** Linha de opções acima do documento: perfil, forma de substituição e o restante num popover. */
-export function Opcoes({ catalogo, demo, opcoes, mudar }: Props) {
+export function Opcoes({ catalogo, demo, opcoes, mudar, camada }: Props) {
   const perfis = catalogo?.perfis ?? [];
   // Na demonstração pública, o modo HMAC usaria uma chave do servidor compartilhada entre usuários.
   const modos = Object.entries(catalogo?.modos ?? {}).filter(([m]) => !(demo && m === "hmac"));
@@ -27,6 +29,7 @@ export function Opcoes({ catalogo, demo, opcoes, mudar }: Props) {
           valor={opcoes.perfil}
           itens={perfis.map((p) => ({ value: p.nome, label: p.titulo }))}
           aoMudar={(perfil) => mudar({ perfil })}
+          camada={camada}
         />
         <Escolha
           rotulo="Como substituir"
@@ -34,8 +37,9 @@ export function Opcoes({ catalogo, demo, opcoes, mudar }: Props) {
           itens={modos.map(([m]) => ({ value: m, label: m }))}
           aoMudar={(modo) => mudar({ modo })}
           detalhe={catalogo?.modos[opcoes.modo]}
+          camada={camada}
         />
-        <MaisOpcoes opcoes={opcoes} mudar={mudar} />
+        <MaisOpcoes opcoes={opcoes} mudar={mudar} camada={camada} />
         {perfil && <p className="opcoes-descricao">{perfil.descricao}</p>}
       </div>
     </section>
@@ -51,8 +55,9 @@ function Escolha(props: {
   aoMudar: (v: string) => void;
   detalhe?: string;
   classe?: string;
+  camada?: Props["camada"];
 }) {
-  const { rotulo, valor, itens, aoMudar, detalhe, classe } = props;
+  const { rotulo, valor, itens, aoMudar, detalhe, classe, camada } = props;
   return (
     <div className={classe ? `campo ${classe}` : "campo"}>
       <Select.Root items={itens} value={valor} onValueChange={(v) => v && aoMudar(v as string)}>
@@ -63,7 +68,7 @@ function Escolha(props: {
             <Seta />
           </Select.Icon>
         </Select.Trigger>
-        <Select.Portal>
+        <Select.Portal container={camada}>
           <Select.Positioner className="seletor-posicao" sideOffset={6} alignItemWithTrigger={false}>
             <Select.Popup className="seletor-lista">
               <Select.List>
@@ -85,7 +90,7 @@ function Escolha(props: {
   );
 }
 
-function MaisOpcoes({ opcoes, mudar }: Pick<Props, "opcoes" | "mudar">) {
+function MaisOpcoes({ opcoes, mudar, camada }: Pick<Props, "opcoes" | "mudar" | "camada">) {
   const id = useId();
   const extras = opcoes.permitir.length + opcoes.bloquear.length + (opcoes.preservar_agentes_publicos ? 1 : 0);
   return (
@@ -103,7 +108,7 @@ function MaisOpcoes({ opcoes, mudar }: Pick<Props, "opcoes" | "mudar">) {
         )}
         <Seta />
       </Popover.Trigger>
-      <Popover.Portal>
+      <Popover.Portal container={camada}>
         <Popover.Positioner sideOffset={8} align="end" className="popover-posicao">
           <Popover.Popup className="popover">
             <Popover.Title className="popover-titulo">Mais opções</Popover.Title>

@@ -801,7 +801,7 @@
         "summary": "Apagar Resultado"
       },
       "get": {
-        "description": "Resumo de um resultado guardado, para a revisão na interface.\n\nTraz os totais, os avisos, o número de páginas da pré-visualização e os achados tarjados ou\nsinalizados, um por par (trecho, tipo), com o trecho encontrado em ``valor`` e o número de\nocorrências: é o que a pessoa revisa, e os trechos que ela desmarcar voltam em ``permitir`` na\nexecução seguinte. Em ZIPs (inclusive o de ``/v1/arquivos/lote``), ``arquivos`` traz a situação de\ncada arquivo, como no manifesto.",
+        "description": "Resumo de um resultado guardado, para a revisão na interface.\n\nTraz os totais, os avisos, o número de páginas da pré-visualização com a largura e a altura de cada\numa em pixels (``tamanhos``, para reservar o espaço antes de a imagem chegar) e os achados tarjados ou\nsinalizados, um por par (trecho, tipo), com o trecho encontrado em ``valor`` e o número de\nocorrências: é o que a pessoa revisa, e os trechos que ela desmarcar voltam em ``permitir`` na\nexecução seguinte. Em ZIPs (inclusive o de ``/v1/arquivos/lote``), ``arquivos`` traz a situação de\ncada arquivo, como no manifesto.",
         "operationId": "resumo_do_resultado_v1_resultados__id_resultado__get",
         "parameters": [
           {

@@ -23,6 +23,8 @@ type Ponto = { x: number; y: number };
 type Props = {
   idResultado: string;
   paginas: number;
+  /** Largura e altura de cada página: o quadro tem a proporção certa antes de a imagem chegar. */
+  tamanhos?: [number, number][];
   regioes: Regiao[];
   /** Regiões já aplicadas no arquivo exibido, no formato da API. */
   aplicadas: ReadonlySet<string>;
@@ -35,16 +37,20 @@ type Props = {
  * arrastando sobre a página, com Pointer Events, ou digitando as coordenadas em porcentagem. A página
  * vem da API em PNG e é desenhada num <canvas>, sem URL `blob:` (a CSP da interface aceita só 'self').
  */
-export function Previa({ idResultado, paginas, regioes, aplicadas, adicionar, remover }: Props) {
+export function Previa({ idResultado, paginas, tamanhos, regioes, aplicadas, adicionar, remover }: Props) {
   const id = useId();
   const [pagina, setPagina] = useState(1);
   const [imagem, setImagem] = useState<ImageBitmap | null>(null);
   const [carregando, setCarregando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
   const [marcar, setMarcar] = useState(false);
-  const [desenho, setDesenho] = useState<{ inicio: Ponto; fim: Ponto } | null>(null);
+  const [anuncio, setAnuncio] = useState("");
   const tela = useRef<HTMLCanvasElement>(null);
   const cache = useRef(new Map<string, ImageBitmap>());
+  // O arrasto não passa pelo estado do React: o retângulo provisório é movido direto no elemento, sem
+  // renderizar a pré-visualização a cada movimento do ponteiro.
+  const arrasto = useRef<{ inicio: Ponto; ponteiro: number } | null>(null);
+  const retangulo = useRef<HTMLDivElement>(null);
 
   const atual = Math.min(pagina, paginas);
 
@@ -105,27 +111,56 @@ export function Previa({ idResultado, paginas, regioes, aplicadas, adicionar, re
     return { x: limitar((e.clientX - caixa.left) / caixa.width), y: limitar((e.clientY - caixa.top) / caixa.height) };
   };
 
+  const marcarRegiao = (r: Regiao) => {
+    adicionar(r);
+    setAnuncio(`Região marcada, pendente até anonimizar de novo. ${descreverRegiao(r)}.`);
+  };
+  const removerRegiao = (r: Regiao) => {
+    remover(r);
+    setAnuncio(`Região removida. ${descreverRegiao(r)}.`);
+  };
+  const irPara = (n: number) => {
+    setPagina(n);
+    setAnuncio(`Página ${n} de ${paginas}.`);
+  };
+
+  const desenhar = (inicio: Ponto, fim: Ponto | null) => {
+    const el = retangulo.current;
+    if (!el) return;
+    el.hidden = fim === null;
+    if (fim) Object.assign(el.style, estilo(caixa(atual, inicio, fim)));
+  };
   const comecar = (e: PointerEvent<HTMLDivElement>) => {
-    if (!marcar || e.button !== 0) return;
+    // Só o ponteiro principal, e um arrasto por vez: um segundo dedo não faz a região pular.
+    if (!marcar || e.button !== 0 || !e.isPrimary || arrasto.current) return;
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
     const p = ponto(e);
-    setDesenho({ inicio: p, fim: p });
+    arrasto.current = { inicio: p, ponteiro: e.pointerId };
+    desenhar(p, p);
   };
   const mover = (e: PointerEvent<HTMLDivElement>) => {
-    if (desenho) setDesenho({ ...desenho, fim: ponto(e) });
+    const a = arrasto.current;
+    if (a && e.pointerId === a.ponteiro) desenhar(a.inicio, ponto(e));
   };
   const terminar = (e: PointerEvent<HTMLDivElement>) => {
-    if (!desenho) return;
-    const fim = ponto(e);
-    setDesenho(null);
-    const r = caixa(atual, desenho.inicio, fim);
-    if (r.x1 - r.x0 >= MINIMO && r.y1 - r.y0 >= MINIMO) adicionar(r);
+    const a = arrasto.current;
+    if (!a || e.pointerId !== a.ponteiro) return;
+    arrasto.current = null;
+    desenhar(a.inicio, null);
+    const r = caixa(atual, a.inicio, ponto(e));
+    if (r.x1 - r.x0 >= MINIMO && r.y1 - r.y0 >= MINIMO) marcarRegiao(r);
+  };
+  const cancelar = (e: PointerEvent<HTMLDivElement>) => {
+    const a = arrasto.current;
+    if (!a || e.pointerId !== a.ponteiro) return;
+    arrasto.current = null;
+    desenhar(a.inicio, null);
   };
 
   const daPagina = regioes.filter((r) => r.pagina === atual);
-  const proporcao = imagem ? `${imagem.width} / ${imagem.height}` : "210 / 297";
-  const temp = desenho && caixa(atual, desenho.inicio, desenho.fim);
+  const tamanho = tamanhos?.[atual - 1];
+  const proporcao = tamanho ? `${tamanho[0]} / ${tamanho[1]}` : imagem ? `${imagem.width} / ${imagem.height}` : "210 / 297";
 
   return (
     <section className="previa" aria-labelledby={`${id}-titulo`}>
@@ -143,8 +178,8 @@ export function Previa({ idResultado, paginas, regioes, aplicadas, adicionar, re
         </label>
         {paginas > 1 && (
           <div className="paginacao">
-            <button type="button" className="botao-texto" disabled={atual <= 1} onClick={() => setPagina(atual - 1)}>
-              ‹ Anterior
+            <button type="button" className="botao-texto" disabled={atual <= 1} onClick={() => irPara(atual - 1)}>
+              <span aria-hidden>‹</span> Anterior
             </button>
             <label className="dado paginacao-campo">
               Página
@@ -155,7 +190,7 @@ export function Previa({ idResultado, paginas, regioes, aplicadas, adicionar, re
                 value={atual}
                 onChange={(e) => {
                   const n = Number(e.target.value);
-                  if (Number.isInteger(n) && n >= 1 && n <= paginas) setPagina(n);
+                  if (Number.isInteger(n) && n >= 1 && n <= paginas) irPara(n);
                 }}
               />
               de {paginas}
@@ -164,18 +199,21 @@ export function Previa({ idResultado, paginas, regioes, aplicadas, adicionar, re
               type="button"
               className="botao-texto"
               disabled={atual >= paginas}
-              onClick={() => setPagina(atual + 1)}
+              onClick={() => irPara(atual + 1)}
             >
-              Próxima ›
+              Próxima <span aria-hidden>›</span>
             </button>
           </div>
         )}
       </div>
-      {marcar && (
-        <p className="nota-apoio previa-instrucao">
-          Arraste sobre a página para marcar uma região. A região é coberta quando você anonimiza o arquivo de novo.
-        </p>
-      )}
+      {/* Sempre visível: se surgisse ao ligar a chave, empurraria a página para baixo bem na hora de desenhar. */}
+      <p className="nota-apoio previa-instrucao">
+        Com a chave ligada, arraste sobre a página para marcar uma região. Ela é coberta quando você anonimiza o
+        arquivo de novo.
+      </p>
+      <p className="so-leitor" role="status">
+        {anuncio}
+      </p>
 
       <div className="previa-folha" style={{ aspectRatio: proporcao }} aria-busy={carregando}>
         <canvas
@@ -189,7 +227,7 @@ export function Previa({ idResultado, paginas, regioes, aplicadas, adicionar, re
           onPointerDown={comecar}
           onPointerMove={mover}
           onPointerUp={terminar}
-          onPointerCancel={() => setDesenho(null)}
+          onPointerCancel={cancelar}
           data-testid="camada-regioes"
         >
           {daPagina.map((r) => (
@@ -200,7 +238,7 @@ export function Previa({ idResultado, paginas, regioes, aplicadas, adicionar, re
               aria-hidden
             />
           ))}
-          {temp && <div className="regiao regiao-desenho" style={estilo(temp)} aria-hidden />}
+          <div ref={retangulo} className="regiao regiao-desenho" hidden aria-hidden />
         </div>
       </div>
       {erro && (
@@ -209,7 +247,7 @@ export function Previa({ idResultado, paginas, regioes, aplicadas, adicionar, re
         </p>
       )}
 
-      {marcar && <Coordenadas pagina={atual} adicionar={adicionar} />}
+      {marcar && <Coordenadas pagina={atual} adicionar={marcarRegiao} />}
 
       {regioes.length > 0 && (
         <ul className="regioes" aria-label="Regiões marcadas">
@@ -219,14 +257,14 @@ export function Previa({ idResultado, paginas, regioes, aplicadas, adicionar, re
             return (
               <li key={regiaoParaApi(r)}>
                 <span className={aplicada ? "dado regiao-estado" : "dado regiao-estado regiao-estado-pendente"}>
-                  {aplicada ? "■ aplicada" : "□ pendente"}
+                  <span aria-hidden>{aplicada ? "■" : "□"}</span> {aplicada ? "aplicada" : "pendente"}
                 </span>
                 <span>{texto}</span>
                 <button
                   type="button"
                   className="botao-texto"
                   aria-label={`Remover região: ${texto}`}
-                  onClick={() => remover(r)}
+                  onClick={() => removerRegiao(r)}
                 >
                   Remover
                 </button>

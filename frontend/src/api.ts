@@ -76,6 +76,8 @@ export type Resumo = {
   nome: string;
   formato: string | null;
   paginas: number;
+  /** Largura e altura de cada página da pré-visualização, em pixels: o espaço é reservado antes da imagem. */
+  tamanhos: [number, number][];
   tarjados: number;
   para_revisar: number;
   avisos: string[];

@@ -1,5 +1,5 @@
 import { Tabs } from "@base-ui/react/tabs";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, type Catalogo, dadosIniciais, type Opcoes as OpcoesAnonimizacao, type Saude } from "./api";
 import { FluxoArquivos } from "./componentes/FluxoArquivos";
 import { FluxoTexto } from "./componentes/FluxoTexto";
@@ -21,6 +21,7 @@ export function App() {
   const [catalogo, setCatalogo] = useState<Catalogo | null>(INICIAIS?.catalogo ?? null);
   const [opcoes, setOpcoes] = useState<OpcoesAnonimizacao>(OPCOES_INICIAIS);
   const [erro, setErro] = useState<string | null>(null);
+  const camada = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (INICIAIS) return; // já vieram na página
@@ -89,7 +90,7 @@ export function App() {
             </p>
           )}
 
-          <Opcoes catalogo={catalogo} demo={!!saude?.demo} opcoes={opcoes} mudar={mudar} />
+          <Opcoes catalogo={catalogo} demo={!!saude?.demo} opcoes={opcoes} mudar={mudar} camada={camada} />
 
           <Tabs.Root defaultValue="texto" className="abas">
             <Tabs.List className="abas-lista" aria-label="O que anonimizar" activateOnFocus>
@@ -124,6 +125,8 @@ export function App() {
             </Tabs.Panel>
           </Tabs.Root>
         </div>
+        {/* Listas dos seletores e o popover de "Mais opções" abrem aqui, dentro do landmark principal. */}
+        <div ref={camada} />
       </main>
 
       <footer className="verde rodape-verde">

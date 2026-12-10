@@ -44,6 +44,8 @@ def test_resumo_de_um_arquivo_traz_os_achados_para_a_revisao(cliente):
     resumo = _resumo(cliente, r.headers["x-themis-resultado"])
     assert resumo["nome"] == "despacho_anonimizado.pdf" and resumo["formato"] == "pdf"
     assert resumo["paginas"] == 1 and resumo["arquivos"] is None
+    [(largura, altura)] = resumo["tamanhos"]  # A4 em pé, a 1,3 pixel por ponto
+    assert 700 < largura < 850 and abs(altura / largura - 297 / 210) < 0.01
     assert resumo["tarjados"] == int(r.headers["x-themis-tarjados"])
     cpf = next(a for a in resumo["achados"] if a["tipo"] == "CPF")
     assert cpf == {"valor": CPF, "tipo": "CPF", "rotulo": "CPF", "acao": "tarjar", "base_legal": cpf["base_legal"],
@@ -54,7 +56,7 @@ def test_resumo_de_um_arquivo_traz_os_achados_para_a_revisao(cliente):
 def test_resumo_agrupa_o_mesmo_trecho_e_conta_as_ocorrencias(cliente):
     id_texto = cliente.post("/v1/anonimizar", json={"texto": TEXTO, "guardar": True}).json()["id_resultado"]
     resumo = _resumo(cliente, id_texto)
-    assert resumo["formato"] is None and resumo["paginas"] == 0
+    assert resumo["formato"] is None and resumo["paginas"] == 0 and resumo["tamanhos"] == []
     assert [(a["valor"], a["ocorrencias"]) for a in resumo["achados"] if a["tipo"] == "CPF"] == [(CPF, 2)]
 
 
