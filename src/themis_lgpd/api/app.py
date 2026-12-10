@@ -42,6 +42,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field, ValidationError, field_validator
 from starlette.concurrency import run_in_threadpool
+from starlette.formparsers import MultiPartParser
 
 from .. import __version__, relatorio
 from ..catalogo import CATEGORIAS, TIPOS
@@ -54,6 +55,12 @@ from . import trabalho
 
 log = logging.getLogger("themis.api")
 CFG = carregar()
+#: Tamanho máximo de uma requisição: o arquivo mais a folga do envelope multipart.
+LIMITE_REQUISICAO = CFG.max_mb * 1024 * 1024 + 64 * 1024
+#: Arquivo enviado fica em memória até o limite aceito. O padrão do Starlette grava em disco, numa pasta
+#: temporária e sem tarja, todo arquivo acima de 1 MB. Requisições maiores são recusadas antes da leitura
+#: (ver :func:`protecoes`).
+MultiPartParser.spool_max_size = LIMITE_REQUISICAO
 #: Configuração do órgão; um erro nela impede o início do serviço (falhar fechado).
 trabalho.orgao.cache_clear()  # releitura a cada carga do módulo; os processos de trabalho leem a sua
 ORGAO = trabalho.orgao()
@@ -129,11 +136,17 @@ def _cliente(request: Request) -> str:
 
 @app.middleware("http")
 async def protecoes(request: Request, call_next):
-    """Limites de tamanho e de taxa, e cabeçalhos de segurança em todas as respostas."""
-    limite = CFG.max_mb * 1024 * 1024 + 64 * 1024  # folga para o envelope multipart
+    """Limites de tamanho e de taxa, e cabeçalhos de segurança em todas as respostas.
+
+    Envio de arquivo (multipart) sem ``Content-Length`` é recusado: sem o tamanho declarado, um
+    arquivo acima do limite só seria rejeitado depois de recebido, e o excedente iria para o disco.
+    """
     tamanho = request.headers.get("content-length")
-    if tamanho and tamanho.isdigit() and int(tamanho) > limite:
+    if tamanho and tamanho.isdigit() and int(tamanho) > LIMITE_REQUISICAO:
         return JSONResponse({"erro": f"Requisição maior que {CFG.max_mb} MB."}, status_code=413)
+    if (request.method == "POST" and not (tamanho and tamanho.isdigit())
+            and request.headers.get("content-type", "").lower().startswith("multipart/")):
+        return JSONResponse({"erro": "Envie o arquivo com o cabeçalho Content-Length."}, status_code=411)
     if request.method == "POST":
         agora, cliente = time.monotonic(), _cliente(request)
         with _TRAVA_JANELAS:

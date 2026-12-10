@@ -10,6 +10,12 @@ Sem o LibreOffice, o arquivo é recusado com orientação ao usuário.
 A conversão roda em processo separado, sem interface, com perfil de usuário temporário descartado
 ao final (sem macros habilitadas nem histórico de arquivos recentes) e tempo máximo de execução.
 
+O LibreOffice só converte a partir de um arquivo em disco: o original, **ainda sem tarja**, é gravado
+numa pasta ``themis-conversao-*`` dentro da pasta temporária do sistema (``TEMP``/``TMPDIR``) e
+apagado ao fim da conversão. Se o processo for interrompido à força, a pasta pode sobrar; ela é
+apagada na conversão seguinte (ver :func:`limpar_sobras`). Quem não puder aceitar essa cópia
+temporária deve salvar o arquivo como DOCX, XLSX, PPTX ou PDF antes de anonimizá-lo.
+
 O executável é procurado em ``THEMIS_SOFFICE``, no ``PATH`` (``soffice`` ou ``libreoffice``) e nos
 locais de instalação padrão do Windows e do macOS.
 """
@@ -20,6 +26,7 @@ import os
 import shutil
 import subprocess  # noqa: S404 - executa apenas o LibreOffice, com argumentos fixos  # nosec B404
 import tempfile
+import time
 from pathlib import Path
 
 from . import ArquivoInvalido
@@ -28,6 +35,29 @@ from . import ArquivoInvalido
 DESTINOS = {"doc": "docx", "rtf": "docx", "xls": "xlsx", "ppt": "pptx"}
 #: Tempo máximo de uma conversão.
 TEMPO_MAXIMO_S = 180
+#: Prefixo das pastas temporárias de conversão.
+PREFIXO_TEMPORARIO = "themis-conversao-"
+
+
+def limpar_sobras(pasta_temporaria: str | Path | None = None) -> int:
+    """Apaga pastas de conversões interrompidas (queda de energia, processo encerrado à força).
+
+    Só são apagadas as pastas sem modificação há mais que o dobro do tempo máximo de conversão:
+    uma conversão em andamento em outro processo de trabalho nunca é atingida.
+
+    Returns:
+        Número de pastas apagadas.
+    """
+    limite = time.time() - 2 * TEMPO_MAXIMO_S
+    apagadas = 0
+    for pasta in Path(pasta_temporaria or tempfile.gettempdir()).glob(PREFIXO_TEMPORARIO + "*"):
+        try:
+            if pasta.is_dir() and not pasta.is_symlink() and pasta.stat().st_mtime < limite:
+                shutil.rmtree(pasta)
+                apagadas += 1
+        except OSError:
+            continue
+    return apagadas
 
 _LOCAIS_PADRAO = (
     Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")) / "LibreOffice" / "program" / "soffice.exe",
@@ -83,7 +113,8 @@ def converter(dados: bytes, origem: str) -> bytes:
     if soffice is None:
         raise ArquivoInvalido(f"Arquivos .{origem} são convertidos pelo LibreOffice, que não foi encontrado: instale-o "
                               f"(ou indique o executável em THEMIS_SOFFICE) ou salve o arquivo como .{destino} ou PDF.")
-    with tempfile.TemporaryDirectory(prefix="themis-conversao-") as temporaria:
+    limpar_sobras()
+    with tempfile.TemporaryDirectory(prefix=PREFIXO_TEMPORARIO) as temporaria:
         pasta = Path(temporaria)
         entrada = pasta / f"entrada.{origem}"
         entrada.write_bytes(dados)

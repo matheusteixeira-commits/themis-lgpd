@@ -292,7 +292,7 @@ def _validar_config_servico(args) -> bool:
 
 
 def cmd_interface(args) -> int:
-    """Inicia a interface web local (Streamlit) com as opções de :data:`STREAMLIT_SEGURO`."""
+    """Inicia a interface web local (Streamlit) com as opções de :data:`STREAMLIT_SEGURO`, sem consultas de rede."""
     import subprocess  # noqa: S404  # nosec B404
 
     from .config import carregar
@@ -300,7 +300,8 @@ def cmd_interface(args) -> int:
     if not _validar_config_servico(args):
         return 1
     app = Path(__file__).with_name("ui") / "app.py"
-    cmd = [sys.executable, "-m", "streamlit", "run", str(app), "--server.port", str(args.porta),
+    # Pelo lançador do Themis, que desativa as consultas de IP do Streamlit (ver ui/iniciar.py).
+    cmd = [sys.executable, "-m", "themis_lgpd.ui.iniciar", "run", str(app), "--server.port", str(args.porta),
            "--server.address", args.endereco, "--server.maxUploadSize", str(carregar().max_mb), *STREAMLIT_SEGURO]
     return subprocess.call(cmd)  # noqa: S603 - executa o próprio Streamlit, sem shell  # nosec B603
 

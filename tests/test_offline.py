@@ -45,3 +45,58 @@ def test_ocr_sem_rede(sem_rede):
     texto = " ".join(p.texto for p in ocr._via_rapidocr(imagem))
     assert "529" in texto
     assert sem_rede == []
+
+
+def test_rapidocr_usa_os_modelos_do_pacote(sem_rede):
+    """Cada modelo é indicado pelo caminho no pacote: o RapidOCR não tem o que baixar."""
+    pytest.importorskip("rapidocr")
+    from themis_lgpd.formatos import ocr
+
+    ocr._rapidocr.cache_clear()
+    try:
+        motor = ocr._rapidocr()
+        assert motor is not None
+        for etapa, nome in ocr.MODELOS_RAPIDOCR.items():
+            assert motor.cfg[etapa].model_path.endswith(nome)
+    finally:
+        ocr._rapidocr.cache_clear()
+    assert sem_rede == []
+
+
+def test_rapidocr_sem_modelo_fica_indisponivel_sem_baixar(sem_rede, monkeypatch):
+    """Modelo ausente: OCR indisponível (falha fechada), nunca download de modelscope.cn."""
+    pytest.importorskip("rapidocr")
+    from themis_lgpd.formatos import ocr
+
+    monkeypatch.setitem(ocr.MODELOS_RAPIDOCR, "Det", "modelo_inexistente.onnx")
+    ocr._rapidocr.cache_clear()
+    try:
+        assert ocr._rapidocr() is None
+    finally:
+        ocr._rapidocr.cache_clear()
+    assert sem_rede == []
+
+
+def test_interface_nao_consulta_o_ip_da_maquina(sem_rede, monkeypatch):
+    """O lançador da interface desativa as consultas do Streamlit a checkip.amazonaws.com e a 8.8.8.8."""
+    net_util = pytest.importorskip("streamlit.net_util")
+    from themis_lgpd.ui import iniciar
+
+    monkeypatch.setattr(net_util, "get_external_ip", net_util.get_external_ip)  # restaurado ao fim do teste
+    monkeypatch.setattr(net_util, "get_internal_ip", net_util.get_internal_ip)
+    iniciar.desativar_consultas()
+    assert net_util.get_external_ip() is None and net_util.get_internal_ip() is None
+    assert sem_rede == []
+
+
+def test_cli_inicia_a_interface_pelo_lancador(monkeypatch):
+    import subprocess  # nosec B404
+
+    from themis_lgpd import cli
+
+    chamadas = []
+    monkeypatch.setattr(subprocess, "call", lambda cmd: chamadas.append(cmd) or 0)
+    assert cli.main(["interface"]) == 0
+    cmd = chamadas[0]
+    assert cmd[1:4] == ["-m", "themis_lgpd.ui.iniciar", "run"]
+    assert cmd[cmd.index("--browser.gatherUsageStats") + 1] == "false"
