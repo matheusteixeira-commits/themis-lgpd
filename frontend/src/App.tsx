@@ -1,6 +1,7 @@
 import { Tabs } from "@base-ui/react/tabs";
 import { useEffect, useState } from "react";
 import { api, type Catalogo, dadosIniciais, type Opcoes as OpcoesAnonimizacao, type Saude } from "./api";
+import { FluxoArquivos } from "./componentes/FluxoArquivos";
 import { FluxoTexto } from "./componentes/FluxoTexto";
 import { Opcoes } from "./componentes/Opcoes";
 import logoMatheus from "./marcas/matheus-oliveira-negativa-losango-amarelo.svg";
@@ -100,8 +101,9 @@ export function App() {
               </Tabs.Tab>
               <Tabs.Indicator className="abas-indicador" />
             </Tabs.List>
-            {/* Os painéis têm campos focáveis; o próprio painel sai da ordem do Tab. */}
-            <Tabs.Panel value="texto" className="painel" tabIndex={-1}>
+            {/* Os painéis têm campos focáveis; o próprio painel sai da ordem do Tab. Ficam montados ao trocar
+                de aba, para que o texto, os arquivos e a revisão de um não se percam ao abrir o outro. */}
+            <Tabs.Panel value="texto" className="painel" tabIndex={-1} keepMounted>
               <FluxoTexto
                 opcoes={opcoes}
                 demo={!!saude?.demo}
@@ -110,8 +112,15 @@ export function App() {
                 maxCaracteres={INICIAIS?.limites?.max_caracteres}
               />
             </Tabs.Panel>
-            <Tabs.Panel value="arquivos" className="painel" tabIndex={-1}>
-              <p className="em-breve">O envio de arquivos chega na próxima etapa.</p>
+            <Tabs.Panel value="arquivos" className="painel" tabIndex={-1} keepMounted>
+              <FluxoArquivos
+                opcoes={opcoes}
+                demo={!!saude?.demo}
+                ocr={saude?.ocr}
+                modelo={modelo}
+                qualidade={INICIAIS?.qualidade}
+                limites={INICIAIS?.limites}
+              />
             </Tabs.Panel>
           </Tabs.Root>
         </div>

@@ -1,3 +1,4 @@
+import { useId } from "react";
 import type { Qualidade } from "../api";
 
 const pct = (v: number) => `${(v * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
@@ -7,9 +8,10 @@ const pct = (v: number) => `${(v * 100).toLocaleString("pt-BR", { maximumFractio
  * escapam. Os números vêm do servidor (themis_lgpd.qualidade), conferidos com o benchmark por teste.
  */
 export function AvisoRevisao({ qualidade }: { qualidade?: Qualidade }) {
+  const id = useId();
   return (
-    <aside className="aviso-revisao" aria-labelledby="titulo-aviso-revisao">
-      <p id="titulo-aviso-revisao" className="dado">
+    <aside className="aviso-revisao" aria-labelledby={id}>
+      <p id={id} className="dado">
         Revisão humana obrigatória
       </p>
       {qualidade ? (

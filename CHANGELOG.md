@@ -44,6 +44,26 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 - Testes no navegador (Playwright) do fluxo inteiro, inclusive um texto com `<img src=x onerror=…>`
   que aparece escapado.
 
+### Nova interface — fluxo de arquivos
+
+- Um arquivo: **Anonimizar arquivo** → tarjados, alertas e regiões tarjadas à mão → pré-visualização
+  paginada → "Tarjar regiões manualmente (assinaturas, fotos, carimbos)", arrastando sobre a página
+  (Pointer Events) ou digitando as coordenadas em porcentagem, com as regiões ainda não aplicadas
+  avisadas → tabela de revisão, em que os trechos desmarcados entram em "Nunca tarjar" na execução
+  seguinte → download do arquivo e dos relatórios.
+- Vários arquivos (até 50, ou 10 na demonstração, que juntos respeitam `THEMIS_MAX_MB`): um ZIP com os
+  arquivos anonimizados, o manifesto e a situação de cada arquivo na tela.
+- API: `POST /v1/arquivos/lote` (vários arquivos num envio, com `THEMIS_MAX_ARQUIVOS`) e
+  `GET /v1/resultados/{id}` (totais, avisos, páginas, achados agrupados por trecho e tipo e, em ZIPs, o
+  manifesto).
+- A pré-visualização desenha as páginas num `<canvas>`, e a CSP da interface volta a aceitar imagens só
+  do próprio servidor (sem `blob:`).
+- As abas Texto e Arquivos ficam montadas ao trocar de uma para a outra: o trabalho em andamento não se
+  perde.
+- Novo exemplo fictício: `exemplos/despacho_ficticio_digitalizado.png`, o despacho digitalizado com uma
+  rubrica, para o OCR e a tarja por região.
+- Testes no navegador com os PDFs e as imagens fictícios de `exemplos/`.
+
 ### Segurança — vazamentos fechados
 
 - Metadados de imagens incorporadas (EXIF com GPS e autor, XMP, comentários, miniaturas e vídeo

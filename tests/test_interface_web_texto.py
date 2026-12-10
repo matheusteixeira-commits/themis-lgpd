@@ -1,19 +1,13 @@
 """Fluxo de texto da interface web no navegador (Playwright): analisar, revisar, gerar e baixar.
 
 Cada módulo sobe o servidor real da interface (``themis_lgpd.web.servir``) num processo à parte, numa
-porta livre, sem o modelo de linguagem. O navegador é o Chromium do Playwright ou, no Windows, o Edge.
+porta livre, sem o modelo de linguagem. O navegador é o Chromium do Playwright ou, no Windows, o Edge
+(ver os fixtures em ``conftest.py``).
 """
-
-import json
-import os
-import socket
-import subprocess
-import sys
-import time
-import urllib.request
 
 import pytest
 
+from apoio.navegador import abrir_pagina
 from themis_lgpd import web
 
 sync_api = pytest.importorskip("playwright.sync_api", reason="Playwright ausente (pip install playwright)")
@@ -24,82 +18,6 @@ TEXTO = (
     "00410.002123/2024-11 sobre o Projeto Sigilo X."
 )
 INJECAO = '<img src=x onerror=alert(1)><script>alert(2)</script>'
-
-
-def _porta_livre() -> int:
-    with socket.socket() as s:
-        s.bind(("127.0.0.1", 0))
-        return s.getsockname()[1]
-
-
-def _servidor(**env):
-    porta = _porta_livre()
-    ambiente = {**os.environ, "THEMIS_USAR_NER": "0", "PYTHONIOENCODING": "utf-8", **env}
-    proc = subprocess.Popen(  # noqa: S603 - o próprio interpretador, com argumentos fixos
-        [sys.executable, "-c", f"from themis_lgpd.web import servir; servir(porta={porta})"],
-        env=ambiente, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-    )
-    url = f"http://127.0.0.1:{porta}/"
-    for _ in range(300):
-        try:
-            with urllib.request.urlopen(url + "saude", timeout=1) as r:  # noqa: S310 - endereço local fixo
-                if json.load(r)["modelo"] in ("pronto", "sob_demanda"):
-                    return proc, url
-        except OSError:
-            pass
-        if proc.poll() is not None:
-            break
-        time.sleep(0.1)
-    proc.kill()
-    pytest.fail("o servidor da interface não iniciou")
-
-
-@pytest.fixture(scope="module")
-def servidor():
-    proc, url = _servidor()
-    yield url
-    proc.kill()
-    proc.wait()
-
-
-@pytest.fixture(scope="module")
-def servidor_demo():
-    proc, url = _servidor(THEMIS_DEMO="1")
-    yield url
-    proc.kill()
-    proc.wait()
-
-
-@pytest.fixture(scope="module")
-def navegador():
-    with sync_api.sync_playwright() as p:
-        for opcoes in ({}, {"channel": "msedge"}, {"channel": "chrome"}):
-            try:
-                b = p.chromium.launch(**opcoes)
-                break
-            except sync_api.Error:
-                continue
-        else:
-            pytest.skip("nenhum navegador do Playwright instalado (playwright install chromium)")
-        yield b
-        b.close()
-
-
-@pytest.fixture
-def pagina(navegador, servidor):
-    contexto = navegador.new_context(accept_downloads=True, viewport={"width": 1400, "height": 1000})
-    p = contexto.new_page()
-    p.problemas = []  # erros de console, violações de CSP, diálogos e pedidos para fora da máquina
-    p.on("console", lambda m: m.type == "error" and p.problemas.append(f"console: {m.text}"))
-    p.on("pageerror", lambda e: p.problemas.append(f"erro: {e}"))
-    p.on("dialog", lambda d: (p.problemas.append(f"diálogo: {d.message}"), d.dismiss()))
-    p.on("request", lambda r: r.url.startswith(servidor) or r.url.startswith(("blob:", "data:"))
-         or p.problemas.append(f"pedido externo: {r.url}"))
-    p.add_init_script("document.addEventListener('securitypolicyviolation', e => "
-                      "console.error('CSP ' + e.violatedDirective + ' ' + e.blockedURI))")
-    p.goto(servidor)
-    yield p
-    contexto.close()
 
 
 def _analisar(p, texto: str, teclado: bool = False):
@@ -203,12 +121,11 @@ def test_mudar_o_texto_pede_nova_analise(pagina):
 
 
 def test_demonstracao_sem_relatorio_interno(navegador, servidor_demo):
-    contexto = navegador.new_context()
-    p = contexto.new_page()
-    p.goto(servidor_demo)
+    p = abrir_pagina(navegador, servidor_demo)
     sync_api.expect(p.get_by_text("Demonstração pública")).to_be_visible()
     _analisar(p, TEXTO)
     _gerar(p)
     sync_api.expect(p.get_by_role("button", name="Relatório (JSON)")).to_be_visible()
     sync_api.expect(p.get_by_text("Relatório interno com os valores originais")).to_have_count(0)
-    contexto.close()
+    assert p.problemas == []
+    p.context.close()

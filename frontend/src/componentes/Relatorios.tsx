@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { api, ErroApi, type FormatoRelatorio } from "../api";
 import { baixar } from "../baixar";
 
@@ -16,6 +16,7 @@ export function Relatorios({ idResultado, demo }: { idResultado: string; demo: b
   const [baixando, setBaixando] = useState<FormatoRelatorio | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [confirmado, setConfirmado] = useState(false);
+  const id = useId();
 
   const pedir = async (formato: FormatoRelatorio) => {
     setBaixando(formato);
@@ -26,7 +27,7 @@ export function Relatorios({ idResultado, demo }: { idResultado: string; demo: b
     } catch (e) {
       setErro(
         e instanceof ErroApi && e.status === 404
-          ? "O resultado expirou. Gere a versão anonimizada de novo para baixar os relatórios."
+          ? "O resultado expirou. Gere o resultado de novo para baixar os relatórios."
           : e instanceof Error
             ? e.message
             : "Não foi possível gerar o relatório.",
@@ -37,8 +38,8 @@ export function Relatorios({ idResultado, demo }: { idResultado: string; demo: b
   };
 
   return (
-    <section className="relatorios" aria-labelledby="titulo-relatorios">
-      <h3 id="titulo-relatorios" className="subtitulo">
+    <section className="relatorios" aria-labelledby={`${id}-titulo`}>
+      <h3 id={`${id}-titulo`} className="subtitulo">
         Relatórios
       </h3>
       <div className="relatorios-botoes">

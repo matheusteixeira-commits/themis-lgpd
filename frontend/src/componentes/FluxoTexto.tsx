@@ -10,6 +10,7 @@ import {
   type ResultadoTexto,
 } from "../api";
 import { baixar } from "../baixar";
+import { useResultadoGuardado } from "../guardado";
 import { trecho } from "../posicoes";
 import { AvisoRevisao } from "./AvisoRevisao";
 import { fundamento, Legenda, TextoResultado, TextoRevisao } from "./Marcas";
@@ -72,16 +73,7 @@ export function FluxoTexto({ opcoes, demo, modelo, qualidade, maxCaracteres }: P
   });
 
   // O resultado guardado no servidor local é descartado quando substituído ou ao sair da página.
-  const guardado = useRef<string | undefined>(undefined);
-  const guardar = (id: string | undefined) => {
-    if (guardado.current && guardado.current !== id) void api.descartar(guardado.current).catch(() => undefined);
-    guardado.current = id;
-  };
-  useEffect(() => {
-    const sair = () => guardado.current && api.descartar(guardado.current, true).catch(() => undefined);
-    addEventListener("pagehide", sair);
-    return () => removeEventListener("pagehide", sair);
-  }, []);
+  const guardar = useResultadoGuardado();
 
   const iniciar = () => {
     pedido.current?.abort();
@@ -295,7 +287,7 @@ export function FluxoTexto({ opcoes, demo, modelo, qualidade, maxCaracteres }: P
   );
 }
 
-function EstadoDoModelo({ modelo }: { modelo?: EstadoModelo }) {
+export function EstadoDoModelo({ modelo }: { modelo?: EstadoModelo }) {
   const mensagem =
     modelo === "carregando"
       ? "Preparando o modelo de linguagem… A primeira análise espera por ele."

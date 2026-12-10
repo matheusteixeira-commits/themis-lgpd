@@ -38,6 +38,8 @@ def test_pagina_com_csp_sem_dominios_externos(cliente):
     assert r.status_code == 200 and "text/html" in r.headers["content-type"]
     csp = r.headers["content-security-policy"]
     assert "script-src 'self'" in csp and "http" not in csp and "data:" not in csp
+    # A pré-visualização desenha as páginas num <canvas>: imagens só do próprio servidor, sem blob:.
+    assert "img-src 'self';" in csp and "blob:" not in csp
     assert "https://" not in r.text  # nada de CDN na página
     assert r.headers["cache-control"] == "no-store"  # a página leva o token de sessão
 
@@ -56,6 +58,9 @@ def test_dados_iniciais_vao_na_pagina_com_escape(cliente):
     assert "etiqueta" in dados["catalogo"]["modos"]
     assert dados["saude"]["modelo"] in {"sob_demanda", "carregando", "pronto", "falhou"}
     assert dados["qualidade"]["documentos"] > 0 and len(dados["qualidade"]["atencao"]) == 3
+    limites = dados["limites"]
+    assert (limites["max_mb"], limites["max_paginas"], limites["max_arquivos"]) == (50, 500, 50)
+    assert {".pdf", ".png", ".docx", ".zip"} <= set(limites["extensoes"])
     marcado = web.pagina("x", {"texto": '"><script>alert(1)</script>'})
     assert "<script>alert(1)" not in marcado and "&lt;script&gt;" in marcado
 

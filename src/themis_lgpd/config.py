@@ -64,6 +64,8 @@ class Config:
         max_resultados: Resultados guardados em memória para a revisão na interface (relatórios e
             pré-visualização de páginas); acima disso, o usado há mais tempo é apagado
             (``THEMIS_MAX_RESULTADOS``). Cada um expira após ``tarefa_ttl_s`` sem uso.
+        max_arquivos: Arquivos aceitos num único envio de vários arquivos (``THEMIS_MAX_ARQUIVOS``); juntos,
+            eles respeitam ``max_mb``, como um ZIP.
     """
 
     demo: bool
@@ -86,6 +88,7 @@ class Config:
     tarefa_ttl_s: int
     tarefa_timeout_s: int
     max_resultados: int
+    max_arquivos: int
 
 
 def carregar() -> Config:
@@ -112,4 +115,5 @@ def carregar() -> Config:
         tarefa_ttl_s=max(30, _int("THEMIS_TAREFA_TTL_S", 900)),
         tarefa_timeout_s=max(60, _int("THEMIS_TAREFA_TIMEOUT_S", 300 if demo else 3600)),
         max_resultados=max(1, _int("THEMIS_MAX_RESULTADOS", 10 if demo else 20)),
+        max_arquivos=max(1, _int("THEMIS_MAX_ARQUIVOS", 10 if demo else 50)),
     )
