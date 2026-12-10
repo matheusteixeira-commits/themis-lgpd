@@ -73,9 +73,12 @@ curl -H "X-Themis-Sessao: ${THEMIS_TOKEN_SESSAO}" http://127.0.0.1:8000/v1/perfi
 | `GET` | `/v1/tarefas/{id}` | sim² | Situação da tarefa |
 | `GET` | `/v1/tarefas/{id}/resultado` | sim² | Baixa o resultado e o apaga da memória |
 | `DELETE` | `/v1/tarefas/{id}` | sim² | Apaga a tarefa e o resultado |
+| `GET` | `/v1/resultados/{id}/paginas/{n}` | sim² | Página `n` do arquivo gerado, em PNG (pré-visualização) |
+| `POST` | `/v1/resultados/{id}/relatorio` | sim² | Relatório de tarjamento (XLSX, JSON, nota em TXT ou CSV interno) |
+| `DELETE` | `/v1/resultados/{id}` | sim² | Apaga o resultado guardado |
 
 ¹ Somente quando `THEMIS_CHAVES_API` está definida.
-² Com a mesma chave que criou a tarefa; para outra chave, a tarefa não existe (404).
+² Com a mesma chave que criou a tarefa ou o resultado; para outra chave, eles não existem (404).
 
 A especificação OpenAPI de cada versão está versionada em [openapi.json](openapi.json) (gerada por
 `scripts/gerar_openapi.py`; um teste falha se a API mudar sem que o arquivo seja atualizado), o que
@@ -84,8 +87,14 @@ permite gerar clientes para sistemas como o SEI ou portais de transparência.
 ### `GET /saude`
 
 ```json
-{"status": "ok", "versao": "1.0.0", "ocr": true, "demo": false}
+{"status": "ok", "versao": "1.1.0", "ocr": true, "demo": false, "processos": 1,
+ "configuracao_do_orgao": false, "modelo": "pronto"}
 ```
+
+`modelo` informa a carga do modelo de linguagem: `sob_demanda` (carregado na primeira análise, como na
+API usada por integrações), `carregando`, `pronto` ou `falhou`. A interface local carrega o modelo em
+segundo plano assim que o serviço inicia (cerca de 20 s) e mostra que ele está sendo preparado; uma
+análise pedida antes disso espera o fim da carga.
 
 ### `GET /v1/perfis`
 
@@ -120,6 +129,21 @@ Corpo (JSON):
 | `bloquear` | lista de strings | `[]` | Termos sempre tarjados (mesmos limites), somados aos do `themis.toml` |
 | `preservar_agentes_publicos` | booleano | do órgão (`false`) | Mantém nomes acompanhados de cargo público |
 | `incluir_valores` | booleano | `false` | Inclui o valor original de cada entidade na resposta |
+| `decisoes` | lista | `[]` | Decisões da revisão humana: `{"inicio", "fim", "tipo", "acao"}` de cada achado de `/v1/analisar`, com `acao` `tarjar` ou `alertar` (até 20.000) |
+| `tarjar_tambem` | lista de strings | `[]` | Trechos adicionais a tarjar, como a lista "Sempre tarjar" (até 200 de até 200 caracteres) |
+| `guardar` | booleano | `false` | Guarda o resultado em memória para os relatórios (ver [Resultados guardados](#resultados-guardados-para-a-revisão)); a resposta traz `id_resultado` |
+
+**Revisão humana.** O fluxo da interface é analisar → revisar → gerar: `/v1/analisar` lista os
+achados; o revisor desmarca o que não deve ser tarjado e acrescenta trechos; `/v1/anonimizar` recebe as
+`decisoes` e `tarjar_tambem`. O texto é analisado de novo (com os trechos extras na lista de bloqueio) e
+cada decisão é reaplicada pelo par `(inicio, fim, tipo)`. Achados sem decisão seguem o perfil, e os que
+o perfil mantém não mudam. Um achado desmarcado (`alertar`) fica no texto e aparece no relatório como
+item para revisão.
+
+```json
+{"texto": "...", "decisoes": [{"inicio": 21, "fim": 35, "tipo": "CPF", "acao": "alertar"}],
+ "tarjar_tambem": ["Projeto Sigilo X"], "guardar": true}
+```
 
 No modo `hmac`, a API usa uma chave aleatória por requisição: os códigos não se repetem entre
 requisições. Para códigos estáveis, use a biblioteca ou a CLI com chave definida.
@@ -199,6 +223,7 @@ Requisição `multipart/form-data`:
 | `pdfa` | booleano | `false` | Em PDFs, gera PDF/A-2b para arquivamento |
 | `regiao` | texto (repetível) | — | Tarja manual de uma região de PDF ou imagem, `página:x0,y0,x1,y1` em porcentagem da página exibida (ex.: `1:10,70,45,85`); até 200. Região inválida, fora do documento ou em formato sem páginas: 422 |
 | `resposta` | texto | `arquivo` | `arquivo` devolve o arquivo gerado; `json` devolve o arquivo em base64 com o relatório de tarjamento (resumo, itens sem valores originais) e a nota de tarjamento |
+| `guardar` | booleano | `false` | Guarda o resultado para a pré-visualização de páginas e os relatórios; informa `id_resultado` e `paginas` (JSON) ou `X-Themis-Resultado` e `X-Themis-Paginas` (cabeçalhos) |
 
 ```bash
 curl -s http://127.0.0.1:8000/v1/arquivos/anonimizar \
@@ -244,6 +269,30 @@ API que a criou. Nada é gravado em disco: o arquivo enviado e o resultado ficam
 resultado é apagado após o download, após `DELETE /v1/tarefas/{id}` ou `THEMIS_TAREFA_TTL_S` segundos
 depois da conclusão. No máximo `THEMIS_MAX_TAREFAS` tarefas são mantidas; além disso, a rota responde
 503 com `Retry-After`.
+
+### Resultados guardados para a revisão
+
+Com `guardar=true` em `/v1/anonimizar` ou `/v1/arquivos/anonimizar`, o resultado fica em memória para
+a interface mostrar as páginas e oferecer os relatórios sem reenviar o documento. Ele é apagado por
+`DELETE /v1/resultados/{id}`, depois de `THEMIS_TAREFA_TTL_S` segundos sem uso ou quando há mais de
+`THEMIS_MAX_RESULTADOS` resultados (o usado há mais tempo sai primeiro). Como nas tarefas, o
+identificador é aleatório e só a chave de API que criou o resultado o enxerga.
+
+**Páginas:** `GET /v1/resultados/{id}/paginas/{n}` devolve a página `n` (a partir de 1) do arquivo
+gerado em PNG. Só PDFs e imagens PNG e TIFF têm páginas (o campo `paginas` informa quantas); nos
+demais, 404. A página é desenhada na orientação exibida, com 1,3 pixel por ponto nos PDFs, e as
+frações de uma região marcada sobre ela valem para o campo `regiao`.
+
+**Relatórios:** `POST /v1/resultados/{id}/relatorio` com `{"formato": ...}`:
+
+| `formato` | Arquivo | Contém os valores originais |
+|---|---|---|
+| `xlsx` | `<nome>_relatorio_tarjamento.xlsx`, com as abas "Resumo" e "Itens" | não |
+| `json` | `<nome>_relatorio_tarjamento.json` | não |
+| `nota` | `<nome>_nota_de_tarjamento.txt`, para acompanhar a resposta ao pedido | não |
+| `csv_interno` | `<nome>_auditoria_INTERNO.csv` | **sim**: exige `"confirmar_dados_pessoais": true` (senão, 422) e não existe na demonstração (403) |
+
+`<nome>` é `texto` para textos e o nome do arquivo gerado, sem a extensão, para arquivos.
 
 ## Erros
 

@@ -15,7 +15,9 @@ Proteções aplicadas por padrão:
   servidor ASGI, cujos registros de exceção são reduzidos ao tipo do erro (ver :class:`_SemConteudo`);
 * nenhum dado é gravado em disco: textos e arquivos existem apenas em memória durante a requisição;
   o resultado de uma tarefa assíncrona fica em memória até o download ou até expirar
-  (``THEMIS_TAREFA_TTL_S``) e só pode ser obtido com a mesma chave de API que criou a tarefa.
+  (``THEMIS_TAREFA_TTL_S``) e só pode ser obtido com a mesma chave de API que criou a tarefa. O mesmo
+  vale para um resultado guardado para a revisão na interface (``guardar``), que serve à
+  pré-visualização de páginas e aos relatórios e expira após o mesmo prazo sem uso.
 
 A configuração é lida de variáveis de ambiente (ver :mod:`themis_lgpd.config`); a configuração do
 órgão (perfis, listas, reconhecedores próprios), de ``THEMIS_CONFIG`` (ver
@@ -38,9 +40,10 @@ from collections import defaultdict, deque
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from functools import partial
+from typing import Literal
 from urllib.parse import quote
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Path, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
@@ -50,8 +53,9 @@ from starlette.concurrency import run_in_threadpool
 from .. import __version__, relatorio
 from ..catalogo import CATEGORIAS, TIPOS
 from ..config import carregar
-from ..formatos import ArquivoInvalido, FalhaOCR, ResultadoArquivo, VazamentoDetectado
+from ..formatos import ArquivoInvalido, FalhaOCR, ResultadoArquivo, VazamentoDetectado, previa
 from ..formatos.regioes import interpretar
+from ..motor import Resultado
 from ..operadores import MODOS
 from ..perfis import PERFIS
 from . import trabalho
@@ -340,6 +344,45 @@ class PedidoTexto(Opcoes):
     incluir_valores: bool = Field(False, description="Incluir os valores detectados na resposta")
 
 
+class Decisao(BaseModel):
+    """Decisão da revisão humana sobre um achado de ``/v1/analisar``, identificado por posição e tipo."""
+
+    inicio: int = Field(..., ge=0)
+    fim: int = Field(..., gt=0)
+    tipo: str = Field(..., min_length=1, max_length=64)
+    acao: Literal["tarjar", "alertar"] = Field(..., description="`alertar` mantém o trecho e o sinaliza no relatório")
+
+
+class PedidoAnonimizar(PedidoTexto):
+    """Pedido de anonimização de texto, com as decisões da revisão humana (opcionais)."""
+
+    decisoes: list[Decisao] = Field(
+        default_factory=list, max_length=20_000,
+        description="Decisões da revisão: o texto é analisado de novo e cada decisão é reaplicada pelo par "
+                    "(inicio, fim, tipo). Achados que o perfil mantém não mudam.")
+    tarjar_tambem: list[str] = Field(default_factory=list, max_length=200,
+                                     description="Trechos adicionais a tarjar, somados à lista de bloqueio")
+    guardar: bool = Field(False, description="Guarda o resultado em memória para os relatórios "
+                                             "(`/v1/resultados/{id}`); a resposta traz `id_resultado`")
+
+    @field_validator("tarjar_tambem")
+    @classmethod
+    def _tambem(cls, v: list[str]) -> list[str]:
+        if any(len(t) > 200 for t in v):
+            raise ValueError("cada trecho deve ter até 200 caracteres")
+        return [t for t in v if t.strip()]
+
+
+class PedidoRelatorio(BaseModel):
+    """Relatório de um resultado guardado."""
+
+    formato: Literal["xlsx", "json", "nota", "csv_interno"] = Field(
+        ..., description="`xlsx`, `json` e `nota` (TXT) não contêm os dados originais; `csv_interno` contém")
+    confirmar_dados_pessoais: bool = Field(
+        False, description="Obrigatório para `csv_interno`: confirma que o arquivo contém dados pessoais e é de "
+                           "uso interno. Indisponível na demonstração pública.")
+
+
 @dataclass
 class _PedidoArquivo:
     """Arquivo recebido e opções já validadas."""
@@ -381,34 +424,115 @@ async def _pedido_arquivo(arquivo: UploadFile, perfil: str | None, modo: str | N
     return _PedidoArquivo(dados, arquivo.filename or "documento", op, opcoes_arquivo, resposta)
 
 
-def _resposta_arquivo(res: ResultadoArquivo, resposta: str) -> Response:
-    """O arquivo gerado (com totais nos cabeçalhos) ou, com ``resposta=json``, arquivo e relatório em JSON."""
+def _resposta_arquivo(res: ResultadoArquivo, resposta: str, guardado: _Guardado | None = None) -> Response:
+    """O arquivo gerado (com totais nos cabeçalhos) ou, com ``resposta=json``, arquivo e relatório em JSON.
+
+    Com um resultado guardado, a resposta informa o seu identificador e o número de páginas que podem
+    ser pré-visualizadas (no JSON, ``id_resultado`` e ``paginas``; nos cabeçalhos, ``X-Themis-Resultado``
+    e ``X-Themis-Paginas``).
+    """
     tarjados = sum(len(r.tarjadas) for r in res.resultados)
     alertas = sum(len(r.alertas) for r in res.resultados)
     if resposta == "json":
-        return JSONResponse({
+        corpo = {
             "nome": res.nome, "formato": res.formato, "mime": res.mime,
             "conteudo_base64": base64.b64encode(res.dados).decode("ascii"),
             "tarjados": tarjados, "para_revisar": alertas, "avisos": res.avisos,
             "relatorio": {"resumo": relatorio.resumo(res.resultados), "itens": relatorio.linhas(res.resultados)},
             "nota_de_tarjamento": relatorio.nota_de_tarjamento(res.resultados),
-        })
-    return Response(res.dados, media_type=res.mime, headers={
+        }
+        if guardado is not None:
+            corpo.update(id_resultado=guardado.id, paginas=guardado.paginas)
+        return JSONResponse(corpo)
+    cabecalhos = {
         "Content-Disposition": f"attachment; filename*=UTF-8''{quote(res.nome)}",
         "X-Themis-Tarjados": str(tarjados),
         "X-Themis-Para-Revisar": str(alertas),
         "X-Themis-Avisos": quote(" | ".join(res.avisos))[:4000],
-    })
+    }
+    if guardado is not None:
+        cabecalhos.update({"X-Themis-Resultado": guardado.id, "X-Themis-Paginas": str(guardado.paginas)})
+    return Response(res.dados, media_type=res.mime, headers=cabecalhos)
+
+
+# ------------------------------------------------------------------ resultados guardados para a revisão
+@dataclass
+class _Guardado:
+    """Resultado mantido em memória para a revisão na interface: relatórios e pré-visualização de páginas."""
+
+    id: str
+    dono: str
+    nome: str
+    resultados: list[Resultado]
+    usado_em: float
+    arquivo: ResultadoArquivo | None = None
+    paginas: int = 0
+
+
+_RESULTADOS: dict[str, _Guardado] = {}
+
+
+def _expurgar_resultados() -> None:
+    """Apaga da memória os resultados sem uso há mais de ``THEMIS_TAREFA_TTL_S``."""
+    agora = time.monotonic()
+    for g in list(_RESULTADOS.values()):
+        if agora - g.usado_em > CFG.tarefa_ttl_s:
+            _RESULTADOS.pop(g.id, None)
+
+
+def _guardar(request: Request, resultados: list[Resultado], nome: str, arquivo: ResultadoArquivo | None = None,
+             paginas: int = 0) -> _Guardado:
+    """Guarda um resultado; acima de ``THEMIS_MAX_RESULTADOS``, apaga o usado há mais tempo."""
+    _expurgar_resultados()
+    while len(_RESULTADOS) >= CFG.max_resultados:
+        del _RESULTADOS[min(_RESULTADOS.values(), key=lambda g: g.usado_em).id]
+    g = _Guardado(secrets.token_urlsafe(24), _dono(request), nome, resultados, time.monotonic(), arquivo, paginas)
+    _RESULTADOS[g.id] = g
+    return g
+
+
+def _obter_resultado(id_resultado: str, request: Request) -> _Guardado:
+    _expurgar_resultados()
+    g = _RESULTADOS.get(id_resultado)
+    if g is None or not hmac.compare_digest(g.dono, _dono(request)):
+        raise HTTPException(status_code=404, detail="Resultado inexistente ou expirado.")
+    g.usado_em = time.monotonic()
+    return g
+
+
+def _nome_base(nome: str) -> str:
+    """Nome do arquivo sem a extensão, para os arquivos de relatório."""
+    return nome.rsplit(".", 1)[0] or "documento"
 
 
 # ------------------------------------------------------------------ rotas
 @app.get("/saude")
 def saude():
-    """Estado do serviço, versão, disponibilidade de OCR e configuração em uso."""
+    """Estado do serviço, versão, disponibilidade de OCR, carga do modelo e configuração em uso.
+
+    ``modelo`` é ``sob_demanda`` (carregado na primeira análise), ``carregando``, ``pronto`` ou ``falhou``
+    (ver :func:`iniciar_carga_do_modelo`).
+    """
     from ..formatos.ocr import ocr_disponivel
 
     return {"status": "ok", "versao": __version__, "ocr": ocr_disponivel(), "demo": CFG.demo,
-            "processos": CFG.processos, "configuracao_do_orgao": bool(ORGAO.origem)}
+            "processos": CFG.processos, "configuracao_do_orgao": bool(ORGAO.origem),
+            "modelo": trabalho.estado_modelo()}
+
+
+def iniciar_carga_do_modelo():
+    """Carrega o modelo de linguagem numa thread assim que o serviço inicia (usado por ``themis interface``).
+
+    A interface fica disponível de imediato e mostra que o modelo está sendo preparado; uma análise
+    pedida antes do fim da carga espera por ela. Com ``THEMIS_PROCESSOS`` > 1, cada processo de
+    trabalho carrega o seu modelo, e nada é feito aqui.
+
+    Returns:
+        A thread da carga, ou ``None`` se não houver carga a fazer.
+    """
+    if CFG.processos > 1:
+        return None
+    return trabalho.carregar_modelo_em_segundo_plano({"usar_ner": CFG.usar_ner, "modelo_spacy": CFG.modelo_spacy})
 
 
 @app.get("/v1/perfis")
@@ -428,11 +552,21 @@ def listar_tipos():
 
 
 @app.post("/v1/anonimizar", dependencies=[Depends(exigir_chave)])
-async def anonimizar_texto(pedido: PedidoTexto):
-    """Anonimiza um texto e devolve o texto anonimizado, as entidades e a nota de tarjamento."""
-    r = await _executar(trabalho.anonimizar_texto, pedido.sobrepor(), pedido.texto)
+async def anonimizar_texto(pedido: PedidoAnonimizar, request: Request):
+    """Anonimiza um texto e devolve o texto anonimizado, as entidades e a nota de tarjamento.
+
+    Com ``decisoes`` ou ``tarjar_tambem``, aplica a revisão humana feita sobre ``/v1/analisar``.
+    """
+    if pedido.decisoes or pedido.tarjar_tambem:
+        decisoes = [(d.inicio, d.fim, d.tipo, d.acao) for d in pedido.decisoes]
+        r = await _executar(trabalho.anonimizar_revisado, pedido.sobrepor(), pedido.texto, decisoes,
+                            pedido.tarjar_tambem)
+    else:
+        r = await _executar(trabalho.anonimizar_texto, pedido.sobrepor(), pedido.texto)
     corpo = r.para_dict(incluir_valores=pedido.incluir_valores)
     corpo["nota_de_tarjamento"] = relatorio.nota_de_tarjamento([r], "o texto")
+    if pedido.guardar:
+        corpo["id_resultado"] = _guardar(request, [r], "texto").id
     return corpo
 
 
@@ -450,13 +584,19 @@ _CAMPOS_ARQUIVO = (
     "exibida, ex.: `1:10,70,45,85`) e `resposta` "
     "(`arquivo`, padrão, ou `json`, que devolve o arquivo em base64 com o relatório de tarjamento)."
 )
+_CAMPO_GUARDAR = (
+    " Com `guardar=true`, o resultado fica em memória para a pré-visualização de páginas e os relatórios "
+    "(`/v1/resultados/{id}`), e a resposta informa `id_resultado` e `paginas` (no JSON) ou os cabeçalhos "
+    "`X-Themis-Resultado` e `X-Themis-Paginas`."
+)
 
 
 @app.post("/v1/arquivos/anonimizar", dependencies=[Depends(exigir_chave)],
           description="Anonimiza um arquivo e devolve o arquivo gerado. Os totais e os avisos são informados nos "
                       "cabeçalhos `X-Themis-Tarjados`, `X-Themis-Para-Revisar` e `X-Themis-Avisos` (codificado "
-                      "para URL)." + _CAMPOS_ARQUIVO)
+                      "para URL)." + _CAMPOS_ARQUIVO + _CAMPO_GUARDAR)
 async def anonimizar_arquivo_rota(
+    request: Request,
     arquivo: UploadFile = File(...),
     perfil: str | None = Form(None),
     modo: str | None = Form(None),
@@ -468,6 +608,7 @@ async def anonimizar_arquivo_rota(
     pdfa: bool = Form(False),
     regiao: list[str] = Form([]),
     resposta: str = Form("arquivo"),
+    guardar: bool = Form(False),
 ):
     """Anonimiza um arquivo e devolve o arquivo gerado (ou, com ``resposta=json``, também o relatório)."""
     pedido = await _pedido_arquivo(arquivo, perfil, modo, permitir, bloquear, preservar_agentes_publicos,
@@ -477,7 +618,11 @@ async def anonimizar_arquivo_rota(
                               pedido.arquivo)
     except _ERROS_PREVISTOS as erro:
         raise HTTPException(status_code=_STATUS_ERRO[type(erro)], detail=str(erro)) from erro
-    return _resposta_arquivo(res, pedido.resposta)
+    guardado = None
+    if guardar:
+        paginas = await run_in_threadpool(previa.paginas, res.dados, res.formato)
+        guardado = _guardar(request, res.resultados, res.nome, res, paginas)
+    return _resposta_arquivo(res, pedido.resposta, guardado)
 
 
 # ------------------------------------------------------------------ tarefas assíncronas
@@ -601,4 +746,71 @@ def apagar_tarefa(id_tarefa: str, request: Request):
     """Apaga a tarefa e o seu resultado; uma análise em andamento termina, mas o resultado é descartado."""
     t = _obter(id_tarefa, request)
     del _TAREFAS[t.id]
+    return Response(status_code=204)
+
+
+# ------------------------------------------------------------------ rotas dos resultados guardados
+#: Relatórios de um resultado guardado: sufixo do nome, extensão e tipo de conteúdo.
+_RELATORIOS = {
+    "xlsx": ("relatorio_tarjamento", "xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
+    "json": ("relatorio_tarjamento", "json", "application/json"),
+    "nota": ("nota_de_tarjamento", "txt", "text/plain; charset=utf-8"),
+    "csv_interno": ("auditoria_INTERNO", "csv", "text/csv; charset=utf-8"),
+}
+
+
+@app.get("/v1/resultados/{id_resultado}/paginas/{numero}", dependencies=[Depends(exigir_chave)],
+         responses={200: {"content": {"image/png": {}}, "description": "Página em PNG"}},
+         response_class=Response)
+async def pagina_do_resultado(request: Request, id_resultado: str, numero: int = Path(..., ge=1)):
+    """Página ``numero`` (a partir de 1) do arquivo gerado, em PNG, para a pré-visualização e o desenho de regiões.
+
+    Só PDFs e imagens PNG e TIFF têm páginas; a resposta de ``guardar`` informa quantas. A página é
+    desenhada na orientação exibida, na escala 1,3 dos PDFs (1 ponto = 1,3 pixel).
+    """
+    g = _obter_resultado(id_resultado, request)
+    if g.arquivo is None or numero > g.paginas:
+        raise HTTPException(status_code=404, detail="Página inexistente.")
+    png = await _executar(previa.pagina_png, g.arquivo.dados, g.arquivo.formato, numero - 1)
+    return Response(png, media_type="image/png")
+
+
+@app.post("/v1/resultados/{id_resultado}/relatorio", dependencies=[Depends(exigir_chave)],
+          response_class=Response,
+          responses={200: {"description": "Arquivo do relatório (XLSX, JSON, TXT ou CSV)"}})
+def relatorio_do_resultado(request: Request, id_resultado: str, pedido: PedidoRelatorio):
+    """Relatório de tarjamento de um resultado guardado (XLSX, JSON ou nota em TXT).
+
+    ``csv_interno`` traz os valores originais: exige ``confirmar_dados_pessoais`` e é recusado na
+    demonstração pública (403).
+    """
+    if pedido.formato == "csv_interno":
+        if CFG.demo:
+            raise HTTPException(status_code=403, detail="O relatório com os valores originais não existe na "
+                                                        "demonstração.")
+        if not pedido.confirmar_dados_pessoais:
+            raise HTTPException(status_code=422, detail="Requisição inválida: o relatório interno contém dados "
+                                                        "pessoais; confirme com confirmar_dados_pessoais.")
+    g = _obter_resultado(id_resultado, request)
+    base = _nome_base(g.nome)
+    conteudo: bytes | str
+    if pedido.formato == "xlsx":
+        conteudo = relatorio.para_xlsx(g.resultados)
+    elif pedido.formato == "json":
+        conteudo = relatorio.para_json(g.resultados)
+    elif pedido.formato == "nota":
+        conteudo = relatorio.nota_de_tarjamento(g.resultados, base)
+    else:
+        conteudo = relatorio.para_csv(g.resultados, True)
+    sufixo, extensao, tipo = _RELATORIOS[pedido.formato]
+    nome = f"{base}_{sufixo}.{extensao}"
+    return Response(conteudo.encode("utf-8") if isinstance(conteudo, str) else conteudo, media_type=tipo,
+                    headers={"Content-Disposition": f"attachment; filename*=UTF-8''{quote(nome)}"})
+
+
+@app.delete("/v1/resultados/{id_resultado}", status_code=204, dependencies=[Depends(exigir_chave)])
+def apagar_resultado(id_resultado: str, request: Request):
+    """Apaga da memória um resultado guardado (a interface o faz ao começar outro documento)."""
+    g = _obter_resultado(id_resultado, request)
+    _RESULTADOS.pop(g.id, None)
     return Response(status_code=204)
