@@ -9,7 +9,7 @@ mesma configuração pode ser usada sem o modo de demonstração.
 ```mermaid
 flowchart LR
     U[Navegador] -->|HTTPS 443| C[Caddy<br/>TLS, limites, cabeçalhos,<br/>sem log de acesso]
-    C -->|rede interna :8501| T[Themis<br/>interface Streamlit<br/>sem root, somente leitura]
+    C -->|rede interna :8501| T[Themis<br/>interface web<br/>sem root, somente leitura]
 ```
 
 - **Caddy** (`deploy/Caddyfile`, `deploy/Dockerfile.caddy`): HTTPS com certificado automático, HSTS,
@@ -63,9 +63,9 @@ O arquivo `.env` não deve ser versionado. As demais variáveis estão em [CONFI
 | Sistema de arquivos somente leitura; temporários em memória (`tmpfs`), descartados ao reiniciar | `docker-compose.yml` |
 | Logs do contêiner curtos e rotativos (a aplicação não registra conteúdo) | `docker-compose.yml` |
 | Aplicação não publicada diretamente: acessível somente pelo proxy | `docker-compose.yml` (`expose`) |
-| Limites reduzidos: 5 MB, 10 páginas, 20 mil caracteres, 40 análises por sessão por hora | `THEMIS_DEMO=true` |
+| Limites reduzidos: 5 MB, 10 páginas, 20 mil caracteres, 10 arquivos por envio, 10 pedidos por minuto por cliente | `THEMIS_DEMO=true` |
 | Faixa "não envie documentos reais"; modo HMAC e relatório com valores desativados | `THEMIS_DEMO=true` |
-| Sem telemetria; proteção XSRF; erros sem detalhes | `themis interface` |
+| Sem telemetria; CSP só do próprio servidor; token de sessão; erros sem detalhes | `themis interface` |
 
 ## Aviso de privacidade
 

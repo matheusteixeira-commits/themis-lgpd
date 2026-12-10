@@ -1,7 +1,8 @@
 name: Pacote portátil para Windows
 
-# Monta o pacote (Python incorporável + dependências + modelo + Themis) e o verifica num ambiente sem
-# Python no PATH, anonimizando os exemplos fictícios. Em tag, o .zip fica anexado aos artefatos.
+# Monta o pacote (Python incorporável + dependências + modelo + Themis com a interface compilada) e o
+# verifica num ambiente sem Python no PATH, anonimizando os exemplos fictícios e abrindo a interface.
+# Em tag, o .zip fica anexado aos artefatos.
 on:
   push:
     branches: [main]
@@ -12,6 +13,8 @@ on:
       - "scripts/empacotar_windows.py"
       - "scripts/verificar_pacote_windows.py"
       - "requirements/producao.txt"
+      - "frontend/package-lock.json"
+      - "src/themis_lgpd/web/**"
   workflow_dispatch:
 
 permissions:
@@ -30,6 +33,14 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: frontend/.nvmrc
+      - name: Compilar a interface (vai dentro do pacote, em themis_lgpd/web/estatico)
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
       - name: Montar o pacote
         run: python scripts/empacotar_windows.py --saida dist
       - name: Extrair em outra pasta e verificar sem Python no PATH

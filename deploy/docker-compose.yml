@@ -15,6 +15,11 @@ services:
       THEMIS_MAX_MB: "${THEMIS_MAX_MB:-5}"
       THEMIS_MAX_PAGINAS: "${THEMIS_MAX_PAGINAS:-10}"
       THEMIS_MAX_CARACTERES: "${THEMIS_MAX_CARACTERES:-20000}"
+      # A interface é servida pela própria API, que só aceita os Host desta lista: o domínio do Caddy.
+      THEMIS_HOSTS: "127.0.0.1,localhost,::1,${DOMINIO}"
+      # Só o Caddy alcança este serviço, e ele reescreve o X-Forwarded-For com o IP de quem acessa:
+      # assim o limite de pedidos vale por pessoa, e não para todos juntos (o IP do Caddy).
+      THEMIS_CONFIAR_PROXY: "true"
     command: ["interface", "--endereco", "0.0.0.0", "--porta", "8501"]
     expose: ["8501"]            # só acessível pelo proxy, nunca publicado direto
     read_only: true             # nada é gravado em disco…

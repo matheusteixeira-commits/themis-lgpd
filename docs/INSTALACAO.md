@@ -49,10 +49,9 @@ O pacote base contém apenas o motor de texto. Os recursos adicionais são insta
 |---|---|---|
 | `arquivos` | pdfplumber, pdfminer.six, pypdfium2, pikepdf, ReportLab, Pillow, python-docx, openpyxl, OpenCV (headless) | PDF, DOCX, XLSX e imagens; detecção de QR codes |
 | `ocr` | RapidOCR e ONNX Runtime (modelo multilíngue incluído no pacote) | OCR sem instalar o Tesseract |
-| `api` | FastAPI, Starlette, Uvicorn, python-multipart | `themis api` |
-| `ui` | Streamlit, pandas | `themis interface` |
+| `api` | FastAPI, Starlette, Uvicorn, python-multipart | `themis api` e `themis interface` |
 | `ml` | presidio-analyzer com GLiNER (PyTorch) | Reconhecedor neural opcional |
-| `completo` | `arquivos`, `ocr`, `api` e `ui` | Uso geral |
+| `completo` | `arquivos`, `ocr` e `api` | Uso geral |
 | `dev` | `completo`, pytest, pytest-cov, httpx, ruff, Faker, pip-audit, bandit | Desenvolvimento |
 
 Exemplos:
@@ -198,7 +197,8 @@ Depois de instalado, o Themis não faz nenhuma requisição de rede:
 
 - o modelo spaCy é carregado do disco e nunca baixado automaticamente;
 - os reconhecedores do Presidio que consultam listas públicas de domínios na internet não são usados;
-- a interface é iniciada com a telemetria do Streamlit desativada;
+- a interface vem inteira do pacote (página, scripts, estilos e fontes), e a política de segurança de
+  conteúdo da página proíbe qualquer recurso de outro endereço;
 - o teste `tests/test_offline.py` bloqueia o acesso à rede, recria o motor de análise e anonimiza um
   texto com nome, e-mail e URLs, confirmando que nenhuma conexão é tentada.
 

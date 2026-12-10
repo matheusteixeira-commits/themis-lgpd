@@ -1,7 +1,8 @@
-"""Interface web do Themis LGPD servida pela própria API (sem Streamlit).
+"""Interface web do Themis LGPD (``themis interface``), servida pela própria API.
 
-O frontend (React, em ``frontend/``) é compilado no CI para ``web/estatico``, que vai dentro do pacote.
-Na máquina do usuário não há Node nem CDN: a API entrega HTML, CSS, JS e fontes do próprio pacote.
+O frontend (React, em ``frontend/``) é compilado no CI para ``web/estatico``, que vai dentro do pacote
+(roda, zip do Windows e imagem Docker). Na máquina do usuário não há Node nem CDN: a API entrega HTML,
+CSS, JS e fontes do próprio pacote.
 
 A interface só é montada quando :func:`montar` é chamada (``themis interface``); a API usada por
 integrações (``themis api``) continua sem página nenhuma.
@@ -112,11 +113,26 @@ def montar(app: FastAPI) -> None:
         return HTMLResponse(pagina(CFG.token_sessao, dados_iniciais()))
 
 
-def servir(endereco: str = "127.0.0.1", porta: int = 8501) -> None:
-    """Inicia a interface local: gera o token de sessão, monta a página e sobe o servidor.
+#: Endereços em que o servidor só atende a própria máquina: só neles a página é aberta no navegador.
+_LOCAIS = ("127.0.0.1", "localhost", "::1")
+
+
+def servir(endereco: str = "127.0.0.1", porta: int = 8501, abrir_navegador: bool = False) -> None:
+    """Inicia a interface local (``themis interface``): gera o token de sessão, monta a página e sobe o
+    servidor, sem log de acesso e sem cabeçalho de identificação.
 
     O token é gerado antes de a API ser importada, porque a configuração é lida na importação.
+
+    Args:
+        endereco: Endereço de escuta. Use ``0.0.0.0`` só num contêiner, atrás de um proxy com HTTPS.
+        porta: Porta de escuta.
+        abrir_navegador: Abre a página no navegador padrão assim que o servidor estiver no ar (só quando
+            ``endereco`` é local).
     """
+    import threading
+    import time
+    import webbrowser
+
     import uvicorn
 
     os.environ["THEMIS_TOKEN_SESSAO"] = secrets.token_urlsafe(32)
@@ -124,4 +140,16 @@ def servir(endereco: str = "127.0.0.1", porta: int = 8501) -> None:
 
     montar(api.app)
     api.iniciar_carga_do_modelo()  # a página abre já; a primeira análise espera o modelo, se preciso
-    uvicorn.run(api.app, host=endereco, port=porta, access_log=False, server_header=False, proxy_headers=False)
+    servidor = uvicorn.Server(uvicorn.Config(api.app, host=endereco, port=porta, access_log=False,
+                                             server_header=False, proxy_headers=False))
+    if abrir_navegador and endereco in _LOCAIS:
+        url = f"http://{f'[{endereco}]' if ':' in endereco else endereco}:{porta}/"
+
+        def _abrir() -> None:
+            # Espera o servidor aceitar conexões; se ele não subir (porta ocupada), o processo termina antes.
+            while not servidor.started:
+                time.sleep(0.1)
+            webbrowser.open(url)
+
+        threading.Thread(target=_abrir, name="abrir-navegador", daemon=True).start()
+    servidor.run()

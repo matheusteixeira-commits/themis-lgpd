@@ -6,8 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    HOME=/tmp \
-    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+    HOME=/tmp
 
 # OCR em português pelo Tesseract (Apache-2.0). O RapidOCR, alternativa para quem não pode instalar o
 # Tesseract, não entra na imagem: o ONNX Runtime e os modelos somariam centenas de megabytes sem ganho.
@@ -25,7 +24,11 @@ RUN grep -vE '^(rapidocr|onnxruntime)==' /tmp/producao.txt > /tmp/imagem.txt \
 
 COPY pyproject.toml README.md LICENSE NOTICE ./
 COPY src ./src
-RUN pip install --no-deps . && rm -rf /app/src /tmp/producao.txt /tmp/imagem.txt
+# A interface (src/themis_lgpd/web/estatico) é compilada antes, pelo job Node do CI ou por
+# `npm ci && npm run build` em frontend/: sem ela, a imagem não teria o que servir em `themis interface`.
+RUN test -f src/themis_lgpd/web/estatico/index.html \
+    || { echo "Interface não compilada: rode 'npm ci && npm run build' em frontend/ antes do docker build." >&2; exit 1; } \
+ && pip install --no-deps . && rm -rf /app/src /tmp/producao.txt /tmp/imagem.txt
 
 # Usuário sem privilégios; o sistema de arquivos pode (e deve) ser montado como somente leitura.
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin themis
@@ -37,4 +40,4 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=90s --retries=3 CMD ["th
 
 # Interface web. Para a API: docker run ... themis-lgpd api --endereco 0.0.0.0
 ENTRYPOINT ["themis"]
-CMD ["interface", "--endereco", "0.0.0.0", "--porta", "8501"]
+CMD ["interface", "--endereco", "0.0.0.0", "--porta", "8501", "--sem-navegador"]

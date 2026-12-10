@@ -19,7 +19,9 @@ Componentes e dados de terceiros
 - pdfplumber (MIT), pypdfium2 (Apache-2.0/BSD-3-Clause; PDFium BSD-3-Clause), pikepdf (MPL-2.0),
   ReportLab (BSD), Pillow (MIT-CMU), python-docx (MIT), openpyxl (MIT): leitura e escrita de arquivos.
 - LibreOffice (MPL-2.0): conversão de DOC, XLS, PPT e RTF, quando instalado; não é distribuído.
-- streamlit-image-coordinates (MIT): marcação de regiões com o mouse na interface.
+- Interface web (src/themis_lgpd/web/estatico, compilada de frontend/): React e React DOM (MIT) e
+  Base UI (@base-ui/react, MIT), empacotados no script da página; as licenças acompanham o
+  package-lock.json de frontend/.
 - Fontes da interface web (frontend/src/fontes, empacotadas em src/themis_lgpd/web/estatico): Bricolage
   Grotesque, Source Serif 4 e Geist Mono, e Raleway 800 (arquivo latino do @fontsource/raleway 5.3.1,
   sem modificação), todas sob a SIL Open Font License 1.1 (OFL.txt e OFL-Raleway.txt na mesma pasta).
