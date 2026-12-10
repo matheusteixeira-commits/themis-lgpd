@@ -6,7 +6,8 @@ rede):
 * o Python incorporável oficial (python.org), isolado — não lê nem altera nenhum Python instalado;
 * as dependências nas versões testadas de ``requirements/producao.txt``, o modelo de linguagem
   ``pt_core_news_lg`` e o Themis;
-* ``Iniciar Themis.bat``, que abre a interface web no navegador, e ``themis.bat``, para a linha de comando.
+* ``Iniciar Themis.bat``, que abre a interface web no navegador, e ``themis.bat``, para a linha de comando;
+* a interface web compilada (``themis_lgpd/web/estatico``), servida pelo próprio pacote, sem internet.
 
 O OCR usa o RapidOCR incluído; nenhum programa externo precisa ser instalado.
 
@@ -39,8 +40,8 @@ MODELO = ("pt_core_news_lg @ https://github.com/explosion/spacy-models/releases/
 API_PYTHON = "https://www.python.org/api/v2/downloads"
 
 THEMIS_BAT = r"""@echo off
-rem Themis LGPD - interface web local (http://127.0.0.1:8501). Feche esta janela para encerrar.
-rem Nada e enviado para fora deste computador.
+rem Themis LGPD - interface web local (http://127.0.0.1:8501), aberta no navegador padrao.
+rem Feche esta janela para encerrar. Nada e enviado para fora deste computador.
 setlocal
 set "PYTHONUTF8=1"
 "%~dp0python\python.exe" -m themis_lgpd.cli interface --porta 8501 %*
@@ -122,6 +123,9 @@ def montar(saida: Path, compactar: bool = True) -> Path:
     # A versão é lida do arquivo, sem importar o pacote: o Python que monta o pacote não precisa ter as
     # dependências do Themis instaladas.
     texto_versao = (RAIZ / "src" / "themis_lgpd" / "_versao.py").read_text(encoding="utf-8")
+    # A interface vai compilada dentro do pacote: o computador de quem usa não tem Node nem internet.
+    if not (RAIZ / "src" / "themis_lgpd" / "web" / "estatico" / "index.html").is_file():
+        raise SystemExit("interface não compilada: rode `npm ci && npm run build` em frontend/ antes")
     __version__ = re.search(r'__version__ = "([^"]+)"', texto_versao).group(1)
 
     versao_py = platform.python_version()
@@ -148,10 +152,9 @@ def montar(saida: Path, compactar: bool = True) -> Path:
     _pip("wheel", "--no-deps", "--wheel-dir", str(rodas), str(RAIZ))
     _pip("install", "--no-warn-script-location", "--no-compile", "--target", str(site),
          "-r", str(RAIZ / "requirements" / "producao.txt"), MODELO, *[str(r) for r in rodas.glob("themis_lgpd-*.whl")])
-    # Fora do pacote: executáveis de console (o pacote usa os .bat), modelos de projeto do Streamlit
-    # para desenvolvedores e bytecode compilado, que alongam os caminhos sem uso em execução.
+    # Fora do pacote: executáveis de console (o pacote usa os .bat) e bytecode compilado, que alongam os
+    # caminhos sem uso em execução.
     shutil.rmtree(site / "bin", ignore_errors=True)
-    shutil.rmtree(site / "streamlit" / ".agents", ignore_errors=True)
     for cache in list(pasta.rglob("__pycache__")):
         shutil.rmtree(cache)
     maior = max(len(str(f.relative_to(saida))) for f in pasta.rglob("*"))

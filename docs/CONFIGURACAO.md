@@ -54,7 +54,7 @@ A regra de cada perfil por categoria está em [TIPOS_DE_DADOS.md](TIPOS_DE_DADOS
 |---|---|---|---|
 | `THEMIS_DEMO` | `false` | — | Modo de demonstração pública: reduz os limites, exibe a faixa "não envie documentos reais", desativa o modo `hmac`, o relatório com valores e a documentação interativa da API |
 | `THEMIS_MAX_CARACTERES` | `500000` | `20000` | Tamanho máximo do texto por requisição (API e campo de texto da interface) |
-| `THEMIS_MAX_MB` | `50` | `5` | Tamanho máximo de arquivo e de corpo de requisição, em MB; também define o limite de envio do Streamlit |
+| `THEMIS_MAX_MB` | `50` | `5` | Tamanho máximo de arquivo e de corpo de requisição, em MB; também é o limite de envio da interface (um arquivo ou vários somados) |
 | `THEMIS_MAX_PAGINAS` | `500` | `10` | Número máximo de páginas de PDF |
 | `THEMIS_LIMITE_REQ_MINUTO` | `120` | `10` | Requisições `POST` por minuto por endereço IP na API |
 | `THEMIS_CONCORRENCIA` | `2` | `2` | Processamentos simultâneos na API; os excedentes aguardam até 15 segundos e recebem 503 |
@@ -130,23 +130,21 @@ Sem o modelo de linguagem (`THEMIS_USAR_NER=false`) o classificador não é usad
 por `benchmark/treino/treinar_spancat.py`; a ablação no sistema completo, a escolha da época e dos limiares
 e a gravação da decisão no artefato, por `benchmark/treino/ablacao_spancat.py`.
 
-## Configuração da interface (Streamlit)
+## Configuração da interface
 
-O comando `themis interface` inicia o Streamlit com as opções abaixo, que não dependem de arquivo de
-configuração:
+O comando `themis interface` serve a página e a API no mesmo servidor local (Uvicorn), com as proteções
+abaixo, que não dependem de arquivo de configuração:
 
-| Opção | Valor | Motivo |
-|---|---|---|
-| `browser.gatherUsageStats` | `false` | Sem telemetria |
-| `server.enableXsrfProtection` | `true` | Proteção contra falsificação de requisições |
-| `server.enableCORS` | `true` | Política de origem do Streamlit ativa |
-| `client.showErrorDetails` | `none` | Erros nunca exibem trechos de documentos |
-| `client.toolbarMode` | `minimal` | Menu reduzido |
-| `server.fileWatcherType` | `none` | Sem observação de arquivos |
-| `server.maxUploadSize` | `THEMIS_MAX_MB` | Limite de envio |
+| Proteção | Como |
+|---|---|
+| Nada vem de fora da máquina | CSP `default-src 'none'`, com scripts, estilos, fontes e imagens só do próprio servidor; nenhuma CDN, fonte ou script de terceiros |
+| Só a página aberta usa a API | Token de sessão aleatório a cada início, escrito na página (`Cache-Control: no-store`) e exigido em `X-Themis-Sessao` em todas as rotas `/v1` |
+| Proteção contra outros sites | `THEMIS_HOSTS` (padrão `127.0.0.1,localhost,::1`) recusa outro `Host`; pedidos de alteração com `Origin` de outro site são recusados |
+| Sem telemetria e sem registro | Sem log de acesso e sem cabeçalho de identificação do servidor; nada é gravado no navegador (sem cookies nem `localStorage`) |
+| Limites | `THEMIS_MAX_CARACTERES`, `THEMIS_MAX_MB`, `THEMIS_MAX_PAGINAS` e `THEMIS_MAX_ARQUIVOS`, os mesmos da API |
 
-O arquivo `.streamlit/config.toml` do repositório aplica as mesmas opções quando a interface é iniciada
-com `streamlit run` a partir da raiz do repositório.
+Por padrão, o comando abre a página no navegador quando o servidor está pronto; `--sem-navegador`
+evita isso. Com `--endereco 0.0.0.0` (contêiner atrás de um proxy), o navegador nunca é aberto.
 
 ## Configuração da demonstração pública
 

@@ -5,6 +5,10 @@ pastas do Windows, para comprovar que nada depende de um Python instalado. Anoni
 fictícios (PDF e DOCX) e confere, com as bibliotecas do próprio pacote, que os dados pessoais não
 estão nos arquivos gerados e que o manifesto foi gravado.
 
+Depois abre a interface web como o ``Iniciar Themis.bat`` (sem abrir o navegador) e confere que ela vem
+inteira do pacote: a página com o token de sessão, a CSP sem nenhum endereço externo, os scripts, estilos
+e fontes servidos localmente e uma anonimização pela API da interface, que recusa pedidos sem o token.
+
 Uso::
 
     python scripts/verificar_pacote_windows.py <pasta do pacote extraído>
@@ -14,9 +18,14 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import socket
 import subprocess  # nosec B404 - executa o pacote em verificação
 import sys
 import tempfile
+import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 PROIBIDOS = ["529.982.247-25", "Maria Aparecida", "maria.souza@exemplo.com.br", "111.444.777-35", "João Pereira"]
@@ -29,6 +38,69 @@ with pdfplumber.open(pdf) as p:
 texto += "\n" + "\n".join(par.text for par in docx.Document(doc).paragraphs)
 sys.stdout.buffer.write(texto.encode("utf-8"))
 """
+
+
+def _pedir(url: str, corpo: dict | None = None, token: str | None = None):
+    """Resposta de um pedido local (GET, ou POST em JSON), com o token de sessão quando informado."""
+    cabecalhos = {"Content-Type": "application/json"} if corpo is not None else {}
+    if token:
+        cabecalhos["X-Themis-Sessao"] = token
+    dados = json.dumps(corpo).encode() if corpo is not None else None
+    return urllib.request.urlopen(urllib.request.Request(url, dados, cabecalhos), timeout=120)  # noqa: S310  # nosec B310
+
+
+def verificar_interface(pacote: Path, env: dict) -> bool:
+    """Abre a interface com o Python do pacote e confere que ela é servida inteira a partir dele."""
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        porta = s.getsockname()[1]
+    base = f"http://127.0.0.1:{porta}"
+    proc = subprocess.Popen([str(pacote / "python" / "python.exe"), "-m", "themis_lgpd.cli", "interface",  # noqa: S603
+                             "--sem-navegador", "--porta", str(porta)], env=env,
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        for _ in range(240):
+            try:
+                with _pedir(f"{base}/saude") as r:
+                    saude = json.load(r)
+                break
+            except (urllib.error.URLError, OSError):
+                if proc.poll() is not None:
+                    print("a interface terminou ao iniciar")
+                    return False
+                time.sleep(0.5)
+        else:
+            print("a interface não respondeu")
+            return False
+        with _pedir(f"{base}/") as r:
+            csp, pagina = r.headers.get("Content-Security-Policy", ""), r.read().decode("utf-8")
+        token = re.search(r'<meta name="themis-sessao" content="([^"]+)"', pagina)
+        recursos = re.findall(r'(?:src|href)="([^"]+)"', pagina)
+        externos = [u for u in recursos if not u.startswith(("./", "/"))]
+        if not token or "http" in csp or not csp.startswith("default-src 'none'") or externos:
+            print(f"página da interface incorreta: token={bool(token)} csp={csp!r} externos={externos}")
+            return False
+        for recurso in recursos:
+            with _pedir(f"{base}/{recurso.removeprefix('./').lstrip('/')}") as r:
+                r.read()
+        try:
+            _pedir(f"{base}/v1/anonimizar", {"texto": "CPF 529.982.247-25"})
+            print("a API da interface aceitou um pedido sem o token de sessão")
+            return False
+        except urllib.error.HTTPError as erro:
+            if erro.code != 401:
+                raise
+        with _pedir(f"{base}/v1/anonimizar", {"texto": "Requerente com CPF 529.982.247-25"}, token.group(1)) as r:
+            resposta = json.load(r)
+        if "[CPF]" not in resposta["texto_anonimizado"] or "529.982.247-25" in resposta["texto_anonimizado"]:
+            print("a anonimização pela interface falhou")
+            return False
+        print(f"interface verificada: versão {saude['versao']}, {len(recursos)} recursos locais, CSP sem "
+              "endereços externos, token de sessão exigido")
+        return True
+    finally:
+        proc.terminate()
+        proc.wait(timeout=30)
 
 
 def main() -> int:
@@ -73,7 +145,9 @@ def main() -> int:
         if vazados or len(linhas) != 2 or any(x["situacao"] != "ok" for x in linhas) or "[CPF]" not in texto:
             print(f"falha: vazados={vazados}")
             return 1
-    print("pacote portátil verificado: exemplos anonimizados sem vazamento, manifesto gravado")
+    if not verificar_interface(pacote, env):
+        return 1
+    print("pacote portátil verificado: exemplos anonimizados sem vazamento, manifesto gravado, interface local")
     return 0
 
 

@@ -353,13 +353,17 @@ catálogo original não podem ser redefinidos.
 
 ## Interface e API
 
-**Interface (Streamlit):** todo o conteúdo dos documentos é exibido com escape de HTML; telemetria
-desativada (`gatherUsageStats=false`); proteção XSRF ativa; detalhes de erro ocultos; observação de
-arquivos desativada. Na demonstração pública, o limite é de 40 análises por sessão por hora, o modo
-`hmac` e o relatório com valores ficam indisponíveis e uma faixa orienta a não enviar documentos reais.
-O componente de marcação de regiões com o mouse (`streamlit-image-coordinates`) é servido pelo
-próprio servidor da interface e recebe a página como imagem embutida (`data:`), sem nenhum recurso
-externo. Vários arquivos enviados de uma vez são processados em memória como um ZIP, com as mesmas
+**Interface (`themis interface`):** a página, os scripts, os estilos e as fontes vêm do próprio
+pacote, e a CSP (`default-src 'none'`, tudo o mais só `'self'`) proíbe qualquer recurso de outro
+endereço; não há telemetria. O conteúdo dos documentos é sempre texto do React, escapado na
+renderização: nenhum trecho vira HTML (testado no navegador com os mesmos ataques da interface antiga).
+As páginas da pré-visualização chegam por `fetch`, com o token de sessão, e são desenhadas num
+`<canvas>`, sem URL `blob:` nem `data:`. O token de sessão, gerado a cada início, é exigido em todas as
+rotas `/v1`, e as checagens de `Host` e `Origin` impedem que outro site use a API local. Nada é gravado no
+navegador, e o resultado guardado no servidor para os relatórios é descartado ao substituí-lo ou ao
+fechar a página. Na demonstração pública, o limite de pedidos por cliente é menor
+(`THEMIS_LIMITE_REQ_MINUTO`), o modo `hmac` e o relatório com valores ficam indisponíveis e uma faixa
+orienta a usar só dados fictícios. Vários arquivos enviados de uma vez são processados em memória como um ZIP, com as mesmas
 proteções descritas em [ZIP](#zip-exportação-de-processos).
 
 **API (FastAPI):** limite de corpo (413), limite de requisições por IP por minuto (429), concorrência e

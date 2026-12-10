@@ -88,6 +88,33 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 - A dependência `motion`, que não era usada, saiu do frontend; o `axe-core` entra só como dependência de
   desenvolvimento.
 
+### Alterado — `themis interface` abre a nova interface, e o Streamlit sai
+
+- `themis interface` serve a nova interface e a API no mesmo servidor local (Uvicorn em `127.0.0.1:8501`,
+  com token de sessão) e abre a página no navegador quando o servidor fica pronto. Com `--sem-navegador`,
+  não abre; com `--endereco 0.0.0.0` (contêiner), também não.
+- **Removidos:**
+  - a interface Streamlit (`src/themis_lgpd/ui/`, `.streamlit/` e `tests/test_interface.py`);
+  - o extra `ui`: a interface precisa só do extra `api`, e `completo` passa a ser `arquivos`, `ocr` e `api`;
+  - Streamlit, streamlit-image-coordinates e pandas de `requirements/producao.txt`.
+- Paridade: cada recurso da interface Streamlit tem um teste no navegador
+  (`tests/test_interface_web_paridade.py`, com a tabela que liga cada recurso ao seu teste). Os ataques
+  de HTML que o antigo `ui/realce.py` testava agora são testados na página.
+- `themis saude` consulta `/saude` na porta 8501, no lugar do endereço de saúde do Streamlit.
+- Demonstração atrás do Caddy:
+  - o proxy envia a mesma CSP da interface, sem `unsafe-inline`, `unsafe-eval` nem WebSocket;
+  - o serviço da interface aceita o domínio público em `THEMIS_HOSTS`.
+- Empacotamento:
+  - um job Node no CI (`npm ci && npm run build`, com `npm audit`) entrega a interface compilada aos
+    testes, à roda, à imagem Docker e ao pacote do Windows;
+  - a roda e o sdist levam `web/estatico`, conferido em teste e no CI, que também abre a interface a
+    partir da roda instalada;
+  - a imagem não é construída sem a interface;
+  - o verificador do pacote do Windows abre a interface com o Python do pacote e confere a página, a
+    CSP, os arquivos locais e o token de sessão;
+  - os testes no navegador rodam no CI, com o Chromium do Playwright no Linux e o Edge e o Chrome dos
+    runners no Windows e no macOS.
+
 ### Segurança — vazamentos fechados
 
 - Metadados de imagens incorporadas (EXIF com GPS e autor, XMP, comentários, miniaturas e vídeo

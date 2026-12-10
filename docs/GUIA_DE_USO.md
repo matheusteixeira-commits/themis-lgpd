@@ -203,7 +203,8 @@ Lista os perfis, com título e descrição, e os modos de saída.
 |---|---|---|
 | `--porta` | 8501 | Porta |
 | `--endereco` | 127.0.0.1 | Endereço; `0.0.0.0` somente atrás de proxy com HTTPS |
-| `--config` | `THEMIS_CONFIG` | Configuração do órgão; perfis próprios aparecem na barra lateral |
+| `--config` | `THEMIS_CONFIG` | Configuração do órgão; perfis próprios aparecem na lista de perfis |
+| `--sem-navegador` | — | Não abre o navegador ao iniciar |
 
 ### `themis api`
 
