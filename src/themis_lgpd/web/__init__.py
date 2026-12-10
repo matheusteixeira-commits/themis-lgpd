@@ -117,11 +117,30 @@ def montar(app: FastAPI) -> None:
 _LOCAIS = ("127.0.0.1", "localhost", "::1")
 
 
-def servir(endereco: str = "127.0.0.1", porta: int = 8501, abrir_navegador: bool = False) -> None:
-    """Inicia a interface local (``themis interface``): gera o token de sessão, monta a página e sobe o
-    servidor, sem log de acesso e sem cabeçalho de identificação.
+def endereco_da_pagina(endereco: str, porta: int) -> str:
+    """URL da página da interface num endereço e numa porta."""
+    return f"http://{f'[{endereco}]' if ':' in endereco else endereco}:{porta}/"
+
+
+def preparar(endereco: str = "127.0.0.1", porta: int = 8501):
+    """Gera o token de sessão, monta a página na API, começa a carregar o modelo e devolve o servidor
+    (``uvicorn.Server``) pronto para ``run()``, sem log de acesso e sem cabeçalho de identificação.
 
     O token é gerado antes de a API ser importada, porque a configuração é lida na importação.
+    """
+    import uvicorn
+
+    os.environ["THEMIS_TOKEN_SESSAO"] = secrets.token_urlsafe(32)
+    from ..api import app as api
+
+    montar(api.app)
+    api.iniciar_carga_do_modelo()  # a página abre já; a primeira análise espera o modelo, se preciso
+    return uvicorn.Server(uvicorn.Config(api.app, host=endereco, port=porta, access_log=False,
+                                         server_header=False, proxy_headers=False))
+
+
+def servir(endereco: str = "127.0.0.1", porta: int = 8501, abrir_navegador: bool = False) -> None:
+    """Inicia a interface local (``themis interface``) e atende até o processo ser encerrado.
 
     Args:
         endereco: Endereço de escuta. Use ``0.0.0.0`` só num contêiner, atrás de um proxy com HTTPS.
@@ -133,17 +152,9 @@ def servir(endereco: str = "127.0.0.1", porta: int = 8501, abrir_navegador: bool
     import time
     import webbrowser
 
-    import uvicorn
-
-    os.environ["THEMIS_TOKEN_SESSAO"] = secrets.token_urlsafe(32)
-    from ..api import app as api
-
-    montar(api.app)
-    api.iniciar_carga_do_modelo()  # a página abre já; a primeira análise espera o modelo, se preciso
-    servidor = uvicorn.Server(uvicorn.Config(api.app, host=endereco, port=porta, access_log=False,
-                                             server_header=False, proxy_headers=False))
+    servidor = preparar(endereco, porta)
     if abrir_navegador and endereco in _LOCAIS:
-        url = f"http://{f'[{endereco}]' if ':' in endereco else endereco}:{porta}/"
+        url = endereco_da_pagina(endereco, porta)
 
         def _abrir() -> None:
             # Espera o servidor aceitar conexões; se ele não subir (porta ocupada), o processo termina antes.

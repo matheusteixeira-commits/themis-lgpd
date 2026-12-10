@@ -296,6 +296,24 @@ def cmd_interface(args) -> int:
     return 0
 
 
+def cmd_app(args) -> int:
+    """Abre o Themis numa janela própria (WebView2, no Windows); sem ela, no navegador padrão. Fechar a
+    janela encerra o servidor."""
+    if not _validar_config_servico(args):
+        return 1
+    try:
+        from . import aplicativo, web
+    except ImportError:
+        print("✗ o aplicativo precisa do extra api: pip install 'themis-lgpd[app]'.", file=sys.stderr)
+        return 1
+    if not web.disponivel():
+        print("✗ a interface não está neste pacote (frontend não compilado). Numa cópia do repositório, rode "
+              "`npm ci && npm run build` em frontend/.", file=sys.stderr)
+        return 1
+    return aplicativo.abrir(janela=not args.navegador, porta=args.porta, porta_depuracao=args.porta_depuracao,
+                            ocultar_console=args.ocultar_console)
+
+
 def cmd_api(args) -> int:
     """Inicia a API HTTP local, sem log de acesso e sem cabeçalho de identificação do servidor.
 
@@ -412,6 +430,16 @@ def main(argv: list[str] | None = None) -> int:
     ui.add_argument("--config", metavar="ARQ", help="configuração do órgão (themis.toml)")
     ui.add_argument("--sem-navegador", action="store_true", help="não abre o navegador ao iniciar")
     ui.set_defaults(func=cmd_interface)
+
+    app = sub.add_parser("app", help="abre o Themis numa janela própria (Windows, WebView2)")
+    app.add_argument("--config", metavar="ARQ", help="configuração do órgão (themis.toml)")
+    app.add_argument("--navegador", action="store_true", help="abre no navegador padrão, sem a janela própria")
+    app.add_argument("--porta", type=int, help="porta do servidor local (padrão: uma porta livre)")
+    # Para automação (verificação do pacote portátil): abre a porta de depuração do WebView2.
+    app.add_argument("--porta-depuracao", type=int, help=argparse.SUPPRESS)
+    # Usado pelo "Iniciar Themis.bat": esconde o console depois que a janela abre.
+    app.add_argument("--ocultar-console", action="store_true", help=argparse.SUPPRESS)
+    app.set_defaults(func=cmd_app)
 
     api = sub.add_parser("api", help="inicia a API HTTP local")
     api.add_argument("--porta", type=int, default=8000)

@@ -4,7 +4,7 @@ O Themis LGPD pode ser usado por quatro interfaces, todas com o mesmo motor:
 
 | Interface | Indicada para | Comando |
 |---|---|---|
-| Interface web | Revisão humana de documentos individuais | `themis interface` |
+| Interface web | Revisão humana de documentos individuais | `themis app` (janela, Windows) ou `themis interface` |
 | Linha de comando | Lotes de arquivos e automação | `themis anonimizar` |
 | Biblioteca Python | Integração em sistemas Python | `from themis_lgpd import Anonimizador` |
 | API HTTP | Integração com sistemas em outras linguagens | `themis api` ([API.md](API.md)) |
@@ -15,63 +15,75 @@ Antes de usar, consulte [INSTALACAO.md](INSTALACAO.md). Os perfis e tipos de dad
 ## Interface web
 
 ```bash
-themis interface                 # http://127.0.0.1:8501
-themis interface --porta 8600
+themis app                       # Windows: janela própria (WebView2); fechar a janela encerra o Themis
+themis interface                 # qualquer sistema: abre http://127.0.0.1:8501 no navegador
+themis interface --porta 8600 --sem-navegador
 ```
 
-A interface é iniciada sem telemetria, com proteção XSRF e sem exibição de detalhes de erro. Por
-padrão, escuta somente em `127.0.0.1`; use `--endereco 0.0.0.0` apenas atrás de um proxy com HTTPS.
+No pacote portátil para Windows, `Iniciar Themis.bat` abre o `themis app`. A interface vem inteira do
+pacote: nenhum script, fonte ou imagem de fora da máquina, sem telemetria, e o servidor só atende
+`127.0.0.1`. Use `--endereco 0.0.0.0` (só em `themis interface`) apenas num contêiner atrás de um proxy
+com HTTPS.
 
-### Configuração (barra lateral)
+### Opções do documento
 
-- **Perfil:** define o que é tarjado e o que vira alerta.
+Na linha acima das abas:
+
+- **Perfil:** define o que é tarjado e o que vira alerta. A descrição do perfil escolhido aparece logo abaixo.
 - **Como substituir:** modo de saída (etiqueta, tarja, máscara, pseudônimo ou HMAC).
-- **Manter nomes de agentes públicos em exercício da função:** equivale a
-  `preservar_agentes_publicos`.
-- **Listas de permissão e bloqueio:** termos que nunca são tarjados e termos sempre tarjados, um por
-  linha.
+- **Mais opções:**
+  - *Manter nomes de agentes públicos em exercício da função*, que equivale a `preservar_agentes_publicos`;
+  - *Nunca tarjar* e *Sempre tarjar*, um termo por linha.
 
 ### Texto
 
-1. Cole o texto e acione **1 · Analisar**.
-2. **2 · Revise:** o texto original é exibido com realce — ■ vermelho com sublinhado contínuo para o
-   que será tarjado, ? amarelo com sublinhado tracejado para alertas, ✓ azul com sublinhado pontilhado
-   para o que é mantido. A ação, o tipo e a base legal de cada trecho são lidos pelos leitores de tela
-   junto com o trecho e aparecem ao passar o cursor. Na tabela, marque ou
-   desmarque a coluna *Tarjar* de cada achado; em *Tarjar também*, informe trechos adicionais, um por
-   linha.
-3. Acione **3 · Gerar versão anonimizada** para obter o resultado, que pode ser baixado em TXT.
+1. Cole o texto e acione **1 · Analisar** (ou Ctrl+Enter).
+2. **2 · Revise:** o texto aparece com as marcas da revisão. A ação nunca depende só da cor:
+   - ■ vermelho com sublinhado contínuo: será tarjado;
+   - ? âmbar com sublinhado tracejado: alerta para revisão;
+   - ✓ verde com sublinhado pontilhado: mantido.
+
+   Os leitores de tela leem o tipo, a ação e a base legal de cada trecho. Na tabela de revisão,
+   desmarcar *Tarjar* transforma o achado em alerta. Em *Tarjar também*, informe trechos adicionais,
+   um por linha.
+3. Acione **3 · Gerar versão anonimizada**. O resultado traz as substituições destacadas, os avisos e o
+   download em TXT. Se o texto, as opções ou a revisão mudarem, a interface avisa que é preciso analisar
+   ou gerar de novo.
 
 ### Arquivos
 
 Formatos aceitos: PDF, DOCX, XLSX, PPTX, ODT, ODS, CSV, TXT, HTML, EML, PNG, JPEG, TIFF, ZIP e, com o
-LibreOffice instalado, DOC, XLS, PPT e RTF.
+LibreOffice instalado, DOC, XLS, PPT e RTF. Escolha os arquivos ou arraste-os para a área de envio.
 
 **Um arquivo**
 
-1. Envie o arquivo e acione **Anonimizar arquivo**.
-2. Confira os contadores de trechos tarjados, de alertas e de regiões tarjadas à mão e os avisos
-   (conteúdo removido, convertido ou não analisado).
-3. Em PDFs, imagens e TIFF, percorra a pré-visualização página a página (campo *Página da
-   pré-visualização*).
-4. **Tarja manual por região** — para assinaturas manuscritas, fotos de rosto, carimbos e digitais, que
-   a análise automática não identifica: ative *Tarjar regiões manualmente*, escolha a página e arraste o
-   mouse sobre a área ou informe as coordenadas em porcentagem (esquerda, topo, direita, base) e acione
-   *Adicionar região*. As regiões marcadas aparecem contornadas em vermelho; acione **Anonimizar
-   arquivo** de novo para aplicá-las. Nos PDFs, as palavras sob a região também deixam de existir na
-   camada de texto.
-5. Para corrigir excessos, desmarque na tabela de revisão os trechos que não devem ser tarjados e acione
-   **Anonimizar arquivo** novamente; esses trechos passam a integrar a lista de permissão da sessão.
-   Para tarjar algo a mais, use a lista *Sempre tarjar* da barra lateral.
-6. Baixe o arquivo anonimizado.
+1. Acione **Anonimizar arquivo**.
+2. Confira os números (trechos tarjados, alertas e regiões tarjadas à mão) e os avisos: conteúdo
+   removido, convertido ou não analisado.
+3. Em PDFs, PNG e TIFF, percorra a pré-visualização página a página.
+4. **Tarja manual por região**, para assinaturas manuscritas, fotos de rosto, carimbos e digitais, que a
+   análise automática não identifica:
+   - ligue *Tarjar regiões manualmente* e arraste o mouse sobre a página, ou informe as coordenadas em
+     porcentagem (esquerda, topo, direita, base) e acione *Adicionar região*;
+   - as regiões ainda não aplicadas aparecem tracejadas, e a lista *Regiões marcadas* permite removê-las;
+   - acione **Anonimizar de novo** para aplicá-las. Nos PDFs, as palavras sob a região também deixam de
+     existir na camada de texto.
+5. **Revisão:** desmarque na tabela os trechos que não devem ser tarjados e acione **Anonimizar de
+   novo**. Esses trechos entram em *Nunca tarjar* na execução seguinte e continuam na tabela,
+   desmarcados. Para tarjar algo a mais, use *Sempre tarjar*, em **Mais opções**.
+6. Enquanto houver mudança não aplicada (regiões, revisão ou opções), um aviso lembra que o arquivo
+   para baixar ainda é o anterior.
+7. Baixe o arquivo anonimizado.
 
 **Vários arquivos** (até 50 por envio; 10 na demonstração)
 
-Selecione os arquivos de uma vez e acione **Anonimizar arquivos**. O resultado é um ZIP com os arquivos
-anonimizados — nomes de arquivo também analisados — e o manifesto `manifesto_anonimizacao.json`, com a
-situação, a contagem de dados tarjados e os SHA-256 de cada arquivo. A tabela da tela mostra a situação
-de cada um e o motivo dos que não puderam ser anonimizados. Para revisar trecho a trecho ou tarjar
-regiões, envie um arquivo por vez.
+Escolha os arquivos de uma vez e acione **Anonimizar N arquivos**. O resultado é um ZIP com:
+- os arquivos anonimizados (nomes de arquivo também analisados);
+- o manifesto `manifesto_anonimizacao.json`, com a situação, a contagem de dados tarjados e os SHA-256
+  de cada arquivo.
+
+A tabela da tela mostra a situação de cada arquivo e o motivo dos que não puderam ser anonimizados. Para
+revisar trecho a trecho ou tarjar regiões, envie um arquivo por vez.
 
 ### Relatórios
 
@@ -88,9 +100,11 @@ O relatório interno não está disponível na demonstração pública.
 
 ### Privacidade da interface
 
-O conteúdo é processado em memória e descartado ao fim da sessão. Nada é gravado em disco, registrado
-em log ou enviado a terceiros. O conteúdo dos documentos é exibido com escape de HTML, de modo que
-nenhum documento consegue executar código ou carregar recursos externos no navegador.
+O conteúdo é processado em memória, no servidor local, e o resultado guardado para os relatórios é
+descartado ao ser substituído ou ao fechar a página. Nada é gravado em disco ou no navegador (sem
+cookies nem armazenamento local), registrado em log ou enviado a terceiros. O conteúdo dos documentos é
+sempre exibido como texto, de modo que nenhum documento consegue executar código ou carregar recursos
+externos.
 
 ## Linha de comando
 
@@ -103,7 +117,8 @@ themis [--versao] <comando> [opções]
 | `anonimizar` | Anonimiza arquivos e pastas (todos os formatos suportados) ou a entrada padrão (`-`) |
 | `analisar` | Lista, em JSON, o que seria tarjado em um texto |
 | `perfis` | Lista os perfis e os modos de saída |
-| `interface` | Inicia a interface web local |
+| `app` | Abre a interface numa janela própria (Windows); sem ela, no navegador |
+| `interface` | Inicia a interface web local e a abre no navegador |
 | `api` | Inicia a API HTTP local |
 | `reverter` | Reverte um texto pseudonimizado com o cofre e a senha |
 
@@ -196,6 +211,17 @@ themis analisar pedido.txt --perfil identificadores
 ### `themis perfis`
 
 Lista os perfis, com título e descrição, e os modos de saída.
+
+### `themis app`
+
+| Opção | Padrão | Descrição |
+|---|---|---|
+| `--config` | `THEMIS_CONFIG` | Configuração do órgão |
+| `--navegador` | — | Abre no navegador padrão, sem a janela própria |
+| `--porta` | livre | Porta do servidor local em `127.0.0.1` |
+
+Sem o WebView2 do Windows (ou fora do Windows), abre no navegador e encerra com Ctrl+C ou ao fechar o
+terminal.
 
 ### `themis interface`
 

@@ -115,6 +115,27 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
   - os testes no navegador rodam no CI, com o Chromium do Playwright no Linux e o Edge e o Chrome dos
     runners no Windows e no macOS.
 
+### Adicionado — `themis app`, o Themis numa janela própria no Windows
+
+- `themis app` sobe o servidor da interface numa porta livre de `127.0.0.1` e abre a página numa janela
+  do pywebview, desenhada pelo WebView2 do Windows. Fechar a janela encerra o servidor. A janela usa o
+  modo privado (nada de cache, cookies ou armazenamento fica gravado), aceita downloads, abre links
+  externos no navegador e não acessa arquivos locais por `file://`.
+- Sem o WebView2 (conferido no registro, como recomenda a Microsoft), sem o pywebview ou fora do Windows,
+  o comando abre no navegador padrão. `--navegador` força esse modo.
+- Novo extra `app` (`api` e, no Windows, o pywebview), incluído em `completo`. Em
+  `requirements/producao.txt`, o pywebview entra só no Windows.
+- Pacote portátil:
+  - `Iniciar Themis.bat` abre o `themis app` e esconde o console quando a janela abre;
+  - o verificador abre a janela com a rede cortada para ela e a dirige pela porta de depuração do
+    WebView2, que só abre com uma opção explícita;
+  - ele anonimiza os exemplos fictícios pela interface (um arquivo e os dois num ZIP), confere que não
+    houve erro de console, violação da CSP nem pedido para fora, e que fechar a janela encerra o
+    aplicativo.
+- O pacote não é assinado. O zip sai com o SHA-256 em `.zip.sha256`, e a publicação no PyPI gera
+  `SHA256SUMS.txt`. O guia de instalação explica como conferir o resumo e o aviso do SmartScreen.
+- O guia de uso descreve a nova interface.
+
 ### Segurança — vazamentos fechados
 
 - Metadados de imagens incorporadas (EXIF com GPS e autor, XMP, comentários, miniaturas e vídeo
