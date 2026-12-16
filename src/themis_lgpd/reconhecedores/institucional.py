@@ -50,6 +50,7 @@ _ORGAO = (
     r"controladoria|conselhos?|superintend[êe]ncia|ger[êe]ncia|diretoria|coordena[çc][ãa]o|coordenadoria|"
     r"departamento|divis[ãa]o|n[úu]cleo|se[çc][ãa]o|assessoria|gabinete|reitoria|pr[óo]-reitoria|campus|"
     r"ag[êe]ncia|[óo]rg[ãa]o|reparti[çc][ãa]o|comiss[ãa]o|comit[êe]|junta|vara|guarda\s+(?:civil|municipal)|"
+    r"administra[çc][ãa]o\s+regional|"
     r"pol[íi]cia|corpo\s+de\s+bombeiros|defesa\s+civil|detran|pal[áa]cio|pa[çc]o\s+municipal|"
     r"centro\s+(?:administrativo|de\s+\w+|municipal|estadual|regional|especializado)|"
     r"central\s+de\s+\w+|unidade\s+(?:de\s+\w+|b[áa]sica|municipal|estadual|regional|descentralizada)|"
@@ -334,6 +335,42 @@ def _frase_antes(texto: str, inicio: int, limite: int = 160) -> str:
     return trecho[corte + 1:]
 
 
+#: Pontuação final no fim da linha ("….gov.br.\n"): fecha a frase mesmo depois de palavra curta.
+_FIM_DE_LINHA = re.compile(r"[.!?;][ \t]*(?=\r?\n)")
+
+
+def _frase_antes_sem_quebras(texto: str, inicio: int, limite: int = 250) -> str:
+    """Como :func:`_frase_antes`, mas atravessando as quebras de linha simples (no PDF, a frase começa
+    na linha de cima); para no parágrafo anterior (linha em branco). As quebras viram espaço."""
+    a = max(0, inicio - limite)
+    trecho = texto[a:inicio]
+    paragrafo = trecho.rfind("\n\n")
+    corte = max(paragrafo + 1 if paragrafo >= 0 else -1, *(m.end() - 1 for m in _FIM_FRASE.finditer(trecho)),
+                *(m.start() for m in _FIM_DE_LINHA.finditer(trecho)), -1)
+    return trecho[corte + 1:].replace("\r", " ").replace("\n", " ")
+
+
+#: Órgão como sujeito da frase que oferece o canal de atendimento ("A Ouvidoria-Geral …, com sede em …,
+#: atende pelo telefone … e pelo e-mail …"). "que" entre o órgão e o verbo indica outra oração ("A
+#: Secretaria informou que Maria atende pelo telefone…"), e a regra não vale.
+_ORGAO_ATENDE = re.compile(
+    r"^\s*(?:(?:a|o|as|os)\s+)?" + _ORGAO + r"\b(?:(?!\bque\b)[^.;\n]){0,160}?"
+    r"\b(?:atende|atendem|recebe|recebem|disponibiliza|disponibilizam|responde|respondem)\b[^.;\n]{0,30}?"
+    r"\b(?:pel[oa]s?|n[oa]s?|atrav[ée]s\s+d[oa]s?)\s+"
+    r"(?:telefones?|fones?|e-?mails?|endere[çc]os?\s+eletr[ôo]nicos?)\b",
+    re.IGNORECASE)
+#: Sede do órgão sujeito da frase, logo antes do endereço ("A Ouvidoria-Geral …, com sede em Setor
+#: Bancário Norte, Quadra 2…"): o endereço é do órgão, sem depender de anúncio de horário. Entre a sede
+#: e o endereço só cabem palavras de endereço (inicial maiúscula, número, conector): em "com sede no
+#: Setor X, notificou Maria na Quadra 5…", o verbo encerra a sede, e o endereço seguinte é o da pessoa.
+_SEDE_DO_ORGAO = re.compile(
+    r"^\s*(?:(?:a|o|as|os)\s+)?" + _ORGAO
+    + r"\b(?:(?!\bque\b|\bcom\s+sede\b|\bsediad[oa]\b|\bsituad[oa]\b|\blocalizad[oa]\b|\binstalad[oa]\b)[^.;\n]){0,120}?"
+    r"\b(?:com\s+sede|sediad[oa]|situad[oa]|localizad[oa]|instalad[oa])\s*(?:n[oa]|à|em)\b"
+    r"(?:[\s,–-]+(?:(?-i:[A-ZÀ-Ú0-9])[\wÀ-ú.º°/-]*|d[aeo]s?|n[ºo°]\.?))*[\s,–-]*$",
+    re.IGNORECASE)
+
+
 def _periodo_antes(texto: str, inicio: int, limite: int = 200) -> str:
     """Como :func:`_frase_antes`, mas sem cortar no ponto e vírgula: o período inteiro que antecede a
     posição ("Atendimento do SIC: Rua…, das 9h às 17h; telefone …")."""
@@ -460,6 +497,8 @@ def _contexto_contato(texto: str, d: Deteccao, anterior: int, contatos: list[Det
     if d.inicio < _fim_cabecalho(texto):
         return "orgao"
     if _CANAL_ORGAO.search(antes) or _LINHA_ORGAO.match(linha_antes):
+        return "orgao"
+    if _ORGAO_ATENDE.search(_frase_antes_sem_quebras(texto, d.inicio)):
         return "orgao"
     if doc_orgao and (_SEGMENTO_ORGAO.search(linha_antes) or _PEDIDO_DE_RESPOSTA.search(antes)):
         return "orgao"
@@ -596,6 +635,9 @@ def endereco_institucional(texto: str, inicio: int) -> bool:
     if inicio < _fim_cabecalho(texto) or _em_rodape(texto, inicio) or _ENDERECO_ORGAO.search(antes):
         return True
     if documento_do_orgao(texto) and _LOCAL_ANTES.search(antes):
+        return True
+    frase = _frase_antes_sem_quebras(texto, inicio)
+    if _SEDE_DO_ORGAO.search(frase) and not _RESIDENCIA.search(frase):
         return True
     if not _ENDERECO_SEDE.search(antes):
         return False

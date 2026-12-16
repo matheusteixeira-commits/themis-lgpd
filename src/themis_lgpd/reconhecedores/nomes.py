@@ -1806,6 +1806,9 @@ class ReconhecedorNomesContexto:
                     continue
             else:
                 dobradas = [dobrar(p.rstrip(".")) for p in palavras]
+                # Só conectores depois da vírgula ("OLIVEIRA, DE 9 ANOS"): não há prenome.
+                if not dobradas:
+                    continue
                 if any(d in NAO_INICIAM_NOME or d in PALAVRAS_COMUNS
                        or not (d in pn or d in sn or _forma_de_nome(d, rigorosa=False)) for d in dobradas):
                     continue

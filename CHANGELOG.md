@@ -11,6 +11,37 @@ Destaques:
 - **Pacote portátil para Windows** que abre a janela, com resumos SHA-256 publicados.
 - **README** com a instalação local primeiro.
 
+### Correções da bateria de testes de lançamento
+
+Defeitos achados na medição sobre a base fictícia de lançamento (`benchmark/lancamento`, branch
+`testes/bateria-lancamento`):
+
+- Número de documento partido por quebra de linha sem hífen passa a ser reunido na detecção: com
+  separador junto à quebra ("853.131.↵063-68", "2.719.↵631", processo "…8.07.↵0001") ou, sem
+  pontuação, quando o número reunido tem dígito verificador válido ("05250↵395546"). Antes, só a parte
+  de cima era tarjada, ou nenhuma. Item de lista ("2. …") e fim de frase depois de um ano não são
+  reunidos.
+- E-mail partido junto ao "@" ou ao ponto e nome de pessoa continuado na linha seguinte ("Gustavo de
+  Brandão↵Sousa", com a mesma grafia dos dois lados) passam a ser tarjados por inteiro.
+- Algarismo sobrescrito de chamada de nota ("13.709/2018).¹") não se cola mais ao valor anterior: o
+  número da lei deixava de ser lido como telefone, e a verificação final bloqueava a entrega do arquivo.
+- Nome invertido seguido só de conector ("OLIVEIRA, DE 9 ANOS") não interrompe mais a análise com
+  `IndexError`.
+- Contato e endereço do órgão sujeito da frase ("A Ouvidoria…, com sede em…, atende pelo telefone… e
+  pelo e-mail…") passam a ser institucionais (visíveis, com alerta, no perfil `lai`); "administração
+  regional" passa a designar órgão. Contato de pessoa na mesma construção continua tarjado.
+- Ajustes nas correções acima, achados na medição sobre a segunda base de lançamento:
+  - e-mail completo no fim da frase ("….gov.br.↵Registre-se") não se junta mais à palavra da linha
+    seguinte. A junção apagava o limite da frase: termo de saúde genérico da frase seguinte era tarjado,
+    o e-mail do órgão deixava de ser institucional e um telefone de pessoa podia ser lido como do órgão;
+  - a frase que atravessa quebras de linha para na pontuação do fim da linha, mesmo depois de palavra
+    curta ("gov.br.");
+  - só a primeira expressão de sede vale para o órgão: em linhas unidas de páginas diferentes, o
+    "situado em" do imóvel de uma pessoa não torna o endereço dela institucional;
+  - algarismo sobrescrito seguido de espaço some, em vez de virar um segundo espaço (no início da linha
+    de rodapé, o primeiro nome da pessoa deixava de ser reconhecido);
+  - iniciais partidas com "E." no início da linha não interrompem mais a análise com `IndexError`.
+
 ### Segurança — API local protegida contra páginas da web
 
 - A API passa a aceitar só os nomes de `THEMIS_HOSTS` no cabeçalho `Host` (padrão: o próprio
