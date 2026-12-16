@@ -24,6 +24,17 @@ Defeitos achados na medição sobre a base fictícia de lançamento (`benchmark/
 - Contato e endereço do órgão sujeito da frase ("A Ouvidoria…, com sede em…, atende pelo telefone… e
   pelo e-mail…") passam a ser institucionais (visíveis, com alerta, no perfil `lai`); "administração
   regional" passa a designar órgão. Contato de pessoa na mesma construção continua tarjado.
+- Ajustes nas correções acima, achados na medição sobre a segunda base de lançamento:
+  - e-mail completo no fim da frase ("….gov.br.↵Registre-se") não se junta mais à palavra da linha
+    seguinte. A junção apagava o limite da frase: termo de saúde genérico da frase seguinte era tarjado,
+    o e-mail do órgão deixava de ser institucional e um telefone de pessoa podia ser lido como do órgão;
+  - a frase que atravessa quebras de linha para na pontuação do fim da linha, mesmo depois de palavra
+    curta ("gov.br.");
+  - só a primeira expressão de sede vale para o órgão: em linhas unidas de páginas diferentes, o
+    "situado em" do imóvel de uma pessoa não torna o endereço dela institucional;
+  - algarismo sobrescrito seguido de espaço some, em vez de virar um segundo espaço (no início da linha
+    de rodapé, o primeiro nome da pessoa deixava de ser reconhecido);
+  - iniciais partidas com "E." no início da linha não interrompem mais a análise com `IndexError`.
 
 ### Segurança — API local protegida contra páginas da web
 

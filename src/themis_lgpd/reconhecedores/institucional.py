@@ -335,13 +335,18 @@ def _frase_antes(texto: str, inicio: int, limite: int = 160) -> str:
     return trecho[corte + 1:]
 
 
+#: Pontuação final no fim da linha ("….gov.br.\n"): fecha a frase mesmo depois de palavra curta.
+_FIM_DE_LINHA = re.compile(r"[.!?;][ \t]*(?=\r?\n)")
+
+
 def _frase_antes_sem_quebras(texto: str, inicio: int, limite: int = 250) -> str:
     """Como :func:`_frase_antes`, mas atravessando as quebras de linha simples (no PDF, a frase começa
     na linha de cima); para no parágrafo anterior (linha em branco). As quebras viram espaço."""
     a = max(0, inicio - limite)
     trecho = texto[a:inicio]
     paragrafo = trecho.rfind("\n\n")
-    corte = max(paragrafo + 1 if paragrafo >= 0 else -1, *(m.end() - 1 for m in _FIM_FRASE.finditer(trecho)), -1)
+    corte = max(paragrafo + 1 if paragrafo >= 0 else -1, *(m.end() - 1 for m in _FIM_FRASE.finditer(trecho)),
+                *(m.start() for m in _FIM_DE_LINHA.finditer(trecho)), -1)
     return trecho[corte + 1:].replace("\r", " ").replace("\n", " ")
 
 
@@ -359,7 +364,8 @@ _ORGAO_ATENDE = re.compile(
 #: e o endereço só cabem palavras de endereço (inicial maiúscula, número, conector): em "com sede no
 #: Setor X, notificou Maria na Quadra 5…", o verbo encerra a sede, e o endereço seguinte é o da pessoa.
 _SEDE_DO_ORGAO = re.compile(
-    r"^\s*(?:(?:a|o|as|os)\s+)?" + _ORGAO + r"\b(?:(?!\bque\b)[^.;\n]){0,120}?"
+    r"^\s*(?:(?:a|o|as|os)\s+)?" + _ORGAO
+    + r"\b(?:(?!\bque\b|\bcom\s+sede\b|\bsediad[oa]\b|\bsituad[oa]\b|\blocalizad[oa]\b|\binstalad[oa]\b)[^.;\n]){0,120}?"
     r"\b(?:com\s+sede|sediad[oa]|situad[oa]|localizad[oa]|instalad[oa])\s*(?:n[oa]|à|em)\b"
     r"(?:[\s,–-]+(?:(?-i:[A-ZÀ-Ú0-9])[\wÀ-ú.º°/-]*|d[aeo]s?|n[ºo°]\.?))*[\s,–-]*$",
     re.IGNORECASE)

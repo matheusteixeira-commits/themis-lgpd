@@ -325,6 +325,8 @@ def _quebra_dentro_de_valor(saida: list[str], texto: str, k: int) -> str:
             return "juntar"
     esquerda = _sufixo(saida, _CARACTERES_EMAIL)
     direita = _prefixo(texto, k, _CARACTERES_EMAIL).rstrip(".-")
+    if esquerda.endswith(".") and direita[:1].isupper() and _EMAIL_INTEIRO.fullmatch(esquerda.rstrip(".")):
+        return ""  # e-mail completo no fim da frase; a linha seguinte começa outra
     if (esquerda and direita and (esquerda[-1] in "@.-_" or direita[0] in "@.")
             and _EMAIL_INTEIRO.fullmatch(esquerda + direita)):
         return "juntar"
@@ -499,6 +501,9 @@ def normalizar(texto: str) -> TextoNormalizado:
                 continue
         if c in INVISIVEIS:
             i = j
+            continue
+        if c in SOBRESCRITOS and (j >= len(original) or original[j].isspace()):
+            i = j  # nota de rodapé antes de espaço: some, para não deixar dois espaços
             continue
         if c in ESPACOS or c in SOBRESCRITOS:
             norm = " "

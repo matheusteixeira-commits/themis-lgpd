@@ -12,6 +12,7 @@ import zipfile
 import docx
 
 from themis_lgpd.formatos import anonimizar_arquivo
+from themis_lgpd.reconhecedores.institucional import _frase_antes_sem_quebras
 from themis_lgpd.texto import normalizar
 from themis_lgpd.validadores import gerar_cnh, gerar_cpf
 
@@ -61,10 +62,20 @@ def test_nome_continuado_na_linha_seguinte_vira_espaco():
     assert "GONÇALVES\nBento" in normalizar("PREFEITURA DE BENTO GONÇALVES\nBento Gonçalves ampliou").texto
 
 
-def test_sobrescrito_vira_espaco():
+def test_email_completo_no_fim_da_frase_nao_se_junta_a_linha_seguinte():
+    assert "gov.br.\nRegistre-se" in normalizar("pelo e-mail ouvidoria@exemplo.gov.br.\nRegistre-se o pedido.").texto
+
+
+def test_sobrescrito_antes_de_espaco_some_e_colado_vira_espaco():
+    # Antes de espaço, o "¹" some: virar espaço deixaria dois espaços seguidos (no início da linha de
+    # rodapé, o modelo de nomes perde o primeiro nome).
     n = normalizar("Lei nº 13.709/2018).¹ Segue")
-    assert "2018). " in n.texto
-    assert len(n.texto) == len(n.original)
+    assert "2018). Segue" in n.texto
+    i = n.texto.index("Segue")
+    a, b = n.para_original(i, i + len("Segue"))
+    assert n.original[a:b] == "Segue"
+    # Colado ao texto seguinte, continua virando espaço, para não grudar o número da lei ao resto.
+    assert "2018 , de" in normalizar("Lei nº 13.709/2018¹, de").texto
 
 
 # --------------------------------------------------------------------------- análise
@@ -92,6 +103,13 @@ def test_numero_de_lei_com_chamada_de_nota_fica_legivel(anon):
 def test_nome_invertido_seguido_so_de_conector_nao_interrompe_a_analise(anon):
     r = anon.anonimizar("RELAÇÃO DE ALUNOS\nCAVALCANTE TEIXEIRA, DE 9 ANOS, MATRICULADO NA ESCOLA CLASSE 07")
     assert "MATRICULADO" in r.texto
+
+
+def test_iniciais_partidas_com_conector_no_inicio_da_linha_nao_interrompem_a_analise(anon):
+    # "E." sozinho no início da linha é só conector para o teste de nome no fim do trecho.
+    r = anon.anonimizar("A adolescente M.R.\nE., de 15 anos, foi ouvida na escola.")
+    assert "foi ouvida" in r.texto
+    assert "M.R." not in r.texto
 
 
 # --------------------------------------------------------------------------- contato do órgão
@@ -138,6 +156,27 @@ def test_endereco_de_pessoa_depois_da_sede_continua_tarjado(anon):
 def test_email_com_nome_de_servidor_continua_tarjado(anon):
     r = anon.anonimizar("A Ouvidoria atende pelo e-mail helena.souza@exemplo.gov.br.")
     assert "helena.souza" not in r.texto
+
+
+def test_frase_partida_em_linhas_para_na_pontuacao_do_fim_da_linha():
+    # "br." não fecha frase no meio da linha ("gov.br. e"), mas fecha no fim dela.
+    texto = "A Ouvidoria atende pelo e-mail ouvidoria@exemplo.gov.br.\nO requerente informou o telefone "
+    assert _frase_antes_sem_quebras(texto, len(texto)).strip() == "O requerente informou o telefone"
+
+
+def test_email_do_orgao_no_fim_da_frase_e_termo_generico_na_frase_seguinte(anon):
+    r = anon.anonimizar("A Ouvidoria-Geral atende pelo e-mail ouvidoria@exemplo.gov.br.\n"
+                        "O programa de prevenção ao HIV foi ampliado em 2025.")
+    tipos = _tipos(r)
+    assert tipos["ouvidoria@exemplo.gov.br"][0] == "CONTATO_INSTITUCIONAL"
+    assert "HIV" in r.texto  # termo genérico, sem pessoa na frase: alerta, sem tarja
+
+
+def test_segunda_expressao_de_sede_nao_estende_a_sede_do_orgao(anon):
+    # Linhas de páginas diferentes unidas: "situado em" é do imóvel da pessoa, não do órgão.
+    r = anon.anonimizar("A Polícia Civil, com sede em Setor Policial Sul, atende pelo telefone\n"
+                        "O imóvel situado em Rua das Acácias, Casa 12, pertence a Helena Souza.")
+    assert "Casa 12" not in r.texto
 
 
 # --------------------------------------------------------------------------- arquivo
