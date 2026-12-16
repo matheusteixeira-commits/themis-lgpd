@@ -14,7 +14,9 @@ outro ZIP…) e gravado num ZIP novo, com a mesma estrutura de pastas:
   tarjados por tipo e os avisos. O manifesto não contém nomes originais nem conteúdo;
 * comentários do ZIP, datas, atributos e campos extras das entradas não são copiados.
 
-Mensagens anexadas e ZIPs dentro de ZIPs são processados até :data:`PROFUNDIDADE_MAXIMA` níveis.
+Mensagens anexadas e ZIPs dentro de ZIPs são processados até :data:`PROFUNDIDADE_MAXIMA` níveis, contados
+juntos, e todo o envio compartilha um único orçamento de bytes descompactados e de entradas
+(:class:`themis_lgpd.formatos.Orcamento`).
 Os nomes gravados e o manifesto passam pela verificação final; cada arquivo, pela verificação do
 seu formato.
 """
@@ -30,11 +32,18 @@ from collections import Counter
 
 from .. import __version__
 from ..motor import Anonimizador, Resultado
-from . import ArquivoInvalido, FalhaOCR, ResultadoArquivo, VazamentoDetectado, detectar_formato, verificar_zip
+from . import (
+    PROFUNDIDADE_MAXIMA,  # noqa: F401 - reexportado: o limite vale para ZIP e e-mail juntos
+    ArquivoInvalido,
+    FalhaOCR,
+    Orcamento,
+    ResultadoArquivo,
+    VazamentoDetectado,
+    detectar_formato,
+    verificar_zip,
+)
 from .verificacao import texto_visivel, valores_protegidos, valores_tarjados, verificar_ausencia
 
-#: Profundidade máxima de ZIPs dentro de ZIPs.
-PROFUNDIDADE_MAXIMA = 3
 #: Nome do manifesto gravado na raiz do ZIP gerado.
 MANIFESTO = "manifesto_anonimizacao.json"
 #: Arquivos e pastas criados pelo sistema operacional, sem conteúdo do processo; registram nomes de
@@ -107,7 +116,7 @@ class _Entrada:
 
 def anonimizar_zip(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = True, verificar: bool = True,
                    limite_paginas: int = 500, limite_bytes: int | None = None, colunas_integrais=None,
-                   pdfa: bool = False, profundidade: int = 0) -> ResultadoArquivo:
+                   pdfa: bool = False, profundidade: int = 0, orcamento: Orcamento | None = None) -> ResultadoArquivo:
     """Anonimiza os arquivos de um ZIP (ver a descrição do módulo).
 
     Raises:
@@ -116,11 +125,11 @@ def anonimizar_zip(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
     """
     from . import LIMITE_BYTES_PADRAO, anonimizar_arquivo
 
-    if profundidade > PROFUNDIDADE_MAXIMA:
-        raise ArquivoInvalido("Arquivos ZIP dentro de outros além do limite de profundidade.")
+    orcamento = orcamento or Orcamento(profundidade=profundidade)
+    orcamento.conferir_profundidade()
     limite_bytes = limite_bytes or LIMITE_BYTES_PADRAO
     try:
-        verificar_zip(dados)
+        verificar_zip(dados, orcamento=orcamento)
         arquivo_zip = zipfile.ZipFile(io.BytesIO(dados))
     except zipfile.BadZipFile as erro:
         raise ArquivoInvalido("Arquivo compactado corrompido.") from erro
@@ -161,14 +170,16 @@ def anonimizar_zip(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
         try:
             if not entrada.conteudo:
                 raise ArquivoInvalido("Arquivo vazio.")
+            if len(entrada.conteudo) > limite_bytes:
+                raise ArquivoInvalido(f"Arquivo maior que o limite de {limite_bytes // (1024 * 1024)} MB.")
             if detectar_formato(entrada.conteudo, arquivo) == "zip":
                 res = anonimizar_zip(entrada.conteudo, anon, arquivo, ocr=ocr, verificar=verificar,
                                      limite_paginas=limite_paginas, limite_bytes=limite_bytes,
-                                     colunas_integrais=colunas_integrais, pdfa=pdfa, profundidade=profundidade + 1)
+                                     colunas_integrais=colunas_integrais, pdfa=pdfa, orcamento=orcamento.filho())
             else:
                 res = anonimizar_arquivo(entrada.conteudo, arquivo, anon, ocr=ocr, limite_bytes=limite_bytes,
                                          limite_paginas=limite_paginas, colunas_integrais=colunas_integrais,
-                                         verificar=verificar, pdfa=pdfa)
+                                         verificar=verificar, pdfa=pdfa, orcamento=orcamento.filho())
         except (ArquivoInvalido, FalhaOCR) as erro:
             entrada.motivo = str(erro)
             continue

@@ -26,28 +26,35 @@ from email.message import EmailMessage
 from email.utils import getaddresses
 
 from ..motor import Anonimizador, Resultado
-from . import ArquivoInvalido, FalhaOCR, ResultadoArquivo, VazamentoDetectado
+from . import (
+    PROFUNDIDADE_MAXIMA,  # noqa: F401 - reexportado: o limite vale para ZIP e e-mail juntos
+    ArquivoInvalido,
+    FalhaOCR,
+    Orcamento,
+    ResultadoArquivo,
+    VazamentoDetectado,
+)
 from .verificacao import texto_visivel, valores_protegidos, valores_tarjados, verificar_ausencia
 
 ENDERECO_RESERVADO = "tarjado@anonimizado.invalid"
 _ENDERECOS = ("From", "To", "Cc", "Reply-To")
-#: Profundidade máxima de mensagens anexadas a mensagens.
-PROFUNDIDADE_MAXIMA = 3
 
 
 def anonimizar_eml(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = True, verificar: bool = True,
-                   limite_paginas: int = 500, profundidade: int = 0) -> ResultadoArquivo:
+                   limite_paginas: int = 500, profundidade: int = 0, limite_bytes: int | None = None,
+                   orcamento: Orcamento | None = None) -> ResultadoArquivo:
     """Anonimiza uma mensagem de e-mail (ver a descrição do módulo).
 
     Raises:
         ArquivoInvalido: Mensagem ilegível ou anexos aninhados além do limite.
         VazamentoDetectado: A verificação encontrou valor tarjado legível na mensagem gerada.
     """
-    from . import anonimizar_arquivo
+    from . import LIMITE_BYTES_PADRAO, anonimizar_arquivo
     from .html import anonimizar_html
 
-    if profundidade > PROFUNDIDADE_MAXIMA:
-        raise ArquivoInvalido("Mensagens anexadas umas às outras além do limite de profundidade.")
+    orcamento = orcamento or Orcamento(profundidade=profundidade)
+    orcamento.conferir_profundidade()
+    limite_bytes = limite_bytes or LIMITE_BYTES_PADRAO
     try:
         original = email.message_from_bytes(dados, policy=email.policy.default)
     except Exception as erro:
@@ -87,12 +94,16 @@ def anonimizar_eml(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
     anexos_gerados, removidos = [], []
     for (nome_anexo, tipo, conteudo), nome_anon in zip(anexos, nomes_anexos):
         try:
+            orcamento.consumir(len(conteudo))
+            if len(conteudo) > limite_bytes:
+                raise ArquivoInvalido("Anexo maior que o limite.")
             if tipo == "message/rfc822" or nome_anexo.lower().endswith(".eml"):
                 res = anonimizar_eml(conteudo, anon, nome_anon, ocr=ocr, verificar=verificar,
-                                     limite_paginas=limite_paginas, profundidade=profundidade + 1)
+                                     limite_paginas=limite_paginas, limite_bytes=limite_bytes,
+                                     orcamento=orcamento.filho())
             else:
                 res = anonimizar_arquivo(conteudo, nome_anexo, anon, ocr=ocr, limite_paginas=limite_paginas,
-                                         verificar=verificar)
+                                         verificar=verificar, limite_bytes=limite_bytes, orcamento=orcamento.filho())
         except (ArquivoInvalido, FalhaOCR):
             removidos.append(nome_anon)
             continue

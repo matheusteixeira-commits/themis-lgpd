@@ -209,16 +209,61 @@ def _texto_estruturado(dados: bytes) -> str | None:
     return None
 
 
-def verificar_zip(dados: bytes, limite: int = LIMITE_DESCOMPACTADO) -> None:
+#: Níveis de ZIPs e mensagens de e-mail aninhados uns nos outros, contados juntos.
+PROFUNDIDADE_MAXIMA = 3
+
+
+class Orcamento:
+    """Limites de um envio inteiro, compartilhados por todos os pacotes aninhados nele.
+
+    Os bytes descompactados e as entradas valem para a soma de todos os ZIPs, mensagens de e-mail e
+    pacotes Office/ODF contidos no envio, e não para cada um; a profundidade conta ZIPs e mensagens
+    juntos.
+    """
+
+    def __init__(self, bytes_descompactados: int = LIMITE_DESCOMPACTADO, entradas: int = LIMITE_ENTRADAS,
+                 profundidade: int = 0, _contas: list[int] | None = None):
+        self._contas = _contas if _contas is not None else [bytes_descompactados, entradas]
+        self.profundidade = profundidade
+
+    def consumir(self, bytes_descompactados: int, entradas: int = 1) -> None:
+        """Desconta do orçamento.
+
+        Raises:
+            ArquivoInvalido: O envio passou do tamanho descompactado ou do número de entradas.
+        """
+        if bytes_descompactados > self._contas[0] or entradas > self._contas[1]:
+            raise ArquivoInvalido("Arquivo compactado excede o tamanho descompactado permitido.")
+        self._contas[0] -= bytes_descompactados
+        self._contas[1] -= entradas
+
+    def filho(self) -> Orcamento:
+        """Orçamento de um item contido neste: os mesmos contadores, um nível abaixo."""
+        return Orcamento(profundidade=self.profundidade + 1, _contas=self._contas)
+
+    def conferir_profundidade(self) -> None:
+        """Raises:
+            ArquivoInvalido: Pacotes aninhados além de :data:`PROFUNDIDADE_MAXIMA` níveis.
+        """
+        if self.profundidade > PROFUNDIDADE_MAXIMA:
+            raise ArquivoInvalido("Arquivos compactados ou mensagens aninhados além do limite de profundidade.")
+
+
+def verificar_zip(dados: bytes, limite: int = LIMITE_DESCOMPACTADO, orcamento: Orcamento | None = None) -> None:
     """Rejeita pacotes cujo tamanho descompactado ou número de entradas excede os limites.
+
+    Com ``orcamento``, o pacote é descontado do orçamento do envio inteiro.
 
     Raises:
         ArquivoInvalido: Limites excedidos.
     """
     with zipfile.ZipFile(io.BytesIO(dados)) as z:
         infos = z.infolist()
-        if sum(i.file_size for i in infos) > limite or len(infos) > LIMITE_ENTRADAS:
+        total = sum(i.file_size for i in infos)
+        if total > limite or len(infos) > LIMITE_ENTRADAS:
             raise ArquivoInvalido("Arquivo compactado excede o tamanho descompactado permitido.")
+    if orcamento is not None:
+        orcamento.consumir(total, len(infos))
 
 
 def nome_saida(nome: str, formato: str) -> str:
@@ -243,6 +288,7 @@ def anonimizar_arquivo(
     verificar: bool = True,
     pdfa: bool = False,
     regioes=(),
+    orcamento: Orcamento | None = None,
 ) -> ResultadoArquivo:
     """Anonimiza um arquivo e devolve um novo arquivo no mesmo formato.
 
@@ -274,6 +320,7 @@ def anonimizar_arquivo(
     if not dados:
         raise ArquivoInvalido("Arquivo vazio.")
     anon = anonimizador or Anonimizador()
+    orcamento = orcamento or Orcamento()
     formato = detectar_formato(dados, nome)
     regioes = list(regioes or ())
     if regioes and formato not in {"pdf", "png", "jpg", "tiff"}:
@@ -281,7 +328,7 @@ def anonimizar_arquivo(
     if formato in {"doc", "xls", "ppt", "rtf"}:
         return _anonimizar_convertido(dados, nome, formato, anon, limite_bytes=limite_bytes,
                                       limite_paginas=limite_paginas, ocr=ocr, colunas=colunas,
-                                      colunas_integrais=colunas_integrais, verificar=verificar)
+                                      colunas_integrais=colunas_integrais, verificar=verificar, orcamento=orcamento)
     saida = nome_saida(nome, formato)
     if formato == "txt":
         from .texto import anonimizar_txt
@@ -290,21 +337,22 @@ def anonimizar_arquivo(
         from .planilha import anonimizar_csv
         return anonimizar_csv(dados, anon, saida, colunas, colunas_integrais, verificar=verificar)
     if formato == "xlsx":
-        verificar_zip(dados)
+        verificar_zip(dados, orcamento=orcamento)
         from .planilha import anonimizar_xlsx
         return anonimizar_xlsx(dados, anon, saida, colunas, colunas_integrais, ocr=ocr, verificar=verificar)
     if formato == "docx":
-        verificar_zip(dados)
+        verificar_zip(dados, orcamento=orcamento)
         from .docx import anonimizar_docx
         return anonimizar_docx(dados, anon, saida, ocr=ocr, verificar=verificar)
     if formato == "pptx":
-        verificar_zip(dados)
+        verificar_zip(dados, orcamento=orcamento)
         from .apresentacao import anonimizar_pptx
         return anonimizar_pptx(dados, anon, saida, ocr=ocr, verificar=verificar)
     if formato == "zip":
         from .compactado import anonimizar_zip
         return anonimizar_zip(dados, anon, saida, ocr=ocr, verificar=verificar, limite_paginas=limite_paginas,
-                              limite_bytes=limite_bytes, colunas_integrais=colunas_integrais, pdfa=pdfa)
+                              limite_bytes=limite_bytes, colunas_integrais=colunas_integrais, pdfa=pdfa,
+                              orcamento=orcamento)
     if formato == "tiff":
         from .imagem import anonimizar_tiff
         return anonimizar_tiff(dados, anon, saida, ocr=ocr, verificar=verificar, limite_paginas=limite_paginas,
@@ -315,12 +363,13 @@ def anonimizar_arquivo(
                               pdfa=pdfa, regioes=regioes)
     if formato == "eml":
         from .email_eml import anonimizar_eml
-        return anonimizar_eml(dados, anon, saida, ocr=ocr, verificar=verificar, limite_paginas=limite_paginas)
+        return anonimizar_eml(dados, anon, saida, ocr=ocr, verificar=verificar, limite_paginas=limite_paginas,
+                              limite_bytes=limite_bytes, orcamento=orcamento)
     if formato == "html":
         from .html import anonimizar_html
         return anonimizar_html(dados, anon, saida, ocr=ocr, verificar=verificar)
     if formato in {"odt", "ods"}:
-        verificar_zip(dados)
+        verificar_zip(dados, orcamento=orcamento)
         from .odf import anonimizar_odf
         return anonimizar_odf(dados, anon, saida, ocr=ocr, verificar=verificar)
     from .imagem import anonimizar_imagem
