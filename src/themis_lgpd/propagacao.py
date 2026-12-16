@@ -118,12 +118,16 @@ def _partes_de_nome(valor: str) -> list[str]:
     return partes
 
 
-def localizar(textos: Sequence[str], tarjadas: Iterable[tuple[str, str]]) -> list[Ocorrencia]:
+def localizar(textos: Sequence[str], tarjadas: Iterable[tuple[str, str]], cobertos: Sequence | None = None
+              ) -> list[Ocorrencia]:
     """Localiza todas as ocorrências dos valores tarjados nos textos.
 
     Args:
         textos: Textos originais do mesmo documento (páginas, parágrafos, células…).
         tarjadas: Pares ``(tipo, valor)`` de entidades já tarjadas em qualquer um dos textos.
+        cobertos: Para cada texto, as tarjas já existentes (objeto com ``sobrepoe(a, b)``, como
+            :class:`themis_lgpd.intervalos.Uniao`): as ocorrências que as tocam são omitidas sem examinar o
+            contexto, que é a parte cara da busca.
 
     Returns:
         Ocorrências encontradas, inclusive as já cobertas por entidades existentes; cabe ao chamador
@@ -149,12 +153,16 @@ def localizar(textos: Sequence[str], tarjadas: Iterable[tuple[str, str]]) -> lis
     achados: list[Ocorrencia] = []
     for alvo, tipo in completos.items():
         for i, a, b in indice.buscar(alvo):
+            if cobertos is not None and cobertos[i].sobrepoe(a, b):
+                continue
             if tipo != "NOME" or not contexto_nao_pessoal(textos[i], a):
                 achados.append(Ocorrencia(i, a, b, tipo, False))
     for alvo, tipo in parciais.items():
         if alvo in completos:
             continue
         for i, a, b in indice.buscar(alvo):
+            if cobertos is not None and cobertos[i].sobrepoe(a, b):
+                continue
             if textos[i][a].isupper() and not contexto_nao_pessoal(textos[i], a):
                 achados.append(Ocorrencia(i, a, b, tipo, True))
     return achados

@@ -742,7 +742,7 @@ class Anonimizador:
                            if e.acao == P.MANTER or (e.acao == P.ALERTAR and e.categoria in P.NOMES_NAO_PESSOAIS)]
             protegidos.append(Contencao(intervalos))
             tarjados.append(Uniao((e.inicio, e.fim) for e in ents if e.acao == P.TARJAR))
-        for oc in propagacao.localizar(originais, tarjadas):
+        for oc in propagacao.localizar(originais, tarjadas, cobertos=tarjados):
             ents = lotes[oc.indice_texto]
             if tarjados[oc.indice_texto].sobrepoe(oc.inicio, oc.fim):
                 continue
