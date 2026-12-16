@@ -71,7 +71,7 @@ def servidor():
 
 @pytest.fixture(scope="module")
 def servidor_demo():
-    proc, url = _servidor_da_interface(THEMIS_DEMO="1")
+    proc, url = _servidor_da_interface(THEMIS_DEMO="1", THEMIS_CONTATO="responsavel@example.org")
     yield url
     proc.kill()
     proc.wait()

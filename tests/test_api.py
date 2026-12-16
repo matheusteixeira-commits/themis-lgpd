@@ -58,6 +58,12 @@ def test_modo_demo_desliga_docs(monkeypatch):
     c = _cliente(monkeypatch, THEMIS_DEMO="true")
     assert c.get("/docs").status_code == 404
     assert c.get("/saude").json()["demo"] is True
+    assert c.get("/saude").json()["contato"] is None
+
+
+def test_contato_do_responsavel_na_saude(monkeypatch):
+    c = _cliente(monkeypatch, THEMIS_DEMO="true", THEMIS_CONTATO="  responsavel@example.org ")
+    assert c.get("/saude").json()["contato"] == "responsavel@example.org"
 
 
 def test_arquivo(cliente):

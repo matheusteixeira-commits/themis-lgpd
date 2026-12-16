@@ -53,7 +53,7 @@ def test_token_de_sessao_vai_na_pagina_e_e_exigido_pela_api(cliente):
 
 def test_dados_iniciais_vao_na_pagina_com_escape(cliente):
     dados = json.loads(_meta(cliente.get("/").text, "themis-dados"))
-    assert dados["saude"]["versao"] and dados["saude"]["demo"] is False
+    assert dados["saude"]["versao"] and dados["saude"]["demo"] is False and dados["saude"]["contato"] is None
     assert dados["catalogo"]["padrao"] in [p["nome"] for p in dados["catalogo"]["perfis"]]
     assert "etiqueta" in dados["catalogo"]["modos"]
     assert dados["saude"]["modelo"] in {"sob_demanda", "carregando", "pronto", "falhou"}

@@ -1,20 +1,22 @@
 # Demo pública em VPS própria: Caddy (HTTPS automático + limites) na frente da interface.
-#   cp .env.exemplo .env   # ajuste DOMINIO e EMAIL_ACME
-#   docker compose up -d --build
-# Veja docs/DEPLOY.md.
+#   cp .env.exemplo .env   # ajuste DOMINIO, EMAIL_ACME e THEMIS_CONTATO
+#   docker compose pull && docker compose up -d --build
+# A aplicação vem da imagem publicada e assinada no GHCR; só o Caddy é construído aqui. Veja docs/DEPLOY.md.
 name: themis-lgpd
 
 services:
   themis:
-    build:
-      context: ..
-    image: themis-lgpd:local
+    # Imagem da versão publicada (verificável com cosign, ver docs/DEPLOY.md). Para uma imagem construída
+    # localmente, defina THEMIS_IMAGEM no .env (a interface precisa ser compilada antes, em frontend/).
+    image: "${THEMIS_IMAGEM:-ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.0}"
     restart: unless-stopped
     environment:
       THEMIS_DEMO: "${THEMIS_DEMO:-true}"
       THEMIS_MAX_MB: "${THEMIS_MAX_MB:-5}"
       THEMIS_MAX_PAGINAS: "${THEMIS_MAX_PAGINAS:-10}"
       THEMIS_MAX_CARACTERES: "${THEMIS_MAX_CARACTERES:-20000}"
+      # Contato do responsável, no aviso de privacidade da faixa de demonstração.
+      THEMIS_CONTATO: "${THEMIS_CONTATO:-}"
       # A interface é servida pela própria API, que só aceita os Host desta lista: o domínio do Caddy.
       THEMIS_HOSTS: "127.0.0.1,localhost,::1,${DOMINIO}"
       # Só o Caddy alcança este serviço, e ele reescreve o X-Forwarded-For com o IP de quem acessa:
@@ -39,10 +41,10 @@ services:
   # próprio servidor (127.0.0.1:8000), para integração com sistemas do órgão; para publicá-la pelo
   # proxy, ver docs/DEPLOY.md. A verificação de saúde da imagem ("themis saude") vale também para ela.
   api:
-    image: themis-lgpd:local
+    image: "${THEMIS_IMAGEM:-ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.0}"
     profiles: ["api"]
     restart: unless-stopped
-    depends_on: [themis]          # reaproveita a imagem construída pelo serviço themis
+    depends_on: [themis]
     environment:
       THEMIS_DEMO: "${THEMIS_DEMO:-true}"
       THEMIS_CHAVES_API: "${THEMIS_CHAVES_API:?defina THEMIS_CHAVES_API no .env para usar a API}"

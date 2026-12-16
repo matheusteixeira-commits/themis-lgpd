@@ -53,6 +53,7 @@ A regra de cada perfil por categoria está em [TIPOS_DE_DADOS.md](TIPOS_DE_DADOS
 | Variável | Padrão | Padrão com `THEMIS_DEMO=true` | Efeito |
 |---|---|---|---|
 | `THEMIS_DEMO` | `false` | — | Modo de demonstração pública: reduz os limites, exibe a faixa "não envie documentos reais", desativa o modo `hmac`, o relatório com valores e a documentação interativa da API |
+| `THEMIS_CONTATO` | vazio | — | Contato do responsável por uma instância pública, mostrado no aviso de privacidade da faixa de demonstração e em `/saude`; vazio omite a linha de contato |
 | `THEMIS_MAX_CARACTERES` | `500000` | `20000` | Tamanho máximo do texto por requisição (API e campo de texto da interface) |
 | `THEMIS_MAX_MB` | `50` | `5` | Tamanho máximo de arquivo e de corpo de requisição, em MB; também é o limite de envio da interface (um arquivo ou vários somados) |
 | `THEMIS_MAX_PAGINAS` | `500` | `10` | Número máximo de páginas de PDF |
@@ -154,7 +155,8 @@ O arquivo `deploy/.env.exemplo` contém as variáveis da composição Docker:
 |---|---|
 | `DOMINIO` | Domínio público, usado pelo Caddy para emitir o certificado TLS |
 | `EMAIL_ACME` | E-mail de contato para a autoridade certificadora (Let's Encrypt) |
-| `THEMIS_DEMO`, `THEMIS_MAX_MB`, `THEMIS_MAX_PAGINAS`, `THEMIS_MAX_CARACTERES` | Repassadas ao contêiner da aplicação |
+| `THEMIS_IMAGEM` | Imagem da aplicação; padrão: a versão publicada no GHCR |
+| `THEMIS_DEMO`, `THEMIS_CONTATO`, `THEMIS_MAX_MB`, `THEMIS_MAX_PAGINAS`, `THEMIS_MAX_CARACTERES` | Repassadas ao contêiner da aplicação |
 
 Ver [DEPLOY.md](DEPLOY.md).
 

@@ -9,7 +9,8 @@ const TOKEN_SESSAO = document.querySelector<HTMLMetaElement>('meta[name="themis-
 export type Perfil = { nome: string; titulo: string; descricao: string };
 export type Catalogo = { perfis: Perfil[]; padrao: string; modos: Record<string, string> };
 export type EstadoModelo = "sob_demanda" | "carregando" | "pronto" | "falhou";
-export type Saude = { versao: string; demo: boolean; ocr: boolean; modelo?: EstadoModelo };
+/** ``contato``: responsável por uma instância pública (THEMIS_CONTATO), no aviso de privacidade da demonstração. */
+export type Saude = { versao: string; demo: boolean; contato?: string | null; ocr: boolean; modelo?: EstadoModelo };
 
 /** Qualidade medida no conjunto de referência (frações de 0 a 1), para o aviso de revisão humana. */
 export type Qualidade = {
