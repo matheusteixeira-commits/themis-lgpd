@@ -14,6 +14,12 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 - `DELETE /v1/tarefas/{id}` retira da fila a tarefa que ainda não começou e encerra a que está em
   andamento; o limite de tarefas conta também as execuções em andamento, e a espera por vaga de uma
   tarefa passa a ter prazo (`THEMIS_TAREFA_TIMEOUT_S`).
+- Limites de leitura por formato: repetição de espaços do ODF; tamanho das abas de planilha
+  (`THEMIS_MAX_CELULAS`); pixels por imagem, conferidos antes da decodificação, e soma de pixels por
+  documento (`THEMIS_MAX_PIXELS_DOCUMENTO`); páginas de TIFF incorporado; comprimento das caixas de
+  JPEG 2000; escala da pré-visualização de páginas de PDF muito grandes; páginas de PDF em composição
+  paralela (`THEMIS_PAGINAS_PARALELAS`); orçamento único de bytes, entradas e profundidade para ZIPs
+  e e-mails aninhados; caminhos de entrada de ZIP; corpo de requisição sem `Content-Length`.
 
 ## 1.1.2 — 2026-12-16
 

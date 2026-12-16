@@ -307,7 +307,7 @@ lista `detalhes`.
 | 401 | Chave de API ausente ou inválida | `{"erro": "Chave de API ausente ou inválida."}` |
 | 401 | Token de sessão ausente ou inválido (com `THEMIS_TOKEN_SESSAO`) | `{"erro": "Sessão inválida."}` |
 | 403 | `POST` ou `DELETE` com `Origin` de outro site | `{"erro": "Origem não autorizada."}` |
-| 413 | Corpo maior que `THEMIS_MAX_MB` (verificado pelo cabeçalho `Content-Length`) | `{"erro": "Requisição maior que N MB."}` |
+| 413 | Corpo maior que `THEMIS_MAX_MB` (pelo cabeçalho `Content-Length` ou pelos bytes recebidos, também em corpo enviado em partes) | `{"erro": "Requisição maior que N MB."}` |
 | 413 | Arquivo maior que `THEMIS_MAX_MB` | `{"erro": "Arquivo maior que N MB."}` |
 | 422 | Parâmetros inválidos (perfil ou modo inexistente, texto vazio ou longo demais), em qualquer rota | `{"erro": "Requisição inválida.", "detalhes": [{"campo": "body.perfil", "erro": "..."}]}` |
 | 422 | Arquivo inválido, corrompido, protegido por senha, de formato não suportado ou acima dos limites | `{"erro": "<mensagem>"}` |

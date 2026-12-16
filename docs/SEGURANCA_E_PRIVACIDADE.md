@@ -100,7 +100,9 @@ O pacote é tratado no nível do XML, parte por parte.
 
 **Recusado:** pacotes com entradas duplicadas ou criptografadas, XML com declaração de DTD, documentos
 no formato OOXML Strict e arquivos acima dos limites de tamanho descompactado (300 MB) ou de número de
-entradas (10.000). Documentos protegidos por senha são recusados; o formato antigo `.doc` é
+entradas (10.000), contados para o envio inteiro: pacotes dentro de ZIPs e anexos de e-mail somam-se ao
+mesmo orçamento. Planilhas com abas acima de 2 milhões de células (`THEMIS_MAX_CELULAS`) também são
+recusadas. Documentos protegidos por senha são recusados; o formato antigo `.doc` é
 convertido pelo LibreOffice, quando instalado (ver adiante).
 
 ### PPTX
@@ -187,8 +189,10 @@ pastas (`formatos/compactado.py`):
   situação, o motivo de remoção, o formato, os SHA-256 de entrada e de saída, a contagem de dados
   tarjados por tipo e os avisos — sem nomes originais nem conteúdo.
 
-ZIPs dentro de ZIPs são processados até três níveis; além disso, a entrada é removida e o motivo,
-registrado. Valem os mesmos limites de tamanho descompactado e de número de entradas do DOCX. Os nomes
+ZIPs dentro de ZIPs e mensagens de e-mail anexadas são processados até três níveis, contados juntos;
+além disso, a entrada é removida e o motivo, registrado. Valem os mesmos limites de tamanho
+descompactado e de número de entradas do DOCX, para o envio inteiro. ZIPs com caminhos de entrada
+acima de 1024 caracteres ou de 64 níveis de pasta são recusados. Os nomes
 gravados e o manifesto passam pela verificação final; um nome que deixe escapar valor tarjado
 interrompe a operação (`VazamentoDetectado`).
 
@@ -255,8 +259,9 @@ O texto é reconhecido por OCR local e as regiões tarjadas são cobertas nos pi
 OCR ativado; sem mecanismo de OCR instalado, ou com falha na execução do OCR, o processamento é
 interrompido com `FalhaOCR`. A imagem é gravada como PNG novo: nenhum metadado do original (EXIF, GPS,
 perfil de cor, miniatura) é copiado. Após a tarja, a imagem gerada passa por novo OCR e nova busca de
-QR codes. O limite de descompressão do Pillow é fixado em 60 milhões de pixels, como proteção contra
-imagens construídas para esgotar a memória.
+QR codes. Cada imagem tem no máximo 60 milhões de pixels, conferidos pelo tamanho declarado antes da
+decodificação, e as páginas de um TIFF ou as imagens analisadas de um documento somam no máximo 200
+milhões (`THEMIS_MAX_PIXELS_DOCUMENTO`), como proteção contra imagens construídas para esgotar a memória.
 
 TIFF de uma ou várias páginas (o formato das digitalizadoras) tem o texto de todas as páginas analisado
 no mesmo lote e é gravado como TIFF novo, com as mesmas páginas, resolução e profundidade de cor —
@@ -377,7 +382,8 @@ fechar a página. Na demonstração pública, o limite de pedidos por cliente é
 orienta a usar só dados fictícios. Vários arquivos enviados de uma vez são processados em memória como um ZIP, com as mesmas
 proteções descritas em [ZIP](#zip-exportação-de-processos).
 
-**API (FastAPI):** limite de corpo (413); arquivo enviado mantido em memória (o Starlette gravaria em
+**API (FastAPI):** limite de corpo (413), conferido pelo cabeçalho e pelos bytes efetivamente
+recebidos, também em corpo enviado em partes; arquivo enviado mantido em memória (o Starlette gravaria em
 disco, sem tarja, todo arquivo acima de 1 MB) e envio de arquivo sem `Content-Length` recusado (411),
 para que nenhum excedente chegue ao disco; limite de requisições por IP por minuto (429), concorrência e
 tempo máximos (503) e memória máxima por análise (422): cada análise roda num processo de trabalho
