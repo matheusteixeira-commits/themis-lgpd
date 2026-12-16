@@ -1,7 +1,10 @@
 /* Themis LGPD no design system "matheus oliveira".
  * Papel, preto e verde; Bricolage Grotesque (títulos, rótulos, botões), Source Serif 4 (texto),
  * Geist Mono (dados). Sem cantos arredondados e sem sombras: a hierarquia vem da tipografia e dos fios.
- * Movimento: só o que dá resposta ao gesto, com curvas de saída fortes e abaixo de 250 ms.
+ * Movimento (emilkowalski/skills): na interface de uso diário, só o que responde ao gesto, com curvas de
+ * saída fortes e abaixo de 300 ms; os passos novos chegam em um único gesto (bloco e marcas juntos). A
+ * única encenação é a da capa, vista uma vez ao abrir a página: a tarja cobre e revela o título.
+ * Teclado não anima; movimento reduzido fica só com opacidade e cor.
  */
 
 @font-face {
@@ -72,7 +75,11 @@
   --e-9: 96px;
   --margem: 56px;
 
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* entrar e sair */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* mover o que já está na tela */
+  --d-toque: 160ms; /* resposta ao clique */
+  --d-troca: 200ms; /* troca de estado, listas, seletores */
+  --d-passo: 320ms; /* um passo novo do fluxo entra */
   color-scheme: light;
 }
 
@@ -131,6 +138,17 @@ a {
 .verde a,
 .verde a.dado {
   color: var(--cor-esmeralda-clara);
+  text-decoration-color: transparent;
+  text-decoration-line: underline;
+  transition: text-decoration-color 150ms ease;
+}
+.verde a:focus-visible {
+  text-decoration-color: currentColor;
+}
+@media (hover: hover) and (pointer: fine) {
+  .verde a:hover {
+    text-decoration-color: currentColor;
+  }
 }
 .verde .losango {
   background: var(--cor-esmeralda-clara);
@@ -204,6 +222,75 @@ header.verde {
   letter-spacing: -0.015em;
   margin: var(--e-2) 0 var(--e-4);
   text-wrap: balance;
+}
+/* Preenchimento só "backwards": acabada, a animação sai de cena (getAnimations vazio) e o estado final
+ * é o estilo normal do elemento.
+ * Capa, uma vez por visita: a tarja (o gesto do próprio produto) passa sobre o título e o revela; a
+ * etiqueta e o texto de apoio chegam junto, com menos deslocamento. Nada aqui bloqueia o uso: a área
+ * de trabalho já está pronta embaixo, e as durações somadas ficam abaixo de 1 s. */
+.tarja-entrada {
+  position: relative;
+  display: inline-block;
+  animation: capa-texto 900ms steps(1, end) backwards;
+}
+.tarja-entrada::after {
+  content: "";
+  position: absolute;
+  inset: 0.04em -0.06em 0.02em;
+  background: var(--cor-esmeralda-clara);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: capa-tarja 900ms var(--ease-in-out) backwards;
+  pointer-events: none;
+}
+@keyframes capa-tarja {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  48% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  52% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+/* O texto aparece no instante em que a tarja o cobre inteiro. */
+@keyframes capa-texto {
+  0% {
+    color: transparent;
+  }
+  50% {
+    color: inherit;
+  }
+}
+.capa .conteudo > .dado,
+.capa .aviso {
+  animation: subir 500ms var(--ease-out) 80ms backwards;
+}
+.capa .apoio {
+  animation: subir 600ms var(--ease-out) 380ms backwards;
+}
+.topo .losango {
+  animation: losango 700ms var(--ease-out) 200ms backwards;
+}
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes losango {
+  from {
+    opacity: 0;
+    transform: rotate(-135deg) translateY(-0.04em) scale(0.6);
+  }
 }
 .apoio {
   font-size: clamp(17px, 1.35vw, 20px);
@@ -471,12 +558,40 @@ header.verde {
   background: var(--cor-preto);
   color: var(--cor-papel);
 }
+/* Passar o mouse num botão repete o gesto do produto: uma tarja corre da esquerda e cobre o botão
+ * (clip-path, 200 ms, saída forte); ao sair, ela recua mais depressa. Não é só troca de cor. */
+.botao-primario,
+.botao-contorno {
+  position: relative;
+  isolation: isolate;
+}
+/* O texto fica sobre a tarja; o selo de contagem de "Mais opções" mantém a posição própria. */
+:is(.botao-primario, .botao-contorno) > :not(.contagem) {
+  position: relative;
+}
+.botao-primario::before,
+.botao-contorno::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 140ms var(--ease-out);
+  pointer-events: none;
+}
+.botao-primario::before {
+  background: var(--cor-esmeralda);
+}
+.botao-contorno::before {
+  background: var(--cor-preto);
+}
 @media (hover: hover) and (pointer: fine) {
-  .botao-primario:hover:not(:disabled) {
-    background: var(--cor-esmeralda);
+  .botao-primario:hover:not(:disabled)::before,
+  .botao-contorno:hover::before {
+    clip-path: inset(0 0 0 0);
+    transition-duration: 220ms;
   }
   .botao-contorno:hover {
-    background: var(--cor-preto);
     color: var(--cor-papel);
   }
   .seletor:hover {
@@ -532,9 +647,37 @@ header.verde {
 }
 .rotulo-troca > span {
   grid-area: 1 / 1;
+  transition:
+    opacity var(--d-troca) ease,
+    filter var(--d-troca) ease;
 }
+/* O desfoque leve funde os dois rótulos: lê-se como um texto que muda, não dois que se cruzam. */
 .rotulo-troca > [data-oculto] {
-  visibility: hidden;
+  opacity: 0;
+  filter: blur(2px);
+}
+/* Trabalhando: um fio corre na base do botão (movimento constante, linear), só enquanto há pedido. */
+.botao[aria-busy="true"] {
+  position: relative;
+  overflow: hidden;
+}
+.botao[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40%;
+  height: 2px;
+  background: var(--cor-esmeralda-clara);
+  animation: fio-ocupado 1100ms linear infinite;
+}
+@keyframes fio-ocupado {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
 }
 
 /* ------------------------------------------------------------ abas */
@@ -584,6 +727,12 @@ header.verde {
 }
 .painel {
   padding-top: var(--e-6);
+  /* Trocar de aba com o mouse: o painel novo surge num esmaecimento curto, sem corte seco. Pelo teclado
+   * não anima (data-teclado). */
+  transition: opacity 180ms ease;
+  @starting-style {
+    opacity: 0;
+  }
 }
 .painel:focus-visible {
   outline: none;
@@ -608,11 +757,30 @@ header.verde {
   padding-left: var(--e-3);
   color: var(--cor-preto);
 }
-/* Cada passo abre com fio de 2 px, como um grupo novo. */
+/* Cada passo abre com fio de 2 px, como um grupo novo. Uma entrada por bloco: o bloco sobe pouco e
+ * aparece; o fio é desenhado da esquerda no mesmo tempo, como a linha de um formulário que se abre. */
 .passo-bloco {
+  position: relative;
   margin-top: var(--e-7);
   padding-top: var(--e-5);
-  border-top: 2px solid var(--cor-preto);
+  border-top: 2px solid transparent;
+  animation: subir var(--d-passo) var(--ease-out) backwards;
+}
+.passo-bloco::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--cor-preto);
+  transform-origin: left;
+  animation: fio 560ms var(--ease-out) backwards;
+}
+@keyframes fio {
+  from {
+    transform: scaleX(0);
+  }
 }
 .passo-titulo {
   font-family: var(--f-titulo);
@@ -681,21 +849,58 @@ header.verde {
   border-bottom: 2px solid;
 }
 .marca-tarjar {
+  --fundo: var(--cor-tarjar-fundo);
   background: var(--cor-tarjar-fundo);
   border-bottom-color: var(--cor-alerta);
 }
 .marca-alertar {
+  --fundo: var(--cor-ambar-fundo);
   background: var(--cor-ambar-fundo);
   border-bottom: 2px dashed var(--cor-ambar-traco);
 }
 .marca-manter {
+  --fundo: var(--cor-manter-fundo);
   background: var(--cor-manter-fundo);
   border-bottom: 2px dotted var(--cor-esmeralda);
 }
 .marca-substituida {
+  --fundo: var(--cor-verde);
   background: var(--cor-verde);
   color: var(--cor-papel);
   border-bottom-color: var(--cor-verde);
+}
+/* Marcas chegam junto com o bloco, como tarjas passadas da esquerda para a direita sobre o texto, que
+ * fica legível o tempo todo: mesmo instante e mesma curva para todas (um gesto só, sem fila). Só no
+ * texto; a legenda é estática. */
+.texto-marcado .marca {
+  background-image: linear-gradient(var(--fundo), var(--fundo));
+  background-repeat: no-repeat;
+  animation: tarjar var(--d-passo) var(--ease-out) 120ms backwards;
+}
+.texto-marcado .marca-substituida {
+  animation-name: tarjar-substituida;
+}
+.texto-marcado .marca-rotulo {
+  animation: aparecer var(--d-passo) ease 200ms backwards;
+}
+@keyframes tarjar {
+  from {
+    background-color: transparent;
+    background-size: 0% 100%;
+  }
+}
+/* No resultado, a etiqueta é texto papel sobre verde: antes de a tarja passar, ela é verde sobre papel. */
+@keyframes tarjar-substituida {
+  from {
+    background-color: transparent;
+    background-size: 0% 100%;
+    color: var(--cor-verde);
+  }
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
 }
 .marca-rotulo {
   font-family: var(--f-dado);
@@ -979,6 +1184,14 @@ header.verde {
   gap: var(--e-4);
   padding: var(--e-2) 0;
   border-bottom: 1px solid var(--cor-linha);
+  /* Arquivo escolhido entra na lista com um passo curto (ocasional: ao soltar ou escolher arquivos). */
+  transition:
+    opacity var(--d-troca) var(--ease-out),
+    transform var(--d-troca) var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 .escolhido-nome {
   flex: 1;
@@ -1353,6 +1566,13 @@ header.verde {
 [data-teclado] *::before,
 [data-teclado] *::after {
   transition: none !important;
+  animation: none !important;
+}
+/* O fio de trabalho não é a resposta a um gesto, é estado: continua correndo depois do Ctrl+Enter. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-teclado] .botao[aria-busy="true"]::after {
+    animation: fio-ocupado 1100ms linear infinite !important;
+  }
 }
 [data-teclado] .botao:active,
 [data-teclado] .botao-texto:active {
@@ -1378,5 +1598,33 @@ header.verde {
   .abas-indicador,
   .seletor-seta {
     transition: none;
+  }
+  /* Entradas: só opacidade. A tarja da capa e o fio dos passos não varrem; o texto aparece. */
+  .tarja-entrada,
+  .tarja-entrada::after,
+  .topo .losango,
+  .passo-bloco::before,
+  .texto-marcado .marca {
+    animation: none;
+  }
+  .capa .conteudo > .dado,
+  .capa .aviso,
+  .capa .apoio,
+  .passo-bloco {
+    animation-name: aparecer;
+  }
+  .escolhidos li {
+    @starting-style {
+      transform: none;
+    }
+  }
+  .botao-primario::before,
+  .botao-contorno::before {
+    transition: none;
+  }
+  .botao[aria-busy="true"]::after {
+    animation: none;
+    width: 100%;
+    opacity: 0.6;
   }
 }

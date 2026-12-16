@@ -74,7 +74,10 @@ export function App() {
               </p>
             )}
             <p className="dado">Transparência · Privacidade</p>
-            <h1>Anonimização de documentos públicos</h1>
+            {/* A tarja de entrada (estilo.css, "capa") cobre e revela o título uma vez, ao abrir a página. */}
+            <h1>
+              <span className="tarja-entrada">Anonimização de documentos públicos</span>
+            </h1>
             <p className="apoio">
               Tarja nomes, CPF, CNPJ, RG, CNH, PIS, título de eleitor, Cartão SUS, contatos, endereços, dados
               bancários, processos e dados sensíveis (LGPD art. 5º, II), <em>com relatório de fundamentação (LAI

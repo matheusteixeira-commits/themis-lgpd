@@ -183,6 +183,8 @@ def test_previa_reserva_a_proporcao_da_pagina_antes_da_imagem(pagina, tmp_path):
     _anonimizar(p)
     folha = p.locator(".previa-folha")
     sync_api.expect(folha).to_have_attribute("aria-busy", "true")
+    # O passo novo entra subindo alguns pixels (transform, sem mexer no layout): mede-se depois da entrada.
+    p.wait_for_function("() => document.getAnimations().length === 0")
     caixa = folha.bounding_box()
     assert abs(caixa["width"] / caixa["height"] - 842 / 595) < 0.02  # deitada, antes de a imagem chegar
     retidas.pop().continue_()
@@ -205,4 +207,8 @@ def test_sem_animacao_no_teclado_e_movimento_reduzido(navegador, servidor):
     assert p.evaluate(transicao) == "none"  # o fio da aba não desliza
     # A cor continua mudando com suavidade: movimento reduzido não é movimento zero.
     assert "color" in p.evaluate("() => getComputedStyle(document.querySelector('.aba')).transitionProperty")
+    # A tarja da capa não varre; o texto de apoio só aparece, sem subir.
+    assert p.evaluate("() => getComputedStyle(document.querySelector('.tarja-entrada'), '::after').animationName"
+                      ) == "none"
+    assert p.evaluate("() => getComputedStyle(document.querySelector('.apoio')).animationName") == "aparecer"
     p.context.close()
