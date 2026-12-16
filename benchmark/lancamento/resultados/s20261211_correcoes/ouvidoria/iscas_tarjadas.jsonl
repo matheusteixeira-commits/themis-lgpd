@@ -1,0 +1,650 @@
+{"id": "i005199", "doc": "d00002", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i003147", "doc": "d00003", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i003148", "doc": "d00003", "formato": "txt", "tipo": "telefone_orgao", "texto": "(61) 3313-4601", "tarjadas": 10, "entregue": true}
+{"id": "i003149", "doc": "d00003", "formato": "txt", "tipo": "email_orgao", "texto": "atendimento@exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i001879", "doc": "d00005", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i001880", "doc": "d00005", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-9352", "tarjadas": 10, "entregue": true}
+{"id": "i001881", "doc": "d00005", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i001872", "doc": "d00005", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i001873", "doc": "d00005", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-7040", "tarjadas": 10, "entregue": true}
+{"id": "i001874", "doc": "d00005", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i005888", "doc": "d00009", "formato": "docx", "tipo": "sensivel_generico", "texto": "o programa de prevenção ao HIV", "tarjadas": 3, "entregue": true}
+{"id": "i010656", "doc": "d00022", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@educacao.exemplo.gov.br", "tarjadas": 31, "entregue": true}
+{"id": "i005481", "doc": "d00026", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i009720", "doc": "d00029", "formato": "pdf", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i000932", "doc": "d00030", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i000925", "doc": "d00030", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i000927", "doc": "d00030", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i000347", "doc": "d00036", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i012614", "doc": "d00037", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i018065", "doc": "d00042", "formato": "pdf_escaneado", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i001189", "doc": "d00049", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i000896", "doc": "d00051", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i017764", "doc": "d00059", "formato": "pdf_escaneado", "tipo": "lugar_publico", "texto": "Biblioteca Nacional Leonel de Moura Brizola", "tarjadas": 20, "entregue": true}
+{"id": "i010148", "doc": "d00061", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i010150", "doc": "d00061", "formato": "docx", "tipo": "email_orgao", "texto": "sic@educacao.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i008620", "doc": "d00064", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i017407", "doc": "d00065", "formato": "pdf_escaneado", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i014267", "doc": "d00072", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i006370", "doc": "d00073", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i015418", "doc": "d00075", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i015420", "doc": "d00075", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i012668", "doc": "d00078", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 13, "entregue": true}
+{"id": "i012669", "doc": "d00078", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3343-4809", "tarjadas": 10, "entregue": true}
+{"id": "i012670", "doc": "d00078", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i012674", "doc": "d00078", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i008681", "doc": "d00096", "formato": "pdf", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i008682", "doc": "d00096", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i008683", "doc": "d00096", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-5299", "tarjadas": 10, "entregue": true}
+{"id": "i008684", "doc": "d00096", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@saude.exemplo.gov.br", "tarjadas": 25, "entregue": true}
+{"id": "i001911", "doc": "d00099", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i002345", "doc": "d00103", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i002351", "doc": "d00103", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-4328", "tarjadas": 10, "entregue": true}
+{"id": "i002352", "doc": "d00103", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@educacao.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i003257", "doc": "d00116", "formato": "pdf", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i011900", "doc": "d00118", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i010690", "doc": "d00121", "formato": "txt", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i013740", "doc": "d00123", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i001231", "doc": "d00129", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i001232", "doc": "d00129", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-7040", "tarjadas": 10, "entregue": true}
+{"id": "i001233", "doc": "d00129", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i003294", "doc": "d00134", "formato": "pdf", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i009975", "doc": "d00137", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i010370", "doc": "d00140", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i006662", "doc": "d00142", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 19, "entregue": true}
+{"id": "i006663", "doc": "d00142", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-2042", "tarjadas": 10, "entregue": true}
+{"id": "i006664", "doc": "d00142", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@educacao.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i006668", "doc": "d00142", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i014151", "doc": "d00144", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i014146", "doc": "d00144", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i003493", "doc": "d00148", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i016648", "doc": "d00149", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i016652", "doc": "d00149", "formato": "txt", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i000434", "doc": "d00158", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i013244", "doc": "d00161", "formato": "pdf", "tipo": "lugar_publico", "texto": "Rua Rui Barbosa", "tarjadas": 7, "entregue": true}
+{"id": "i013249", "doc": "d00161", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i013250", "doc": "d00161", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-1900", "tarjadas": 10, "entregue": true}
+{"id": "i013251", "doc": "d00161", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@educacao.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i005290", "doc": "d00162", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@educacao.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i015259", "doc": "d00163", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i015266", "doc": "d00163", "formato": "pdf", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i019213", "doc": "d00168", "formato": "xlsx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i002619", "doc": "d00175", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i002613", "doc": "d00175", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i002615", "doc": "d00175", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i006266", "doc": "d00177", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i005721", "doc": "d00185", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i012025", "doc": "d00187", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i015358", "doc": "d00188", "formato": "txt", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i015359", "doc": "d00188", "formato": "txt", "tipo": "telefone_orgao", "texto": "(61) 3966-4454", "tarjadas": 10, "entregue": true}
+{"id": "i015360", "doc": "d00188", "formato": "txt", "tipo": "email_orgao", "texto": "ouvidoria@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i012018", "doc": "d00189", "formato": "pdf", "tipo": "email_orgao", "texto": "atendimento@pge.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i012020", "doc": "d00189", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i017708", "doc": "d00196", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i017710", "doc": "d00196", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "sic@educacao.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i011009", "doc": "d00202", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i011010", "doc": "d00202", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-4228", "tarjadas": 10, "entregue": true}
+{"id": "i011011", "doc": "d00202", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@saude.exemplo.gov.br", "tarjadas": 25, "entregue": true}
+{"id": "i011019", "doc": "d00202", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i014668", "doc": "d00203", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i014669", "doc": "d00203", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i014671", "doc": "d00203", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i007149", "doc": "d00207", "formato": "txt", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i007154", "doc": "d00207", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i007151", "doc": "d00207", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i001323", "doc": "d00215", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i001324", "doc": "d00215", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i001325", "doc": "d00215", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-7871", "tarjadas": 10, "entregue": true}
+{"id": "i001326", "doc": "d00215", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i001333", "doc": "d00215", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i012560", "doc": "d00217", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i003403", "doc": "d00219", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i003405", "doc": "d00219", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@saude.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i002672", "doc": "d00224", "formato": "docx", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i002674", "doc": "d00224", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@saude.exemplo.gov.br", "tarjadas": 25, "entregue": true}
+{"id": "i011801", "doc": "d00225", "formato": "txt", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i011796", "doc": "d00225", "formato": "txt", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i012177", "doc": "d00226", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i009200", "doc": "d00231", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i001748", "doc": "d00238", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i001750", "doc": "d00238", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i016577", "doc": "d00240", "formato": "pdf", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i005068", "doc": "d00246", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i015030", "doc": "d00247", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 19, "entregue": true}
+{"id": "i015031", "doc": "d00247", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-8991", "tarjadas": 10, "entregue": true}
+{"id": "i015032", "doc": "d00247", "formato": "docx", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i001213", "doc": "d00252", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i001218", "doc": "d00252", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i011142", "doc": "d00257", "formato": "txt", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i000247", "doc": "d00265", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i003815", "doc": "d00271", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i003816", "doc": "d00271", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-8699", "tarjadas": 10, "entregue": true}
+{"id": "i003817", "doc": "d00271", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i003824", "doc": "d00271", "formato": "pdf", "tipo": "sensivel_generico", "texto": "o programa de prevenção ao HIV", "tarjadas": 3, "entregue": true}
+{"id": "i003819", "doc": "d00271", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i010965", "doc": "d00273", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i004921", "doc": "d00275", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i009222", "doc": "d00280", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i009231", "doc": "d00280", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i016310", "doc": "d00282", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i009533", "doc": "d00284", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i009527", "doc": "d00284", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i011395", "doc": "d00287", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i011397", "doc": "d00287", "formato": "docx", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i011399", "doc": "d00287", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@educacao.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i003027", "doc": "d00290", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i003031", "doc": "d00290", "formato": "docx", "tipo": "email_orgao", "texto": "sic@educacao.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i006493", "doc": "d00292", "formato": "txt", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i016017", "doc": "d00296", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i003124", "doc": "d00300", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i003125", "doc": "d00300", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-6832", "tarjadas": 10, "entregue": true}
+{"id": "i003126", "doc": "d00300", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i008321", "doc": "d00306", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i015790", "doc": "d00308", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i015791", "doc": "d00308", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-8613", "tarjadas": 10, "entregue": true}
+{"id": "i015792", "doc": "d00308", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i015793", "doc": "d00308", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i008192", "doc": "d00318", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i001279", "doc": "d00322", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i013823", "doc": "d00328", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i010630", "doc": "d00338", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i008348", "doc": "d00341", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i006788", "doc": "d00343", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i000264", "doc": "d00346", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i008255", "doc": "d00352", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i005635", "doc": "d00356", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i007874", "doc": "d00365", "formato": "pdf", "tipo": "lugar_publico", "texto": "Rua Paulo Freire", "tarjadas": 6, "entregue": true}
+{"id": "i015956", "doc": "d00366", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i015957", "doc": "d00366", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-6786", "tarjadas": 10, "entregue": true}
+{"id": "i015958", "doc": "d00366", "formato": "docx", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i013406", "doc": "d00385", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i013311", "doc": "d00404", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i015702", "doc": "d00406", "formato": "docx", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i015707", "doc": "d00406", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 13, "entregue": true}
+{"id": "i015708", "doc": "d00406", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-3657", "tarjadas": 10, "entregue": true}
+{"id": "i015709", "doc": "d00406", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i004095", "doc": "d00427", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i016421", "doc": "d00435", "formato": "docx", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i016423", "doc": "d00435", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@saude.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i003014", "doc": "d00438", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i003016", "doc": "d00438", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@saude.exemplo.gov.br", "tarjadas": 25, "entregue": true}
+{"id": "i003893", "doc": "d00441", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i013579", "doc": "d00449", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i013585", "doc": "d00449", "formato": "txt", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i013683", "doc": "d00451", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i013689", "doc": "d00451", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i006999", "doc": "d00454", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@educacao.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i008080", "doc": "d00456", "formato": "docx", "tipo": "sensivel_generico", "texto": "a campanha de vacinação contra a gripe", "tarjadas": 21, "entregue": true}
+{"id": "i019208", "doc": "d00464", "formato": "xlsx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i012648", "doc": "d00472", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i013611", "doc": "d00486", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@educacao.exemplo.gov.br", "tarjadas": 31, "entregue": true}
+{"id": "i002893", "doc": "d00487", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i008298", "doc": "d00491", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i011844", "doc": "d00498", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i017463", "doc": "d00516", "formato": "pdf_escaneado", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i010659", "doc": "d00520", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i008951", "doc": "d00527", "formato": "txt", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i001098", "doc": "d00531", "formato": "docx", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i001628", "doc": "d00534", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i001630", "doc": "d00534", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i016704", "doc": "d00535", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i015354", "doc": "d00549", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i014631", "doc": "d00555", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i014640", "doc": "d00555", "formato": "txt", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i011672", "doc": "d00565", "formato": "pdf", "tipo": "lugar_publico", "texto": "Escola Municipal Paulo Freire", "tarjadas": 6, "entregue": true}
+{"id": "i007294", "doc": "d00571", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i017669", "doc": "d00575", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i017671", "doc": "d00575", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "gabinete@saude.exemplo.gov.br", "tarjadas": 25, "entregue": true}
+{"id": "i004394", "doc": "d00577", "formato": "pdf", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i004401", "doc": "d00577", "formato": "pdf", "tipo": "lugar_publico", "texto": "Escola Estadual Anísio Teixeira", "tarjadas": 8, "entregue": true}
+{"id": "i004396", "doc": "d00577", "formato": "pdf", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i004399", "doc": "d00577", "formato": "pdf", "tipo": "email_orgao", "texto": "atendimento@saude.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i009458", "doc": "d00588", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i009464", "doc": "d00588", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i014331", "doc": "d00602", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i000426", "doc": "d00605", "formato": "docx", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i000428", "doc": "d00605", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i006918", "doc": "d00610", "formato": "docx", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i006920", "doc": "d00610", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i008987", "doc": "d00623", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i009349", "doc": "d00625", "formato": "docx", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i009357", "doc": "d00625", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i016255", "doc": "d00633", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i016257", "doc": "d00633", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i014936", "doc": "d00636", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i014114", "doc": "d00647", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i004306", "doc": "d00654", "formato": "pdf", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i018572", "doc": "d00659", "formato": "pdf_escaneado", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i018577", "doc": "d00659", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "atendimento@exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i015897", "doc": "d00664", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i002490", "doc": "d00668", "formato": "pdf", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i002493", "doc": "d00668", "formato": "pdf", "tipo": "email_orgao", "texto": "atendimento@exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i002495", "doc": "d00668", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i018735", "doc": "d00688", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i018737", "doc": "d00688", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "protocolo@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i009640", "doc": "d00694", "formato": "docx", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i009635", "doc": "d00694", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i008163", "doc": "d00695", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@educacao.exemplo.gov.br", "tarjadas": 31, "entregue": true}
+{"id": "i008168", "doc": "d00695", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i008169", "doc": "d00695", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-1750", "tarjadas": 10, "entregue": true}
+{"id": "i008170", "doc": "d00695", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i016201", "doc": "d00697", "formato": "docx", "tipo": "sensivel_generico", "texto": "a campanha de vacinação contra a gripe", "tarjadas": 21, "entregue": true}
+{"id": "i011947", "doc": "d00698", "formato": "pdf", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i009498", "doc": "d00700", "formato": "txt", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i004044", "doc": "d00701", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i005051", "doc": "d00720", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i005055", "doc": "d00720", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i006533", "doc": "d00722", "formato": "txt", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i006539", "doc": "d00722", "formato": "txt", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i006540", "doc": "d00722", "formato": "txt", "tipo": "telefone_orgao", "texto": "(61) 3313-4069", "tarjadas": 10, "entregue": true}
+{"id": "i006541", "doc": "d00722", "formato": "txt", "tipo": "email_orgao", "texto": "sic@saude.exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i006544", "doc": "d00722", "formato": "txt", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i000671", "doc": "d00726", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i017637", "doc": "d00729", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i017638", "doc": "d00729", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3313-8827", "tarjadas": 10, "entregue": true}
+{"id": "i017639", "doc": "d00729", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "atendimento@pge.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i007541", "doc": "d00736", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i007544", "doc": "d00736", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i013471", "doc": "d00747", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i013472", "doc": "d00747", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-1135", "tarjadas": 10, "entregue": true}
+{"id": "i013473", "doc": "d00747", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i010458", "doc": "d00751", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i010459", "doc": "d00751", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-6335", "tarjadas": 10, "entregue": true}
+{"id": "i010460", "doc": "d00751", "formato": "docx", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i010343", "doc": "d00754", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i010340", "doc": "d00754", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i010346", "doc": "d00754", "formato": "pdf", "tipo": "cargo", "texto": "Chefe de Gabinete", "tarjadas": 15, "entregue": true}
+{"id": "i005295", "doc": "d00760", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i005301", "doc": "d00760", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i013105", "doc": "d00765", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i013106", "doc": "d00765", "formato": "txt", "tipo": "telefone_orgao", "texto": "(61) 3966-5753", "tarjadas": 10, "entregue": true}
+{"id": "i013107", "doc": "d00765", "formato": "txt", "tipo": "email_orgao", "texto": "sic@saude.exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i003784", "doc": "d00769", "formato": "txt", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i009237", "doc": "d00771", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i009243", "doc": "d00771", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i009244", "doc": "d00771", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-7621", "tarjadas": 10, "entregue": true}
+{"id": "i009245", "doc": "d00771", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i008767", "doc": "d00772", "formato": "pdf", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i008770", "doc": "d00772", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i008771", "doc": "d00772", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-8871", "tarjadas": 10, "entregue": true}
+{"id": "i008772", "doc": "d00772", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i017336", "doc": "d00773", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "gabinete@educacao.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i006507", "doc": "d00778", "formato": "pdf", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i011960", "doc": "d00779", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i011961", "doc": "d00779", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-9770", "tarjadas": 10, "entregue": true}
+{"id": "i011962", "doc": "d00779", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@educacao.exemplo.gov.br", "tarjadas": 31, "entregue": true}
+{"id": "i014095", "doc": "d00784", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i014097", "doc": "d00784", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@saude.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i018009", "doc": "d00785", "formato": "pdf_escaneado", "tipo": "contrato", "texto": "Contrato Administrativo nº 743/2022", "tarjadas": 5, "entregue": true}
+{"id": "i017374", "doc": "d00788", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i017382", "doc": "d00788", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "sic@educacao.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i018814", "doc": "d00798", "formato": "pdf_escaneado", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i018819", "doc": "d00798", "formato": "pdf_escaneado", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i018822", "doc": "d00798", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "protocolo@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i018823", "doc": "d00798", "formato": "pdf_escaneado", "tipo": "sensivel_generico", "texto": "a campanha de vacinação contra a gripe", "tarjadas": 21, "entregue": true}
+{"id": "i008046", "doc": "d00800", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i008039", "doc": "d00800", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 19, "entregue": true}
+{"id": "i008041", "doc": "d00800", "formato": "docx", "tipo": "email_orgao", "texto": "sic@educacao.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i012750", "doc": "d00802", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i012755", "doc": "d00802", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@saude.exemplo.gov.br", "tarjadas": 25, "entregue": true}
+{"id": "i012402", "doc": "d00815", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i012405", "doc": "d00815", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i006050", "doc": "d00816", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i009857", "doc": "d00822", "formato": "pdf", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i007702", "doc": "d00824", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i007712", "doc": "d00824", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i005905", "doc": "d00826", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i005909", "doc": "d00826", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i005918", "doc": "d00826", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i013230", "doc": "d00827", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i013231", "doc": "d00827", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-6693", "tarjadas": 10, "entregue": true}
+{"id": "i013232", "doc": "d00827", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i013237", "doc": "d00827", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 36, "entregue": true}
+{"id": "i013238", "doc": "d00827", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-1065", "tarjadas": 10, "entregue": true}
+{"id": "i013239", "doc": "d00827", "formato": "docx", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i010036", "doc": "d00829", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i005740", "doc": "d00839", "formato": "docx", "tipo": "email_orgao", "texto": "sic@educacao.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i005733", "doc": "d00839", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i005376", "doc": "d00846", "formato": "pdf", "tipo": "email_orgao", "texto": "atendimento@saude.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i010799", "doc": "d00851", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i003505", "doc": "d00853", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i003509", "doc": "d00853", "formato": "pdf", "tipo": "sensivel_generico", "texto": "o atendimento oncológico na rede pública", "tarjadas": 21, "entregue": true}
+{"id": "i006194", "doc": "d00854", "formato": "pdf", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i001264", "doc": "d00858", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i009329", "doc": "d00861", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 36, "entregue": true}
+{"id": "i009330", "doc": "d00861", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-3236", "tarjadas": 10, "entregue": true}
+{"id": "i009331", "doc": "d00861", "formato": "pdf", "tipo": "email_orgao", "texto": "atendimento@pge.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i009332", "doc": "d00861", "formato": "pdf", "tipo": "sensivel_generico", "texto": "o programa de prevenção ao HIV", "tarjadas": 3, "entregue": true}
+{"id": "i005671", "doc": "d00862", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i008908", "doc": "d00868", "formato": "pdf", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i008907", "doc": "d00868", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i010891", "doc": "d00870", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i003285", "doc": "d00875", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i014307", "doc": "d00881", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i000545", "doc": "d00885", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i000546", "doc": "d00885", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-1641", "tarjadas": 10, "entregue": true}
+{"id": "i000547", "doc": "d00885", "formato": "docx", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i016741", "doc": "d00889", "formato": "docx", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i013379", "doc": "d00893", "formato": "docx", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i013385", "doc": "d00893", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i013395", "doc": "d00893", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@pge.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i010592", "doc": "d00906", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i010599", "doc": "d00906", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i010600", "doc": "d00906", "formato": "pdf", "tipo": "sensivel_generico", "texto": "a política de enfrentamento à LGBTfobia", "tarjadas": 9, "entregue": true}
+{"id": "i015829", "doc": "d00909", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i005823", "doc": "d00910", "formato": "pdf", "tipo": "lugar_publico", "texto": "Biblioteca Nacional Leonel de Moura Brizola", "tarjadas": 20, "entregue": true}
+{"id": "i005828", "doc": "d00910", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i005830", "doc": "d00910", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i001182", "doc": "d00912", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i018359", "doc": "d00921", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 13, "entregue": true}
+{"id": "i018360", "doc": "d00921", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3343-8911", "tarjadas": 10, "entregue": true}
+{"id": "i018361", "doc": "d00921", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "ouvidoria@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i003899", "doc": "d00936", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i000330", "doc": "d00938", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i000331", "doc": "d00938", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-8639", "tarjadas": 10, "entregue": true}
+{"id": "i000332", "doc": "d00938", "formato": "docx", "tipo": "email_orgao", "texto": "sic@educacao.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i014657", "doc": "d00942", "formato": "docx", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i014659", "doc": "d00942", "formato": "docx", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i001659", "doc": "d00948", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i001653", "doc": "d00948", "formato": "txt", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i019076", "doc": "d00954", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 36, "entregue": true}
+{"id": "i019077", "doc": "d00954", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3313-2344", "tarjadas": 10, "entregue": true}
+{"id": "i019078", "doc": "d00954", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i019079", "doc": "d00954", "formato": "pdf_escaneado", "tipo": "sensivel_generico", "texto": "a política de enfrentamento à LGBTfobia", "tarjadas": 9, "entregue": true}
+{"id": "i012202", "doc": "d00960", "formato": "pdf", "tipo": "orgao", "texto": "Polícia Civil", "tarjadas": 12, "entregue": true}
+{"id": "i012203", "doc": "d00960", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i012204", "doc": "d00960", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-5925", "tarjadas": 10, "entregue": true}
+{"id": "i012205", "doc": "d00960", "formato": "pdf", "tipo": "email_orgao", "texto": "atendimento@pge.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i003322", "doc": "d00967", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i003323", "doc": "d00967", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-7901", "tarjadas": 10, "entregue": true}
+{"id": "i003324", "doc": "d00967", "formato": "docx", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i006780", "doc": "d00970", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i009903", "doc": "d00971", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i011578", "doc": "d00975", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@pge.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i013049", "doc": "d00980", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i013053", "doc": "d00980", "formato": "docx", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i010139", "doc": "d00985", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@pge.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i008982", "doc": "d00986", "formato": "pdf", "tipo": "lugar_publico", "texto": "Biblioteca Nacional Leonel de Moura Brizola", "tarjadas": 20, "entregue": true}
+{"id": "i006003", "doc": "d00998", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i006005", "doc": "d00998", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@educacao.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i006013", "doc": "d00998", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 19, "entregue": true}
+{"id": "i006014", "doc": "d00998", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3343-3119", "tarjadas": 10, "entregue": true}
+{"id": "i006015", "doc": "d00998", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i006607", "doc": "d01004", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i008007", "doc": "d01022", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i018398", "doc": "d01023", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i018399", "doc": "d01023", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3313-9158", "tarjadas": 10, "entregue": true}
+{"id": "i018400", "doc": "d01023", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "ouvidoria@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i000503", "doc": "d01032", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i010721", "doc": "d01035", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i010722", "doc": "d01035", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3343-2135", "tarjadas": 10, "entregue": true}
+{"id": "i010723", "doc": "d01035", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i001247", "doc": "d01039", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i002226", "doc": "d01043", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i002232", "doc": "d01043", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i014952", "doc": "d01053", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i014953", "doc": "d01053", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-7845", "tarjadas": 10, "entregue": true}
+{"id": "i014954", "doc": "d01053", "formato": "docx", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i012073", "doc": "d01054", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i012075", "doc": "d01054", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@educacao.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i000146", "doc": "d01060", "formato": "txt", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i000830", "doc": "d01070", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i000832", "doc": "d01070", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i013037", "doc": "d01071", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i013040", "doc": "d01071", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i014721", "doc": "d01072", "formato": "docx", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i014723", "doc": "d01072", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i019091", "doc": "d01074", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "ouvidoria@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i007653", "doc": "d01077", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i002085", "doc": "d01078", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i002088", "doc": "d01078", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i014129", "doc": "d01081", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i014130", "doc": "d01081", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-6543", "tarjadas": 10, "entregue": true}
+{"id": "i014131", "doc": "d01081", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i013122", "doc": "d01084", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i005428", "doc": "d01092", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i013200", "doc": "d01094", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i000285", "doc": "d01096", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i010925", "doc": "d01098", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i002633", "doc": "d01105", "formato": "pdf", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i012111", "doc": "d01116", "formato": "pdf", "tipo": "lugar_publico", "texto": "Ponte Costa e Silva", "tarjadas": 5, "entregue": true}
+{"id": "i005685", "doc": "d01118", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i012725", "doc": "d01123", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i012729", "doc": "d01123", "formato": "pdf", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i012730", "doc": "d01123", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 13, "entregue": true}
+{"id": "i012731", "doc": "d01123", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-9352", "tarjadas": 10, "entregue": true}
+{"id": "i016531", "doc": "d01129", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i016511", "doc": "d01129", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i016522", "doc": "d01129", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i014169", "doc": "d01134", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i014175", "doc": "d01134", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i014176", "doc": "d01134", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i014178", "doc": "d01134", "formato": "docx", "tipo": "email_orgao", "texto": "sic@saude.exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i018300", "doc": "d01140", "formato": "pdf_escaneado", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i012762", "doc": "d01148", "formato": "txt", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i014456", "doc": "d01149", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 19, "entregue": true}
+{"id": "i014457", "doc": "d01149", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-8251", "tarjadas": 10, "entregue": true}
+{"id": "i014458", "doc": "d01149", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@educacao.exemplo.gov.br", "tarjadas": 31, "entregue": true}
+{"id": "i006965", "doc": "d01169", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i012847", "doc": "d01175", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i006802", "doc": "d01179", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i014774", "doc": "d01189", "formato": "txt", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i014775", "doc": "d01189", "formato": "txt", "tipo": "telefone_orgao", "texto": "(61) 3343-7564", "tarjadas": 10, "entregue": true}
+{"id": "i014776", "doc": "d01189", "formato": "txt", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 6, "entregue": true}
+{"id": "i005129", "doc": "d01194", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i004619", "doc": "d01195", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i004613", "doc": "d01195", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i004490", "doc": "d01196", "formato": "docx", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i004492", "doc": "d01196", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i007793", "doc": "d01202", "formato": "docx", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i007795", "doc": "d01202", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i001030", "doc": "d01211", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i005694", "doc": "d01212", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@saude.exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i005698", "doc": "d01212", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i013161", "doc": "d01220", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i013163", "doc": "d01220", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i007766", "doc": "d01221", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i007776", "doc": "d01221", "formato": "pdf", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i007768", "doc": "d01221", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i010435", "doc": "d01223", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i016603", "doc": "d01229", "formato": "docx", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i009074", "doc": "d01242", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i006864", "doc": "d01244", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@saude.exemplo.gov.br", "tarjadas": 25, "entregue": true}
+{"id": "i006868", "doc": "d01244", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i002823", "doc": "d01248", "formato": "txt", "tipo": "orgao", "texto": "ADMINISTRAÇÃO REGIONAL DE CEILÂNDIA", "tarjadas": 9, "entregue": true}
+{"id": "i008691", "doc": "d01251", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i008657", "doc": "d01257", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i008668", "doc": "d01257", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i001398", "doc": "d01258", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i013370", "doc": "d01262", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i011774", "doc": "d01266", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i012512", "doc": "d01272", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i012513", "doc": "d01272", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-2179", "tarjadas": 10, "entregue": true}
+{"id": "i012514", "doc": "d01272", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i012528", "doc": "d01272", "formato": "docx", "tipo": "cnpj_empresa", "texto": "86.480.030/0001-68", "tarjadas": 14, "entregue": true}
+{"id": "i015068", "doc": "d01277", "formato": "docx", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i016169", "doc": "d01278", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i012954", "doc": "d01285", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i012955", "doc": "d01285", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-1155", "tarjadas": 10, "entregue": true}
+{"id": "i012956", "doc": "d01285", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@educacao.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i006078", "doc": "d01294", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i006759", "doc": "d01298", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i014219", "doc": "d01300", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i014221", "doc": "d01300", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i002331", "doc": "d01301", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i013096", "doc": "d01302", "formato": "docx", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i010586", "doc": "d01303", "formato": "txt", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i010579", "doc": "d01303", "formato": "txt", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i010581", "doc": "d01303", "formato": "txt", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 36, "entregue": true}
+{"id": "i010582", "doc": "d01303", "formato": "txt", "tipo": "telefone_orgao", "texto": "(61) 3343-9084", "tarjadas": 10, "entregue": true}
+{"id": "i010583", "doc": "d01303", "formato": "txt", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i007823", "doc": "d01306", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i007825", "doc": "d01306", "formato": "pdf", "tipo": "valor", "texto": "R$ 4667.464,32", "tarjadas": 9, "entregue": true}
+{"id": "i003465", "doc": "d01307", "formato": "docx", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i003467", "doc": "d01307", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@educacao.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i001440", "doc": "d01308", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i013495", "doc": "d01316", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i010746", "doc": "d01317", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i010749", "doc": "d01317", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i010759", "doc": "d01317", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i012363", "doc": "d01319", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i011239", "doc": "d01339", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i011407", "doc": "d01345", "formato": "txt", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i003681", "doc": "d01352", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i003682", "doc": "d01352", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-9608", "tarjadas": 10, "entregue": true}
+{"id": "i003683", "doc": "d01352", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i000054", "doc": "d01354", "formato": "docx", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i000055", "doc": "d01354", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-1962", "tarjadas": 10, "entregue": true}
+{"id": "i000056", "doc": "d01354", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i000042", "doc": "d01354", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i007219", "doc": "d01355", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i007220", "doc": "d01355", "formato": "txt", "tipo": "telefone_orgao", "texto": "(61) 3966-3310", "tarjadas": 10, "entregue": true}
+{"id": "i007221", "doc": "d01355", "formato": "txt", "tipo": "email_orgao", "texto": "protocolo@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i012332", "doc": "d01359", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i012334", "doc": "d01359", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 36, "entregue": true}
+{"id": "i012335", "doc": "d01359", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-6513", "tarjadas": 10, "entregue": true}
+{"id": "i012336", "doc": "d01359", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i000769", "doc": "d01361", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i018972", "doc": "d01365", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i018974", "doc": "d01365", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "sic@saude.exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i018976", "doc": "d01365", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i018978", "doc": "d01365", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "sic@educacao.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i002269", "doc": "d01367", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i006226", "doc": "d01370", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i006230", "doc": "d01370", "formato": "pdf", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i001931", "doc": "d01373", "formato": "docx", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i001933", "doc": "d01373", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@educacao.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i001937", "doc": "d01373", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@pge.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i001376", "doc": "d01375", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i001377", "doc": "d01375", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3343-3286", "tarjadas": 10, "entregue": true}
+{"id": "i001378", "doc": "d01375", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@educacao.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i004787", "doc": "d01376", "formato": "txt", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i001493", "doc": "d01378", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i001495", "doc": "d01378", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i001499", "doc": "d01378", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i008141", "doc": "d01389", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i015980", "doc": "d01391", "formato": "pdf", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i015985", "doc": "d01391", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@saude.exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i016640", "doc": "d01396", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i016641", "doc": "d01396", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-2883", "tarjadas": 10, "entregue": true}
+{"id": "i016642", "doc": "d01396", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@saude.exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i015542", "doc": "d01397", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i015537", "doc": "d01397", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i017166", "doc": "d01398", "formato": "pdf_escaneado", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i017174", "doc": "d01398", "formato": "pdf_escaneado", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i015635", "doc": "d01419", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i015636", "doc": "d01419", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-4754", "tarjadas": 10, "entregue": true}
+{"id": "i015637", "doc": "d01419", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i015646", "doc": "d01419", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i016143", "doc": "d01420", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@educacao.exemplo.gov.br", "tarjadas": 31, "entregue": true}
+{"id": "i009646", "doc": "d01425", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i005881", "doc": "d01427", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i016262", "doc": "d01430", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i016264", "doc": "d01430", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i016268", "doc": "d01430", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i017753", "doc": "d01438", "formato": "pdf_escaneado", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i001764", "doc": "d01442", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i013846", "doc": "d01444", "formato": "pdf", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i013851", "doc": "d01444", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i013853", "doc": "d01444", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i014157", "doc": "d01449", "formato": "pdf", "tipo": "lugar_publico", "texto": "Escola Municipal Paulo Freire", "tarjadas": 6, "entregue": true}
+{"id": "i014164", "doc": "d01449", "formato": "pdf", "tipo": "lugar_publico", "texto": "Escola Municipal Paulo Freire", "tarjadas": 6, "entregue": true}
+{"id": "i002919", "doc": "d01453", "formato": "txt", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i014680", "doc": "d01458", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i014687", "doc": "d01458", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i004194", "doc": "d01462", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i018808", "doc": "d01479", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "atendimento@exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i003617", "doc": "d01483", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i009572", "doc": "d01485", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i009574", "doc": "d01485", "formato": "pdf", "tipo": "sensivel_generico", "texto": "o programa de prevenção ao HIV", "tarjadas": 3, "entregue": true}
+{"id": "i008491", "doc": "d01491", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i000174", "doc": "d01519", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i000175", "doc": "d01519", "formato": "pdf", "tipo": "sensivel_generico", "texto": "o atendimento oncológico na rede pública", "tarjadas": 21, "entregue": true}
+{"id": "i012822", "doc": "d01524", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@saude.exemplo.gov.br", "tarjadas": 25, "entregue": true}
+{"id": "i012827", "doc": "d01524", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i015121", "doc": "d01527", "formato": "txt", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i006577", "doc": "d01541", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i006578", "doc": "d01541", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-1597", "tarjadas": 10, "entregue": true}
+{"id": "i006579", "doc": "d01541", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i014236", "doc": "d01543", "formato": "txt", "tipo": "cnpj_empresa", "texto": "30.022.476/0001-94", "tarjadas": 14, "entregue": true}
+{"id": "i014245", "doc": "d01543", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i008883", "doc": "d01546", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i008895", "doc": "d01546", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i014048", "doc": "d01550", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@saude.exemplo.gov.br", "tarjadas": 25, "entregue": true}
+{"id": "i014052", "doc": "d01550", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i016869", "doc": "d01553", "formato": "pdf_escaneado", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i009756", "doc": "d01555", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i011357", "doc": "d01570", "formato": "txt", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i011354", "doc": "d01570", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i006926", "doc": "d01571", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i013207", "doc": "d01579", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i000973", "doc": "d01582", "formato": "pdf", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i000985", "doc": "d01582", "formato": "pdf", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i000983", "doc": "d01582", "formato": "pdf", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i004375", "doc": "d01589", "formato": "pdf", "tipo": "sensivel_generico", "texto": "o atendimento oncológico na rede pública", "tarjadas": 21, "entregue": true}
+{"id": "i007425", "doc": "d01597", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i004387", "doc": "d01598", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i004389", "doc": "d01598", "formato": "docx", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i017833", "doc": "d01611", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i017835", "doc": "d01611", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "ouvidoria@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i010060", "doc": "d01619", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i010065", "doc": "d01619", "formato": "docx", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i010067", "doc": "d01619", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i000714", "doc": "d01621", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i000715", "doc": "d01621", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i000717", "doc": "d01621", "formato": "docx", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i000713", "doc": "d01621", "formato": "docx", "tipo": "sensivel_generico", "texto": "a rede de atenção às pessoas com transtorno do espectro autista", "tarjadas": 27, "entregue": true}
+{"id": "i017620", "doc": "d01622", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i017621", "doc": "d01622", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3343-4459", "tarjadas": 10, "entregue": true}
+{"id": "i017622", "doc": "d01622", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "atendimento@pge.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i017625", "doc": "d01622", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i017626", "doc": "d01622", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3313-4457", "tarjadas": 10, "entregue": true}
+{"id": "i017627", "doc": "d01622", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i018634", "doc": "d01626", "formato": "pdf_escaneado", "tipo": "lei_com_nome", "texto": "Lei Maria da Penha", "tarjadas": 5, "entregue": true}
+{"id": "i018637", "doc": "d01626", "formato": "pdf_escaneado", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i000879", "doc": "d01649", "formato": "pdf", "tipo": "lugar_publico", "texto": "Escola Municipal Paulo Freire", "tarjadas": 6, "entregue": true}
+{"id": "i008576", "doc": "d01652", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i008581", "doc": "d01652", "formato": "txt", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i008582", "doc": "d01652", "formato": "txt", "tipo": "telefone_orgao", "texto": "(61) 3313-1312", "tarjadas": 10, "entregue": true}
+{"id": "i008583", "doc": "d01652", "formato": "txt", "tipo": "email_orgao", "texto": "ouvidoria@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i000100", "doc": "d01658", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i000103", "doc": "d01658", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i000108", "doc": "d01658", "formato": "docx", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i000110", "doc": "d01658", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i018274", "doc": "d01670", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i018275", "doc": "d01670", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3966-6899", "tarjadas": 10, "entregue": true}
+{"id": "i018276", "doc": "d01670", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "atendimento@pge.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i005445", "doc": "d01675", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 13, "entregue": true}
+{"id": "i005446", "doc": "d01675", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3343-3787", "tarjadas": 10, "entregue": true}
+{"id": "i005447", "doc": "d01675", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i004176", "doc": "d01679", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i001848", "doc": "d01681", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i000635", "doc": "d01683", "formato": "pdf", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i000639", "doc": "d01683", "formato": "pdf", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i011462", "doc": "d01689", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i011719", "doc": "d01695", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i011732", "doc": "d01695", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i006434", "doc": "d01696", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i008422", "doc": "d01706", "formato": "txt", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i009963", "doc": "d01712", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i009965", "doc": "d01712", "formato": "docx", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}
+{"id": "i009967", "doc": "d01712", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@saude.exemplo.gov.br", "tarjadas": 25, "entregue": true}
+{"id": "i009689", "doc": "d01715", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i009690", "doc": "d01715", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-5528", "tarjadas": 10, "entregue": true}
+{"id": "i009691", "doc": "d01715", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i002206", "doc": "d01716", "formato": "docx", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 9, "entregue": true}
+{"id": "i001551", "doc": "d01720", "formato": "docx", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i011086", "doc": "d01724", "formato": "docx", "tipo": "sensivel_generico", "texto": "o atendimento oncológico na rede pública", "tarjadas": 21, "entregue": true}
+{"id": "i016499", "doc": "d01725", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i016485", "doc": "d01725", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i016487", "doc": "d01725", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i016491", "doc": "d01725", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i001902", "doc": "d01729", "formato": "txt", "tipo": "empresa", "texto": "Tecnologia Nova Era S.A.", "tarjadas": 7, "entregue": true}
+{"id": "i001889", "doc": "d01729", "formato": "txt", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i001897", "doc": "d01729", "formato": "txt", "tipo": "endereco_orgao", "texto": "Praça do Buriti, Anexo do Palácio do Buriti, 10º andar", "tarjadas": 6, "entregue": true}
+{"id": "i001898", "doc": "d01729", "formato": "txt", "tipo": "telefone_orgao", "texto": "(61) 3343-2392", "tarjadas": 10, "entregue": true}
+{"id": "i001899", "doc": "d01729", "formato": "txt", "tipo": "email_orgao", "texto": "ouvidoria@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i001906", "doc": "d01729", "formato": "txt", "tipo": "cargo", "texto": "Chefe de Gabinete", "tarjadas": 15, "entregue": true}
+{"id": "i002433", "doc": "d01730", "formato": "docx", "tipo": "empresa", "texto": "Limpeza e Conservação Horizonte Ltda.", "tarjadas": 9, "entregue": true}
+{"id": "i002440", "doc": "d01730", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i007737", "doc": "d01737", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Esplanada dos Ministérios, Bloco T", "tarjadas": 9, "entregue": true}

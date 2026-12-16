@@ -1,0 +1,767 @@
+{"doc": "d00001", "formato": "docx", "tempo": 0.468, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00002", "formato": "docx", "tempo": 0.53, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00003", "formato": "txt", "tempo": 0.319, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00004", "formato": "txt", "tempo": 0.246, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00005", "formato": "docx", "tempo": 0.448, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00009", "formato": "docx", "tempo": 0.416, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00010", "formato": "docx", "tempo": 0.4, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00012", "formato": "xlsx", "tempo": 0.658, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00015", "formato": "docx", "tempo": 0.515, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00019", "formato": "docx", "tempo": 0.467, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00022", "formato": "docx", "tempo": 0.502, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00026", "formato": "pdf", "tempo": 0.719, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00027", "formato": "xlsx", "tempo": 0.415, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00028", "formato": "txt", "tempo": 0.24, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00029", "formato": "pdf", "tempo": 0.692, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00030", "formato": "docx", "tempo": 0.407, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00032", "formato": "docx", "tempo": 0.409, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00036", "formato": "docx", "tempo": 0.521, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00037", "formato": "docx", "tempo": 0.458, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00040", "formato": "docx", "tempo": 0.524, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00042", "formato": "pdf_escaneado", "tempo": 16.075, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00043", "formato": "txt", "tempo": 0.191, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00046", "formato": "xlsx", "tempo": 0.394, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00049", "formato": "docx", "tempo": 0.481, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00051", "formato": "txt", "tempo": 0.258, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00054", "formato": "pdf", "tempo": 0.746, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00056", "formato": "txt", "tempo": 0.321, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00059", "formato": "pdf_escaneado", "tempo": 14.03, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00061", "formato": "docx", "tempo": 0.529, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00064", "formato": "docx", "tempo": 0.492, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00065", "formato": "pdf_escaneado", "tempo": 12.283, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00066", "formato": "docx", "tempo": 0.437, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00067", "formato": "pdf_escaneado", "tempo": 12.94, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00069", "formato": "docx", "tempo": 0.38, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00070", "formato": "txt", "tempo": 0.219, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00072", "formato": "docx", "tempo": 0.396, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00073", "formato": "docx", "tempo": 0.377, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00075", "formato": "docx", "tempo": 0.446, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00076", "formato": "pdf_escaneado", "tempo": 12.728, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00078", "formato": "pdf", "tempo": 0.879, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00079", "formato": "docx", "tempo": 0.311, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00081", "formato": "txt", "tempo": 0.295, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00086", "formato": "xlsx", "tempo": 0.386, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00088", "formato": "docx", "tempo": 0.372, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00090", "formato": "txt", "tempo": 0.168, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00092", "formato": "pdf", "tempo": 0.782, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00096", "formato": "pdf", "tempo": 0.651, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00099", "formato": "docx", "tempo": 0.591, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00101", "formato": "docx", "tempo": 0.392, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00103", "formato": "pdf", "tempo": 1.111, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00107", "formato": "pdf", "tempo": 1.056, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00108", "formato": "pdf", "tempo": 0.758, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00111", "formato": "docx", "tempo": 0.267, "erro": "IndexError", "mensagem": "list index out of range", "avisos": []}
+{"doc": "d00113", "formato": "docx", "tempo": 0.429, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00115", "formato": "pdf_escaneado", "tempo": 13.575, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00116", "formato": "pdf", "tempo": 0.979, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00117", "formato": "pdf", "tempo": 0.988, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00118", "formato": "docx", "tempo": 0.48, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00119", "formato": "docx", "tempo": 0.468, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00120", "formato": "pdf", "tempo": 0.771, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00121", "formato": "txt", "tempo": 0.331, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00123", "formato": "txt", "tempo": 0.294, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00124", "formato": "xlsx", "tempo": 0.478, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00126", "formato": "pdf", "tempo": 0.72, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00129", "formato": "docx", "tempo": 0.414, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00130", "formato": "txt", "tempo": 0.301, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00134", "formato": "pdf", "tempo": 0.714, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00137", "formato": "docx", "tempo": 0.396, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00138", "formato": "pdf", "tempo": 0.652, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00140", "formato": "docx", "tempo": 0.444, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00142", "formato": "pdf", "tempo": 1.024, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00144", "formato": "docx", "tempo": 0.518, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00145", "formato": "docx", "tempo": 0.365, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00148", "formato": "docx", "tempo": 0.445, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00149", "formato": "txt", "tempo": 0.277, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00158", "formato": "docx", "tempo": 0.379, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00159", "formato": "txt", "tempo": 0.216, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00160", "formato": "xlsx", "tempo": 0.309, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00161", "formato": "pdf", "tempo": 0.902, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00162", "formato": "docx", "tempo": 0.387, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00163", "formato": "pdf", "tempo": 0.762, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00164", "formato": "pdf_escaneado", "tempo": 14.063, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00168", "formato": "xlsx", "tempo": 0.443, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00171", "formato": "pdf", "tempo": 1.155, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00173", "formato": "txt", "tempo": 0.244, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00174", "formato": "txt", "tempo": 0.287, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00175", "formato": "pdf", "tempo": 0.832, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00177", "formato": "txt", "tempo": 0.264, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00178", "formato": "docx", "tempo": 0.411, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00180", "formato": "docx", "tempo": 0.375, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00181", "formato": "pdf_escaneado", "tempo": 11.569, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00185", "formato": "txt", "tempo": 0.204, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00187", "formato": "txt", "tempo": 0.163, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00188", "formato": "txt", "tempo": 0.24, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00189", "formato": "pdf", "tempo": 0.755, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00190", "formato": "pdf", "tempo": 0.886, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00196", "formato": "pdf_escaneado", "tempo": 13.514, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00199", "formato": "docx", "tempo": 0.464, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00200", "formato": "txt", "tempo": 0.249, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00202", "formato": "pdf", "tempo": 0.881, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00203", "formato": "docx", "tempo": 0.532, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00207", "formato": "txt", "tempo": 0.2, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00209", "formato": "pdf", "tempo": 0.728, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00211", "formato": "txt", "tempo": 0.257, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00215", "formato": "docx", "tempo": 0.547, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00217", "formato": "docx", "tempo": 0.529, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00218", "formato": "xlsx", "tempo": 0.336, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00219", "formato": "docx", "tempo": 0.522, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00223", "formato": "docx", "tempo": 0.447, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00224", "formato": "docx", "tempo": 0.433, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00225", "formato": "txt", "tempo": 0.307, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00226", "formato": "txt", "tempo": 0.278, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00227", "formato": "docx", "tempo": 0.315, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00228", "formato": "xlsx", "tempo": 0.474, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00229", "formato": "xlsx", "tempo": 0.356, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00230", "formato": "docx", "tempo": 0.347, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00231", "formato": "txt", "tempo": 0.258, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00232", "formato": "pdf", "tempo": 1.167, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00236", "formato": "docx", "tempo": 0.434, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00238", "formato": "docx", "tempo": 0.485, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00240", "formato": "pdf", "tempo": 0.811, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00243", "formato": "xlsx", "tempo": 0.375, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00246", "formato": "docx", "tempo": 0.549, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00247", "formato": "docx", "tempo": 0.375, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00251", "formato": "xlsx", "tempo": 0.305, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00252", "formato": "pdf", "tempo": 0.869, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00253", "formato": "txt", "tempo": 0.247, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00257", "formato": "txt", "tempo": 0.303, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00265", "formato": "docx", "tempo": 0.392, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00266", "formato": "xlsx", "tempo": 0.279, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00271", "formato": "pdf", "tempo": 0.841, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00272", "formato": "txt", "tempo": 0.313, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00273", "formato": "txt", "tempo": 0.29, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00274", "formato": "txt", "tempo": 0.254, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00275", "formato": "pdf", "tempo": 0.684, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00279", "formato": "docx", "tempo": 0.46, "erro": "VazamentoDetectado", "mensagem": "1 trecho(s) tarjado(s) ainda presente(s) no DOCX gerado.", "avisos": []}
+{"doc": "d00280", "formato": "pdf", "tempo": 1.003, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00281", "formato": "pdf", "tempo": 0.93, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00282", "formato": "pdf", "tempo": 0.829, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00284", "formato": "txt", "tempo": 0.376, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00287", "formato": "docx", "tempo": 0.489, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00289", "formato": "docx", "tempo": 0.466, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00290", "formato": "docx", "tempo": 0.473, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00291", "formato": "pdf", "tempo": 0.806, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00292", "formato": "txt", "tempo": 0.303, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00293", "formato": "docx", "tempo": 0.486, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00294", "formato": "pdf", "tempo": 0.764, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00296", "formato": "txt", "tempo": 0.361, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00298", "formato": "docx", "tempo": 0.421, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00300", "formato": "pdf", "tempo": 0.922, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00301", "formato": "txt", "tempo": 0.268, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00304", "formato": "txt", "tempo": 0.267, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00306", "formato": "pdf", "tempo": 0.816, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00307", "formato": "pdf", "tempo": 0.902, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00308", "formato": "docx", "tempo": 0.536, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00311", "formato": "txt", "tempo": 0.313, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00315", "formato": "pdf", "tempo": 0.819, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00317", "formato": "pdf", "tempo": 0.965, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00318", "formato": "pdf", "tempo": 1.168, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00319", "formato": "txt", "tempo": 0.266, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00322", "formato": "docx", "tempo": 0.509, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00324", "formato": "xlsx", "tempo": 0.256, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00325", "formato": "docx", "tempo": 0.493, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00327", "formato": "docx", "tempo": 0.412, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00328", "formato": "docx", "tempo": 0.377, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00330", "formato": "pdf", "tempo": 1.063, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00331", "formato": "docx", "tempo": 0.423, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00333", "formato": "pdf", "tempo": 0.637, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00338", "formato": "docx", "tempo": 0.583, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00339", "formato": "pdf", "tempo": 0.966, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00341", "formato": "pdf", "tempo": 0.912, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00343", "formato": "docx", "tempo": 0.515, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00345", "formato": "pdf_escaneado", "tempo": 12.926, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00346", "formato": "pdf", "tempo": 0.934, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00347", "formato": "txt", "tempo": 0.258, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00352", "formato": "pdf", "tempo": 1.065, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00355", "formato": "docx", "tempo": 0.375, "erro": "VazamentoDetectado", "mensagem": "1 trecho(s) tarjado(s) ainda presente(s) no DOCX gerado.", "avisos": []}
+{"doc": "d00356", "formato": "docx", "tempo": 0.578, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00357", "formato": "txt", "tempo": 0.263, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00365", "formato": "pdf", "tempo": 0.816, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00366", "formato": "docx", "tempo": 0.56, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00367", "formato": "xlsx", "tempo": 0.325, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00376", "formato": "pdf", "tempo": 0.874, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00377", "formato": "xlsx", "tempo": 0.212, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00378", "formato": "pdf", "tempo": 0.957, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00382", "formato": "txt", "tempo": 0.308, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00384", "formato": "txt", "tempo": 0.198, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00385", "formato": "docx", "tempo": 0.518, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00395", "formato": "txt", "tempo": 0.282, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00398", "formato": "txt", "tempo": 0.261, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00402", "formato": "docx", "tempo": 0.517, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00403", "formato": "docx", "tempo": 0.465, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00404", "formato": "pdf", "tempo": 0.928, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00406", "formato": "docx", "tempo": 0.47, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00409", "formato": "docx", "tempo": 0.515, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00410", "formato": "pdf", "tempo": 0.662, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00411", "formato": "docx", "tempo": 0.462, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00412", "formato": "txt", "tempo": 0.35, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00413", "formato": "pdf_escaneado", "tempo": 15.255, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00415", "formato": "pdf", "tempo": 0.847, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00416", "formato": "txt", "tempo": 0.333, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00423", "formato": "docx", "tempo": 0.595, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00426", "formato": "pdf", "tempo": 0.784, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00427", "formato": "docx", "tempo": 0.498, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00432", "formato": "pdf", "tempo": 0.782, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00435", "formato": "docx", "tempo": 0.532, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00438", "formato": "pdf", "tempo": 0.921, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00440", "formato": "txt", "tempo": 0.418, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00441", "formato": "docx", "tempo": 0.445, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00442", "formato": "pdf", "tempo": 0.798, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00444", "formato": "docx", "tempo": 0.403, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00445", "formato": "docx", "tempo": 0.459, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00446", "formato": "txt", "tempo": 0.315, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00448", "formato": "pdf_escaneado", "tempo": 13.39, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00449", "formato": "txt", "tempo": 0.363, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00451", "formato": "docx", "tempo": 0.561, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00454", "formato": "docx", "tempo": 0.423, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00456", "formato": "docx", "tempo": 0.393, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00457", "formato": "pdf_escaneado", "tempo": 12.861, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00460", "formato": "txt", "tempo": 0.331, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00464", "formato": "xlsx", "tempo": 0.199, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00472", "formato": "txt", "tempo": 0.262, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00473", "formato": "pdf_escaneado", "tempo": 13.036, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00478", "formato": "docx", "tempo": 0.378, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00482", "formato": "docx", "tempo": 0.401, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00483", "formato": "docx", "tempo": 0.482, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00486", "formato": "docx", "tempo": 0.467, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00487", "formato": "txt", "tempo": 0.314, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00488", "formato": "docx", "tempo": 0.467, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00491", "formato": "txt", "tempo": 0.286, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00493", "formato": "txt", "tempo": 0.29, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00494", "formato": "txt", "tempo": 0.245, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00498", "formato": "pdf", "tempo": 0.749, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00499", "formato": "docx", "tempo": 0.415, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00503", "formato": "txt", "tempo": 0.298, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00508", "formato": "xlsx", "tempo": 0.276, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00511", "formato": "txt", "tempo": 0.279, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00514", "formato": "pdf", "tempo": 0.982, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00516", "formato": "pdf_escaneado", "tempo": 12.445, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00517", "formato": "txt", "tempo": 0.276, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00520", "formato": "txt", "tempo": 0.238, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00527", "formato": "txt", "tempo": 0.216, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00528", "formato": "pdf", "tempo": 1.308, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00529", "formato": "pdf_escaneado", "tempo": 13.342, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00531", "formato": "docx", "tempo": 0.48, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00532", "formato": "docx", "tempo": 0.412, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00534", "formato": "pdf", "tempo": 1.187, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00535", "formato": "txt", "tempo": 0.2, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00538", "formato": "pdf_escaneado", "tempo": 13.594, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00541", "formato": "txt", "tempo": 0.285, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00543", "formato": "txt", "tempo": 0.303, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00544", "formato": "pdf_escaneado", "tempo": 13.49, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00546", "formato": "docx", "tempo": 0.404, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00549", "formato": "txt", "tempo": 0.24, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00550", "formato": "docx", "tempo": 0.364, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00552", "formato": "pdf", "tempo": 1.07, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00553", "formato": "docx", "tempo": 0.498, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00555", "formato": "txt", "tempo": 0.281, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00556", "formato": "pdf", "tempo": 0.902, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00557", "formato": "pdf_escaneado", "tempo": 12.997, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00564", "formato": "txt", "tempo": 0.278, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00565", "formato": "pdf", "tempo": 1.083, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00567", "formato": "pdf", "tempo": 1.101, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00570", "formato": "txt", "tempo": 0.171, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00571", "formato": "pdf", "tempo": 0.803, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00572", "formato": "xlsx", "tempo": 0.437, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00573", "formato": "docx", "tempo": 0.392, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00575", "formato": "pdf_escaneado", "tempo": 14.009, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00577", "formato": "pdf", "tempo": 1.139, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00585", "formato": "pdf_escaneado", "tempo": 13.727, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00586", "formato": "pdf", "tempo": 1.032, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00588", "formato": "pdf", "tempo": 0.902, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00590", "formato": "txt", "tempo": 0.219, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00591", "formato": "pdf", "tempo": 0.764, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00593", "formato": "docx", "tempo": 0.449, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00595", "formato": "docx", "tempo": 0.411, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00596", "formato": "docx", "tempo": 0.437, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00598", "formato": "txt", "tempo": 0.201, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00599", "formato": "pdf", "tempo": 0.887, "erro": "VazamentoDetectado", "mensagem": "1 trecho(s) tarjado(s) ainda legível(is) no PDF gerado.", "avisos": []}
+{"doc": "d00602", "formato": "docx", "tempo": 0.393, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00603", "formato": "docx", "tempo": 0.428, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00604", "formato": "pdf_escaneado", "tempo": 12.133, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00605", "formato": "docx", "tempo": 0.411, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00607", "formato": "pdf", "tempo": 0.938, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00610", "formato": "docx", "tempo": 0.438, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00611", "formato": "docx", "tempo": 0.417, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00617", "formato": "pdf", "tempo": 1.042, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00621", "formato": "pdf_escaneado", "tempo": 14.848, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00623", "formato": "docx", "tempo": 0.397, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00625", "formato": "docx", "tempo": 0.381, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00632", "formato": "pdf", "tempo": 0.939, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00633", "formato": "docx", "tempo": 0.474, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00634", "formato": "docx", "tempo": 0.424, "erro": "VazamentoDetectado", "mensagem": "1 trecho(s) tarjado(s) ainda presente(s) no DOCX gerado.", "avisos": []}
+{"doc": "d00636", "formato": "docx", "tempo": 0.375, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00638", "formato": "pdf", "tempo": 0.926, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00639", "formato": "pdf_escaneado", "tempo": 13.605, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00640", "formato": "docx", "tempo": 0.348, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00641", "formato": "txt", "tempo": 0.286, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00647", "formato": "pdf", "tempo": 1.055, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00648", "formato": "docx", "tempo": 0.315, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00654", "formato": "pdf", "tempo": 1.246, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00655", "formato": "pdf", "tempo": 0.928, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00657", "formato": "docx", "tempo": 0.384, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00659", "formato": "pdf_escaneado", "tempo": 15.385, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00663", "formato": "txt", "tempo": 0.182, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00664", "formato": "pdf", "tempo": 1.052, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00667", "formato": "txt", "tempo": 0.243, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00668", "formato": "pdf", "tempo": 0.999, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00671", "formato": "txt", "tempo": 0.21, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00672", "formato": "docx", "tempo": 0.376, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00673", "formato": "pdf_escaneado", "tempo": 12.361, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00677", "formato": "txt", "tempo": 0.182, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00687", "formato": "docx", "tempo": 0.517, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00688", "formato": "pdf_escaneado", "tempo": 11.913, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00689", "formato": "pdf_escaneado", "tempo": 13.079, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00692", "formato": "docx", "tempo": 0.493, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00694", "formato": "docx", "tempo": 0.702, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00695", "formato": "docx", "tempo": 0.592, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00696", "formato": "xlsx", "tempo": 0.286, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00697", "formato": "docx", "tempo": 0.542, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00698", "formato": "pdf", "tempo": 1.122, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00699", "formato": "xlsx", "tempo": 0.337, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00700", "formato": "txt", "tempo": 0.257, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00701", "formato": "txt", "tempo": 0.166, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00704", "formato": "txt", "tempo": 0.238, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00705", "formato": "pdf", "tempo": 0.784, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00709", "formato": "xlsx", "tempo": 0.329, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00711", "formato": "docx", "tempo": 0.412, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00716", "formato": "pdf", "tempo": 1.003, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00720", "formato": "txt", "tempo": 0.214, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00722", "formato": "txt", "tempo": 0.196, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00726", "formato": "txt", "tempo": 0.236, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00728", "formato": "docx", "tempo": 0.58, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00729", "formato": "pdf_escaneado", "tempo": 12.93, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00730", "formato": "docx", "tempo": 0.419, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00731", "formato": "xlsx", "tempo": 0.257, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00732", "formato": "docx", "tempo": 0.373, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00735", "formato": "txt", "tempo": 0.183, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00736", "formato": "pdf", "tempo": 1.094, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00737", "formato": "txt", "tempo": 0.24, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00738", "formato": "pdf", "tempo": 0.608, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00740", "formato": "xlsx", "tempo": 0.234, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00745", "formato": "docx", "tempo": 0.405, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00747", "formato": "pdf", "tempo": 0.93, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00749", "formato": "docx", "tempo": 0.361, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00751", "formato": "docx", "tempo": 0.485, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00754", "formato": "pdf", "tempo": 0.628, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00758", "formato": "pdf", "tempo": 0.817, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00759", "formato": "txt", "tempo": 0.233, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00760", "formato": "txt", "tempo": 0.218, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00764", "formato": "docx", "tempo": 0.537, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00765", "formato": "txt", "tempo": 0.164, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00767", "formato": "txt", "tempo": 0.248, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00769", "formato": "txt", "tempo": 0.245, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00771", "formato": "docx", "tempo": 0.476, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00772", "formato": "pdf", "tempo": 0.797, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00773", "formato": "pdf_escaneado", "tempo": 13.232, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00776", "formato": "pdf", "tempo": 0.627, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00777", "formato": "pdf", "tempo": 0.852, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00778", "formato": "pdf", "tempo": 1.036, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00779", "formato": "docx", "tempo": 0.441, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00784", "formato": "docx", "tempo": 0.645, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00785", "formato": "pdf_escaneado", "tempo": 14.294, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00788", "formato": "pdf_escaneado", "tempo": 15.961, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00791", "formato": "pdf", "tempo": 0.832, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00792", "formato": "txt", "tempo": 0.292, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00795", "formato": "pdf", "tempo": 0.979, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00797", "formato": "pdf_escaneado", "tempo": 13.699, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00798", "formato": "pdf_escaneado", "tempo": 14.214, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00799", "formato": "pdf_escaneado", "tempo": 12.456, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00800", "formato": "docx", "tempo": 0.63, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00802", "formato": "docx", "tempo": 0.497, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00803", "formato": "docx", "tempo": 0.449, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00810", "formato": "pdf_escaneado", "tempo": 13.354, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00812", "formato": "txt", "tempo": 0.248, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00814", "formato": "txt", "tempo": 0.224, "erro": "VazamentoDetectado", "mensagem": "Trecho tarjado ainda presente no texto gerado.", "avisos": []}
+{"doc": "d00815", "formato": "txt", "tempo": 0.285, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00816", "formato": "docx", "tempo": 0.553, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00818", "formato": "pdf", "tempo": 0.934, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00822", "formato": "pdf", "tempo": 1.107, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00824", "formato": "pdf", "tempo": 1.071, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00826", "formato": "txt", "tempo": 0.322, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00827", "formato": "docx", "tempo": 0.554, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00828", "formato": "docx", "tempo": 0.453, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00829", "formato": "docx", "tempo": 0.53, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00831", "formato": "docx", "tempo": 0.377, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00833", "formato": "txt", "tempo": 0.269, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00839", "formato": "docx", "tempo": 0.478, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00846", "formato": "pdf", "tempo": 0.945, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00848", "formato": "txt", "tempo": 0.248, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00849", "formato": "docx", "tempo": 0.471, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00851", "formato": "txt", "tempo": 0.259, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00853", "formato": "pdf", "tempo": 0.985, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00854", "formato": "pdf", "tempo": 0.956, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00858", "formato": "pdf", "tempo": 1.039, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00861", "formato": "pdf", "tempo": 1.046, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00862", "formato": "pdf", "tempo": 0.743, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00864", "formato": "xlsx", "tempo": 0.218, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00865", "formato": "txt", "tempo": 0.155, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00868", "formato": "pdf", "tempo": 0.886, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00870", "formato": "pdf", "tempo": 0.954, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00871", "formato": "pdf_escaneado", "tempo": 14.328, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00872", "formato": "xlsx", "tempo": 0.246, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00875", "formato": "txt", "tempo": 0.214, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00876", "formato": "docx", "tempo": 0.458, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00878", "formato": "txt", "tempo": 0.258, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00881", "formato": "txt", "tempo": 0.222, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00885", "formato": "docx", "tempo": 0.423, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00887", "formato": "xlsx", "tempo": 0.179, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00889", "formato": "docx", "tempo": 0.507, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00892", "formato": "txt", "tempo": 0.224, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00893", "formato": "docx", "tempo": 0.502, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00895", "formato": "pdf_escaneado", "tempo": 13.883, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00896", "formato": "xlsx", "tempo": 0.293, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00897", "formato": "txt", "tempo": 0.191, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00898", "formato": "pdf", "tempo": 0.845, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00899", "formato": "pdf", "tempo": 0.583, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00904", "formato": "pdf", "tempo": 0.956, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00906", "formato": "pdf", "tempo": 0.818, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00909", "formato": "txt", "tempo": 0.217, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00910", "formato": "pdf", "tempo": 1.01, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00912", "formato": "docx", "tempo": 0.442, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00918", "formato": "pdf_escaneado", "tempo": 13.109, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00921", "formato": "pdf_escaneado", "tempo": 12.638, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00922", "formato": "pdf", "tempo": 0.895, "erro": "VazamentoDetectado", "mensagem": "1 trecho(s) tarjado(s) ainda legível(is) no PDF gerado.", "avisos": []}
+{"doc": "d00927", "formato": "xlsx", "tempo": 0.225, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00928", "formato": "pdf_escaneado", "tempo": 12.128, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00933", "formato": "pdf", "tempo": 0.76, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00934", "formato": "txt", "tempo": 0.216, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00936", "formato": "txt", "tempo": 0.257, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00938", "formato": "docx", "tempo": 0.51, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00939", "formato": "pdf_escaneado", "tempo": 13.576, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00940", "formato": "docx", "tempo": 0.543, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00942", "formato": "docx", "tempo": 0.554, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00945", "formato": "pdf", "tempo": 0.736, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00948", "formato": "txt", "tempo": 0.263, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00950", "formato": "docx", "tempo": 0.42, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00954", "formato": "pdf_escaneado", "tempo": 11.786, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00955", "formato": "docx", "tempo": 0.466, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00957", "formato": "txt", "tempo": 0.217, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00958", "formato": "pdf_escaneado", "tempo": 14.288, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00959", "formato": "txt", "tempo": 0.233, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00960", "formato": "pdf", "tempo": 0.829, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00962", "formato": "docx", "tempo": 0.403, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00963", "formato": "txt", "tempo": 0.318, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00966", "formato": "txt", "tempo": 0.3, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00967", "formato": "docx", "tempo": 0.428, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00970", "formato": "txt", "tempo": 0.217, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00971", "formato": "docx", "tempo": 0.425, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00975", "formato": "docx", "tempo": 0.432, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00977", "formato": "txt", "tempo": 0.214, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00978", "formato": "pdf", "tempo": 0.645, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00980", "formato": "docx", "tempo": 0.381, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00985", "formato": "docx", "tempo": 0.485, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00986", "formato": "pdf", "tempo": 0.587, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00988", "formato": "docx", "tempo": 0.449, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d00997", "formato": "pdf", "tempo": 0.809, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d00998", "formato": "pdf", "tempo": 0.911, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01003", "formato": "txt", "tempo": 0.25, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01004", "formato": "docx", "tempo": 0.554, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01012", "formato": "pdf", "tempo": 0.804, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01014", "formato": "txt", "tempo": 0.223, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01015", "formato": "pdf", "tempo": 0.976, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01021", "formato": "xlsx", "tempo": 0.208, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01022", "formato": "docx", "tempo": 0.417, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01023", "formato": "pdf_escaneado", "tempo": 12.826, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01029", "formato": "txt", "tempo": 0.235, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01030", "formato": "pdf_escaneado", "tempo": 12.175, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01032", "formato": "txt", "tempo": 0.219, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01034", "formato": "pdf", "tempo": 0.935, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01035", "formato": "pdf", "tempo": 0.787, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01037", "formato": "docx", "tempo": 0.553, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01039", "formato": "docx", "tempo": 0.449, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01043", "formato": "txt", "tempo": 0.206, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01044", "formato": "pdf", "tempo": 1.073, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01046", "formato": "docx", "tempo": 0.488, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01053", "formato": "docx", "tempo": 0.473, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01054", "formato": "pdf", "tempo": 0.942, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01058", "formato": "docx", "tempo": 0.379, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01059", "formato": "txt", "tempo": 0.254, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01060", "formato": "txt", "tempo": 0.223, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01067", "formato": "pdf", "tempo": 0.723, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01070", "formato": "pdf", "tempo": 1.415, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01071", "formato": "docx", "tempo": 0.431, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01072", "formato": "docx", "tempo": 0.451, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01073", "formato": "pdf_escaneado", "tempo": 11.922, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01074", "formato": "pdf_escaneado", "tempo": 12.599, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01075", "formato": "txt", "tempo": 0.194, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01077", "formato": "txt", "tempo": 0.257, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01078", "formato": "docx", "tempo": 0.418, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01080", "formato": "docx", "tempo": 0.522, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01081", "formato": "docx", "tempo": 0.43, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01084", "formato": "docx", "tempo": 0.423, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01088", "formato": "txt", "tempo": 0.357, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01089", "formato": "pdf_escaneado", "tempo": 13.529, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01090", "formato": "xlsx", "tempo": 0.291, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01092", "formato": "txt", "tempo": 0.25, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01094", "formato": "docx", "tempo": 0.577, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01096", "formato": "docx", "tempo": 0.511, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01098", "formato": "docx", "tempo": 0.52, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01101", "formato": "txt", "tempo": 0.297, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01104", "formato": "pdf", "tempo": 0.834, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01105", "formato": "pdf", "tempo": 0.945, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01110", "formato": "docx", "tempo": 0.558, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01113", "formato": "pdf_escaneado", "tempo": 12.556, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01116", "formato": "pdf", "tempo": 1.179, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01118", "formato": "docx", "tempo": 0.527, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01120", "formato": "docx", "tempo": 0.5, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01123", "formato": "pdf", "tempo": 0.853, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01126", "formato": "docx", "tempo": 0.401, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01128", "formato": "txt", "tempo": 0.446, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01129", "formato": "txt", "tempo": 0.448, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01134", "formato": "docx", "tempo": 0.498, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01140", "formato": "pdf_escaneado", "tempo": 14.064, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01141", "formato": "pdf_escaneado", "tempo": 11.635, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01145", "formato": "pdf_escaneado", "tempo": 13.493, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01148", "formato": "txt", "tempo": 0.328, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01149", "formato": "docx", "tempo": 0.467, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01152", "formato": "pdf", "tempo": 0.814, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01156", "formato": "docx", "tempo": 0.411, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01157", "formato": "pdf_escaneado", "tempo": 12.95, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01159", "formato": "txt", "tempo": 0.317, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01162", "formato": "txt", "tempo": 0.277, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01167", "formato": "docx", "tempo": 0.437, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01169", "formato": "txt", "tempo": 0.255, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01175", "formato": "docx", "tempo": 0.529, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01179", "formato": "pdf", "tempo": 0.898, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01181", "formato": "pdf", "tempo": 0.592, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01182", "formato": "txt", "tempo": 0.264, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01185", "formato": "pdf_escaneado", "tempo": 14.24, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01186", "formato": "docx", "tempo": 0.52, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01189", "formato": "txt", "tempo": 0.32, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01190", "formato": "txt", "tempo": 0.332, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01194", "formato": "pdf", "tempo": 0.705, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01195", "formato": "txt", "tempo": 0.28, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01196", "formato": "docx", "tempo": 0.609, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01197", "formato": "pdf", "tempo": 0.882, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01198", "formato": "xlsx", "tempo": 0.173, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01202", "formato": "docx", "tempo": 0.44, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01204", "formato": "docx", "tempo": 0.468, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01208", "formato": "docx", "tempo": 0.67, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01211", "formato": "docx", "tempo": 0.513, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01212", "formato": "pdf", "tempo": 0.955, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01217", "formato": "pdf", "tempo": 0.841, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01220", "formato": "pdf", "tempo": 1.034, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01221", "formato": "pdf", "tempo": 0.938, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01222", "formato": "pdf_escaneado", "tempo": 16.332, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01223", "formato": "docx", "tempo": 0.717, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01227", "formato": "pdf", "tempo": 0.676, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01229", "formato": "docx", "tempo": 0.672, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01233", "formato": "pdf", "tempo": 0.814, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01235", "formato": "pdf", "tempo": 0.816, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01236", "formato": "pdf_escaneado", "tempo": 14.455, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01240", "formato": "txt", "tempo": 0.312, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01242", "formato": "txt", "tempo": 0.255, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01244", "formato": "pdf", "tempo": 0.798, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01246", "formato": "docx", "tempo": 0.727, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01248", "formato": "txt", "tempo": 0.291, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01249", "formato": "pdf", "tempo": 0.838, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01251", "formato": "pdf", "tempo": 1.078, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01255", "formato": "docx", "tempo": 0.665, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01257", "formato": "txt", "tempo": 0.315, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01258", "formato": "docx", "tempo": 0.65, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01262", "formato": "pdf", "tempo": 0.727, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01265", "formato": "txt", "tempo": 0.31, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01266", "formato": "txt", "tempo": 0.249, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01269", "formato": "pdf_escaneado", "tempo": 16.795, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01272", "formato": "docx", "tempo": 0.754, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01273", "formato": "xlsx", "tempo": 0.235, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01274", "formato": "txt", "tempo": 0.216, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01275", "formato": "docx", "tempo": 0.64, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01277", "formato": "docx", "tempo": 0.402, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01278", "formato": "docx", "tempo": 0.468, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01279", "formato": "pdf", "tempo": 0.821, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01280", "formato": "pdf_escaneado", "tempo": 12.553, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01281", "formato": "docx", "tempo": 0.383, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01282", "formato": "txt", "tempo": 0.211, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01285", "formato": "pdf", "tempo": 0.664, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01290", "formato": "docx", "tempo": 0.472, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01292", "formato": "docx", "tempo": 0.453, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01294", "formato": "txt", "tempo": 0.195, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01296", "formato": "xlsx", "tempo": 0.227, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01298", "formato": "txt", "tempo": 0.221, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01299", "formato": "pdf", "tempo": 0.795, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01300", "formato": "docx", "tempo": 0.505, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01301", "formato": "txt", "tempo": 0.278, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01302", "formato": "docx", "tempo": 0.416, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01303", "formato": "txt", "tempo": 0.331, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01306", "formato": "pdf", "tempo": 0.684, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01307", "formato": "docx", "tempo": 0.708, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01308", "formato": "txt", "tempo": 0.323, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01310", "formato": "txt", "tempo": 0.25, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01312", "formato": "txt", "tempo": 0.29, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01315", "formato": "txt", "tempo": 0.184, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01316", "formato": "pdf", "tempo": 0.877, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01317", "formato": "docx", "tempo": 0.675, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01319", "formato": "docx", "tempo": 0.817, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01322", "formato": "docx", "tempo": 0.825, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01334", "formato": "docx", "tempo": 0.73, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01337", "formato": "docx", "tempo": 0.73, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01338", "formato": "xlsx", "tempo": 0.234, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01339", "formato": "txt", "tempo": 0.287, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01344", "formato": "pdf", "tempo": 0.813, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01345", "formato": "txt", "tempo": 0.231, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01346", "formato": "txt", "tempo": 0.329, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01349", "formato": "txt", "tempo": 0.324, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01350", "formato": "docx", "tempo": 0.523, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01352", "formato": "pdf", "tempo": 0.796, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01354", "formato": "docx", "tempo": 0.532, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01355", "formato": "txt", "tempo": 0.292, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01356", "formato": "docx", "tempo": 0.483, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01359", "formato": "pdf", "tempo": 0.956, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01361", "formato": "docx", "tempo": 0.523, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01362", "formato": "txt", "tempo": 0.258, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01363", "formato": "txt", "tempo": 0.245, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01364", "formato": "pdf_escaneado", "tempo": 12.35, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01365", "formato": "pdf_escaneado", "tempo": 13.179, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01367", "formato": "txt", "tempo": 0.196, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01370", "formato": "pdf", "tempo": 0.837, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01373", "formato": "docx", "tempo": 0.498, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01374", "formato": "pdf", "tempo": 0.927, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01375", "formato": "pdf", "tempo": 0.673, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01376", "formato": "txt", "tempo": 0.187, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01377", "formato": "txt", "tempo": 0.293, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01378", "formato": "pdf", "tempo": 0.675, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01379", "formato": "txt", "tempo": 0.254, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01389", "formato": "pdf", "tempo": 0.991, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01391", "formato": "pdf", "tempo": 1.126, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01393", "formato": "docx", "tempo": 0.546, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01396", "formato": "pdf", "tempo": 0.944, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01397", "formato": "docx", "tempo": 0.586, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01398", "formato": "pdf_escaneado", "tempo": 13.861, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01400", "formato": "txt", "tempo": 0.186, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01403", "formato": "pdf_escaneado", "tempo": 12.016, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01413", "formato": "xlsx", "tempo": 0.33, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01414", "formato": "pdf", "tempo": 1.388, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01415", "formato": "pdf", "tempo": 0.794, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01419", "formato": "pdf", "tempo": 1.308, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01420", "formato": "docx", "tempo": 0.517, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01421", "formato": "txt", "tempo": 0.206, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01425", "formato": "txt", "tempo": 0.273, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01427", "formato": "docx", "tempo": 0.501, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01429", "formato": "pdf", "tempo": 0.949, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01430", "formato": "docx", "tempo": 0.511, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01432", "formato": "pdf", "tempo": 1.062, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01438", "formato": "pdf_escaneado", "tempo": 15.05, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01442", "formato": "docx", "tempo": 0.436, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01443", "formato": "pdf_escaneado", "tempo": 12.7, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01444", "formato": "pdf", "tempo": 1.055, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01446", "formato": "pdf", "tempo": 0.721, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01449", "formato": "pdf", "tempo": 1.095, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01450", "formato": "txt", "tempo": 0.229, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01451", "formato": "txt", "tempo": 0.262, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01453", "formato": "txt", "tempo": 0.219, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01454", "formato": "txt", "tempo": 0.241, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01456", "formato": "txt", "tempo": 0.284, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01458", "formato": "docx", "tempo": 0.431, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01461", "formato": "pdf", "tempo": 0.783, "erro": "VazamentoDetectado", "mensagem": "1 trecho(s) tarjado(s) ainda legível(is) no PDF gerado.", "avisos": []}
+{"doc": "d01462", "formato": "txt", "tempo": 0.261, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01464", "formato": "txt", "tempo": 0.258, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01465", "formato": "pdf_escaneado", "tempo": 13.935, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01471", "formato": "pdf", "tempo": 0.666, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01473", "formato": "pdf_escaneado", "tempo": 12.655, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01476", "formato": "pdf_escaneado", "tempo": 12.674, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01479", "formato": "pdf_escaneado", "tempo": 12.427, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01481", "formato": "docx", "tempo": 0.461, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01482", "formato": "txt", "tempo": 0.271, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01483", "formato": "pdf", "tempo": 0.867, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01484", "formato": "docx", "tempo": 0.452, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01485", "formato": "pdf", "tempo": 0.964, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01487", "formato": "docx", "tempo": 0.435, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01490", "formato": "txt", "tempo": 0.31, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01491", "formato": "txt", "tempo": 0.286, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01492", "formato": "docx", "tempo": 0.501, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01497", "formato": "xlsx", "tempo": 0.234, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01504", "formato": "pdf", "tempo": 0.818, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01517", "formato": "docx", "tempo": 0.484, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01519", "formato": "pdf", "tempo": 0.752, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01520", "formato": "docx", "tempo": 0.486, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01524", "formato": "pdf", "tempo": 0.897, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01527", "formato": "txt", "tempo": 0.283, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01529", "formato": "pdf", "tempo": 0.626, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01531", "formato": "xlsx", "tempo": 0.16, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01541", "formato": "pdf", "tempo": 1.047, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01542", "formato": "docx", "tempo": 0.403, "erro": "VazamentoDetectado", "mensagem": "1 trecho(s) tarjado(s) ainda presente(s) no DOCX gerado.", "avisos": []}
+{"doc": "d01543", "formato": "txt", "tempo": 0.269, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01546", "formato": "docx", "tempo": 0.422, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01548", "formato": "docx", "tempo": 0.427, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01550", "formato": "pdf", "tempo": 1.051, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01552", "formato": "docx", "tempo": 0.428, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01553", "formato": "pdf_escaneado", "tempo": 13.305, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01555", "formato": "pdf", "tempo": 1.112, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01560", "formato": "docx", "tempo": 0.527, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01567", "formato": "docx", "tempo": 0.53, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01570", "formato": "txt", "tempo": 0.316, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01571", "formato": "docx", "tempo": 0.395, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01575", "formato": "txt", "tempo": 0.294, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01577", "formato": "pdf", "tempo": 0.909, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01579", "formato": "txt", "tempo": 0.258, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01581", "formato": "docx", "tempo": 0.462, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01582", "formato": "pdf", "tempo": 1.043, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01583", "formato": "docx", "tempo": 0.445, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01585", "formato": "txt", "tempo": 0.355, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01589", "formato": "pdf", "tempo": 1.108, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01594", "formato": "pdf_escaneado", "tempo": 12.741, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01596", "formato": "txt", "tempo": 0.245, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01597", "formato": "pdf", "tempo": 1.122, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01598", "formato": "docx", "tempo": 0.521, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01603", "formato": "pdf_escaneado", "tempo": 13.645, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01607", "formato": "pdf_escaneado", "tempo": 11.568, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01608", "formato": "docx", "tempo": 0.438, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01611", "formato": "pdf_escaneado", "tempo": 13.895, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01617", "formato": "pdf", "tempo": 0.934, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01619", "formato": "docx", "tempo": 0.519, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01621", "formato": "docx", "tempo": 0.54, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01622", "formato": "pdf_escaneado", "tempo": 12.84, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01623", "formato": "pdf_escaneado", "tempo": 13.216, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01624", "formato": "pdf_escaneado", "tempo": 7.808, "erro": "VazamentoDetectado", "mensagem": "1 trecho(s) tarjado(s) ainda legível(is) no PDF gerado.", "avisos": []}
+{"doc": "d01626", "formato": "pdf_escaneado", "tempo": 12.915, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01630", "formato": "txt", "tempo": 0.304, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01631", "formato": "pdf", "tempo": 0.928, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01632", "formato": "pdf", "tempo": 1.021, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01633", "formato": "txt", "tempo": 0.291, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01637", "formato": "txt", "tempo": 0.291, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01638", "formato": "docx", "tempo": 0.523, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01640", "formato": "pdf", "tempo": 0.891, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01647", "formato": "pdf", "tempo": 0.821, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01649", "formato": "pdf", "tempo": 0.973, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01652", "formato": "txt", "tempo": 0.285, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01656", "formato": "docx", "tempo": 0.381, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01657", "formato": "pdf", "tempo": 0.662, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01658", "formato": "docx", "tempo": 0.499, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01667", "formato": "txt", "tempo": 0.276, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01669", "formato": "docx", "tempo": 0.404, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01670", "formato": "pdf_escaneado", "tempo": 13.237, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01671", "formato": "txt", "tempo": 0.251, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01675", "formato": "pdf", "tempo": 0.843, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01679", "formato": "txt", "tempo": 0.336, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01681", "formato": "txt", "tempo": 0.316, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01682", "formato": "xlsx", "tempo": 0.309, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01683", "formato": "pdf", "tempo": 0.978, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01686", "formato": "txt", "tempo": 0.446, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01688", "formato": "txt", "tempo": 0.308, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01689", "formato": "docx", "tempo": 0.476, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01691", "formato": "txt", "tempo": 0.322, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01692", "formato": "docx", "tempo": 0.438, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01693", "formato": "pdf_escaneado", "tempo": 14.053, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01695", "formato": "docx", "tempo": 0.539, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01696", "formato": "txt", "tempo": 0.348, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01700", "formato": "pdf", "tempo": 0.784, "erro": null, "mensagem": null, "avisos": ["1 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01701", "formato": "txt", "tempo": 0.345, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01703", "formato": "docx", "tempo": 0.377, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01706", "formato": "txt", "tempo": 0.259, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01708", "formato": "txt", "tempo": 0.265, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01712", "formato": "docx", "tempo": 0.6, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01715", "formato": "docx", "tempo": 0.767, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01716", "formato": "docx", "tempo": 0.575, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01718", "formato": "docx", "tempo": 0.472, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01720", "formato": "docx", "tempo": 0.543, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01724", "formato": "docx", "tempo": 0.408, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01725", "formato": "docx", "tempo": 0.602, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01726", "formato": "docx", "tempo": 0.485, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01728", "formato": "pdf", "tempo": 0.893, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01729", "formato": "txt", "tempo": 0.311, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01730", "formato": "docx", "tempo": 0.457, "erro": null, "mensagem": null, "avisos": []}
+{"doc": "d01737", "formato": "pdf", "tempo": 1.116, "erro": null, "mensagem": null, "avisos": ["2 página(s) com tarja foram convertidas em imagem com camada de texto pesquisável (garante que o conteúdo tarjado não possa ser recuperado)."]}
+{"doc": "d01740", "formato": "docx", "tempo": 0.46, "erro": null, "mensagem": null, "avisos": []}
