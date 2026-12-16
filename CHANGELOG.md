@@ -80,8 +80,15 @@ Destaques:
   - o quadro da pré-visualização já tem a proporção da página antes de a imagem chegar.
 - API: `GET /v1/resultados/{id}` informa a largura e a altura de cada página da pré-visualização
   (`tamanhos`).
-- Ações de teclado não animam. Com movimento reduzido, saem deslocamentos e escalas, e ficam as mudanças
-  de cor e de opacidade.
+- Movimento com a tarja como gesto da interface:
+  - ao abrir a página, uma tarja cobre e revela o título, uma vez, em menos de 1 s, sem bloquear o uso;
+  - os passos "Revise" e "Resultado" entram num gesto só: o bloco sobe, o fio é desenhado da esquerda e
+    as marcas recebem a tarja sobre o texto, que fica legível o tempo todo;
+  - nos botões, a tarja corre da esquerda ao passar o mouse; o rótulo troca com esmaecimento, e um fio
+    corre na base enquanto há pedido;
+  - a troca de aba com o mouse e os arquivos escolhidos entram com um esmaecimento curto.
+- Ações de teclado não animam (nem transições nem animações). Com movimento reduzido, saem deslocamentos
+  e escalas, e ficam as mudanças de cor e de opacidade.
 - O desenho de regiões ignora um segundo toque durante o arrasto e não renderiza a pré-visualização a
   cada movimento do ponteiro.
 - Leitores de tela:
