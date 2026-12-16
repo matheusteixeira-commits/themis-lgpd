@@ -572,11 +572,17 @@ def _lugares_do_documento(texto: str):
     for m in _regioes_df().finditer(texto):
         if _regiao_registravel(texto, m.start(), m.end()):
             chaves.add(_chave_lugar(m.group()))
+    # Item de enumeração no plural já percorrido: dali em diante, o percurso e as chaves seriam os mesmos.
+    percorridos: set[int] = set()
     for m in _LUGAR_OU_LOGRADOURO.finditer(texto):
         pos = m.end()
         while (titulo := _TITULO_LOGRADOURO.match(texto, pos)) is not None:
             pos = titulo.end()
         while (item := _NOME_PROPRIO.match(texto, pos)) is not None:
+            if m.group("plural"):
+                if pos in percorridos:
+                    break
+                percorridos.add(pos)
             if dobrar(item.group().split()[0]) not in NAO_INICIAM_NOME:
                 chaves.add(_chave_lugar(item.group()))
             sep = _SEPARADOR_ENUMERACAO.match(texto, item.end())
