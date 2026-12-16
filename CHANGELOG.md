@@ -8,14 +8,19 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 ### Adicionado — aviso de privacidade na demonstração pública
 
 - No modo de demonstração, o rodapé traz um "Aviso de privacidade": o que é feito com o texto e os
-  arquivos enviados e, com `THEMIS_CONTATO` definido, o contato do responsável pela instância. O
-  contato também sai em `/saude`.
+  arquivos enviados e, com `THEMIS_CONTATO` definido, o contato dos responsáveis pela instância (um ou
+  mais e-mails, separados por vírgula). O contato também sai em `/saude`.
 
 ### Alterado — demonstração pública no rodapé
 
 - O aviso "Demonstração pública" sai do topo da página, onde ocupava uma faixa inteira acima do
   título, e vai para o rodapé, ao lado de "Privacidade" e "Revisão humana". No topo fica só
   "demonstração pública" na linha da versão, com link para o aviso.
+- As abas "Texto" e "Arquivos" vêm antes das opções (perfil e forma de substituição): primeiro o que
+  anonimizar, depois como.
+- O aviso da demonstração leva às instruções de instalação local e ao pacote portátil para Windows da
+  última versão ("Baixar para Windows").
+- A assinatura de Gilson Maciel, no rodapé, leva à página dele.
 
 ### Alterado — demonstração pública com a imagem publicada
 

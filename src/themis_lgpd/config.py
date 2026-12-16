@@ -66,8 +66,9 @@ class Config:
             (``THEMIS_MAX_RESULTADOS``). Cada um expira após ``tarefa_ttl_s`` sem uso.
         max_arquivos: Arquivos aceitos num único envio de vários arquivos (``THEMIS_MAX_ARQUIVOS``); juntos,
             eles respeitam ``max_mb``, como um ZIP.
-        contato: Contato do responsável por uma instância pública, mostrado no aviso de privacidade da
-            demonstração (``THEMIS_CONTATO``); vazio omite a linha de contato.
+        contato: Contato dos responsáveis por uma instância pública, mostrado no aviso de privacidade da
+            demonstração (``THEMIS_CONTATO``): um ou mais e-mails, separados por vírgula; vazio omite a
+            linha de contato.
     """
 
     demo: bool

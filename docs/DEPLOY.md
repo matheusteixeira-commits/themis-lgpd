@@ -57,7 +57,7 @@ O certificado TLS é emitido automaticamente pelo Caddy (Let's Encrypt) no prime
 |---|---|---|
 | `DOMINIO` | `themis.exemplo.gov.br` | Domínio público |
 | `EMAIL_ACME` | `infra@exemplo.gov.br` | Contato para a autoridade certificadora |
-| `THEMIS_CONTATO` | `privacidade@exemplo.gov.br` | Contato do responsável, publicado no aviso de privacidade |
+| `THEMIS_CONTATO` | `privacidade@exemplo.gov.br` | Contato dos responsáveis (um ou mais e-mails, separados por vírgula), publicado no aviso de privacidade |
 | `THEMIS_IMAGEM` | `ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.0` | Imagem da aplicação (padrão: a versão publicada) |
 | `THEMIS_DEMO` | `true` | Modo de demonstração |
 | `THEMIS_MAX_MB` | `5` | Tamanho máximo de arquivo |

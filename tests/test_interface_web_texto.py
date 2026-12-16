@@ -5,6 +5,8 @@ porta livre, sem o modelo de linguagem. O navegador é o Chromium do Playwright 
 (ver os fixtures em ``conftest.py``).
 """
 
+import re
+
 import pytest
 
 from apoio.navegador import abrir_pagina
@@ -126,13 +128,19 @@ def test_demonstracao_sem_relatorio_interno(navegador, servidor_demo):
     sync_api.expect(p.get_by_role("link", name="demonstração pública")).to_have_attribute("href", "#demonstracao")
     sync_api.expect(p.locator(".capa").get_by_text("Use só dados fictícios")).to_have_count(0)
     sync_api.expect(p.locator("footer #demonstracao").get_by_text("Use só dados fictícios")).to_be_attached()
+    # Quem quer uso real encontra onde instalar e o pacote do Windows.
+    sync_api.expect(p.get_by_role("link", name="instale o Themis no seu computador")).to_have_attribute(
+        "href", re.compile(r"github\.com/matheusteixeira-commits/themis-lgpd#instale"))
+    sync_api.expect(p.get_by_role("link", name="Baixar para Windows")).to_have_attribute(
+        "href", re.compile(r"/releases/latest$"))
     # Aviso de privacidade fechado; aberto, mostra o tratamento e o contato do responsável.
     aviso = p.get_by_text("Nada é armazenado, registrado em log ou compartilhado", exact=False)
     sync_api.expect(aviso).to_be_hidden()
     p.get_by_text("Aviso de privacidade").click()
     sync_api.expect(aviso).to_be_visible()
-    sync_api.expect(p.get_by_role("link", name="responsavel@example.org")).to_have_attribute(
-        "href", "mailto:responsavel@example.org")
+    sync_api.expect(p.get_by_text("Contato dos responsáveis")).to_be_visible()
+    for email in ("responsavel@example.org", "segunda@example.org"):
+        sync_api.expect(p.get_by_role("link", name=email)).to_have_attribute("href", f"mailto:{email}")
     _analisar(p, TEXTO)
     _gerar(p)
     sync_api.expect(p.get_by_role("button", name="Relatório (JSON)")).to_be_visible()

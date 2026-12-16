@@ -8,6 +8,12 @@ import logoMatheus from "./marcas/matheus-oliveira-negativa-losango-amarelo.svg"
 
 const INICIAIS = dadosIniciais();
 
+// Página do autor, na assinatura do rodapé.
+const SITE_GILSON = "https://gilsonmaciel.com.br/";
+// Instalação local, oferecida na demonstração pública.
+const INSTALAR = "https://github.com/matheusteixeira-commits/themis-lgpd#instale-na-sua-m%C3%A1quina";
+const BAIXAR_WINDOWS = "https://github.com/matheusteixeira-commits/themis-lgpd/releases/latest";
+
 const OPCOES_INICIAIS: OpcoesAnonimizacao = {
   perfil: INICIAIS?.catalogo.padrao ?? "",
   modo: "etiqueta",
@@ -48,6 +54,11 @@ export function App() {
   }, [modelo]);
 
   const mudar = (parcial: Partial<OpcoesAnonimizacao>) => setOpcoes((o) => ({ ...o, ...parcial }));
+  // THEMIS_CONTATO: um ou mais e-mails, separados por vírgula.
+  const contatos = (saude?.contato ?? "")
+    .split(",")
+    .map((c) => c.trim())
+    .filter(Boolean);
 
   // Dois blocos verdes, um em cada dobra (regra do design system): o topo, com a capa, e o rodapé.
   return (
@@ -92,8 +103,6 @@ export function App() {
             </p>
           )}
 
-          <Opcoes catalogo={catalogo} demo={!!saude?.demo} opcoes={opcoes} mudar={mudar} camada={camada} />
-
           <Tabs.Root defaultValue="texto" className="abas">
             <Tabs.List className="abas-lista" aria-label="O que anonimizar" activateOnFocus>
               <Tabs.Tab value="texto" className="aba">
@@ -104,6 +113,8 @@ export function App() {
               </Tabs.Tab>
               <Tabs.Indicator className="abas-indicador" />
             </Tabs.List>
+            {/* Primeiro o que anonimizar (texto ou arquivos), depois como: as opções valem para as duas abas. */}
+            <Opcoes catalogo={catalogo} demo={!!saude?.demo} opcoes={opcoes} mudar={mudar} camada={camada} />
             {/* Os painéis têm campos focáveis; o próprio painel sai da ordem do Tab. Ficam montados ao trocar
                 de aba, para que o texto, os arquivos e a revisão de um não se percam ao abrir o outro. */}
             <Tabs.Panel value="texto" className="painel" tabIndex={-1} keepMounted>
@@ -145,8 +156,17 @@ export function App() {
             {saude?.demo && (
               <div id="demonstracao" className="demonstracao" role="note">
                 <p>
-                  <span className="dado">Demonstração pública</span>Use só dados fictícios. Para uso real, instale o
-                  Themis no seu computador: é gratuito e funciona sem internet.
+                  <span className="dado">Demonstração pública</span>Use só dados fictícios. Para uso real,{" "}
+                  <a href={INSTALAR} rel="noopener noreferrer" target="_blank">
+                    instale o Themis no seu computador
+                  </a>
+                  : é gratuito e funciona sem internet.
+                </p>
+                <p className="baixar">
+                  <a href={BAIXAR_WINDOWS} rel="noopener noreferrer" target="_blank">
+                    Baixar para Windows
+                  </a>{" "}
+                  · pacote portátil, sem instalar Python
                 </p>
                 <details className="privacidade">
                   <summary>Aviso de privacidade</summary>
@@ -155,9 +175,15 @@ export function App() {
                     anonimizada, e os descarta ao fim da sessão. Nada é armazenado, registrado em log ou compartilhado.
                     Não envie documentos reais com dados pessoais: para uso real, instale o Themis LGPD localmente.
                   </p>
-                  {saude.contato && (
+                  {contatos.length > 0 && (
                     <p>
-                      Contato do responsável: <a href={`mailto:${saude.contato}`}>{saude.contato}</a>
+                      {contatos.length > 1 ? "Contato dos responsáveis: " : "Contato do responsável: "}
+                      {contatos.map((email, i) => (
+                        <span key={email}>
+                          {i > 0 && ", "}
+                          <a href={`mailto:${email}`}>{email}</a>
+                        </span>
+                      ))}
                     </p>
                   )}
                 </details>
@@ -173,12 +199,12 @@ export function App() {
               </li>
               <li>
                 {/* Assinatura de Gilson Maciel, com o ponto rubi do próprio site dele. */}
-                <span className="marca-gilson">
+                <a href={SITE_GILSON} rel="noopener noreferrer" target="_blank" className="marca-link marca-gilson">
                   Gilson Maciel
                   <span className="marca-gilson-ponto" aria-hidden>
                     .
                   </span>
-                </span>
+                </a>
               </li>
             </ul>
           </div>

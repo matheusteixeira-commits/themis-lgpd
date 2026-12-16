@@ -302,6 +302,14 @@ header.verde {
   color: var(--cor-nevoa);
 }
 /* Demonstração pública, no rodapé: terceiro item das garantias, com o aviso de privacidade fechado. */
+.demonstracao .baixar {
+  margin-top: var(--e-3);
+  font-size: 15px;
+  color: var(--cor-nevoa);
+}
+.demonstracao a {
+  text-decoration-color: currentColor;
+}
 .demonstracao .privacidade {
   margin-top: var(--e-3);
 }
@@ -686,7 +694,11 @@ header.verde {
 
 /* ------------------------------------------------------------ abas */
 .abas {
-  margin-top: var(--e-6);
+  margin-top: 0;
+}
+/* As opções ficam entre as abas e o painel: valem para o texto e para os arquivos. */
+.abas > .opcoes {
+  margin-top: var(--e-5);
 }
 .abas-lista {
   position: relative;
@@ -1508,6 +1520,21 @@ header.verde {
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--cor-papel);
+}
+/* As assinaturas são links para a página de cada autor, sem mudar a aparência: nada de sublinhado nem
+ * da cor de link do bloco verde. */
+.marca-link {
+  display: inline-block;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+.verde a.marca-gilson {
+  color: var(--cor-papel);
+}
+@media (hover: hover) and (pointer: fine) {
+  .marca-link:hover {
+    opacity: 0.8;
+  }
 }
 /* Ponto rubi da assinatura do Gilson: o rubi claro da paleta dele, porque o rubi base some no verde. */
 .marca-gilson-ponto {
