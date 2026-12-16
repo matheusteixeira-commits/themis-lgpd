@@ -8,7 +8,8 @@ import logoMatheus from "./marcas/matheus-oliveira-negativa-losango-amarelo.svg"
 
 const INICIAIS = dadosIniciais();
 
-// Página do autor, na assinatura do rodapé.
+// Páginas dos autores, nas assinaturas do rodapé.
+const SITE_MATHEUS = "https://matheustoliveira.com.br/";
 const SITE_GILSON = "https://gilsonmaciel.com.br/";
 // Instalação local, oferecida na demonstração pública.
 const INSTALAR = "https://github.com/matheusteixeira-commits/themis-lgpd#instale-na-sua-m%C3%A1quina";
@@ -195,7 +196,9 @@ export function App() {
             <ul className="marcas">
               <li>
                 {/* Arquivo oficial da assinatura (horizontal, negativa), com o losango em amarelo a pedido do autor. */}
-                <img src={logoMatheus} width={6519} height={1773} alt="matheus oliveira" className="marca-matheus" />
+                <a href={SITE_MATHEUS} rel="noopener noreferrer" target="_blank" className="marca-link">
+                  <img src={logoMatheus} width={6519} height={1773} alt="matheus oliveira" className="marca-matheus" />
+                </a>
               </li>
               <li>
                 {/* Assinatura de Gilson Maciel, com o ponto rubi do próprio site dele. */}

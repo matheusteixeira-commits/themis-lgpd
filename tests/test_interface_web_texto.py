@@ -133,6 +133,10 @@ def test_demonstracao_sem_relatorio_interno(navegador, servidor_demo):
         "href", re.compile(r"github\.com/matheusteixeira-commits/themis-lgpd#instale"))
     sync_api.expect(p.get_by_role("link", name="Baixar para Windows")).to_have_attribute(
         "href", re.compile(r"/releases/latest$"))
+    # As assinaturas levam à página de cada autor.
+    sync_api.expect(p.get_by_role("link", name="matheus oliveira")).to_have_attribute(
+        "href", "https://matheustoliveira.com.br/")
+    sync_api.expect(p.get_by_role("link", name="Gilson Maciel")).to_have_attribute("href", "https://gilsonmaciel.com.br/")
     # Aviso de privacidade fechado; aberto, mostra o tratamento e o contato do responsável.
     aviso = p.get_by_text("Nada é armazenado, registrado em log ou compartilhado", exact=False)
     sync_api.expect(aviso).to_be_hidden()

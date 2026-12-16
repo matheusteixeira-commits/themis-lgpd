@@ -20,7 +20,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
   anonimizar, depois como.
 - O aviso da demonstração leva às instruções de instalação local e ao pacote portátil para Windows da
   última versão ("Baixar para Windows").
-- A assinatura de Gilson Maciel, no rodapé, leva à página dele.
+- As assinaturas do rodapé levam à página de cada autor.
 
 ### Alterado — demonstração pública com a imagem publicada
 
