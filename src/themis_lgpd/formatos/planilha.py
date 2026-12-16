@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import csv
 import io
+import os
 import re
 from collections.abc import Callable
 
@@ -68,6 +69,10 @@ COLUNAS_PESSOAIS: list[tuple[str, str]] = [
 _LITERAL = re.compile(r'"((?:[^"]|"")*)"')
 _PROIBIDOS_ABA = re.compile(r"[\[\]:*?/\\]")
 _NOME_SIMPLES = re.compile(r"[A-Za-z_][\w.]*")
+#: Maior grade aceita numa aba (linhas × colunas, da coluna A até a última e da primeira à última linha
+#: com célula). As coordenadas vêm do arquivo: duas células distantes fariam a leitura criar bilhões de
+#: células vazias. Configurável por ``THEMIS_MAX_CELULAS``.
+MAX_CELULAS = int(os.environ.get("THEMIS_MAX_CELULAS", "") or 2_000_000)
 _CACHES_GRAFICO = frozenset({X.q("c", "strCache"), X.q("c", "numCache"), X.q("c", "multiLvlStrCache")})
 _LIMITE_TITULO_ABA = 31
 
@@ -320,7 +325,7 @@ def _renomear_abas(wb, novos: dict) -> dict[str, str]:
         return _trocar_abas(valor, mapa) if isinstance(valor, str) else valor
 
     for ws in wb.worksheets:
-        for linha in ws.iter_rows():
+        for linha in _linhas(ws):
             for celula in linha:
                 valor = celula.value
                 if isinstance(valor, str) and valor.startswith("="):
@@ -339,6 +344,27 @@ def _renomear_abas(wb, novos: dict) -> dict[str, str]:
     return mapa
 
 
+def _conferir_dimensoes(wb) -> None:
+    """Recusa a pasta de trabalho com aba maior que :data:`MAX_CELULAS`.
+
+    Raises:
+        ArquivoInvalido: Alguma aba passa do limite.
+    """
+    for ws in wb.worksheets:
+        if not ws._cells:  # noqa: SLF001 - aba vazia: max_row e max_column valem 1
+            continue
+        if (ws.max_row - ws.min_row + 1) * ws.max_column > MAX_CELULAS:
+            raise ArquivoInvalido(f"Planilha com abas maiores que o limite de {MAX_CELULAS:,} células "
+                                  "(THEMIS_MAX_CELULAS); divida-a em arquivos menores.".replace(",", "."))
+
+
+def _linhas(ws, min_col: int | None = None):
+    """Linhas da aba, da primeira à última com célula (as anteriores estão vazias)."""
+    if not ws._cells:  # noqa: SLF001 - com limites explícitos, o openpyxl criaria a célula A1
+        return iter(())
+    return ws.iter_rows(min_row=ws.min_row, min_col=min_col or ws.min_column)
+
+
 def _limpar(wb) -> tuple[int, int]:
     """Remove comentários, hiperlinks, tabelas dinâmicas e propriedades do documento.
 
@@ -347,7 +373,7 @@ def _limpar(wb) -> tuple[int, int]:
     """
     comentarios = hiperlinks = 0
     for ws in wb.worksheets:
-        for linha in ws.iter_rows():
+        for linha in _linhas(ws):
             for celula in linha:
                 if celula.comment is not None:
                     celula.comment = None
@@ -452,16 +478,17 @@ def anonimizar_xlsx(dados: bytes, anon: Anonimizador, nome: str, colunas: list[s
         wb = openpyxl.load_workbook(io.BytesIO(dados), data_only=False, keep_links=False, keep_vba=False)
     except Exception as erro:
         raise ArquivoInvalido("Planilha inválida ou corrompida.") from erro
+    _conferir_dimensoes(wb)
 
     unidades: list[X.Unidade] = []
     resultados: list[Resultado] = []
     detectadas: list[tuple[object, int, str]] = []
     for ws in wb.worksheets:
-        linhas = [[c.value for c in linha] for linha in ws.iter_rows()]
-        deslocamento = 0
-        while linhas and all(v in (None, "") for v in linhas[0]):
-            linhas.pop(0)
-            deslocamento += 1
+        linhas = [[c.value for c in linha] for linha in _linhas(ws, min_col=1)]
+        primeira = next((i for i, linha in enumerate(linhas) if any(v not in (None, "") for v in linha)),
+                        len(linhas))
+        linhas = linhas[primeira:]
+        deslocamento = ws.min_row - 1 + primeira
 
         def gravar(i: int, j: int, valor: object, ws=ws, deslocamento=deslocamento) -> None:
             ws.cell(row=i + 1 + deslocamento, column=j + 1).value = valor
