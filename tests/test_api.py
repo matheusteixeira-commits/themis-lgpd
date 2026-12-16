@@ -170,3 +170,14 @@ def test_token_de_sessao(monkeypatch):
     assert c.get("/v1/perfis", headers={"X-Themis-Sessao": "outro"}).status_code == 401
     assert c.get("/v1/perfis", headers={"X-Themis-Sessao": "token-de-teste-ficticio"}).status_code == 200
     assert c.get("/saude").status_code == 200  # verificação de saúde sem token
+
+
+def test_telemetria_do_fastapi_desligada(monkeypatch):
+    """Desde o FastAPI 0.166 há telemetria OpenTelemetry embutida, ligada por padrão e configurável pelo
+    ambiente; o Themis a desliga por inteiro, mesmo com FASTAPI_OTEL_AUTO_CONFIGURE=true."""
+    c = _cliente(monkeypatch, FASTAPI_OTEL_AUTO_CONFIGURE="true")
+    config = getattr(c.app, "_telemetry", None)
+    if config is None:
+        pytest.skip("FastAPI sem telemetria embutida (anterior à 0.166)")
+    assert not any(config[k] for k in ("tracing", "metrics", "logs", "operation_spans", "auto_configure"))
+    assert not c.app._native_telemetry.enabled()
