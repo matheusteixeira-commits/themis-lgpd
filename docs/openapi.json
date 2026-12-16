@@ -591,7 +591,7 @@
   "paths": {
     "/saude": {
       "get": {
-        "description": "Estado do serviço, versão, disponibilidade de OCR, carga do modelo e configuração em uso.\n\n``modelo`` é ``sob_demanda`` (carregado na primeira análise), ``carregando``, ``pronto`` ou ``falhou``\n(ver :func:`iniciar_carga_do_modelo`).",
+        "description": "Estado do serviço, versão, disponibilidade de OCR, carga do modelo e configuração em uso.\n\n``contato`` é o responsável pela instância (``THEMIS_CONTATO``), mostrado no aviso de privacidade da\ndemonstração; ``None`` quando não definido.\n\n``modelo`` é ``sob_demanda`` (carregado na primeira análise), ``carregando``, ``pronto`` ou ``falhou``\n(ver :func:`iniciar_carga_do_modelo`).",
         "operationId": "saude_saude_get",
         "responses": {
           "200": {

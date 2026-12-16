@@ -67,11 +67,26 @@ export function App() {
         <section className="verde capa">
           <div className="conteudo">
             {saude?.demo && (
-              <p className="aviso" role="note">
-                <span className="dado">Demonstração pública</span>
-                Use só dados fictícios. Para uso real, instale o Themis no seu computador: é gratuito e funciona
-                sem internet.
-              </p>
+              <div className="aviso" role="note">
+                <p>
+                  <span className="dado">Demonstração pública</span>
+                  Use só dados fictícios. Para uso real, instale o Themis no seu computador: é gratuito e funciona
+                  sem internet.
+                </p>
+                <details className="privacidade">
+                  <summary>Aviso de privacidade</summary>
+                  <p>
+                    Esta demonstração processa o texto e os arquivos enviados apenas em memória, para gerar a versão
+                    anonimizada, e os descarta ao fim da sessão. Nada é armazenado, registrado em log ou compartilhado.
+                    Não envie documentos reais com dados pessoais: para uso real, instale o Themis LGPD localmente.
+                  </p>
+                  {saude.contato && (
+                    <p>
+                      Contato do responsável: <a href={`mailto:${saude.contato}`}>{saude.contato}</a>
+                    </p>
+                  )}
+                </details>
+              </div>
             )}
             <p className="dado">Transparência · Privacidade</p>
             {/* A tarja de entrada (estilo.css, "capa") cobre e revela o título uma vez, ao abrir a página. */}

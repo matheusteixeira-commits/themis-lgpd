@@ -87,8 +87,8 @@ def dados_iniciais() -> dict:
     from ..lote import EXTENSOES
 
     saude, cfg = api.saude(), api.CFG
-    return {"saude": {"versao": saude["versao"], "demo": saude["demo"], "ocr": saude["ocr"],
-                      "modelo": saude["modelo"]},
+    return {"saude": {"versao": saude["versao"], "demo": saude["demo"], "contato": saude["contato"],
+                      "ocr": saude["ocr"], "modelo": saude["modelo"]},
             "catalogo": api.listar_perfis(), "qualidade": qualidade.resumo(),
             "limites": {"max_caracteres": cfg.max_caracteres, "max_mb": cfg.max_mb, "max_paginas": cfg.max_paginas,
                         "max_arquivos": cfg.max_arquivos, "extensoes": sorted(EXTENSOES)}}

@@ -15,8 +15,9 @@ flowchart LR
 - **Caddy** (`deploy/Caddyfile`, `deploy/Dockerfile.caddy`): HTTPS com certificado automático, HSTS,
   limite de corpo de requisição, limite de requisições por IP (módulo `caddy-ratelimit`, fixado por
   commit), cabeçalhos de segurança e nenhum log de acesso.
-- **Themis** (`Dockerfile`): interface web em contêiner sem root, sem capabilities, com sistema de
-  arquivos somente leitura e temporários em memória; acessível apenas pela rede interna da composição.
+- **Themis** (imagem publicada `ghcr.io/matheusteixeira-commits/themis-lgpd`, assinada com cosign):
+  interface web em contêiner sem root, sem capabilities, com sistema de arquivos somente leitura e
+  temporários em memória; acessível apenas pela rede interna da composição.
 
 ## Requisitos
 
@@ -29,10 +30,24 @@ flowchart LR
 ```bash
 git clone https://github.com/matheusteixeira-commits/themis-lgpd.git
 cd themis-lgpd/deploy
-cp .env.exemplo .env            # ajuste DOMINIO e EMAIL_ACME
-docker compose up -d --build    # a primeira construção baixa o modelo de linguagem (cerca de 570 MB)
+cp .env.exemplo .env            # ajuste DOMINIO, EMAIL_ACME e THEMIS_CONTATO
+docker compose pull themis      # imagem publicada, com o modelo de linguagem e o OCR (cerca de 1 GB)
+docker compose up -d --build    # constrói só o Caddy (com o módulo de limite de requisições)
 docker compose ps               # o serviço themis fica "healthy" em cerca de um minuto
 ```
+
+A imagem da aplicação não é construída no servidor: vem da versão publicada no GHCR, a mesma da
+release. Antes de subir, a assinatura pode ser conferida com o
+[cosign](https://docs.sigstore.dev/cosign/system_config/installation/):
+
+```bash
+cosign verify ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.0 \
+  --certificate-identity-regexp '^https://github.com/matheusteixeira-commits/themis-lgpd/\.github/workflows/release\.yml@refs/tags/v' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+Para usar uma imagem construída localmente, compile a interface (`npm ci && npm run build` em
+`frontend/`), construa a imagem na raiz do repositório e defina `THEMIS_IMAGEM` no `.env`.
 
 O certificado TLS é emitido automaticamente pelo Caddy (Let's Encrypt) no primeiro acesso ao domínio.
 
@@ -42,6 +57,8 @@ O certificado TLS é emitido automaticamente pelo Caddy (Let's Encrypt) no prime
 |---|---|---|
 | `DOMINIO` | `themis.exemplo.gov.br` | Domínio público |
 | `EMAIL_ACME` | `infra@exemplo.gov.br` | Contato para a autoridade certificadora |
+| `THEMIS_CONTATO` | `privacidade@exemplo.gov.br` | Contato do responsável, publicado no aviso de privacidade |
+| `THEMIS_IMAGEM` | `ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.0` | Imagem da aplicação (padrão: a versão publicada) |
 | `THEMIS_DEMO` | `true` | Modo de demonstração |
 | `THEMIS_MAX_MB` | `5` | Tamanho máximo de arquivo |
 | `THEMIS_MAX_PAGINAS` | `10` | Páginas de PDF |
@@ -70,7 +87,9 @@ O arquivo `.env` não deve ser versionado. As demais variáveis estão em [CONFI
 ## Aviso de privacidade
 
 Ao operar uma instância pública, o mantenedor passa a ser agente de tratamento dos dados que os
-visitantes enviarem (LGPD, art. 5º). Publique um aviso de privacidade, por exemplo:
+visitantes enviarem (LGPD, art. 5º). No modo de demonstração, a faixa do topo da interface traz um
+"Aviso de privacidade" com o texto abaixo e, com `THEMIS_CONTATO` definido, o contato do responsável.
+A imagem 1.1.0 ainda não tem esse aviso: nela, publique-o por outro meio. O texto é:
 
 > Esta demonstração processa o texto e os arquivos enviados apenas em memória, para gerar a versão
 > anonimizada, e os descarta ao fim da sessão. Nada é armazenado, registrado em log ou compartilhado.
@@ -80,7 +99,7 @@ visitantes enviarem (LGPD, art. 5º). Publique um aviso de privacidade, por exem
 ## Operação
 
 ```bash
-git pull && docker compose up -d --build     # atualizar
+git pull && docker compose pull themis && docker compose up -d --build     # atualizar
 docker compose logs --tail 50 themis         # registros (não contêm conteúdo de documentos)
 docker compose restart themis                # reiniciar (descarta os temporários em memória)
 ```

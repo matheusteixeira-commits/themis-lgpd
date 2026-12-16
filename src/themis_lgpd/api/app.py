@@ -541,14 +541,17 @@ def _nome_base(nome: str) -> str:
 def saude():
     """Estado do serviço, versão, disponibilidade de OCR, carga do modelo e configuração em uso.
 
+    ``contato`` é o responsável pela instância (``THEMIS_CONTATO``), mostrado no aviso de privacidade da
+    demonstração; ``None`` quando não definido.
+
     ``modelo`` é ``sob_demanda`` (carregado na primeira análise), ``carregando``, ``pronto`` ou ``falhou``
     (ver :func:`iniciar_carga_do_modelo`).
     """
     from ..formatos.ocr import ocr_disponivel
 
     return {"status": "ok", "versao": __version__, "ocr": ocr_disponivel(), "demo": CFG.demo,
-            "processos": CFG.processos, "configuracao_do_orgao": bool(ORGAO.origem),
-            "modelo": trabalho.estado_modelo()}
+            "contato": CFG.contato or None, "processos": CFG.processos,
+            "configuracao_do_orgao": bool(ORGAO.origem), "modelo": trabalho.estado_modelo()}
 
 
 def iniciar_carga_do_modelo():

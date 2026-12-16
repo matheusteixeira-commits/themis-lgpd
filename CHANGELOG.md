@@ -5,6 +5,18 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## Não publicado
 
+### Adicionado — aviso de privacidade na demonstração pública
+
+- A faixa do modo de demonstração traz um "Aviso de privacidade": o que é feito com o texto e os
+  arquivos enviados e, com `THEMIS_CONTATO` definido, o contato do responsável pela instância. O
+  contato também sai em `/saude`.
+
+### Alterado — demonstração pública com a imagem publicada
+
+- `deploy/docker-compose.yml` usa a imagem publicada no GHCR (`THEMIS_IMAGEM`, padrão: a versão 1.1.0)
+  em vez de construí-la no servidor, onde a construção falhava sem a interface compilada. Só o Caddy é
+  construído. `docs/DEPLOY.md` traz a conferência da assinatura com cosign.
+
 ## 1.1.0 — 2026-12-16
 
 Destaques:

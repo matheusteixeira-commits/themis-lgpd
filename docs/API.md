@@ -87,14 +87,15 @@ permite gerar clientes para sistemas como o SEI ou portais de transparência.
 ### `GET /saude`
 
 ```json
-{"status": "ok", "versao": "1.1.0", "ocr": true, "demo": false, "processos": 1,
+{"status": "ok", "versao": "1.1.0", "ocr": true, "demo": false, "contato": null, "processos": 1,
  "configuracao_do_orgao": false, "modelo": "pronto"}
 ```
 
 `modelo` informa a carga do modelo de linguagem: `sob_demanda` (carregado na primeira análise, como na
 API usada por integrações), `carregando`, `pronto` ou `falhou`. A interface local carrega o modelo em
 segundo plano assim que o serviço inicia (cerca de 20 s) e mostra que ele está sendo preparado; uma
-análise pedida antes disso espera o fim da carga.
+análise pedida antes disso espera o fim da carga. `contato` é o responsável pela instância
+(`THEMIS_CONTATO`), mostrado no aviso de privacidade da demonstração; `null` quando não definido.
 
 ### `GET /v1/perfis`
 

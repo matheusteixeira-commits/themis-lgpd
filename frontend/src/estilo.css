@@ -313,6 +313,24 @@ header.verde {
   display: block;
   color: var(--cor-esmeralda-clara);
 }
+.aviso p {
+  margin: 0;
+}
+/* Aviso de privacidade da demonstração: fechado, uma linha abaixo da faixa. */
+.privacidade {
+  margin-top: var(--e-3);
+  font-size: 15px;
+}
+.privacidade summary {
+  cursor: pointer;
+  color: var(--cor-esmeralda-clara);
+  width: fit-content;
+}
+.privacidade p {
+  margin-top: var(--e-2);
+  color: var(--cor-nevoa);
+  max-width: 72ch;
+}
 .area-de-trabalho {
   padding-top: var(--e-5);
 }
