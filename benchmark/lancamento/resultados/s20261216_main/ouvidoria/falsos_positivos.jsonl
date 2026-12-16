@@ -1,0 +1,1405 @@
+{"texto": "Brasília", "papeis": ".", "doc": "d00001", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00002", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00002", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00002", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00002", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00003", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00012", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "licença médica desde fevereiro", "papeis": ".", "doc": "d00012", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Praça Municipal,", "papeis": "i", "doc": "d00015", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "Lote 2", "papeis": "i", "doc": "d00015", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3343-9729", "papeis": "i", "doc": "d00015", "formato": "pdf", "tipo_themis": "TELEFONE"}
+{"texto": "atendimento@saude.exemplo.gov.br", "papeis": "i", "doc": "d00015", "formato": "pdf", "tipo_themis": "EMAIL"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00015", "formato": "pdf", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00015", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00017", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00017", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00017", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00019", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00019", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d00019", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00019", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00025", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00025", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00025", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00029", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00030", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00030", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Penha", "papeis": "i", "doc": "d00030", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00051", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "comunidade", "papeis": ".", "doc": "d00052", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "desde a infância", "papeis": ".", "doc": "d00052", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "Penha", "papeis": "i", "doc": "d00052", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "COMUNIDADE DESDE A INFÂNCIA", "papeis": ".", "doc": "d00052", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00052", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00052", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00053", "formato": "txt", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "NUP", "papeis": ".", "doc": "d00053", "formato": "txt", "tipo_themis": "PROTOCOLO"}
+{"texto": "NUP", "papeis": ".", "doc": "d00061", "formato": "docx", "tipo_themis": "PROTOCOLO"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00061", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "licença médica desde fevereiro", "papeis": ".", "doc": "d00063", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00064", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "COMUNIDADE DESDE A INFÂNCIA", "papeis": ".", "doc": "d00064", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "QUE TERIA FALTADO AO PLANTÃO", "papeis": ".", "doc": "d00064", "formato": "docx", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00068", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "motivo de saúde", "papeis": ".", "doc": "d00073", "formato": "pdf_escaneado", "tipo_themis": "SAUDE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00073", "formato": "pdf_escaneado", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00077", "formato": "pdf", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Reclamado", "papeis": ".", "doc": "d00077", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00079", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00079", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00079", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00079", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00079", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00081", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00082", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00082", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00083", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00083", "formato": "txt", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00083", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00083", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00085", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00087", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00087", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "CIRURGIA", "papeis": ".", "doc": "d00088", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "ELETIVA", "papeis": ".", "doc": "d00088", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00088", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00088", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00090", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00090", "formato": "pdf", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00090", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00090", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00090", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00096", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00096", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "CIRURGIA ELETIVA", "papeis": ".", "doc": "d00096", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00096", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00103", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00103", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "BRASILEIRA", "papeis": ".", "doc": "d00103", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "DIAS DE CULTO", "papeis": ".", "doc": "d00103", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00103", "formato": "pdf", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00106", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00106", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Creditar", "papeis": ".", "doc": "d00108", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00116", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00119", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00119", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00119", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00120", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00120", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "PLACAS", "papeis": ".", "doc": "d00120", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00122", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "assédio moral", "papeis": ".", "doc": "d00122", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Penha", "papeis": "i", "doc": "d00123", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00123", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "injúria", "papeis": ".", "doc": "d00123", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "racial", "papeis": ".", "doc": "d00123", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00132", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00132", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00139", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00139", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00145", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00145", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "CIRURGIA ELETIVA", "papeis": ".", "doc": "d00148", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00149", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00149", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00149", "formato": "txt", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Em", "papeis": ".", "doc": "d00153", "formato": "docx", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "VOTOU NO ÚLTIMO", "papeis": ".", "doc": "d00153", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00153", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00157", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00157", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00157", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00158", "formato": "txt", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00158", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00158", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00158", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00159", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00163", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00164", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00164", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00164", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00164", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00169", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00169", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00171", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Creditar", "papeis": ".", "doc": "d00171", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00171", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00173", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "COMUNIDADE DESDE A INFÂNCIA", "papeis": ".", "doc": "d00173", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00173", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00176", "formato": "txt", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d00176", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00176", "formato": "txt", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00176", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00176", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00176", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00178", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00178", "formato": "pdf_escaneado", "tipo_themis": "SAUDE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00180", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Penha", "papeis": "i", "doc": "d00180", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00184", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00187", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "PERSEGUIÇÃO POLÍTICA", "papeis": ".", "doc": "d00187", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00187", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00187", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "CORRENTE", "papeis": ".", "doc": "d00188", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "licença médica desde fevereiro", "papeis": ".", "doc": "d00189", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00190", "formato": "pdf_escaneado", "tipo_themis": "SAUDE"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d00194", "formato": "pdf", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00196", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Diagnóstico", "papeis": ".", "doc": "d00197", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00199", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00200", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00200", "formato": "docx", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00201", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00201", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "(61) 3966-3730", "papeis": "i", "doc": "d00201", "formato": "pdf", "tipo_themis": "TELEFONE"}
+{"texto": "ouvidoria@saude.exemplo.gov.br", "papeis": "i", "doc": "d00201", "formato": "pdf", "tipo_themis": "EMAIL"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00204", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00204", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d00204", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00205", "formato": "txt", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "NUP", "papeis": ".", "doc": "d00205", "formato": "txt", "tipo_themis": "PROTOCOLO"}
+{"texto": "DIAS", "papeis": ".", "doc": "d00205", "formato": "txt", "tipo_themis": "NOME"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00206", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00206", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00208", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "BRASILEIRA", "papeis": ".", "doc": "d00208", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00209", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00209", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "PLACAS", "papeis": ".", "doc": "d00209", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00209", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00211", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Creditar", "papeis": ".", "doc": "d00211", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00212", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00213", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "APOSENTADORIA POR INVALIDEZ", "papeis": ".", "doc": "d00213", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "que", "papeis": ".", "doc": "d00213", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "teria faltado ao plantão", "papeis": ".", "doc": "d00213", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d00218", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00220", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "licença médica desde fevereiro", "papeis": ".", "doc": "d00220", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00220", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00224", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00226", "formato": "pdf", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00227", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00228", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00228", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00230", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00230", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00230", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00231", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00231", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00231", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00236", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00237", "formato": "txt", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00237", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "COMUNIDADE DESDE A INFÂNCIA", "papeis": ".", "doc": "d00237", "formato": "txt", "tipo_themis": "ENDERECO"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00241", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00246", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00257", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "papeis": "i", "doc": "d00257", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3966-4445", "papeis": "i", "doc": "d00257", "formato": "pdf", "tipo_themis": "TELEFONE"}
+{"texto": "ouvidoria@pge.exemplo.gov.br", "papeis": "i", "doc": "d00257", "formato": "pdf", "tipo_themis": "EMAIL"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00257", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d00260", "formato": "docx", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00262", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00262", "formato": "txt", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00267", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00267", "formato": "pdf_escaneado", "tipo_themis": "VIOLENCIA"}
+{"texto": "Diagnóstico", "papeis": ".", "doc": "d00272", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00272", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "que teria", "papeis": ".", "doc": "d00272", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "faltado ao plantão", "papeis": ".", "doc": "d00272", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00272", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Requerente", "papeis": ".", "doc": "d00273", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00274", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d00274", "formato": "pdf", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00274", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00274", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00274", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Setor Bancário Norte, Quadra 2, Bloco K", "papeis": "i", "doc": "d00276", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3966-5851", "papeis": "i", "doc": "d00276", "formato": "pdf", "tipo_themis": "TELEFONE"}
+{"texto": "protocolo@exemplo.gov.br", "papeis": "i", "doc": "d00276", "formato": "pdf", "tipo_themis": "EMAIL"}
+{"texto": "Religião", "papeis": ".", "doc": "d00277", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00277", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00280", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "cirurgia", "papeis": ".", "doc": "d00282", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "eletiva", "papeis": ".", "doc": "d00282", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00284", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00285", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d00285", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00285", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00288", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Creditar", "papeis": ".", "doc": "d00288", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00289", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "APOSENTADORIA POR INVALIDEZ", "papeis": ".", "doc": "d00292", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00295", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00295", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00301", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00304", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Penha", "papeis": "i", "doc": "d00306", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d00306", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00307", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d00307", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "PLACAS", "papeis": ".", "doc": "d00307", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00311", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00313", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00314", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00322", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00323", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00323", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "CORRENTE", "papeis": ".", "doc": "d00325", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00325", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "papeis": "i", "doc": "d00325", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3966-8614", "papeis": "i", "doc": "d00325", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "atendimento@exemplo.gov.br", "papeis": "i", "doc": "d00325", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00325", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00326", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00326", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00327", "formato": "docx", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00327", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00327", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00329", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00329", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00331", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00333", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00333", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "COMUNIDADE DESDE A INFÂNCIA", "papeis": ".", "doc": "d00338", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00338", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00340", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00340", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d00340", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00341", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "portador de", "papeis": ".", "doc": "d00347", "formato": "pdf_escaneado", "tipo_themis": "SAUDE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00347", "formato": "pdf_escaneado", "tipo_themis": "SAUDE"}
+{"texto": "Nova", "papeis": "i", "doc": "d00347", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Era", "papeis": "i", "doc": "d00347", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d00348", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00348", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "(61) 3343-4909", "papeis": "i", "doc": "d00348", "formato": "txt", "tipo_themis": "TELEFONE"}
+{"texto": "sic@saude.exemplo.gov.br", "papeis": "i", "doc": "d00348", "formato": "txt", "tipo_themis": "EMAIL"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00348", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "papeis": "i", "doc": "d00350", "formato": "txt", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3966-4038", "papeis": "i", "doc": "d00350", "formato": "txt", "tipo_themis": "TELEFONE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00351", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00351", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00351", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00351", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00351", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00353", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00362", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00362", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00362", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00364", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "A", "papeis": ".", "doc": "d00364", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00364", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00364", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "(61) 3343-2892", "papeis": "i", "doc": "d00364", "formato": "pdf", "tipo_themis": "TELEFONE"}
+{"texto": "atendimento@saude.exemplo.gov.br", "papeis": "i", "doc": "d00364", "formato": "pdf", "tipo_themis": "EMAIL"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00365", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00365", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00365", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00365", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "CORRENTE", "papeis": ".", "doc": "d00365", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Praça Municipal, Lote 2", "papeis": "i", "doc": "d00367", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3966-5620", "papeis": "i", "doc": "d00367", "formato": "pdf", "tipo_themis": "TELEFONE"}
+{"texto": "gabinete@pge.exemplo.gov.br", "papeis": "i", "doc": "d00367", "formato": "pdf", "tipo_themis": "EMAIL"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00367", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "DIAS", "papeis": ".", "doc": "d00369", "formato": "docx", "tipo_themis": "NOME"}
+{"texto": "VOTOU NO ÚLTIMO", "papeis": ".", "doc": "d00369", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00374", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "COMUNIDADE DESDE A INFÂNCIA", "papeis": ".", "doc": "d00374", "formato": "txt", "tipo_themis": "ENDERECO"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00374", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00376", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "COMUNIDADE", "papeis": ".", "doc": "d00376", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "DESDE A INFÂNCIA", "papeis": ".", "doc": "d00376", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "PLANTÃO", "papeis": ".", "doc": "d00376", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00378", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00378", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00378", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00378", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "mal", "papeis": ".", "doc": "d00383", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00383", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d00391", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00394", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00394", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00394", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "6801.974,28", "papeis": "i", "doc": "d00401", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "CORRENTE", "papeis": ".", "doc": "d00401", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00401", "formato": "txt", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00401", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00401", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00401", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00405", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00411", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00413", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00415", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00417", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00424", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00427", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d00428", "formato": "txt", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "Registro", "papeis": ".", "doc": "d00428", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00428", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00432", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00432", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "desde fevereiro", "papeis": ".", "doc": "d00433", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Penha", "papeis": "i", "doc": "d00433", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00433", "formato": "pdf", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00434", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "PERSEGUIÇÃO POLÍTICA", "papeis": ".", "doc": "d00434", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Penha", "papeis": "i", "doc": "d00434", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00434", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00436", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00436", "formato": "docx", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00437", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00437", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00440", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00441", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00441", "formato": "pdf_escaneado", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00441", "formato": "pdf_escaneado", "tipo_themis": "SAUDE"}
+{"texto": "Registro", "papeis": ".", "doc": "d00446", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00448", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "assédio moral", "papeis": ".", "doc": "d00448", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00448", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Registro", "papeis": ".", "doc": "d00448", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00451", "formato": "xlsx", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00453", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00453", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00454", "formato": "pdf_escaneado", "tipo_themis": "SAUDE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00458", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "BRASILEIRA", "papeis": ".", "doc": "d00459", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d00459", "formato": "docx", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00459", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Creditar", "papeis": ".", "doc": "d00459", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "papeis": "i", "doc": "d00462", "formato": "txt", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3343-5741", "papeis": "i", "doc": "d00462", "formato": "txt", "tipo_themis": "TELEFONE"}
+{"texto": "protocolo@exemplo.gov.br", "papeis": "i", "doc": "d00462", "formato": "txt", "tipo_themis": "EMAIL"}
+{"texto": "Diagnóstico", "papeis": ".", "doc": "d00463", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00470", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00470", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00470", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00470", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00470", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "VOTOU NO ÚLTIMO", "papeis": ".", "doc": "d00470", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00471", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00471", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00471", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00471", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00473", "formato": "txt", "tipo_themis": "ENDERECO"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00473", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00474", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00476", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00476", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00476", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00483", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "RELATA", "papeis": ".", "doc": "d00483", "formato": "docx", "tipo_themis": "NOME"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00485", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00485", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00485", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00487", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d00487", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00487", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "PERSEGUIÇÃO", "papeis": ".", "doc": "d00489", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "POLÍTICA", "papeis": ".", "doc": "d00489", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00489", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00492", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Setor Bancário Norte, Quadra 2, Bloco K", "papeis": "i", "doc": "d00498", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3313-9900", "papeis": "i", "doc": "d00498", "formato": "pdf", "tipo_themis": "TELEFONE"}
+{"texto": "O", "papeis": ".", "doc": "d00498", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00498", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00499", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00499", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "licença médica desde fevereiro", "papeis": ".", "doc": "d00499", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "VOTOU NO ÚLTIMO", "papeis": ".", "doc": "d00500", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00500", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d00506", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00506", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00508", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00511", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00512", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00512", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00516", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00516", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00519", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00519", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "APOSENTADORIA POR INVALIDEZ", "papeis": ".", "doc": "d00519", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00520", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00521", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00521", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Penha", "papeis": "i", "doc": "d00521", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00521", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Setor Bancário Norte, Quadra 2, Bloco K", "papeis": "i", "doc": "d00522", "formato": "pdf_escaneado", "tipo_themis": "ENDERECO"}
+{"texto": "gabinete@saude.exemplo.gov.br.", "papeis": "i", "doc": "d00522", "formato": "pdf_escaneado", "tipo_themis": "EMAIL"}
+{"texto": "Setor Bancário Norte, Quadra 2,", "papeis": "i", "doc": "d00522", "formato": "pdf_escaneado", "tipo_themis": "ENDERECO"}
+{"texto": "Bloco K", "papeis": "i", "doc": "d00522", "formato": "pdf_escaneado", "tipo_themis": "ENDERECO"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00522", "formato": "pdf_escaneado", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00527", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00531", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00531", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00532", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00535", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Penha", "papeis": "i", "doc": "d00536", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00536", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Quadra 3, Bloco A", "papeis": "i", "doc": "d00541", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3966-9402", "papeis": "i", "doc": "d00541", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "gabinete@pge.exemplo.gov.br", "papeis": "i", "doc": "d00541", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00544", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00544", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00546", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00546", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d00553", "formato": "txt", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "RELATA", "papeis": ".", "doc": "d00553", "formato": "txt", "tipo_themis": "NOME"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00553", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d00553", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d00556", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "COMUNIDADE DESDE A INFÂNCIA", "papeis": ".", "doc": "d00556", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00557", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00557", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00558", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00558", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00558", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00564", "formato": "pdf", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00565", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00565", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00572", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00575", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00575", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00578", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d00578", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "PLACAS", "papeis": ".", "doc": "d00578", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00580", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "PERSEGUIÇÃO POLÍTICA", "papeis": ".", "doc": "d00580", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00580", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00581", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00581", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00586", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "APOSENTADORIA POR INVALIDEZ", "papeis": ".", "doc": "d00586", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Leonel de Moura Brizola", "papeis": "i", "doc": "d00587", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00587", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "licença médica desde fevereiro", "papeis": ".", "doc": "d00587", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00592", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00592", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00592", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00593", "formato": "pdf_escaneado", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00598", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00598", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00603", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00608", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "NUP", "papeis": ".", "doc": "d00608", "formato": "docx", "tipo_themis": "PROTOCOLO"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00608", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00608", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00609", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00609", "formato": "pdf_escaneado", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00610", "formato": "pdf_escaneado", "tipo_themis": "SAUDE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00611", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00611", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00613", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00613", "formato": "txt", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00614", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00616", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "BRASILEIRA", "papeis": ".", "doc": "d00618", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00618", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00618", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "assédio", "papeis": ".", "doc": "d00618", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "moral", "papeis": ".", "doc": "d00618", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00618", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d00618", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "VOTOU NO ÚLTIMO", "papeis": ".", "doc": "d00619", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "transtorno do espectro autista, tema", "papeis": ".i", "doc": "d00619", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00619", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "CIRURGIA", "papeis": ".", "doc": "d00619", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "ELETIVA", "papeis": ".", "doc": "d00619", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00622", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Registro", "papeis": ".", "doc": "d00624", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00628", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00628", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00633", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00633", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00633", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d00633", "formato": "txt", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00633", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "CORRENTE", "papeis": ".", "doc": "d00637", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00637", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00644", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Quadra 2, Bloco K", "papeis": "i", "doc": "d00646", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3966-6257", "papeis": "i", "doc": "d00646", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "sic@educacao.exemplo.gov.br", "papeis": "i", "doc": "d00646", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00646", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00652", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00652", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "licença médica desde fevereiro", "papeis": ".", "doc": "d00652", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00652", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00654", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00655", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00660", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00660", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Registro", "papeis": ".", "doc": "d00662", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00662", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00662", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00662", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00664", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00664", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00664", "formato": "txt", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00664", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00664", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00670", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00670", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00671", "formato": "txt", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00673", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00673", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00674", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d00677", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00677", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00679", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d00687", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00690", "formato": "txt", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00690", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00690", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "VOTOU NO ÚLTIMO", "papeis": ".", "doc": "d00691", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "mal", "papeis": ".", "doc": "d00691", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00691", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00698", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00698", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d00698", "formato": "pdf", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00698", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00704", "formato": "xlsx", "tipo_themis": "LOCALIDADE"}
+{"texto": "BRASILEIRA", "papeis": ".", "doc": "d00705", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00705", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00706", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00706", "formato": "pdf", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Nº", "papeis": ".", "doc": "d00706", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00706", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d00711", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00711", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00711", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "(61) 3966-9669", "papeis": "i", "doc": "d00711", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "atendimento@saude.exemplo.gov.br", "papeis": "i", "doc": "d00711", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00714", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00714", "formato": "pdf_escaneado", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00716", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00716", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Registro", "papeis": ".", "doc": "d00717", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00718", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00718", "formato": "txt", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00719", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00719", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00721", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00721", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "licença médica desde fevereiro", "papeis": ".", "doc": "d00721", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00727", "formato": "xlsx", "tipo_themis": "LOCALIDADE"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00739", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00739", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Penha", "papeis": "i", "doc": "d00740", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00741", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00743", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00744", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Praça Municipal, Lote 2", "papeis": "i", "doc": "d00744", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3343-8314", "papeis": "i", "doc": "d00744", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00744", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00744", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "exame de", "papeis": ".", "doc": "d00745", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "DNA", "papeis": ".", "doc": "d00745", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00747", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00747", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00747", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "PLACAS", "papeis": ".", "doc": "d00747", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00752", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00756", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00757", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "NUP", "papeis": ".", "doc": "d00757", "formato": "docx", "tipo_themis": "PROTOCOLO"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00757", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00757", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "HIV", "papeis": "i", "doc": "d00762", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "DESDE FEVEREIRO", "papeis": ".", "doc": "d00762", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00762", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00762", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00768", "formato": "pdf", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "assédio moral", "papeis": ".", "doc": "d00768", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00772", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00772", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00772", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00776", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00776", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00778", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Silva", "papeis": "i", "doc": "d00778", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "CIRURGIA ELETIVA", "papeis": ".", "doc": "d00779", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00779", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00779", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d00779", "formato": "pdf", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00780", "formato": "pdf", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "A Procuradoria Administrativa", "papeis": ".i", "doc": "d00780", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Quadra 4, Edifício Sede", "papeis": "i", "doc": "d00780", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3966-3812", "papeis": "i", "doc": "d00780", "formato": "pdf", "tipo_themis": "TELEFONE"}
+{"texto": "gabinete@pge.exemplo.gov.br", "papeis": "i", "doc": "d00780", "formato": "pdf", "tipo_themis": "EMAIL"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00782", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00782", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00782", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00782", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00783", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00786", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "(61) 3313-1146", "papeis": "i", "doc": "d00786", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "gabinete@pge.exemplo.gov.br", "papeis": "i", "doc": "d00786", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00787", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00787", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00792", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00792", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00792", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Pessoa", "papeis": ".", "doc": "d00799", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "CONSELHO TUTELAR", "papeis": ".", "doc": "d00806", "formato": "pdf", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00810", "formato": "xlsx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Quadra 4, Edifício Sede", "papeis": "i", "doc": "d00815", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3966-7634", "papeis": "i", "doc": "d00815", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "sic@pge.exemplo.gov.br", "papeis": "i", "doc": "d00815", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00815", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00815", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00824", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00824", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00825", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00825", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "atendimento oncológico", "papeis": "i", "doc": "d00825", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00838", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00841", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "papeis": "i", "doc": "d00841", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3966-6889", "papeis": "i", "doc": "d00841", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "atendimento@saude.exemplo.gov.br", "papeis": "i", "doc": "d00841", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00841", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "licença médica desde fevereiro", "papeis": ".", "doc": "d00842", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00843", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Filiação", "papeis": ".", "doc": "d00848", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00851", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00851", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d00851", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "assédio moral", "papeis": ".", "doc": "d00854", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d00856", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "INJÚRIA RACIAL", "papeis": ".", "doc": "d00860", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d00861", "formato": "pdf", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "Segundo", "papeis": ".", "doc": "d00865", "formato": "pdf", "tipo_themis": "RELIGIAO"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00866", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00866", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00866", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00868", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00871", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00871", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00871", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Silva", "papeis": "i", "doc": "d00873", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "Estudante", "papeis": ".", "doc": "d00874", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00880", "formato": "txt", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00880", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00880", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00884", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00884", "formato": "pdf", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00886", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00887", "formato": "txt", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00887", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00889", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00893", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00893", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00895", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00895", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "VOTOU NO ÚLTIMO", "papeis": ".", "doc": "d00895", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "CORRENTE", "papeis": ".", "doc": "d00899", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Registro", "papeis": ".", "doc": "d00901", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d00903", "formato": "docx", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00903", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00903", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00903", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00908", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Pessoa", "papeis": ".", "doc": "d00908", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d00912", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00912", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00912", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d00912", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00914", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00914", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00914", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00914", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00916", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00916", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d00916", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "BRASILEIRA", "papeis": ".", "doc": "d00916", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00923", "formato": "pdf_escaneado", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00926", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00926", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00927", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d00927", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00928", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00928", "formato": "pdf", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00928", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00931", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00931", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "TESTE GENÉTICO", "papeis": ".", "doc": "d00931", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00931", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00934", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00934", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00934", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d00939", "formato": "docx", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00939", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00939", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "BRASILEIRA", "papeis": ".", "doc": "d00939", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00940", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00940", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "(61) 3313-9707", "papeis": "i", "doc": "d00940", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "sic@saude.exemplo.gov.br", "papeis": "i", "doc": "d00940", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00940", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00944", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00944", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00944", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d00945", "formato": "pdf_escaneado", "tipo_themis": "SAUDE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d00945", "formato": "pdf_escaneado", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00946", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d00946", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00946", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d00946", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d00950", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d00950", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d00950", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d00950", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "(61) 3343-8242", "papeis": "i", "doc": "d00950", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "sic@saude.exemplo.gov.br", "papeis": "i", "doc": "d00950", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00950", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00954", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00958", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "votou no último", "papeis": ".", "doc": "d00958", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00959", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "COMUNIDADE DESDE A", "papeis": ".", "doc": "d00959", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00961", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00961", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00962", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d00962", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "exame de", "papeis": ".", "doc": "d00963", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "DNA", "papeis": ".", "doc": "d00963", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00964", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00970", "formato": "txt", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d00972", "formato": "pdf_escaneado", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d00972", "formato": "pdf_escaneado", "tipo_themis": "VIOLENCIA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00973", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "diagnosticado", "papeis": ".", "doc": "d00973", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00978", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d00980", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d00980", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00989", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d00989", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Dependente", "papeis": ".", "doc": "d00994", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "Setor Bancário Norte, Quadra 2, Bloco K", "papeis": "i", "doc": "d00995", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3343-9355", "papeis": "i", "doc": "d00995", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "atendimento@exemplo.gov.br", "papeis": "i", "doc": "d00995", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d00995", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "teste genético", "papeis": ".", "doc": "d00999", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d00999", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Penha", "papeis": "i", "doc": "d01002", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "A", "papeis": ".", "doc": "d01002", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "que teria faltado", "papeis": ".", "doc": "d01002", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "ao plantão", "papeis": ".", "doc": "d01002", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01005", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "COMUNIDADE DESDE A INFÂNCIA", "papeis": ".", "doc": "d01005", "formato": "txt", "tipo_themis": "ENDERECO"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01005", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01007", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01007", "formato": "pdf_escaneado", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01011", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01011", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d01011", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Buriti,", "papeis": "i", "doc": "d01013", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01015", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01015", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01015", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01015", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01022", "formato": "xlsx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01023", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d01023", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d01023", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "teste genético", "papeis": ".", "doc": "d01023", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01024", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d01024", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01024", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01027", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01027", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01027", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "que", "papeis": ".", "doc": "d01028", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "teria faltado ao plantão", "papeis": ".", "doc": "d01028", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01031", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01031", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01031", "formato": "txt", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "COMUNIDADE DESDE A INFÂNCIA", "papeis": ".", "doc": "d01032", "formato": "txt", "tipo_themis": "ENDERECO"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01033", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "SÃO", "papeis": ".", "doc": "d01033", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d01033", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "13.709/2018", "papeis": "i", "doc": "d01035", "formato": "txt", "tipo_themis": "CONTA_BANCARIA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01035", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d01036", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01036", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01037", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01037", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01038", "formato": "txt", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Penha", "papeis": "i", "doc": "d01039", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01039", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01046", "formato": "docx", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "DIAS", "papeis": ".", "doc": "d01046", "formato": "docx", "tipo_themis": "NOME"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01046", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01046", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01049", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01049", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01049", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "assédio moral", "papeis": ".", "doc": "d01052", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01052", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "DIAS", "papeis": ".", "doc": "d01060", "formato": "txt", "tipo_themis": "NOME"}
+{"texto": "DIAS", "papeis": ".", "doc": "d01060", "formato": "txt", "tipo_themis": "NOME"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d01060", "formato": "txt", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "teste genético", "papeis": ".", "doc": "d01062", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "TESTE GENÉTICO", "papeis": ".", "doc": "d01062", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01066", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01066", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01066", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "Penha", "papeis": "i", "doc": "d01071", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d01071", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01074", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "RELATA", "papeis": ".", "doc": "d01074", "formato": "txt", "tipo_themis": "NOME"}
+{"texto": "SIDO", "papeis": ".", "doc": "d01074", "formato": "txt", "tipo_themis": "NOME"}
+{"texto": "RELATA", "papeis": ".", "doc": "d01074", "formato": "txt", "tipo_themis": "NOME"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01074", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d01076", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01076", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "CIRURGIA ELETIVA", "papeis": ".", "doc": "d01078", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "APOSENTADORIA POR INVALIDEZ", "papeis": ".", "doc": "d01081", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01081", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "QUE TERIA FALTADO AO PLANTÃO", "papeis": ".", "doc": "d01081", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01082", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01082", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d01083", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "RELATA", "papeis": ".", "doc": "d01083", "formato": "docx", "tipo_themis": "NOME"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01085", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01085", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "COMUNIDADE DESDE A INFÂNCIA", "papeis": ".", "doc": "d01091", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "Filiação", "papeis": ".", "doc": "d01091", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01099", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "DURANTE A REUNIÃO", "papeis": ".", "doc": "d01099", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "CIRURGIA ELETIVA", "papeis": ".", "doc": "d01101", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01101", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "teste genético", "papeis": ".", "doc": "d01101", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01101", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01105", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01107", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01107", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01108", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01108", "formato": "pdf_escaneado", "tipo_themis": "SAUDE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01110", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01110", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01114", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01115", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01115", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Praça Municipal, Lote 2", "papeis": "i", "doc": "d01117", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3966-4462", "papeis": "i", "doc": "d01117", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "gabinete@pge.exemplo.gov.br", "papeis": "i", "doc": "d01117", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d01117", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01120", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "teste genético", "papeis": ".", "doc": "d01120", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01120", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01120", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01122", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01122", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01126", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01126", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nome", "papeis": ".", "doc": "d01126", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "assédio moral", "papeis": ".", "doc": "d01127", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "assédio moral", "papeis": ".", "doc": "d01129", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01131", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01133", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01135", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d01139", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "COMUNIDADE DESDE A INFÂNCIA", "papeis": ".", "doc": "d01141", "formato": "txt", "tipo_themis": "ENDERECO"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01146", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "PERSEGUIÇÃO POLÍTICA", "papeis": ".", "doc": "d01150", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "CIRURGIA ELETIVA", "papeis": ".", "doc": "d01151", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01151", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01151", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01151", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01156", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01159", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01159", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01159", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01159", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01160", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "CIRURGIA ELETIVA", "papeis": ".", "doc": "d01160", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01160", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01163", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d01163", "formato": "pdf", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "Silva", "papeis": "i", "doc": "d01163", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d01163", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01170", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01170", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01171", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01171", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01173", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01173", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01173", "formato": "docx", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01173", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d01174", "formato": "pdf", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01174", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "PERSEGUIÇÃO POLÍTICA", "papeis": ".", "doc": "d01176", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01179", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01179", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d01179", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01179", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "VOTOU NO ÚLTIMO", "papeis": ".", "doc": "d01192", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "CORRENTE", "papeis": ".", "doc": "d01192", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01192", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01192", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01198", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01202", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01203", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01209", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01210", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01210", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01210", "formato": "txt", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Quadra 2, Bloco K", "papeis": "i", "doc": "d01213", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3966-7692", "papeis": "i", "doc": "d01213", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "protocolo@educacao.exemplo.gov.br", "papeis": "i", "doc": "d01213", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01213", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Telefone", "papeis": ".", "doc": "d01218", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "HIV", "papeis": "i", "doc": "d01218", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "votou no", "papeis": ".", "doc": "d01218", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "último", "papeis": ".", "doc": "d01218", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "licença médica desde fevereiro", "papeis": ".", "doc": "d01222", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01222", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01224", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01224", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01224", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01225", "formato": "docx", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Creditar", "papeis": ".", "doc": "d01225", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01230", "formato": "docx", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01230", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "INJÚRIA RACIAL", "papeis": ".", "doc": "d01230", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "PLACAS", "papeis": ".", "doc": "d01231", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01232", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01232", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01232", "formato": "docx", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "COMUNIDADE DESDE A INFÂNCIA", "papeis": ".", "doc": "d01232", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01234", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01234", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d01237", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01237", "formato": "docx", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01237", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01237", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "(61) 3313-7958", "papeis": "i", "doc": "d01237", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "sic@saude.exemplo.gov.br", "papeis": "i", "doc": "d01237", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "Praça Municipal, Lote 2", "papeis": "i", "doc": "d01239", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3313-3535", "papeis": "i", "doc": "d01239", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "ouvidoria@educacao.exemplo.gov.br", "papeis": "i", "doc": "d01239", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d01239", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01242", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d01242", "formato": "txt", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01245", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01245", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d01246", "formato": "pdf", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d01246", "formato": "pdf", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d01246", "formato": "pdf", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01247", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01250", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01251", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01251", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01251", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01252", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d01252", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "EXAME DE DNA", "papeis": ".", "doc": "d01252", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01261", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "teste genético", "papeis": ".", "doc": "d01261", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01261", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01261", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "COMUNIDADE DESDE A INFÂNCIA", "papeis": ".", "doc": "d01261", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "Setor Bancário Norte, Quadra 2, Bloco K", "papeis": "i", "doc": "d01264", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3343-4637", "papeis": "i", "doc": "d01264", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "ouvidoria@saude.exemplo.gov.br", "papeis": "i", "doc": "d01264", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01264", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01266", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01266", "formato": "txt", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01266", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01267", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d01267", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d01267", "formato": "txt", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01267", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01267", "formato": "txt", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01269", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "CIRURGIA ELETIVA", "papeis": ".", "doc": "d01269", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Creditar", "papeis": ".", "doc": "d01269", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01270", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01272", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "CIRURGIA ELETIVA", "papeis": ".", "doc": "d01274", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "teste genético", "papeis": ".", "doc": "d01274", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01276", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Quadra 4,", "papeis": "i", "doc": "d01277", "formato": "pdf_escaneado", "tipo_themis": "ENDERECO"}
+{"texto": "Edifício Sede", "papeis": "i", "doc": "d01277", "formato": "pdf_escaneado", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3313-1596", "papeis": "i", "doc": "d01277", "formato": "pdf_escaneado", "tipo_themis": "TELEFONE"}
+{"texto": "gabinete@exemplo.gov.br", "papeis": "i", "doc": "d01277", "formato": "pdf_escaneado", "tipo_themis": "EMAIL"}
+{"texto": "teste genético", "papeis": ".", "doc": "d01278", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01278", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01278", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01278", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01280", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01286", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01288", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01288", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "LGBTfobia", "papeis": "i", "doc": "d01289", "formato": "pdf", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "DIAS", "papeis": ".", "doc": "d01289", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01290", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01291", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01291", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01295", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d01295", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "PERSEGUIÇÃO POLÍTICA", "papeis": ".", "doc": "d01295", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01296", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01296", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "VOTOU NO ÚLTIMO", "papeis": ".", "doc": "d01297", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01297", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Freire", "papeis": "i", "doc": "d01308", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01308", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "(61) 3966-5969", "papeis": "i", "doc": "d01308", "formato": "pdf", "tipo_themis": "TELEFONE"}
+{"texto": "atendimento@educacao.exemplo.gov.br", "papeis": "i", "doc": "d01308", "formato": "pdf", "tipo_themis": "EMAIL"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d01309", "formato": "docx", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01309", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Praça Municipal, Lote 2", "papeis": "i", "doc": "d01309", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3966-9961", "papeis": "i", "doc": "d01309", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "sic@exemplo.gov.br", "papeis": "i", "doc": "d01309", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01309", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d01310", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "COMUNIDADE DESDE A INFÂNCIA", "papeis": ".", "doc": "d01310", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01314", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "VOTOU NO ÚLTIMO", "papeis": ".", "doc": "d01319", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "licença médica desde fevereiro", "papeis": ".", "doc": "d01319", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01319", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01319", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01324", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "assédio", "papeis": ".", "doc": "d01326", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "moral", "papeis": ".", "doc": "d01326", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01326", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01329", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01330", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01330", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Registro", "papeis": ".", "doc": "d01330", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01330", "formato": "docx", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01330", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01331", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01331", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "CORRENTE", "papeis": ".", "doc": "d01332", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01333", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01334", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01335", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01335", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d01335", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "HIV", "papeis": "i", "doc": "d01335", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01335", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01336", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01338", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "PLACAS", "papeis": ".", "doc": "d01347", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "APOSENTADORIA POR INVALIDEZ", "papeis": ".", "doc": "d01349", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01353", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "PLACAS", "papeis": ".", "doc": "d01359", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "ASSÉDIO MORAL", "papeis": ".", "doc": "d01359", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01359", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01359", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01361", "formato": "pdf_escaneado", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Nova", "papeis": "i", "doc": "d01361", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Era", "papeis": "i", "doc": "d01361", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01366", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01366", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "Penha", "papeis": "i", "doc": "d01374", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d01374", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01378", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01381", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01381", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01387", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01388", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01389", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01389", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01389", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01391", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01391", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Praça Municipal,", "papeis": "i", "doc": "d01392", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "Lote 2", "papeis": "i", "doc": "d01392", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3313-1878", "papeis": "i", "doc": "d01392", "formato": "pdf", "tipo_themis": "TELEFONE"}
+{"texto": "ouvidoria@pge.exemplo.gov.br", "papeis": "i", "doc": "d01392", "formato": "pdf", "tipo_themis": "EMAIL"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01392", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "que teria faltado ao", "papeis": ".", "doc": "d01392", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "plantão", "papeis": ".", "doc": "d01392", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d01392", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01392", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01395", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d01395", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01402", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01402", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d01404", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "assédio moral", "papeis": ".", "doc": "d01404", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01404", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01404", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d01407", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01411", "formato": "pdf_escaneado", "tipo_themis": "LOCALIDADE"}
+{"texto": "Setor Comercial Sul, Quadra", "papeis": "i", "doc": "d01411", "formato": "pdf_escaneado", "tipo_themis": "ENDERECO"}
+{"texto": "4, Edifício Sede", "papeis": "i", "doc": "d01411", "formato": "pdf_escaneado", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3343-4643", "papeis": "i", "doc": "d01411", "formato": "pdf_escaneado", "tipo_themis": "TELEFONE"}
+{"texto": "protocolo@exemplo.gov.br", "papeis": "i", "doc": "d01411", "formato": "pdf_escaneado", "tipo_themis": "EMAIL"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01412", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "(61) 3313-5092", "papeis": "i", "doc": "d01412", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "sic@saude.exemplo.gov.br", "papeis": "i", "doc": "d01412", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01414", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d01414", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01416", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01416", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01416", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01417", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01417", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01417", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01419", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "(61) 3343-2034", "papeis": "i", "doc": "d01419", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "gabinete@pge.exemplo.gov.br", "papeis": "i", "doc": "d01419", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01419", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01419", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01420", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01422", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01422", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01422", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01422", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d01425", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01425", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "fevereiro", "papeis": ".", "doc": "d01428", "formato": "pdf_escaneado", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01442", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01442", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01444", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d01444", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d01444", "formato": "docx", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "EXAME DE DNA", "papeis": ".", "doc": "d01445", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01447", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01448", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d01448", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01449", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Penha", "papeis": "i", "doc": "d01449", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01451", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01451", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01451", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01452", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01452", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01454", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01454", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "assédio moral", "papeis": ".", "doc": "d01454", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01455", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d01455", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d01455", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01455", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01458", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01466", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01469", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01469", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01470", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "RELATA TER SIDO DIAGNOSTICADO", "papeis": ".", "doc": "d01470", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "teste genético", "papeis": ".", "doc": "d01470", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01471", "formato": "pdf_escaneado", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01475", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01475", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d01475", "formato": "txt", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01475", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01478", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01478", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d01478", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01485", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d01485", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d01491", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Registro", "papeis": ".", "doc": "d01492", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01492", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01492", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01496", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d01496", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "CORRENTE", "papeis": ".", "doc": "d01496", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01500", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01500", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01501", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "papeis": "i", "doc": "d01501", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3343-3301", "papeis": "i", "doc": "d01501", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "protocolo@pge.exemplo.gov.br", "papeis": "i", "doc": "d01501", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01501", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01505", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01508", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01508", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "DIAS", "papeis": ".", "doc": "d01508", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d01508", "formato": "pdf", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d01508", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "teste genético", "papeis": ".", "doc": "d01510", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "assédio moral", "papeis": ".", "doc": "d01510", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01511", "formato": "xlsx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01512", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "RELATA", "papeis": ".", "doc": "d01513", "formato": "docx", "tipo_themis": "NOME"}
+{"texto": "SIDO", "papeis": ".", "doc": "d01513", "formato": "docx", "tipo_themis": "NOME"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01513", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01515", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01515", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "assédio", "papeis": ".", "doc": "d01516", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "moral", "papeis": ".", "doc": "d01516", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01521", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01521", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "INJÚRIA RACIAL", "papeis": ".", "doc": "d01523", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01523", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01527", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01527", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01527", "formato": "docx", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01527", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d01537", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01537", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d01537", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "teste genético", "papeis": ".", "doc": "d01538", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "VOTOU NO ÚLTIMO", "papeis": ".", "doc": "d01541", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01541", "formato": "txt", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01544", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "assédio moral", "papeis": ".", "doc": "d01544", "formato": "docx", "tipo_themis": "VIOLENCIA"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01544", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01546", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01548", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01549", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01549", "formato": "pdf", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "As", "papeis": ".", "doc": "d01549", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01549", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01549", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Praça Municipal,", "papeis": "i", "doc": "d01549", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "Lote 2", "papeis": "i", "doc": "d01549", "formato": "pdf", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3966-1811", "papeis": "i", "doc": "d01549", "formato": "pdf", "tipo_themis": "TELEFONE"}
+{"texto": "gabinete@exemplo.gov.br", "papeis": "i", "doc": "d01549", "formato": "pdf", "tipo_themis": "EMAIL"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01551", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "VOTOU NO ÚLTIMO", "papeis": ".", "doc": "d01551", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01551", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01551", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01553", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "REGISTRO", "papeis": ".", "doc": "d01553", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01553", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01555", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "PERFIL GENÉTICO", "papeis": ".", "doc": "d01557", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01559", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01565", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01565", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01565", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "CORRENTE", "papeis": ".", "doc": "d01565", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d01565", "formato": "docx", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01565", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d01566", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d01569", "formato": "txt", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "VOTOU NO ÚLTIMO", "papeis": ".", "doc": "d01569", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01573", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Conselho Tutelar", "papeis": ".", "doc": "d01573", "formato": "docx", "tipo_themis": "DADO_DE_MENOR"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01573", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01576", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01579", "formato": "pdf", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "exame de DNA", "papeis": ".", "doc": "d01579", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01581", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d01581", "formato": "txt", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01581", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "assédio moral", "papeis": ".", "doc": "d01581", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01584", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01585", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01586", "formato": "xlsx", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01591", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01593", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01594", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01594", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "atendimento oncológico", "papeis": "i", "doc": "d01595", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01595", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01596", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01596", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01598", "formato": "txt", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01599", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01600", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "(61) 3313-4206", "papeis": "i", "doc": "d01600", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "sic@saude.exemplo.gov.br", "papeis": "i", "doc": "d01600", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01600", "formato": "docx", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01600", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01600", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01602", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01602", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01602", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01610", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01613", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "portador de", "papeis": ".", "doc": "d01613", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d01613", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Silva", "papeis": "i", "doc": "d01613", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01613", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01616", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01627", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01627", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01627", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d01628", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01628", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01628", "formato": "pdf", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "As", "papeis": ".", "doc": "d01628", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01635", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01643", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "RELATA TER SIDO DIAGNOSTICADO", "papeis": ".", "doc": "d01643", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01643", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "NUP", "papeis": ".", "doc": "d01643", "formato": "pdf", "tipo_themis": "PROTOCOLO"}
+{"texto": "Esplanada", "papeis": "i", "doc": "d01649", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01653", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d01653", "formato": "pdf", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "Filiação", "papeis": ".", "doc": "d01653", "formato": "pdf", "tipo_themis": "NOME"}
+{"texto": "aposentadoria por invalidez", "papeis": ".", "doc": "d01653", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01654", "formato": "pdf", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Registre-se", "papeis": ".", "doc": "d01654", "formato": "pdf", "tipo_themis": "ORIGEM_RACIAL"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01660", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01660", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Buriti", "papeis": "i", "doc": "d01660", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01660", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Freire", "papeis": "i", "doc": "d01664", "formato": "pdf_escaneado", "tipo_themis": "NOME"}
+{"texto": "perfil genético", "papeis": ".", "doc": "d01664", "formato": "pdf_escaneado", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01665", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01666", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01666", "formato": "pdf", "tipo_themis": "VIOLENCIA"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01666", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "COMUNIDADE DESDE A INFÂNCIA", "papeis": ".", "doc": "d01670", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01672", "formato": "txt", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01673", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "licença médica desde fevereiro", "papeis": ".", "doc": "d01673", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01676", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01676", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01676", "formato": "txt", "tipo_themis": "VIOLENCIA"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01676", "formato": "txt", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01677", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01680", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Nova Era", "papeis": "i", "doc": "d01680", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "EXAME DE DNA", "papeis": ".", "doc": "d01680", "formato": "txt", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "licença médica desde fevereiro", "papeis": ".", "doc": "d01682", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "teste genético", "papeis": ".", "doc": "d01682", "formato": "docx", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Orientação sexual", "papeis": ".", "doc": "d01686", "formato": "docx", "tipo_themis": "VIDA_SEXUAL"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01686", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Horizonte", "papeis": "i", "doc": "d01687", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01687", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01688", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01688", "formato": "txt", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01695", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "licença médica desde fevereiro", "papeis": ".", "doc": "d01695", "formato": "pdf", "tipo_themis": "SAUDE"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01699", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Creditar", "papeis": ".", "doc": "d01699", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "cirurgia eletiva", "papeis": ".", "doc": "d01701", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "licença médica desde fevereiro", "papeis": ".", "doc": "d01701", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01703", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01703", "formato": "txt", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01703", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01703", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01709", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "VOTOU NO ÚLTIMO", "papeis": ".", "doc": "d01709", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "votou no último", "papeis": ".", "doc": "d01709", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01709", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01712", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01712", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "afastamento de 30 dias", "papeis": ".", "doc": "d01712", "formato": "docx", "tipo_themis": "SAUDE"}
+{"texto": "teste genético", "papeis": ".", "doc": "d01716", "formato": "pdf", "tipo_themis": "GENETICO_BIOMETRICO"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01717", "formato": "docx", "tipo_themis": "LOCALIDADE"}
+{"texto": "Praça Municipal, Lote 2", "papeis": "i", "doc": "d01723", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3313-7044", "papeis": "i", "doc": "d01723", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "gabinete@saude.exemplo.gov.br", "papeis": "i", "doc": "d01723", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01724", "formato": "pdf", "tipo_themis": "LOCALIDADE"}
+{"texto": "que teria faltado ao plantão", "papeis": ".", "doc": "d01724", "formato": "pdf", "tipo_themis": "QUASE_IDENTIFICADOR"}
+{"texto": "perseguição política", "papeis": ".", "doc": "d01728", "formato": "docx", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Filiação sindical", "papeis": ".", "doc": "d01728", "formato": "docx", "tipo_themis": "FILIACAO_SINDICAL"}
+{"texto": "Praça Municipal, Lote 2", "papeis": "i", "doc": "d01728", "formato": "docx", "tipo_themis": "ENDERECO"}
+{"texto": "(61) 3343-3389", "papeis": "i", "doc": "d01728", "formato": "docx", "tipo_themis": "TELEFONE"}
+{"texto": "protocolo@saude.exemplo.gov.br", "papeis": "i", "doc": "d01728", "formato": "docx", "tipo_themis": "EMAIL"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01731", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "VOTOU NO ÚLTIMO", "papeis": ".", "doc": "d01731", "formato": "txt", "tipo_themis": "OPINIAO_POLITICA"}
+{"texto": "Ceilândia", "papeis": "i", "doc": "d01731", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Brasília", "papeis": ".", "doc": "d01737", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "Penha", "papeis": "i", "doc": "d01738", "formato": "txt", "tipo_themis": "LOCALIDADE"}
+{"texto": "injúria racial", "papeis": ".", "doc": "d01738", "formato": "txt", "tipo_themis": "VIOLENCIA"}

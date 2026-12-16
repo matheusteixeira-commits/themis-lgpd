@@ -1,0 +1,318 @@
+{"id": "i018865", "doc": "d00010", "formato": "pdf_escaneado", "tipo": "lugar_publico", "texto": "Biblioteca Nacional Leonel de Moura Brizola", "tarjadas": 20, "entregue": true}
+{"id": "i006909", "doc": "d00015", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i006910", "doc": "d00015", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3343-9729", "tarjadas": 10, "entregue": true}
+{"id": "i006911", "doc": "d00015", "formato": "pdf", "tipo": "email_orgao", "texto": "atendimento@saude.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i015644", "doc": "d00023", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i015645", "doc": "d00023", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-6810", "tarjadas": 10, "entregue": true}
+{"id": "i015646", "doc": "d00023", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@educacao.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i015649", "doc": "d00023", "formato": "pdf", "tipo": "lugar_publico", "texto": "Rua Rui Barbosa", "tarjadas": 7, "entregue": true}
+{"id": "i000344", "doc": "d00050", "formato": "pdf", "tipo": "sensivel_generico", "texto": "a política de enfrentamento à LGBTfobia", "tarjadas": 9, "entregue": true}
+{"id": "i016011", "doc": "d00054", "formato": "pdf", "tipo": "lugar_publico", "texto": "Escola Estadual Anísio Teixeira", "tarjadas": 8, "entregue": true}
+{"id": "i009363", "doc": "d00110", "formato": "pdf", "tipo": "lugar_publico", "texto": "Biblioteca Nacional Leonel de Moura Brizola", "tarjadas": 20, "entregue": true}
+{"id": "i000706", "doc": "d00113", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i000707", "doc": "d00113", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-5089", "tarjadas": 10, "entregue": true}
+{"id": "i000708", "doc": "d00113", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i014305", "doc": "d00151", "formato": "txt", "tipo": "orgao", "texto": "Administração Regional de Ceilândia", "tarjadas": 32, "entregue": true}
+{"id": "i014318", "doc": "d00151", "formato": "txt", "tipo": "telefone_orgao", "texto": "(61) 3966-4366", "tarjadas": 10, "entregue": true}
+{"id": "i014319", "doc": "d00151", "formato": "txt", "tipo": "email_orgao", "texto": "ouvidoria@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i016304", "doc": "d00156", "formato": "pdf", "tipo": "lugar_publico", "texto": "Rua Rui Barbosa", "tarjadas": 7, "entregue": true}
+{"id": "i006261", "doc": "d00166", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i006262", "doc": "d00166", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-3925", "tarjadas": 10, "entregue": true}
+{"id": "i006263", "doc": "d00166", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i017811", "doc": "d00167", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i017812", "doc": "d00167", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3343-1474", "tarjadas": 10, "entregue": true}
+{"id": "i017813", "doc": "d00167", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "gabinete@saude.exemplo.gov.br", "tarjadas": 25, "entregue": true}
+{"id": "i010518", "doc": "d00201", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-3730", "tarjadas": 10, "entregue": true}
+{"id": "i010519", "doc": "d00201", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i005180", "doc": "d00235", "formato": "pdf", "tipo": "lugar_publico", "texto": "Avenida Getúlio Vargas", "tarjadas": 6, "entregue": true}
+{"id": "i016560", "doc": "d00248", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 36, "entregue": true}
+{"id": "i016561", "doc": "d00248", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-5738", "tarjadas": 10, "entregue": true}
+{"id": "i016562", "doc": "d00248", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i006255", "doc": "d00257", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 36, "entregue": true}
+{"id": "i006256", "doc": "d00257", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-4445", "tarjadas": 10, "entregue": true}
+{"id": "i006257", "doc": "d00257", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i000544", "doc": "d00264", "formato": "pdf", "tipo": "lugar_publico", "texto": "Biblioteca Nacional Leonel de Moura Brizola", "tarjadas": 20, "entregue": true}
+{"id": "i000555", "doc": "d00264", "formato": "pdf", "tipo": "lugar_publico", "texto": "Escola Estadual Anísio Teixeira", "tarjadas": 8, "entregue": true}
+{"id": "i010096", "doc": "d00269", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i010097", "doc": "d00269", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-2122", "tarjadas": 10, "entregue": true}
+{"id": "i010098", "doc": "d00269", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i012153", "doc": "d00276", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i012154", "doc": "d00276", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-5851", "tarjadas": 10, "entregue": true}
+{"id": "i012155", "doc": "d00276", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i016598", "doc": "d00287", "formato": "txt", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i016599", "doc": "d00287", "formato": "txt", "tipo": "telefone_orgao", "texto": "(61) 3313-3552", "tarjadas": 10, "entregue": true}
+{"id": "i016600", "doc": "d00287", "formato": "txt", "tipo": "email_orgao", "texto": "gabinete@educacao.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i005302", "doc": "d00299", "formato": "pdf", "tipo": "lugar_publico", "texto": "Escola Municipal Paulo Freire", "tarjadas": 6, "entregue": true}
+{"id": "i011867", "doc": "d00302", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-2744", "tarjadas": 10, "entregue": true}
+{"id": "i011868", "doc": "d00302", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i011510", "doc": "d00325", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i011511", "doc": "d00325", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-8614", "tarjadas": 10, "entregue": true}
+{"id": "i011512", "doc": "d00325", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i002429", "doc": "d00348", "formato": "txt", "tipo": "telefone_orgao", "texto": "(61) 3343-4909", "tarjadas": 10, "entregue": true}
+{"id": "i002430", "doc": "d00348", "formato": "txt", "tipo": "email_orgao", "texto": "sic@saude.exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i016807", "doc": "d00350", "formato": "txt", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 36, "entregue": true}
+{"id": "i016808", "doc": "d00350", "formato": "txt", "tipo": "telefone_orgao", "texto": "(61) 3966-4038", "tarjadas": 10, "entregue": true}
+{"id": "i004524", "doc": "d00359", "formato": "pdf", "tipo": "lugar_publico", "texto": "Escola Estadual Anísio Teixeira", "tarjadas": 8, "entregue": true}
+{"id": "i002149", "doc": "d00364", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3343-2892", "tarjadas": 10, "entregue": true}
+{"id": "i002150", "doc": "d00364", "formato": "pdf", "tipo": "email_orgao", "texto": "atendimento@saude.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i006722", "doc": "d00367", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i006723", "doc": "d00367", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-5620", "tarjadas": 10, "entregue": true}
+{"id": "i006724", "doc": "d00367", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i013674", "doc": "d00368", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-1365", "tarjadas": 10, "entregue": true}
+{"id": "i013675", "doc": "d00368", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i001419", "doc": "d00373", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-8274", "tarjadas": 10, "entregue": true}
+{"id": "i001420", "doc": "d00373", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i004943", "doc": "d00401", "formato": "txt", "tipo": "valor", "texto": "R$ 6801.974,28", "tarjadas": 9, "entregue": true}
+{"id": "i005751", "doc": "d00402", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i005752", "doc": "d00402", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-8466", "tarjadas": 10, "entregue": true}
+{"id": "i005753", "doc": "d00402", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i006413", "doc": "d00407", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 19, "entregue": true}
+{"id": "i006414", "doc": "d00407", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-5873", "tarjadas": 10, "entregue": true}
+{"id": "i006415", "doc": "d00407", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@educacao.exemplo.gov.br", "tarjadas": 31, "entregue": true}
+{"id": "i008460", "doc": "d00408", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i008461", "doc": "d00408", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-4138", "tarjadas": 10, "entregue": true}
+{"id": "i008462", "doc": "d00408", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i007904", "doc": "d00455", "formato": "pdf", "tipo": "lugar_publico", "texto": "Avenida Getúlio Vargas", "tarjadas": 6, "entregue": true}
+{"id": "i008516", "doc": "d00460", "formato": "docx", "tipo": "orgao", "texto": "ADMINISTRAÇÃO REGIONAL DE CEILÂNDIA", "tarjadas": 9, "entregue": true}
+{"id": "i002899", "doc": "d00462", "formato": "txt", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i002900", "doc": "d00462", "formato": "txt", "tipo": "telefone_orgao", "texto": "(61) 3343-5741", "tarjadas": 10, "entregue": true}
+{"id": "i002901", "doc": "d00462", "formato": "txt", "tipo": "email_orgao", "texto": "protocolo@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i018404", "doc": "d00468", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 13, "entregue": true}
+{"id": "i018405", "doc": "d00468", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3313-2439", "tarjadas": 10, "entregue": true}
+{"id": "i018406", "doc": "d00468", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "atendimento@pge.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i012006", "doc": "d00477", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i012007", "doc": "d00477", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-4102", "tarjadas": 10, "entregue": true}
+{"id": "i012008", "doc": "d00477", "formato": "pdf", "tipo": "email_orgao", "texto": "atendimento@pge.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i014080", "doc": "d00478", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-1517", "tarjadas": 10, "entregue": true}
+{"id": "i014081", "doc": "d00478", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i010001", "doc": "d00498", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i010002", "doc": "d00498", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-9900", "tarjadas": 10, "entregue": true}
+{"id": "i005191", "doc": "d00517", "formato": "pdf", "tipo": "lugar_publico", "texto": "Biblioteca Nacional Leonel de Moura Brizola", "tarjadas": 20, "entregue": true}
+{"id": "i019028", "doc": "d00522", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i019030", "doc": "d00522", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "gabinete@saude.exemplo.gov.br", "tarjadas": 25, "entregue": true}
+{"id": "i019032", "doc": "d00522", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i014004", "doc": "d00541", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 13, "entregue": true}
+{"id": "i014005", "doc": "d00541", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-9402", "tarjadas": 10, "entregue": true}
+{"id": "i014006", "doc": "d00541", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i016985", "doc": "d00545", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i016986", "doc": "d00545", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3313-9143", "tarjadas": 10, "entregue": true}
+{"id": "i016987", "doc": "d00545", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i006024", "doc": "d00548", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i006025", "doc": "d00548", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-3331", "tarjadas": 10, "entregue": true}
+{"id": "i006026", "doc": "d00548", "formato": "pdf", "tipo": "email_orgao", "texto": "atendimento@pge.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i006035", "doc": "d00548", "formato": "pdf", "tipo": "lugar_publico", "texto": "Biblioteca Nacional Leonel de Moura Brizola", "tarjadas": 20, "entregue": true}
+{"id": "i005816", "doc": "d00587", "formato": "pdf", "tipo": "lugar_publico", "texto": "Biblioteca Nacional Leonel de Moura Brizola", "tarjadas": 20, "entregue": true}
+{"id": "i012187", "doc": "d00594", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 13, "entregue": true}
+{"id": "i012188", "doc": "d00594", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-7561", "tarjadas": 10, "entregue": true}
+{"id": "i012189", "doc": "d00594", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i015027", "doc": "d00619", "formato": "pdf", "tipo": "sensivel_generico", "texto": "a rede de atenção às pessoas com transtorno do espectro autista", "tarjadas": 27, "entregue": true}
+{"id": "i001013", "doc": "d00632", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 19, "entregue": true}
+{"id": "i001014", "doc": "d00632", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3343-9712", "tarjadas": 10, "entregue": true}
+{"id": "i001015", "doc": "d00632", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i002043", "doc": "d00638", "formato": "pdf", "tipo": "sensivel_generico", "texto": "o programa de prevenção ao HIV", "tarjadas": 25, "entregue": true}
+{"id": "i013169", "doc": "d00646", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 13, "entregue": true}
+{"id": "i013170", "doc": "d00646", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-6257", "tarjadas": 10, "entregue": true}
+{"id": "i013171", "doc": "d00646", "formato": "docx", "tipo": "email_orgao", "texto": "sic@educacao.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i010775", "doc": "d00651", "formato": "docx", "tipo": "sensivel_generico", "texto": "a campanha de vacinação contra a gripe", "tarjadas": 21, "entregue": true}
+{"id": "i004712", "doc": "d00656", "formato": "pdf", "tipo": "sensivel_generico", "texto": "a campanha de vacinação contra a gripe", "tarjadas": 32, "entregue": true}
+{"id": "i013282", "doc": "d00657", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 36, "entregue": true}
+{"id": "i013283", "doc": "d00657", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-1458", "tarjadas": 10, "entregue": true}
+{"id": "i013284", "doc": "d00657", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i017039", "doc": "d00658", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 13, "entregue": true}
+{"id": "i017048", "doc": "d00658", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i017049", "doc": "d00658", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3313-5712", "tarjadas": 10, "entregue": true}
+{"id": "i017050", "doc": "d00658", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "atendimento@pge.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i018232", "doc": "d00702", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3313-6996", "tarjadas": 10, "entregue": true}
+{"id": "i018233", "doc": "d00702", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i010198", "doc": "d00711", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-9669", "tarjadas": 10, "entregue": true}
+{"id": "i010199", "doc": "d00711", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@saude.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i001646", "doc": "d00732", "formato": "pdf", "tipo": "lugar_publico", "texto": "Rua Paulo Freire", "tarjadas": 6, "entregue": true}
+{"id": "i000780", "doc": "d00744", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i000781", "doc": "d00744", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-8314", "tarjadas": 10, "entregue": true}
+{"id": "i008111", "doc": "d00762", "formato": "pdf", "tipo": "sensivel_generico", "texto": "o programa de prevenção ao HIV", "tarjadas": 3, "entregue": true}
+{"id": "i001103", "doc": "d00774", "formato": "pdf", "tipo": "sensivel_generico", "texto": "a política de enfrentamento à LGBTfobia", "tarjadas": 9, "entregue": true}
+{"id": "i002074", "doc": "d00777", "formato": "pdf", "tipo": "sensivel_generico", "texto": "a campanha de vacinação contra a gripe", "tarjadas": 21, "entregue": true}
+{"id": "i004309", "doc": "d00778", "formato": "pdf", "tipo": "lugar_publico", "texto": "Ponte Costa e Silva", "tarjadas": 5, "entregue": true}
+{"id": "i015547", "doc": "d00780", "formato": "pdf", "tipo": "orgao", "texto": "Procuradoria Administrativa", "tarjadas": 26, "entregue": true}
+{"id": "i015548", "doc": "d00780", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 19, "entregue": true}
+{"id": "i015549", "doc": "d00780", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-3812", "tarjadas": 10, "entregue": true}
+{"id": "i015550", "doc": "d00780", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i004200", "doc": "d00786", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-1146", "tarjadas": 10, "entregue": true}
+{"id": "i004201", "doc": "d00786", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i012357", "doc": "d00804", "formato": "pdf", "tipo": "lugar_publico", "texto": "Rua Paulo Freire", "tarjadas": 11, "entregue": true}
+{"id": "i007554", "doc": "d00815", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 19, "entregue": true}
+{"id": "i007555", "doc": "d00815", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-7634", "tarjadas": 10, "entregue": true}
+{"id": "i007556", "doc": "d00815", "formato": "docx", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i000430", "doc": "d00825", "formato": "docx", "tipo": "sensivel_generico", "texto": "o atendimento oncológico na rede pública", "tarjadas": 21, "entregue": true}
+{"id": "i005567", "doc": "d00830", "formato": "txt", "tipo": "cnpj_empresa", "texto": "08.279.030/0001-90", "tarjadas": 14, "entregue": true}
+{"id": "i012318", "doc": "d00841", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 36, "entregue": true}
+{"id": "i012319", "doc": "d00841", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-6889", "tarjadas": 10, "entregue": true}
+{"id": "i012320", "doc": "d00841", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@saude.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i006622", "doc": "d00847", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 13, "entregue": true}
+{"id": "i006623", "doc": "d00847", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-6304", "tarjadas": 10, "entregue": true}
+{"id": "i006624", "doc": "d00847", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i005424", "doc": "d00849", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-5198", "tarjadas": 10, "entregue": true}
+{"id": "i005425", "doc": "d00849", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i007732", "doc": "d00858", "formato": "pdf", "tipo": "lugar_publico", "texto": "Escola Municipal Paulo Freire", "tarjadas": 6, "entregue": true}
+{"id": "i009880", "doc": "d00859", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-5447", "tarjadas": 10, "entregue": true}
+{"id": "i009881", "doc": "d00859", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@saude.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i009886", "doc": "d00859", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 13, "entregue": true}
+{"id": "i009887", "doc": "d00859", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-2402", "tarjadas": 10, "entregue": true}
+{"id": "i009888", "doc": "d00859", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i002088", "doc": "d00864", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 13, "entregue": true}
+{"id": "i002089", "doc": "d00864", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-7454", "tarjadas": 10, "entregue": true}
+{"id": "i002090", "doc": "d00864", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i002092", "doc": "d00864", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i002093", "doc": "d00864", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-8098", "tarjadas": 10, "entregue": true}
+{"id": "i002094", "doc": "d00864", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@educacao.exemplo.gov.br", "tarjadas": 31, "entregue": true}
+{"id": "i016512", "doc": "d00869", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 13, "entregue": true}
+{"id": "i016513", "doc": "d00869", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-4680", "tarjadas": 10, "entregue": true}
+{"id": "i016514", "doc": "d00869", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i011320", "doc": "d00873", "formato": "pdf", "tipo": "lugar_publico", "texto": "Ponte Costa e Silva", "tarjadas": 5, "entregue": true}
+{"id": "i003860", "doc": "d00910", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i003861", "doc": "d00910", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-5507", "tarjadas": 10, "entregue": true}
+{"id": "i003862", "doc": "d00910", "formato": "docx", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i003757", "doc": "d00932", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 13, "entregue": true}
+{"id": "i003758", "doc": "d00932", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3343-1793", "tarjadas": 10, "entregue": true}
+{"id": "i003759", "doc": "d00932", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i006476", "doc": "d00940", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-9707", "tarjadas": 10, "entregue": true}
+{"id": "i006477", "doc": "d00940", "formato": "docx", "tipo": "email_orgao", "texto": "sic@saude.exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i017547", "doc": "d00949", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i017548", "doc": "d00949", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3966-1303", "tarjadas": 10, "entregue": true}
+{"id": "i017549", "doc": "d00949", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "atendimento@educacao.exemplo.gov.br", "tarjadas": 31, "entregue": true}
+{"id": "i009804", "doc": "d00950", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-8242", "tarjadas": 10, "entregue": true}
+{"id": "i009805", "doc": "d00950", "formato": "docx", "tipo": "email_orgao", "texto": "sic@saude.exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i003614", "doc": "d00966", "formato": "pdf", "tipo": "lugar_publico", "texto": "Rua Paulo Freire", "tarjadas": 6, "entregue": true}
+{"id": "i003616", "doc": "d00966", "formato": "pdf", "tipo": "lugar_publico", "texto": "Avenida Juscelino Kubitschek", "tarjadas": 19, "entregue": true}
+{"id": "i005611", "doc": "d00977", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i005612", "doc": "d00977", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-2725", "tarjadas": 10, "entregue": true}
+{"id": "i005613", "doc": "d00977", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i001813", "doc": "d00995", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i001814", "doc": "d00995", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-9355", "tarjadas": 10, "entregue": true}
+{"id": "i001815", "doc": "d00995", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i015637", "doc": "d01019", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 13, "entregue": true}
+{"id": "i015638", "doc": "d01019", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-1193", "tarjadas": 10, "entregue": true}
+{"id": "i015639", "doc": "d01019", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i001507", "doc": "d01035", "formato": "txt", "tipo": "norma", "texto": "art. 7º, inciso III, da Lei nº 13.709/2018", "tarjadas": 9, "entregue": true}
+{"id": "i009561", "doc": "d01079", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i009562", "doc": "d01079", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-9647", "tarjadas": 10, "entregue": true}
+{"id": "i009563", "doc": "d01079", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i009237", "doc": "d01100", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 13, "entregue": true}
+{"id": "i009238", "doc": "d01100", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3343-6385", "tarjadas": 10, "entregue": true}
+{"id": "i009239", "doc": "d01100", "formato": "pdf", "tipo": "email_orgao", "texto": "protocolo@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i017652", "doc": "d01109", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3313-1873", "tarjadas": 10, "entregue": true}
+{"id": "i017653", "doc": "d01109", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "atendimento@pge.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i005515", "doc": "d01113", "formato": "pdf", "tipo": "lugar_publico", "texto": "Ponte Costa e Silva", "tarjadas": 5, "entregue": true}
+{"id": "i015625", "doc": "d01117", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i015626", "doc": "d01117", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-4462", "tarjadas": 10, "entregue": true}
+{"id": "i015627", "doc": "d01117", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i002994", "doc": "d01119", "formato": "pdf", "tipo": "lugar_publico", "texto": "Biblioteca Nacional Leonel de Moura Brizola", "tarjadas": 20, "entregue": true}
+{"id": "i017515", "doc": "d01158", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i017516", "doc": "d01158", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3966-5419", "tarjadas": 10, "entregue": true}
+{"id": "i017517", "doc": "d01158", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "protocolo@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i003421", "doc": "d01163", "formato": "pdf", "tipo": "lugar_publico", "texto": "Ponte Costa e Silva", "tarjadas": 5, "entregue": true}
+{"id": "i002891", "doc": "d01187", "formato": "pdf", "tipo": "lugar_publico", "texto": "Ponte Costa e Silva", "tarjadas": 5, "entregue": true}
+{"id": "i012765", "doc": "d01193", "formato": "pdf", "tipo": "lugar_publico", "texto": "Avenida Getúlio Vargas", "tarjadas": 6, "entregue": true}
+{"id": "i006892", "doc": "d01213", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 13, "entregue": true}
+{"id": "i006893", "doc": "d01213", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-7692", "tarjadas": 10, "entregue": true}
+{"id": "i006894", "doc": "d01213", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i008395", "doc": "d01218", "formato": "pdf", "tipo": "sensivel_generico", "texto": "o programa de prevenção ao HIV", "tarjadas": 3, "entregue": true}
+{"id": "i010351", "doc": "d01228", "formato": "pdf", "tipo": "sensivel_generico", "texto": "o atendimento oncológico na rede pública", "tarjadas": 21, "entregue": true}
+{"id": "i004381", "doc": "d01235", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i004382", "doc": "d01235", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-4240", "tarjadas": 10, "entregue": true}
+{"id": "i004383", "doc": "d01235", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@saude.exemplo.gov.br", "tarjadas": 25, "entregue": true}
+{"id": "i000332", "doc": "d01237", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-7958", "tarjadas": 10, "entregue": true}
+{"id": "i000333", "doc": "d01237", "formato": "docx", "tipo": "email_orgao", "texto": "sic@saude.exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i012277", "doc": "d01239", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i012278", "doc": "d01239", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-3535", "tarjadas": 10, "entregue": true}
+{"id": "i012279", "doc": "d01239", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i011819", "doc": "d01248", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 13, "entregue": true}
+{"id": "i011820", "doc": "d01248", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-7807", "tarjadas": 10, "entregue": true}
+{"id": "i011821", "doc": "d01248", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@educacao.exemplo.gov.br", "tarjadas": 28, "entregue": true}
+{"id": "i003166", "doc": "d01254", "formato": "pdf", "tipo": "lugar_publico", "texto": "Biblioteca Nacional Leonel de Moura Brizola", "tarjadas": 20, "entregue": true}
+{"id": "i004572", "doc": "d01264", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i004573", "doc": "d01264", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-4637", "tarjadas": 10, "entregue": true}
+{"id": "i004574", "doc": "d01264", "formato": "docx", "tipo": "email_orgao", "texto": "ouvidoria@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i013864", "doc": "d01268", "formato": "pdf", "tipo": "orgao", "texto": "Procuradoria-Geral do Estado", "tarjadas": 25, "entregue": true}
+{"id": "i013865", "doc": "d01268", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 13, "entregue": true}
+{"id": "i013866", "doc": "d01268", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-8504", "tarjadas": 10, "entregue": true}
+{"id": "i013867", "doc": "d01268", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@educacao.exemplo.gov.br", "tarjadas": 29, "entregue": true}
+{"id": "i017170", "doc": "d01275", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3966-7566", "tarjadas": 10, "entregue": true}
+{"id": "i017171", "doc": "d01275", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "protocolo@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i018115", "doc": "d01277", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 19, "entregue": true}
+{"id": "i018116", "doc": "d01277", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3313-1596", "tarjadas": 10, "entregue": true}
+{"id": "i018117", "doc": "d01277", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i016974", "doc": "d01281", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3966-1250", "tarjadas": 10, "entregue": true}
+{"id": "i016975", "doc": "d01281", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "atendimento@exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i009303", "doc": "d01285", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-5350", "tarjadas": 10, "entregue": true}
+{"id": "i009304", "doc": "d01285", "formato": "docx", "tipo": "email_orgao", "texto": "atendimento@exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i003883", "doc": "d01289", "formato": "pdf", "tipo": "sensivel_generico", "texto": "a política de enfrentamento à LGBTfobia", "tarjadas": 9, "entregue": true}
+{"id": "i012371", "doc": "d01308", "formato": "pdf", "tipo": "lugar_publico", "texto": "Escola Municipal Paulo Freire", "tarjadas": 6, "entregue": true}
+{"id": "i012376", "doc": "d01308", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-5969", "tarjadas": 10, "entregue": true}
+{"id": "i012377", "doc": "d01308", "formato": "pdf", "tipo": "email_orgao", "texto": "atendimento@educacao.exemplo.gov.br", "tarjadas": 31, "entregue": true}
+{"id": "i007529", "doc": "d01309", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i007530", "doc": "d01309", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-9961", "tarjadas": 10, "entregue": true}
+{"id": "i007531", "doc": "d01309", "formato": "docx", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i006823", "doc": "d01335", "formato": "docx", "tipo": "sensivel_generico", "texto": "o programa de prevenção ao HIV", "tarjadas": 3, "entregue": true}
+{"id": "i014705", "doc": "d01343", "formato": "docx", "tipo": "orgao", "texto": "ADMINISTRAÇÃO REGIONAL DE CEILÂNDIA", "tarjadas": 9, "entregue": true}
+{"id": "i007090", "doc": "d01373", "formato": "docx", "tipo": "sensivel_generico", "texto": "a política de enfrentamento à LGBTfobia", "tarjadas": 9, "entregue": true}
+{"id": "i015981", "doc": "d01376", "formato": "pdf", "tipo": "lugar_publico", "texto": "Biblioteca Nacional Leonel de Moura Brizola", "tarjadas": 20, "entregue": true}
+{"id": "i000133", "doc": "d01392", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i000134", "doc": "d01392", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-1878", "tarjadas": 10, "entregue": true}
+{"id": "i000135", "doc": "d01392", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i008148", "doc": "d01405", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 31, "entregue": true}
+{"id": "i008149", "doc": "d01405", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3966-6175", "tarjadas": 10, "entregue": true}
+{"id": "i008150", "doc": "d01405", "formato": "docx", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i017603", "doc": "d01410", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "protocolo@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i018895", "doc": "d01411", "formato": "pdf_escaneado", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 36, "entregue": true}
+{"id": "i018896", "doc": "d01411", "formato": "pdf_escaneado", "tipo": "telefone_orgao", "texto": "(61) 3343-4643", "tarjadas": 10, "entregue": true}
+{"id": "i018897", "doc": "d01411", "formato": "pdf_escaneado", "tipo": "email_orgao", "texto": "protocolo@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i009000", "doc": "d01412", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-5092", "tarjadas": 10, "entregue": true}
+{"id": "i009001", "doc": "d01412", "formato": "docx", "tipo": "email_orgao", "texto": "sic@saude.exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i000594", "doc": "d01419", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-2034", "tarjadas": 10, "entregue": true}
+{"id": "i000595", "doc": "d01419", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@pge.exemplo.gov.br", "tarjadas": 23, "entregue": true}
+{"id": "i000977", "doc": "d01421", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-2213", "tarjadas": 10, "entregue": true}
+{"id": "i000978", "doc": "d01421", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@exemplo.gov.br", "tarjadas": 21, "entregue": true}
+{"id": "i011260", "doc": "d01424", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-7200", "tarjadas": 10, "entregue": true}
+{"id": "i011261", "doc": "d01424", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@saude.exemplo.gov.br", "tarjadas": 25, "entregue": true}
+{"id": "i012603", "doc": "d01427", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3343-1777", "tarjadas": 10, "entregue": true}
+{"id": "i012604", "doc": "d01427", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i001887", "doc": "d01432", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor Bancário Norte, Quadra 2, Bloco K", "tarjadas": 13, "entregue": true}
+{"id": "i001888", "doc": "d01432", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-1278", "tarjadas": 10, "entregue": true}
+{"id": "i001889", "doc": "d01432", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
+{"id": "i011855", "doc": "d01486", "formato": "pdf", "tipo": "lugar_publico", "texto": "Escola Municipal Paulo Freire", "tarjadas": 6, "entregue": true}
+{"id": "i002220", "doc": "d01497", "formato": "docx", "tipo": "sensivel_generico", "texto": "a campanha de vacinação contra a gripe", "tarjadas": 21, "entregue": true}
+{"id": "i011552", "doc": "d01501", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 33, "entregue": true}
+{"id": "i011553", "doc": "d01501", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-3301", "tarjadas": 10, "entregue": true}
+{"id": "i011554", "doc": "d01501", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i013096", "doc": "d01549", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i013097", "doc": "d01549", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-1811", "tarjadas": 10, "entregue": true}
+{"id": "i013098", "doc": "d01549", "formato": "pdf", "tipo": "email_orgao", "texto": "gabinete@exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i012565", "doc": "d01571", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Setor Comercial Sul, Quadra 4, Edifício Sede", "tarjadas": 19, "entregue": true}
+{"id": "i012566", "doc": "d01571", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3966-5978", "tarjadas": 10, "entregue": true}
+{"id": "i012567", "doc": "d01571", "formato": "pdf", "tipo": "email_orgao", "texto": "sic@exemplo.gov.br", "tarjadas": 15, "entregue": true}
+{"id": "i011152", "doc": "d01578", "formato": "pdf", "tipo": "lugar_publico", "texto": "Biblioteca Nacional Leonel de Moura Brizola", "tarjadas": 20, "entregue": true}
+{"id": "i002612", "doc": "d01588", "formato": "docx", "tipo": "cnpj_empresa", "texto": "90.659.245/0001-18", "tarjadas": 14, "entregue": true}
+{"id": "i007943", "doc": "d01595", "formato": "txt", "tipo": "sensivel_generico", "texto": "o atendimento oncológico na rede pública", "tarjadas": 21, "entregue": true}
+{"id": "i004998", "doc": "d01600", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-4206", "tarjadas": 10, "entregue": true}
+{"id": "i004999", "doc": "d01600", "formato": "docx", "tipo": "email_orgao", "texto": "sic@saude.exemplo.gov.br", "tarjadas": 20, "entregue": true}
+{"id": "i006679", "doc": "d01613", "formato": "pdf", "tipo": "lugar_publico", "texto": "Ponte Costa e Silva", "tarjadas": 5, "entregue": true}
+{"id": "i003993", "doc": "d01615", "formato": "pdf", "tipo": "sensivel_generico", "texto": "a rede de atenção às pessoas com transtorno do espectro autista", "tarjadas": 27, "entregue": true}
+{"id": "i014552", "doc": "d01618", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i014553", "doc": "d01618", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-5265", "tarjadas": 10, "entregue": true}
+{"id": "i014554", "doc": "d01618", "formato": "docx", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i012054", "doc": "d01631", "formato": "pdf", "tipo": "valor", "texto": "R$ 5614.984,51", "tarjadas": 9, "entregue": true}
+{"id": "i009953", "doc": "d01650", "formato": "docx", "tipo": "endereco_orgao", "texto": "Setor de Autarquias Sul, Quadra 3, Bloco A", "tarjadas": 13, "entregue": true}
+{"id": "i009954", "doc": "d01650", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-7095", "tarjadas": 10, "entregue": true}
+{"id": "i009955", "doc": "d01650", "formato": "docx", "tipo": "email_orgao", "texto": "sic@pge.exemplo.gov.br", "tarjadas": 18, "entregue": true}
+{"id": "i018012", "doc": "d01664", "formato": "pdf_escaneado", "tipo": "lugar_publico", "texto": "Rua Paulo Freire", "tarjadas": 6, "entregue": true}
+{"id": "i008287", "doc": "d01704", "formato": "pdf", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i008288", "doc": "d01704", "formato": "pdf", "tipo": "telefone_orgao", "texto": "(61) 3313-7784", "tarjadas": 10, "entregue": true}
+{"id": "i008289", "doc": "d01704", "formato": "pdf", "tipo": "email_orgao", "texto": "ouvidoria@pge.exemplo.gov.br", "tarjadas": 24, "entregue": true}
+{"id": "i017246", "doc": "d01711", "formato": "pdf_escaneado", "tipo": "lugar_publico", "texto": "Escola Estadual Anísio Teixeira", "tarjadas": 8, "entregue": true}
+{"id": "i010876", "doc": "d01723", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i010877", "doc": "d01723", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3313-7044", "tarjadas": 10, "entregue": true}
+{"id": "i010878", "doc": "d01723", "formato": "docx", "tipo": "email_orgao", "texto": "gabinete@saude.exemplo.gov.br", "tarjadas": 25, "entregue": true}
+{"id": "i010484", "doc": "d01728", "formato": "docx", "tipo": "endereco_orgao", "texto": "Eixo Monumental, Praça Municipal, Lote 2", "tarjadas": 19, "entregue": true}
+{"id": "i010485", "doc": "d01728", "formato": "docx", "tipo": "telefone_orgao", "texto": "(61) 3343-3389", "tarjadas": 10, "entregue": true}
+{"id": "i010486", "doc": "d01728", "formato": "docx", "tipo": "email_orgao", "texto": "protocolo@saude.exemplo.gov.br", "tarjadas": 26, "entregue": true}
