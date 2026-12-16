@@ -1,13 +1,13 @@
 {
   "sistema": "Themis LGPD (perfil lai)",
   "documentos": 4473,
-  "recall_entidades": 0.9714,
+  "recall_entidades": 0.9713,
   "recall_por_rotulo": {
     "CONTATO": 0.9992,
     "DADO_FINANCEIRO": 0.9974,
     "DADO_SAUDE": 0.758,
     "DATA_NASC": 0.9943,
-    "DOC_PESSOAL": 1.0,
+    "DOC_PESSOAL": 0.9988,
     "DOC_PROFISSIONAL": 0.9957,
     "ENDERECO": 0.9882,
     "ID_PROCESSUAL": 0.9766,
@@ -15,13 +15,13 @@
     "NOME_PESSOA": 0.999,
     "QUASI_IDENTIFICADOR": 0.9673
   },
-  "recall_estrito": 0.8718,
+  "recall_estrito": 0.8717,
   "recall_estrito_por_rotulo": {
     "CONTATO": 0.9992,
     "DADO_FINANCEIRO": 0.9974,
     "DADO_SAUDE": 0.758,
     "DATA_NASC": 0.9943,
-    "DOC_PESSOAL": 1.0,
+    "DOC_PESSOAL": 0.9988,
     "DOC_PROFISSIONAL": 0.2149,
     "ENDERECO": 0.7389,
     "ID_PROCESSUAL": 0.9766,
@@ -44,7 +44,7 @@
   },
   "nao_tarjadas": {
     "sinalizadas_para_revisao": 178,
-    "nao_detectadas": 86,
+    "nao_detectadas": 87,
     "por_rotulo": {
       "CONTATO": {
         "sinalizadas": 1,
@@ -61,6 +61,10 @@
       "DATA_NASC": {
         "sinalizadas": 0,
         "nao_detectadas": 2
+      },
+      "DOC_PESSOAL": {
+        "sinalizadas": 0,
+        "nao_detectadas": 1
       },
       "DOC_PROFISSIONAL": {
         "sinalizadas": 0,
@@ -88,19 +92,19 @@
       }
     }
   },
-  "documentos_com_vazamento": 0.0722,
+  "documentos_com_vazamento": 0.0726,
   "triagem": {
     "precisao": 0.977,
     "recall": 0.9661,
     "f1": 0.9715
   },
-  "tarja_fora_do_gabarito": 0.0716,
-  "segundos_por_documento": 0.0352,
+  "tarja_fora_do_gabarito": 0.0718,
+  "segundos_por_documento": 0.0124,
   "dataset": "EliMC/esic-ner (train)",
   "intervalos_95": {
     "documentos_com_vazamento": [
-      0.0622,
-      0.0829
+      0.0625,
+      0.0831
     ],
     "recall:CONTATO": [
       0.9974,
@@ -119,7 +123,7 @@
       1.0
     ],
     "recall:DOC_PESSOAL": [
-      1.0,
+      0.9963,
       1.0
     ],
     "recall:DOC_PROFISSIONAL": [
@@ -147,15 +151,15 @@
       0.9849
     ],
     "recall_entidades": [
-      0.9658,
-      0.9762
+      0.9657,
+      0.9761
     ],
     "recall_estrito": [
-      0.8649,
-      0.8789
+      0.8648,
+      0.8788
     ],
     "tarja_fora_do_gabarito": [
-      0.0649,
+      0.0651,
       0.0786
     ]
   }
