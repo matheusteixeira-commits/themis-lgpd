@@ -31,6 +31,7 @@ from collections.abc import Iterator
 
 import regex as re
 
+from ..intervalos import Contencao
 from ..texto import dobrar
 from .base import CONTEXTUAL, Deteccao
 from .localizacao import municipio_em
@@ -901,9 +902,10 @@ class ReconhecedorValores:
             achados.append(Deteccao(ini, fim, "VALOR_PESSOAL", score, origem, CONTEXTUAL, None, True))
 
         indefinidos = []
+        celulas = Contencao(em_tabela)
         for m in _VALOR.finditer(texto):
             ini, fim = m.span()
-            if any(x <= ini < y for x, y in em_tabela):
+            if celulas.contem_ponto(ini):
                 continue
             if declaracao:
                 # Declaração de bens (Lei nº 8.429/1992, art. 13): todo valor é patrimônio do declarante.

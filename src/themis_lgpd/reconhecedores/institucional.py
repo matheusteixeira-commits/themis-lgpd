@@ -32,11 +32,13 @@ mantém legível e sinaliza para revisão. Na dúvida, o achado continua pessoal
 
 from __future__ import annotations
 
+from bisect import bisect_left
 from collections import Counter
 from functools import cache, lru_cache
 
 import regex as re
 
+from ..intervalos import Contencao
 from ..texto import dobrar
 from .base import Deteccao
 
@@ -149,8 +151,13 @@ def _rodapes(texto: str) -> tuple[tuple[int, int], ...]:
     return tuple(saida)
 
 
+@lru_cache(maxsize=16)
+def _indice_rodapes(texto: str) -> Contencao:
+    return Contencao(_rodapes(texto))
+
+
 def _em_rodape(texto: str, pos: int) -> bool:
-    return any(a <= pos < b for a, b in _rodapes(texto))
+    return _indice_rodapes(texto).contem_ponto(pos)
 
 
 # --------------------------------------------------------------------------- Contatos
@@ -691,8 +698,8 @@ def _reclassificar_enderecos(texto: str, deteccoes: list[Deteccao]) -> None:
             d.tipo, d.origem = tipo, d.origem + (":empresa" if tipo == "ENDERECO_EMPRESA" else ":institucional")
     # Nome de pessoa dentro do endereço do órgão é o nome do logradouro ("Rua Doutor Fulano de Tal, 360").
     if orgaos:
-        deteccoes[:] = [d for d in deteccoes
-                        if not (d.tipo == "NOME" and any(o.inicio <= d.inicio and d.fim <= o.fim for o in orgaos))]
+        em_orgao = Contencao((o.inicio, o.fim) for o in orgaos)
+        deteccoes[:] = [d for d in deteccoes if not (d.tipo == "NOME" and em_orgao.contem(d.inicio, d.fim))]
 
 
 def _so_complemento(trecho: str) -> bool:
@@ -784,7 +791,7 @@ def _reclassificar_veiculos(texto: str, deteccoes: list[Deteccao]) -> None:
     veiculos = sorted((d for d in deteccoes if d.tipo in _IDENTIFICADORES_VEICULO), key=lambda d: d.inicio)
     if not veiculos:
         return
-    nomes = [(d.inicio, d.fim) for d in deteccoes if d.tipo == "NOME"]
+    inicios_nomes = sorted(d.inicio for d in deteccoes if d.tipo == "NOME")
     # A citação no singular e a tabela de lotes só valem em documento expedido pelo órgão: no pedido ou na
     # manifestação do cidadão, a placa da viatura costuma apontar o servidor que a conduzia.
     doc_orgao = documento_do_orgao(texto)
@@ -792,28 +799,32 @@ def _reclassificar_veiculos(texto: str, deteccoes: list[Deteccao]) -> None:
     oficiais: set[str] = set()
     linhas_oficiais: set[tuple[int, int]] = set()
     anterior: Deteccao | None = None
-    marcados: list[Deteccao] = []
+    marcados: set[int] = set()  # id() das detecções marcadas
+    frota_oficial: bool | None = None  # _DOC_FROTA_OFICIAL no documento, calculado uma vez, se preciso
     for d in veiculos:
         la, lb = _linha(texto, d.inicio)
         oficial = d.tipo == "PLACA" and bool(_FROTA_ANTES.search(texto[max(0, d.inicio - 120):d.inicio]))
-        if not oficial and d.tipo == "PLACA" and anterior is not None and anterior in marcados:
+        if not oficial and d.tipo == "PLACA" and anterior is not None and id(anterior) in marcados:
             oficial = bool(_ENUMERACAO_PLACA.match(texto[anterior.fim:d.inicio]))
         linha = texto[la:lb]
         if not oficial and "|" in linha:
             # Linha de tabela que associa unidade do órgão ou lote de alienação a placas, sem nome de pessoa.
-            sem_pessoa = not any(la <= x < lb for x, _ in nomes) and not _PESSOAL.search(linha)
-            oficial = sem_pessoa and (doc_frota or (d.tipo == "PLACA" and bool(_DOC_FROTA_OFICIAL.search(texto))
+            k = bisect_left(inicios_nomes, la)
+            sem_pessoa = not (k < len(inicios_nomes) and inicios_nomes[k] < lb) and not _PESSOAL.search(linha)
+            if sem_pessoa and not doc_frota and d.tipo == "PLACA" and frota_oficial is None:
+                frota_oficial = bool(_DOC_FROTA_OFICIAL.search(texto))
+            oficial = sem_pessoa and (doc_frota or (d.tipo == "PLACA" and bool(frota_oficial)
                                                     and bool(_ORGAO_RE.search(linha))))
         if not oficial and "|" not in linha and doc_orgao:
             oficial = _veiculo_do_orgao(texto, d)
         if oficial:
-            marcados.append(d)
+            marcados.add(id(d))
             oficiais.add(_chave_veiculo(texto, d))
             if "|" in linha:
                 linhas_oficiais.add((la, lb))
         anterior = d
     for d in veiculos:
-        if d in marcados or _chave_veiculo(texto, d) in oficiais or _linha(texto, d.inicio) in linhas_oficiais:
+        if id(d) in marcados or _chave_veiculo(texto, d) in oficiais or _linha(texto, d.inicio) in linhas_oficiais:
             if d.tipo == "PLACA":
                 d.tipo, d.origem = "PLACA_OFICIAL", d.origem + ":frota"
             else:

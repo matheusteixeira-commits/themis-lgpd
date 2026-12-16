@@ -18,6 +18,7 @@ Orquestra o fluxo completo para um texto ou um lote de textos do mesmo documento
 
 from __future__ import annotations
 
+import heapq
 from collections import Counter
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
@@ -30,6 +31,7 @@ from . import propagacao
 from .analisador import ReconhecedorThemis, analisar_textos, obter_analisador
 from .catalogo import TIPOS, categoria_de
 from .catalogo import tipo as info_tipo
+from .intervalos import Contencao, ContencaoDinamica, Extremos, Uniao
 from .operadores import Substituidor, aplicar_com_presidio
 from .reconhecedores import base as B
 from .reconhecedores import sensiveis as S
@@ -311,6 +313,13 @@ class Resultado:
         return d
 
 
+
+def _toca(itens: Extremos | list[tuple[int, int]], a: int, b: int) -> bool:
+    """Algum intervalo de ``itens`` começa em ``[a, b)`` ou termina em ``(a, b]``."""
+    if isinstance(itens, Extremos):
+        return itens.toca(a, b)
+    return any(a <= x < b or a < y <= b for x, y in itens)
+
 class Anonimizador:
     """Ponto de entrada da biblioteca.
 
@@ -464,7 +473,7 @@ class Anonimizador:
         m = _FIM_FRASE.search(texto, fim, min(len(texto), fim + 400))
         return a, m.start() + 1 if m else min(len(texto), fim + 400)
 
-    def _vinculado(self, texto: str, ini: int, fim: int, ancoras: list[tuple[int, int]]) -> bool:
+    def _vinculado(self, texto: str, ini: int, fim: int, ancoras: Extremos | list[tuple[int, int]]) -> bool:
         """Indica se a frase que contém o trecho se refere a uma pessoa determinada.
 
         A frase é delimitada por pontuação final ou parágrafo (no máximo 400 caracteres para cada
@@ -474,14 +483,15 @@ class Anonimizador:
         a, b = self._frase(texto, ini, fim)
         if _VINCULO.search(texto, a, b):
             return True
-        return any(a <= x < b or a < y <= b for x, y in ancoras)
+        return _toca(ancoras, a, b)
 
     def _pessoal(self, texto: str, ini: int, fim: int) -> bool:
         """Indica se a frase do trecho tem marcador de :data:`_VINCULO_FORTE` (primeira pessoa, pronome pessoal,
         autodeclaração ou fala relatada)."""
         return bool(_VINCULO_FORTE_RE.search(texto, *self._frase(texto, ini, fim)))
 
-    def _normativa(self, texto: str, ini: int, fim: int, identificadores: list[tuple[int, int]]) -> bool:
+    def _normativa(self, texto: str, ini: int, fim: int,
+                   identificadores: Extremos | list[tuple[int, int]]) -> bool:
         """Indica se a frase do trecho é enunciado normativo sem pessoa determinada (ver :data:`_NORMATIVO`).
 
         A frase tem verbo deôntico ou fórmula de norma e nenhum marcador de :data:`_VINCULO_FORTE` nem
@@ -493,7 +503,7 @@ class Anonimizador:
         if (not _NORMATIVO.search(texto, a, b) or not _INICIO_GENERICO.match(texto, oracao)
                 or _VINCULO_FORTE_RE.search(texto, a, b)):
             return False
-        return not any(a <= x < b or a < y <= b for x, y in identificadores)
+        return not _toca(identificadores, a, b)
 
     def _vinculado_vizinhas(self, texto: str, ini: int, fim: int) -> bool:
         """Indica se a frase anterior ou a seguinte se refere a uma pessoa determinada (ver :data:`_COLETIVO`).
@@ -551,12 +561,13 @@ class Anonimizador:
             documento: Classificação do documento inteiro, quando o texto é uma de suas partes.
         """
         texto = norm.texto
-        permitidos = self._intervalos_permitidos(norm)
-        ancoras = [(d.inicio, d.fim) for d in dets
-                   if info_tipo(d.tipo).categoria in {"PESSOA", "DOCUMENTO", "CONTATO", "PROCESSO", "DADO_PESSOAL"}
-                   and d.score >= 0.6]
-        identificadores = [(d.inicio, d.fim) for d in dets
-                           if info_tipo(d.tipo).categoria in {"PESSOA", "DOCUMENTO", "CONTATO"} and d.score >= 0.6]
+        permitidos = Contencao(self._intervalos_permitidos(norm))
+        ancoras = Extremos((d.inicio, d.fim) for d in dets
+                           if info_tipo(d.tipo).categoria in {"PESSOA", "DOCUMENTO", "CONTATO", "PROCESSO",
+                                                              "DADO_PESSOAL"}
+                           and d.score >= 0.6)
+        identificadores = Extremos((d.inicio, d.fim) for d in dets
+                                   if info_tipo(d.tipo).categoria in {"PESSOA", "DOCUMENTO", "CONTATO"} and d.score >= 0.6)
         primeira_pessoa = bool(_PRIMEIRA_PESSOA.search(texto))
         # Vínculo no nível do documento (ver themis_lgpd.reconhecedores.sensiveis.contexto_documental): num
         # documento centrado numa pessoa identificada, o dado sensível se refere a ela; num registro clínico,
@@ -575,7 +586,7 @@ class Anonimizador:
             if (d.origem.startswith(S.ORIGEM_CLINICA) and not ctx.centrado
                     or d.origem.startswith(S.ORIGEM_REGISTRO) and not ctx.clinico):
                 continue
-            if any(a <= d.inicio and d.fim <= b for a, b in permitidos):
+            if permitidos.contem(d.inicio, d.fim):
                 acao, motivo = P.MANTER, "Lista de permissão"
             elif regra == P.MANTER:
                 continue
@@ -683,20 +694,26 @@ class Anonimizador:
         formato (mesma sequência de grupos de dígitos, letras e pontuação) e quantidade de dígitos
         próxima, recebem o mesmo tipo. Só se aplica a valores com quatro dígitos ou mais.
         """
-        ocupados = [(e.inicio, e.fim) for e in entidades]
+        ocupados = Uniao((e.inicio, e.fim) for e in entidades)
         novos: list[Entidade] = []
+        # Uma cadeia percorrida a partir da mesma posição, com o mesmo formato e a mesma quantidade de
+        # dígitos, não acrescenta nada: todos os seus itens já estão ocupados. Ela não é percorrida de novo.
+        percorridos: set[tuple[int, str, int]] = set()
         for e in [e for e in entidades if e.acao == P.TARJAR and sum(c.isdigit() for c in e.valor) >= 4]:
             formato, digitos, fim = _formato(e.valor), sum(c.isdigit() for c in e.valor), e.fim
             while (conectivo := _CONECTIVO_ENUMERACAO.match(original, fim)) is not None:
+                if (fim, formato, digitos) in percorridos:
+                    break
+                percorridos.add((fim, formato, digitos))
                 item = _ITEM_ENUMERACAO.match(original, conectivo.end())
                 if item is None or _formato(item.group()) != formato or \
                         abs(sum(c.isdigit() for c in item.group()) - digitos) > 2:
                     break
                 a, b = item.span()
-                if not any(x < b and a < y for x, y in ocupados):
+                if not ocupados.sobrepoe(a, b):
                     novos.append(Entidade(a, b, e.tipo, original[a:b], e.score, "enumeracao", e.camada, None,
                                           P.TARJAR, _MOTIVO_ENUMERACAO))
-                    ocupados.append((a, b))
+                    ocupados.inserir(a, b)
                 fim = b
         entidades.extend(novos)
 
@@ -717,21 +734,24 @@ class Anonimizador:
         if not tarjadas:
             return
         originais = [n.original for n in normais]
-        protegidos: list[list[tuple[int, int]]] = []
+        protegidos: list[Contencao] = []
+        tarjados: list[Uniao] = []
         for norm, ents in zip(normais, lotes):
             intervalos = [norm.para_original(a, b) for a, b in self._intervalos_permitidos(norm)]
             intervalos += [(e.inicio, e.fim) for e in ents
                            if e.acao == P.MANTER or (e.acao == P.ALERTAR and e.categoria in P.NOMES_NAO_PESSOAIS)]
-            protegidos.append(intervalos)
+            protegidos.append(Contencao(intervalos))
+            tarjados.append(Uniao((e.inicio, e.fim) for e in ents if e.acao == P.TARJAR))
         for oc in propagacao.localizar(originais, tarjadas):
             ents = lotes[oc.indice_texto]
-            if any(e.acao == P.TARJAR and e.inicio < oc.fim and oc.inicio < e.fim for e in ents):
+            if tarjados[oc.indice_texto].sobrepoe(oc.inicio, oc.fim):
                 continue
-            if any(a <= oc.inicio and oc.fim <= b for a, b in protegidos[oc.indice_texto]):
+            if protegidos[oc.indice_texto].contem(oc.inicio, oc.fim):
                 continue
             origem = "propagacao:parte-de-nome" if oc.parcial else "propagacao"
             ents.append(Entidade(oc.inicio, oc.fim, oc.tipo, originais[oc.indice_texto][oc.inicio:oc.fim], 0.9,
                                  origem, B.CONTEXTUAL, None, P.TARJAR, _MOTIVO_PROPAGACAO))
+            tarjados[oc.indice_texto].inserir(oc.inicio, oc.fim)
 
     # ------------------------------------------------------------------ consolidação
     @staticmethod
@@ -800,20 +820,29 @@ class Anonimizador:
         unicas = tarjadas + [e for e in unicas if e.acao != P.TARJAR]
         tarjadas.sort(key=lambda e: (-e.prioridade, -(e.fim - e.inicio), -e.score))
         aceitas: list[Entidade] = []
+        # Em ordem decrescente de prioridade: toda entidade já aceita tem prioridade maior ou igual, e basta
+        # saber se alguma delas contém a atual.
+        indice = ContencaoDinamica(e.inicio for e in tarjadas)
         for e in tarjadas:
-            if any(a.inicio <= e.inicio and e.fim <= a.fim and a.prioridade >= e.prioridade for a in aceitas):
+            if indice.contem(e.inicio, e.fim):
                 continue
             aceitas.append(e)
-        outras = [e for e in unicas if e.acao != P.TARJAR
-                  and not any(a.inicio <= e.inicio and e.fim <= a.fim for a in aceitas)]
+            indice.inserir(e.inicio, e.fim)
+        contem_aceita = Contencao((a.inicio, a.fim) for a in aceitas)
+        outras = [e for e in unicas if e.acao != P.TARJAR and not contem_aceita.contem(e.inicio, e.fim)]
         outras.sort(key=lambda e: (-e.prioridade, -e.score))
         filtradas: list[Entidade] = []
+        por_acao: dict[str, ContencaoDinamica] = {}
         for e in outras:
             # Um alerta contido em outro já aceito é redundante; o que o contém não é: a frase de um
             # quase-identificador ("o atendente do guichê 4 na unidade de Campo Grande no dia…")
             # continua sinalizada inteira mesmo que o município nela citado já tenha alerta próprio.
-            if not any(f.inicio <= e.inicio and e.fim <= f.fim and f.acao == e.acao for f in filtradas):
+            if e.acao not in por_acao:
+                por_acao[e.acao] = ContencaoDinamica(o.inicio for o in outras if o.acao == e.acao)
+            mesma = por_acao[e.acao]
+            if not mesma.contem(e.inicio, e.fim):
                 filtradas.append(e)
+                mesma.inserir(e.inicio, e.fim)
         return sorted(aceitas + filtradas, key=lambda e: (e.inicio, -e.fim))
 
     # ------------------------------------------------------------------ anonimização
@@ -875,11 +904,23 @@ class Anonimizador:
         tarjar = [e for e in entidades if e.acao == P.TARJAR]
         pontos = sorted({p for e in tarjar for p in (e.inicio, e.fim)})
         trechos: list[tuple[int, int, Entidade]] = []
+        # Varredura dos pontos de corte com as entidades ativas num heap. O dono de cada trecho é a
+        # entidade de maior (prioridade, extensão, score) que o cobre; no empate, a primeira da lista,
+        # como faria max() sobre a lista.
+        por_inicio = sorted(range(len(tarjar)), key=lambda k: tarjar[k].inicio)
+        ativos: list[tuple] = []
+        proxima = 0
         for a, b in zip(pontos, pontos[1:]):
-            cobrindo = [e for e in tarjar if e.inicio <= a and b <= e.fim]
-            if not cobrindo:
+            while proxima < len(por_inicio) and tarjar[por_inicio[proxima]].inicio <= a:
+                k = por_inicio[proxima]
+                e = tarjar[k]
+                heapq.heappush(ativos, (-e.prioridade, -(e.fim - e.inicio), -e.score, k))
+                proxima += 1
+            while ativos and tarjar[ativos[0][3]].fim < b:
+                heapq.heappop(ativos)
+            if not ativos:
                 continue
-            dono = max(cobrindo, key=lambda e: (e.prioridade, e.fim - e.inicio, e.score))
+            dono = tarjar[ativos[0][3]]
             if trechos and trechos[-1][1] == a and trechos[-1][2].tipo == dono.tipo:
                 trechos[-1] = (trechos[-1][0], b, dono)
             else:
