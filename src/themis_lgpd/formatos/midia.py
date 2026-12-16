@@ -318,10 +318,16 @@ def limpar_jp2(dados: bytes) -> bytes:
     while i + 8 <= len(dados):
         tamanho = struct.unpack(">I", dados[i:i + 4])[0]
         tipo = dados[i + 4:i + 8]
+        cabecalho = 8
         if tamanho == 1:
-            tamanho = struct.unpack(">Q", dados[i + 8:i + 16])[0]
+            if i + 16 > len(dados):
+                raise ImagemInvalida("Caixa JPEG 2000 truncada.")
+            tamanho, cabecalho = struct.unpack(">Q", dados[i + 8:i + 16])[0], 16
         elif tamanho == 0:
             tamanho = len(dados) - i
+        # O comprimento declarado cobre ao menos o cabeçalho e cabe no arquivo: o laço sempre avança.
+        if tamanho < cabecalho or i + tamanho > len(dados):
+            raise ImagemInvalida("Caixa JPEG 2000 com comprimento inválido.")
         if tipo in manter:
             saida.append(dados[i:i + tamanho])
         i += tamanho
