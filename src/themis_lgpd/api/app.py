@@ -104,6 +104,12 @@ app = FastAPI(
     docs_url="/docs" if CFG.docs else None,
     redoc_url=None,
     openapi_url="/openapi.json" if CFG.docs else None,
+    # Desde o FastAPI 0.166, a telemetria OpenTelemetry vem embutida e entra em ação se a máquina tiver um
+    # provedor configurado ou FASTAPI_OTEL_AUTO_CONFIGURE=true; os logs dela guardam mensagens de exceção
+    # e podem levar o corpo do pedido. O Themis não envia nada para fora: tudo desligado. Em versões
+    # anteriores, o argumento vai para ``app.extra`` e não tem efeito.
+    telemetry={"tracing": False, "metrics": False, "logs": False, "operation_spans": False,
+               "auto_configure": False},
 )
 if CFG.cors_origens:
     app.add_middleware(CORSMiddleware, allow_origins=list(CFG.cors_origens), allow_credentials=False,
