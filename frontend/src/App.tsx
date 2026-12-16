@@ -8,6 +8,8 @@ import logoMatheus from "./marcas/matheus-oliveira-negativa-losango-amarelo.svg"
 
 const INICIAIS = dadosIniciais();
 
+type Aba = "texto" | "arquivos";
+
 // Páginas dos autores, nas assinaturas do rodapé.
 const SITE_MATHEUS = "https://matheustoliveira.com.br/";
 const SITE_GILSON = "https://gilsonmaciel.com.br/";
@@ -55,6 +57,11 @@ export function App() {
   }, [modelo]);
 
   const mudar = (parcial: Partial<OpcoesAnonimizacao>) => setOpcoes((o) => ({ ...o, ...parcial }));
+  // As opções são as mesmas para as duas abas; aparecem só na ativa (os painéis ficam montados).
+  const [aba, setAba] = useState<Aba>("texto");
+  const configuracao = (
+    <Opcoes catalogo={catalogo} demo={!!saude?.demo} opcoes={opcoes} mudar={mudar} camada={camada} />
+  );
   // THEMIS_CONTATO: um ou mais e-mails, separados por vírgula.
   const contatos = (saude?.contato ?? "")
     .split(",")
@@ -104,7 +111,8 @@ export function App() {
             </p>
           )}
 
-          <Tabs.Root defaultValue="texto" className="abas">
+          {/* Jornada: escolher texto ou arquivos, colar ou enviar, escolher perfil e substituição, executar. */}
+          <Tabs.Root value={aba} onValueChange={(v) => setAba(v as Aba)} className="abas">
             <Tabs.List className="abas-lista" aria-label="O que anonimizar" activateOnFocus>
               <Tabs.Tab value="texto" className="aba">
                 Texto
@@ -114,8 +122,6 @@ export function App() {
               </Tabs.Tab>
               <Tabs.Indicator className="abas-indicador" />
             </Tabs.List>
-            {/* Primeiro o que anonimizar (texto ou arquivos), depois como: as opções valem para as duas abas. */}
-            <Opcoes catalogo={catalogo} demo={!!saude?.demo} opcoes={opcoes} mudar={mudar} camada={camada} />
             {/* Os painéis têm campos focáveis; o próprio painel sai da ordem do Tab. Ficam montados ao trocar
                 de aba, para que o texto, os arquivos e a revisão de um não se percam ao abrir o outro. */}
             <Tabs.Panel value="texto" className="painel" tabIndex={-1} keepMounted>
@@ -125,6 +131,7 @@ export function App() {
                 modelo={modelo}
                 qualidade={INICIAIS?.qualidade}
                 maxCaracteres={INICIAIS?.limites?.max_caracteres}
+                configuracao={aba === "texto" ? configuracao : null}
               />
             </Tabs.Panel>
             <Tabs.Panel value="arquivos" className="painel" tabIndex={-1} keepMounted>
@@ -135,6 +142,7 @@ export function App() {
                 modelo={modelo}
                 qualidade={INICIAIS?.qualidade}
                 limites={INICIAIS?.limites}
+                configuracao={aba === "arquivos" ? configuracao : null}
               />
             </Tabs.Panel>
           </Tabs.Root>

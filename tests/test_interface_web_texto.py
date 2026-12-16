@@ -151,3 +151,24 @@ def test_demonstracao_sem_relatorio_interno(navegador, servidor_demo):
     sync_api.expect(p.get_by_text("Relatório interno com os valores originais")).to_have_count(0)
     assert p.problemas == []
     p.context.close()
+
+
+def test_jornada_entrada_depois_opcoes_depois_executar(navegador, servidor):
+    """Na tela, a ordem é a da jornada: escolher texto ou arquivos, colar ou enviar, escolher o perfil e a
+    substituição, executar. As opções aparecem só na aba ativa, sem campos duplicados na página."""
+    p = abrir_pagina(navegador, servidor)
+
+    def y(alvo):
+        return alvo.bounding_box()["y"]
+
+    perfil = p.get_by_role("combobox", name="Perfil")
+    sync_api.expect(perfil).to_have_count(1)
+    assert y(p.get_by_role("tab", name="Texto")) < y(p.get_by_label("Cole o texto")) < y(perfil)
+    assert y(perfil) < y(p.get_by_role("button", name="Analisar"))
+
+    p.get_by_role("tab", name="Arquivos").click()
+    perfil = p.get_by_role("combobox", name="Perfil")
+    sync_api.expect(perfil).to_have_count(1)
+    assert y(p.get_by_text("ou arraste para cá")) < y(perfil) < y(p.get_by_role("button", name="Anonimizar arquivo"))
+    assert p.problemas == []
+    p.context.close()

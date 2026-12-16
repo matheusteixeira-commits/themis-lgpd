@@ -16,8 +16,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 - O aviso "Demonstração pública" sai do topo da página, onde ocupava uma faixa inteira acima do
   título, e vai para o rodapé, ao lado de "Privacidade" e "Revisão humana". No topo fica só
   "demonstração pública" na linha da versão, com link para o aviso.
-- As abas "Texto" e "Arquivos" vêm antes das opções (perfil e forma de substituição): primeiro o que
-  anonimizar, depois como.
+- A tela segue a jornada de uso: escolher texto ou arquivos, colar o texto ou enviar os arquivos,
+  escolher o perfil e a forma de substituição, executar. As opções ficam dentro de cada aba, entre a
+  entrada e o botão de executar.
 - O aviso da demonstração leva às instruções de instalação local e ao pacote portátil para Windows da
   última versão ("Baixar para Windows").
 - As assinaturas do rodapé levam à página de cada autor.

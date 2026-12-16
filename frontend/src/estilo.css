@@ -696,8 +696,8 @@ header.verde {
 .abas {
   margin-top: 0;
 }
-/* As opções ficam entre as abas e o painel: valem para o texto e para os arquivos. */
-.abas > .opcoes {
+/* As opções ficam dentro do painel, entre a entrada (texto ou arquivos) e o botão de executar. */
+.painel .opcoes {
   margin-top: var(--e-5);
 }
 .abas-lista {
