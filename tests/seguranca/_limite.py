@@ -1,0 +1,101 @@
+"""Executa uma função num processo filho com tempo de parede e teto de memória.
+
+O filho importa a função pelo nome (``"pacote.modulo:funcao"``), roda o preparo (que não conta no
+tempo) e avisa o pai; só então o pai começa a contar o tempo do alvo. Se o tempo ou a memória
+passarem do teto, o pai mata o filho e devolve ``Medida`` com ``estourou`` preenchido, em vez de deixar
+a máquina travar.
+"""
+
+from __future__ import annotations
+
+import importlib
+import multiprocessing as mp
+import resource
+import subprocess
+import sys
+import time
+from dataclasses import dataclass
+
+_CTX = mp.get_context("spawn")
+
+
+@dataclass
+class Medida:
+    segundos: float
+    pico_mb: float
+    estourou: str | None = None  # "tempo", "memoria" ou "erro: ..."
+    resultado: object = None
+
+
+def _rss_mb(pid: int) -> float:
+    try:
+        saida = subprocess.run(["ps", "-o", "rss=", "-p", str(pid)],  # noqa: S603,S607
+                               capture_output=True, text=True, timeout=5).stdout.strip()
+        return int(saida) / 1024 if saida else 0.0
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return 0.0
+
+
+def _maxrss_mb() -> float:
+    v = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return v / (1024 * 1024) if sys.platform == "darwin" else v / 1024
+
+
+def _filho(conexao, alvo: str, args: tuple, kwargs: dict, mb_linux: int | None) -> None:
+    if mb_linux and sys.platform.startswith("linux"):
+        limite = mb_linux * 1024 * 1024
+        resource.setrlimit(resource.RLIMIT_AS, (limite, limite))
+    modulo, nome = alvo.split(":")
+    func = getattr(importlib.import_module(modulo), nome)
+    preparo = kwargs.pop("_preparo", None)
+    if preparo:
+        pm, pn = preparo.split(":")
+        args = (getattr(importlib.import_module(pm), pn)(), *args)
+    base = _maxrss_mb()
+    conexao.send(("pronto", base))
+    t = time.perf_counter()
+    try:
+        resultado = func(*args, **kwargs)
+        conexao.send(("ok", time.perf_counter() - t, _maxrss_mb() - base, resultado))
+    except BaseException as erro:  # noqa: BLE001 - o tipo do erro é o resultado
+        conexao.send(("erro", time.perf_counter() - t, _maxrss_mb() - base, f"{type(erro).__name__}: {erro}"[:300]))
+
+
+def executar(alvo: str, *args, segundos: float, mb: float = 1500, preparo: str | None = None,
+             **kwargs) -> Medida:
+    """Roda ``alvo(*args, **kwargs)`` num filho; ``preparo`` devolve o primeiro argumento (fora do tempo)."""
+    pai, filho = _CTX.Pipe()
+    if preparo:
+        kwargs["_preparo"] = preparo
+    proc = _CTX.Process(target=_filho, args=(filho, alvo, args, kwargs, int(mb) + 400), daemon=True)
+    proc.start()
+    try:
+        if not pai.poll(180):
+            return Medida(0.0, 0.0, "erro: o preparo não terminou")
+        pai.recv()
+        rss_base = _rss_mb(proc.pid)
+        inicio = time.perf_counter()
+        pico = 0.0
+        while True:
+            if pai.poll(0.05):
+                tipo, dur, delta, resultado = pai.recv()
+                pico = max(pico, delta)
+                return Medida(dur, pico, None if tipo == "ok" else f"erro: {resultado}",
+                              resultado if tipo == "ok" else None)
+            decorrido = time.perf_counter() - inicio
+            pico = max(pico, _rss_mb(proc.pid) - rss_base)
+            if pico > mb:
+                return Medida(decorrido, pico, "memoria")
+            if decorrido > segundos:
+                return Medida(decorrido, pico, "tempo")
+            if not proc.is_alive():
+                return Medida(decorrido, pico, f"erro: processo terminou ({proc.exitcode})")
+    finally:
+        if proc.is_alive():
+            proc.kill()
+        proc.join(5)
+
+
+def dentro_do_limite(m: Medida) -> bool:
+    """Terminou dentro dos tetos: com sucesso ou recusando a entrada (``ArquivoInvalido``)."""
+    return m.estourou is None or m.estourou.startswith("erro: ArquivoInvalido")

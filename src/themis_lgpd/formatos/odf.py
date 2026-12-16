@@ -80,6 +80,9 @@ _META_MINIMO = (b'<?xml version="1.0" encoding="UTF-8"?>\n<office:document-meta 
                 b'xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:version="1.3">'
                 b"<office:meta><meta:generator>Themis LGPD</meta:generator></office:meta></office:document-meta>")
 _DATA_FIXA = (1980, 1, 1, 0, 0, 0)
+#: Maior quantidade de espaços considerada num ``text:s``: o atributo ``text:c`` vem do documento, e um
+#: valor enorme faria o texto analisado ocupar gigabytes. Para a análise, mais espaços não mudam nada.
+MAX_ESPACOS = 1024
 
 
 @dataclass
@@ -125,7 +128,7 @@ def _trechos(paragrafo, cobertos: set) -> list[tuple[_Trecho | None, str]]:
             elif filho.tag in _PARAGRAFOS:
                 saida.append((None, "\n"))
             elif filho.tag == q("text", "s"):
-                saida.append((None, " " * int(filho.get(q("text", "c"), "1") or 1)))
+                saida.append((None, " " * _espacos(filho.get(q("text", "c")))))
             elif filho.tag in _SEPARADORES:
                 saida.append((None, _SEPARADORES[filho.tag]))
             else:
@@ -188,6 +191,14 @@ def _aplicador_fluxo(elementos: list, textos: list[str], anon: Anonimizador):
             el.gravar(novo.texto)
         return novos
     return aplicar
+
+
+def _espacos(valor: str | None) -> int:
+    """Quantidade de espaços de um ``text:s`` (``text:c``), entre 1 e :data:`MAX_ESPACOS`; inválida vale 1."""
+    try:
+        return min(max(int(valor or 1), 1), MAX_ESPACOS)
+    except ValueError:
+        return 1
 
 
 def _texto_celula(celula) -> str:
