@@ -475,11 +475,13 @@ def _imagem_compacta(img):
     """
     import zlib
 
-    import numpy as np
+    from PIL import ImageChops
 
-    arr = np.asarray(img, dtype=np.int16)
-    cinza = (int(np.abs(arr[..., 0] - arr[..., 1]).max()) <= _TOLERANCIA_CINZA
-             and int(np.abs(arr[..., 1] - arr[..., 2]).max()) <= _TOLERANCIA_CINZA)
+    # Diferença absoluta entre canais, em 8 bits, sem copiar a página inteira para 16 bits.
+    r, g, b = img.split()
+    cinza = (ImageChops.difference(r, g).getextrema()[1] <= _TOLERANCIA_CINZA
+             and ImageChops.difference(g, b).getextrema()[1] <= _TOLERANCIA_CINZA)
+    del r, g, b
     base = img.convert("L") if cinza else img
     jpeg = io.BytesIO()
     base.save(jpeg, "JPEG", quality=_QUALIDADE_JPEG, optimize=True)
@@ -507,8 +509,11 @@ def _jpeg_sem_ascii85(pagina) -> None:
             fluxo.write(jpeg, filter=pikepdf.Name.DCTDecode)
 
 
-#: Páginas rasterizadas em paralelo (e, portanto, imagens de página em memória ao mesmo tempo).
-_PAGINAS_EM_PARALELO = max(1, min(4, (os.cpu_count() or 2) - 1))
+#: Páginas rasterizadas em paralelo (e, portanto, imagens de página em memória ao mesmo tempo). O padrão
+#: é no máximo 2: num contêiner com cota de CPU, ``os.cpu_count()`` informa as CPUs do hospedeiro, e cada
+#: página em composição ocupa centenas de MB. Configurável por ``THEMIS_PAGINAS_PARALELAS``.
+_PAGINAS_EM_PARALELO = max(1, int(os.environ.get("THEMIS_PAGINAS_PARALELAS", "") or
+                                  min(2, max(1, (os.cpu_count() or 2) - 1))))
 
 
 def _rasterizar_paginas(doc_pdfium, paginas: list[Pagina]) -> dict[int, bytes]:
