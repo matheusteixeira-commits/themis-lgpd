@@ -189,6 +189,19 @@ Defeitos achados na medição sobre a base fictícia de lançamento (`benchmark/
   `SHA256SUMS.txt`. O guia de instalação explica como conferir o resumo e o aviso do SmartScreen.
 - O guia de uso descreve a nova interface.
 
+### Segurança — rede e arquivos temporários
+
+- Interface: o Streamlit, iniciado em `0.0.0.0` sem navegador (padrão do contêiner), consultava
+  `checkip.amazonaws.com` e abria um socket para `8.8.8.8`; essas consultas saem junto com a interface
+  Streamlit, substituída pela nova interface, que não faz nenhum pedido de rede.
+- OCR: o RapidOCR recebe o caminho de cada modelo do pacote e não baixa mais modelo ausente ou
+  alterado de `modelscope.cn`; sem os modelos, fica indisponível (falha fechada). Telemetria do ONNX
+  Runtime desligada.
+- API: arquivos enviados ficam em memória (o Starlette gravava em disco, sem tarja, todo arquivo acima
+  de 1 MB); envio de arquivo sem `Content-Length` é recusado (411).
+- Conversão pelo LibreOffice: pastas temporárias de conversões interrompidas, com o original sem tarja,
+  são apagadas na conversão seguinte; a documentação passa a informar essa cópia temporária.
+
 ### Segurança — vazamentos fechados
 
 - Metadados de imagens incorporadas (EXIF com GPS e autor, XMP, comentários, miniaturas e vídeo

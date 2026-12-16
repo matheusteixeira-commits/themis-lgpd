@@ -390,3 +390,19 @@ def test_libreoffice_rtf_doc_xls_ppt(anon, tmp_path):
     res = anonimizar_arquivo(ppt, "apresentacao.ppt", anon, ocr=False)
     assert res.formato == "pptx"
     _sem_proibidos(texto_de_pacote(res.dados))
+
+
+def test_conversao_apaga_sobras_de_execucoes_interrompidas(tmp_path):
+    """Pasta de conversão interrompida (com o original sem tarja) é apagada; a de conversão em curso, não."""
+    from themis_lgpd.formatos.conversao import PREFIXO_TEMPORARIO, TEMPO_MAXIMO_S, limpar_sobras
+
+    antiga, recente, alheia = (tmp_path / f"{PREFIXO_TEMPORARIO}antiga", tmp_path / f"{PREFIXO_TEMPORARIO}recente",
+                               tmp_path / "outro-programa")
+    for pasta in (antiga, recente, alheia):
+        pasta.mkdir()
+        (pasta / "entrada.doc").write_bytes(b"original")
+    velho = os.path.getmtime(recente) - 3 * TEMPO_MAXIMO_S
+    for pasta in (antiga, alheia):
+        os.utime(pasta, (velho, velho))
+    assert limpar_sobras(tmp_path) == 1
+    assert not antiga.exists() and recente.exists() and alheia.exists()

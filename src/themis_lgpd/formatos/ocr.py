@@ -6,7 +6,8 @@ Mecanismos, em ordem de preferência:
    A imagem é enviada pela entrada padrão do processo, sem arquivo temporário em disco.
 2. **RapidOCR** (pacote ``rapidocr`` com ``onnxruntime``; modelo multilíngue PP-OCRv6 incluído no
    pacote, com suporte a português e acentuação): não requer instalação no sistema nem acesso à
-   rede e fornece a caixa de cada caractere.
+   rede e fornece a caixa de cada caractere. Os modelos são indicados pelo caminho no pacote, o que
+   impede o download automático; a telemetria do ONNX Runtime é desligada.
 
 Nenhuma imagem sai da máquina. Uma falha do mecanismo de OCR interrompe o processamento: tratar a
 falha como "página sem texto" entregaria a página sem tarja.
@@ -19,6 +20,7 @@ import shutil
 import subprocess  # noqa: S404 - executa o binário local do Tesseract, sem shell  # nosec B404
 from dataclasses import dataclass
 from functools import lru_cache
+from pathlib import Path
 
 from . import FalhaOCR
 
@@ -61,14 +63,35 @@ def _tesseract() -> str | None:
     return caminho if "por" in idiomas.split() else None
 
 
+#: Modelos do RapidOCR incluídos no pacote ``rapidocr`` (versão fixada em ``requirements/producao.txt``),
+#: por etapa: detecção, orientação e reconhecimento.
+MODELOS_RAPIDOCR = {"Det": "PP-OCRv6_det_small.onnx", "Cls": "ch_ppocr_mobile_v2.0_cls_mobile.onnx",
+                    "Rec": "PP-OCRv6_rec_small.onnx"}
+
+
 @lru_cache(maxsize=1)
 def _rapidocr():
+    """RapidOCR com os modelos do próprio pacote, ou ``None`` se algum deles não estiver no disco.
+
+    Sem caminho explícito, o RapidOCR baixa da internet o modelo que falta ou que não confere com o
+    hash esperado. Com o caminho de cada modelo, nada é baixado: modelo ausente deixa o RapidOCR
+    indisponível, e a página que exige OCR é recusada (falha fechada).
+    """
     try:
+        import onnxruntime
+        import rapidocr
         from rapidocr import RapidOCR
     except ImportError:
         return None
-    # Os modelos padrão vêm no pacote; o nível "error" evita registrar o andamento de cada imagem.
-    return RapidOCR(params={"Global.log_level": "error"})
+    # Eventos de telemetria do ONNX Runtime (ETW, no Windows) desligados antes de qualquer sessão.
+    onnxruntime.disable_telemetry_events()
+    pasta = Path(rapidocr.__file__).parent / "models"
+    caminhos = {etapa: pasta / nome for etapa, nome in MODELOS_RAPIDOCR.items()}
+    if not all(c.is_file() for c in caminhos.values()):
+        return None
+    # O nível "error" evita registrar o andamento de cada imagem.
+    return RapidOCR(params={"Global.log_level": "error",
+                            **{f"{etapa}.model_path": str(c) for etapa, c in caminhos.items()}})
 
 
 def ocr_disponivel() -> bool:

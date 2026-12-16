@@ -109,6 +109,30 @@ def test_rota_de_arquivos_valida_perfil_e_usa_formato_unico_de_erro(cliente):
     assert invalido.status_code == 422 and "erro" in invalido.json()
 
 
+def test_arquivo_enviado_nao_vai_para_o_disco(cliente, monkeypatch):
+    """O Starlette gravaria em pasta temporária, sem tarja, todo arquivo acima de 1 MB."""
+    import starlette.formparsers as formparsers
+
+    gravados = []
+
+    class Espiao(formparsers.SpooledTemporaryFile):
+        def rollover(self):
+            gravados.append(True)
+            super().rollover()
+
+    monkeypatch.setattr(formparsers, "SpooledTemporaryFile", Espiao)
+    r = cliente.post("/v1/arquivos/anonimizar", files={"arquivo": ("a.bin", b"\x00" * (3 * 1024 * 1024))})
+    assert r.status_code in (415, 422) and gravados == []
+
+
+def test_arquivo_sem_content_length_recusado(cliente):
+    corpo = (b"--limite\r\nContent-Disposition: form-data; name=\"arquivo\"; filename=\"a.txt\"\r\n\r\n"
+             b"CPF 529.982.247-25\r\n--limite--\r\n")
+    r = cliente.post("/v1/arquivos/anonimizar", content=iter([corpo]),  # iterador: envio em partes, sem tamanho
+                     headers={"content-type": "multipart/form-data; boundary=limite"})
+    assert r.status_code == 411 and "529" not in r.text
+
+
 def test_host_fora_da_lista_e_recusado(monkeypatch):
     c = _cliente(monkeypatch, THEMIS_LIMITE_REQ_MINUTO=1000)
     for host in ("atacante.exemplo", "127.0.0.1.atacante.exemplo", "testserver"):

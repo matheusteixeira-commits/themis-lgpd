@@ -45,3 +45,33 @@ def test_ocr_sem_rede(sem_rede):
     texto = " ".join(p.texto for p in ocr._via_rapidocr(imagem))
     assert "529" in texto
     assert sem_rede == []
+
+
+def test_rapidocr_usa_os_modelos_do_pacote(sem_rede):
+    """Cada modelo é indicado pelo caminho no pacote: o RapidOCR não tem o que baixar."""
+    pytest.importorskip("rapidocr")
+    from themis_lgpd.formatos import ocr
+
+    ocr._rapidocr.cache_clear()
+    try:
+        motor = ocr._rapidocr()
+        assert motor is not None
+        for etapa, nome in ocr.MODELOS_RAPIDOCR.items():
+            assert motor.cfg[etapa].model_path.endswith(nome)
+    finally:
+        ocr._rapidocr.cache_clear()
+    assert sem_rede == []
+
+
+def test_rapidocr_sem_modelo_fica_indisponivel_sem_baixar(sem_rede, monkeypatch):
+    """Modelo ausente: OCR indisponível (falha fechada), nunca download de modelscope.cn."""
+    pytest.importorskip("rapidocr")
+    from themis_lgpd.formatos import ocr
+
+    monkeypatch.setitem(ocr.MODELOS_RAPIDOCR, "Det", "modelo_inexistente.onnx")
+    ocr._rapidocr.cache_clear()
+    try:
+        assert ocr._rapidocr() is None
+    finally:
+        ocr._rapidocr.cache_clear()
+    assert sem_rede == []

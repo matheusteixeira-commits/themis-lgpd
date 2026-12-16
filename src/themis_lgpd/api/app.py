@@ -52,6 +52,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field, ValidationError, field_validator
 from starlette.concurrency import run_in_threadpool
+from starlette.formparsers import MultiPartParser
 
 from .. import __version__, relatorio
 from ..catalogo import CATEGORIAS, TIPOS
@@ -66,6 +67,12 @@ from . import trabalho
 
 log = logging.getLogger("themis.api")
 CFG = carregar()
+#: Tamanho máximo de uma requisição: o arquivo mais a folga do envelope multipart.
+LIMITE_REQUISICAO = CFG.max_mb * 1024 * 1024 + 64 * 1024
+#: Arquivo enviado fica em memória até o limite aceito. O padrão do Starlette grava em disco, numa pasta
+#: temporária e sem tarja, todo arquivo acima de 1 MB. Requisições maiores são recusadas antes da leitura
+#: (ver :func:`protecoes`).
+MultiPartParser.spool_max_size = LIMITE_REQUISICAO
 #: Configuração do órgão; um erro nela impede o início do serviço (falhar fechado).
 trabalho.orgao.cache_clear()  # releitura a cada carga do módulo; os processos de trabalho leem a sua
 ORGAO = trabalho.orgao()
@@ -167,7 +174,11 @@ def _origem_recusada(request: Request) -> bool:
 
 @app.middleware("http")
 async def protecoes(request: Request, call_next):
-    """Host, origem e token de sessão; limites de tamanho e de taxa; cabeçalhos de segurança."""
+    """Host, origem e token de sessão; limites de tamanho e de taxa; cabeçalhos de segurança.
+
+    Envio de arquivo (multipart) sem ``Content-Length`` é recusado: sem o tamanho declarado, um
+    arquivo acima do limite só seria rejeitado depois de recebido, e o excedente iria para o disco.
+    """
     if "*" not in CFG.hosts and _nome_do_host(request.headers.get("host", "")) not in CFG.hosts:
         return JSONResponse({"erro": "Endereço não autorizado."}, status_code=400)
     if _origem_recusada(request):
@@ -176,10 +187,12 @@ async def protecoes(request: Request, call_next):
         enviado = request.headers.get("x-themis-sessao", "")
         if not hmac.compare_digest(enviado.encode(), CFG.token_sessao.encode()):
             return JSONResponse({"erro": "Sessão inválida."}, status_code=401)
-    limite = CFG.max_mb * 1024 * 1024 + 64 * 1024  # folga para o envelope multipart
     tamanho = request.headers.get("content-length")
-    if tamanho and tamanho.isdigit() and int(tamanho) > limite:
+    if tamanho and tamanho.isdigit() and int(tamanho) > LIMITE_REQUISICAO:
         return JSONResponse({"erro": f"Requisição maior que {CFG.max_mb} MB."}, status_code=413)
+    if (request.method == "POST" and not (tamanho and tamanho.isdigit())
+            and request.headers.get("content-type", "").lower().startswith("multipart/")):
+        return JSONResponse({"erro": "Envie o arquivo com o cabeçalho Content-Length."}, status_code=411)
     if request.method == "POST":
         agora, cliente = time.monotonic(), _cliente(request)
         with _TRAVA_JANELAS:
