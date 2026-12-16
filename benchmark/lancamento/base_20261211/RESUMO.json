@@ -1,0 +1,557 @@
+{
+  "documentos": 1740,
+  "documentos_por_formato": {
+    "docx": 548,
+    "pdf": 402,
+    "pdf_escaneado": 306,
+    "txt": 415,
+    "xlsx": 69
+  },
+  "casos_total": 48046,
+  "iscas_total": 18935,
+  "casos_por_categoria": {
+    "CARGO_UNICO": 334,
+    "CEP": 1000,
+    "CNH": 1000,
+    "CNPJ_MEI": 1000,
+    "CNS": 1000,
+    "CONTA_BANCARIA": 1000,
+    "CPF": 1000,
+    "DATA_LOCAL": 333,
+    "EMAIL": 1000,
+    "EMPRESA_INDIVIDUAL": 1000,
+    "ENDERECO": 1000,
+    "FILIACAO": 1000,
+    "FILIACAO_SINDICAL": 1000,
+    "FUNCAO_LOTACAO": 333,
+    "GENETICO_BIOMETRICO": 1000,
+    "MENOR_DOCUMENTO": 226,
+    "MENOR_ESCOLA": 374,
+    "MENOR_IDADE": 600,
+    "MENOR_INICIAIS": 236,
+    "MENOR_NOME": 364,
+    "NOME": 22246,
+    "OPINIAO_POLITICA": 1000,
+    "ORIGEM_RACIAL": 1000,
+    "PIS_NIS": 1000,
+    "PLACA": 1000,
+    "PROCESSO": 1000,
+    "RELIGIAO": 1000,
+    "RG": 1000,
+    "SAUDE": 1000,
+    "TELEFONE": 1000,
+    "TITULO_ELEITOR": 1000,
+    "VIDA_SEXUAL": 1000
+  },
+  "casos_por_forma": {
+    "CARGO_UNICO": {
+      "caixa_alta": 29,
+      "escaneado": 34,
+      "quebra_linha": 36,
+      "rodape": 18,
+      "tabela": 48,
+      "texto": 169
+    },
+    "CEP": {
+      "caixa_alta": 109,
+      "escaneado": 83,
+      "quebra_linha": 110,
+      "rodape": 59,
+      "tabela": 165,
+      "texto": 474
+    },
+    "CNH": {
+      "caixa_alta": 118,
+      "erro_digitacao": 84,
+      "escaneado": 76,
+      "quebra_linha": 108,
+      "rodape": 84,
+      "tabela": 164,
+      "texto": 366
+    },
+    "CNPJ_MEI": {
+      "caixa_alta": 109,
+      "erro_digitacao": 103,
+      "escaneado": 78,
+      "quebra_linha": 117,
+      "rodape": 62,
+      "tabela": 150,
+      "texto": 381
+    },
+    "CNS": {
+      "caixa_alta": 97,
+      "erro_digitacao": 100,
+      "escaneado": 91,
+      "quebra_linha": 101,
+      "rodape": 71,
+      "tabela": 157,
+      "texto": 383
+    },
+    "CONTA_BANCARIA": {
+      "caixa_alta": 107,
+      "escaneado": 78,
+      "quebra_linha": 90,
+      "rodape": 66,
+      "tabela": 170,
+      "texto": 489
+    },
+    "CPF": {
+      "caixa_alta": 83,
+      "erro_digitacao": 83,
+      "escaneado": 95,
+      "quebra_linha": 108,
+      "rodape": 77,
+      "tabela": 157,
+      "texto": 397
+    },
+    "DATA_LOCAL": {
+      "caixa_alta": 32,
+      "escaneado": 30,
+      "quebra_linha": 36,
+      "rodape": 19,
+      "tabela": 52,
+      "texto": 164
+    },
+    "EMAIL": {
+      "caixa_alta": 100,
+      "escaneado": 81,
+      "quebra_linha": 105,
+      "rodape": 74,
+      "tabela": 144,
+      "texto": 496
+    },
+    "EMPRESA_INDIVIDUAL": {
+      "caixa_alta": 105,
+      "escaneado": 82,
+      "quebra_linha": 107,
+      "rodape": 78,
+      "tabela": 157,
+      "texto": 471
+    },
+    "ENDERECO": {
+      "caixa_alta": 83,
+      "escaneado": 84,
+      "quebra_linha": 78,
+      "rodape": 74,
+      "tabela": 147,
+      "texto": 534
+    },
+    "FILIACAO": {
+      "caixa_alta": 104,
+      "escaneado": 95,
+      "quebra_linha": 96,
+      "rodape": 60,
+      "tabela": 138,
+      "texto": 507
+    },
+    "FILIACAO_SINDICAL": {
+      "caixa_alta": 92,
+      "escaneado": 106,
+      "quebra_linha": 97,
+      "rodape": 53,
+      "tabela": 145,
+      "texto": 507
+    },
+    "FUNCAO_LOTACAO": {
+      "caixa_alta": 32,
+      "escaneado": 26,
+      "quebra_linha": 34,
+      "rodape": 19,
+      "tabela": 53,
+      "texto": 169
+    },
+    "GENETICO_BIOMETRICO": {
+      "caixa_alta": 100,
+      "escaneado": 95,
+      "quebra_linha": 109,
+      "rodape": 61,
+      "tabela": 148,
+      "texto": 487
+    },
+    "MENOR_DOCUMENTO": {
+      "caixa_alta": 28,
+      "escaneado": 25,
+      "quebra_linha": 15,
+      "rodape": 16,
+      "tabela": 33,
+      "texto": 109
+    },
+    "MENOR_ESCOLA": {
+      "caixa_alta": 44,
+      "escaneado": 37,
+      "quebra_linha": 21,
+      "rodape": 25,
+      "tabela": 55,
+      "texto": 192
+    },
+    "MENOR_IDADE": {
+      "caixa_alta": 72,
+      "escaneado": 62,
+      "quebra_linha": 36,
+      "rodape": 41,
+      "tabela": 88,
+      "texto": 301
+    },
+    "MENOR_INICIAIS": {
+      "caixa_alta": 29,
+      "escaneado": 31,
+      "quebra_linha": 15,
+      "rodape": 12,
+      "tabela": 32,
+      "texto": 117
+    },
+    "MENOR_NOME": {
+      "caixa_alta": 43,
+      "escaneado": 31,
+      "quebra_linha": 21,
+      "rodape": 29,
+      "tabela": 56,
+      "texto": 184
+    },
+    "NOME": {
+      "caixa_alta": 2196,
+      "erro_digitacao": 755,
+      "escaneado": 2247,
+      "quebra_linha": 2205,
+      "rodape": 1566,
+      "tabela": 1256,
+      "texto": 12021
+    },
+    "OPINIAO_POLITICA": {
+      "caixa_alta": 109,
+      "escaneado": 85,
+      "quebra_linha": 98,
+      "rodape": 80,
+      "tabela": 123,
+      "texto": 505
+    },
+    "ORIGEM_RACIAL": {
+      "caixa_alta": 107,
+      "escaneado": 80,
+      "quebra_linha": 106,
+      "rodape": 83,
+      "tabela": 151,
+      "texto": 473
+    },
+    "PIS_NIS": {
+      "caixa_alta": 100,
+      "erro_digitacao": 84,
+      "escaneado": 82,
+      "quebra_linha": 84,
+      "rodape": 65,
+      "tabela": 168,
+      "texto": 417
+    },
+    "PLACA": {
+      "caixa_alta": 95,
+      "escaneado": 82,
+      "quebra_linha": 92,
+      "rodape": 78,
+      "tabela": 155,
+      "texto": 498
+    },
+    "PROCESSO": {
+      "caixa_alta": 111,
+      "erro_digitacao": 111,
+      "escaneado": 68,
+      "quebra_linha": 115,
+      "rodape": 63,
+      "tabela": 158,
+      "texto": 374
+    },
+    "RELIGIAO": {
+      "caixa_alta": 101,
+      "escaneado": 62,
+      "quebra_linha": 94,
+      "rodape": 95,
+      "tabela": 144,
+      "texto": 504
+    },
+    "RG": {
+      "caixa_alta": 103,
+      "escaneado": 78,
+      "quebra_linha": 93,
+      "rodape": 77,
+      "tabela": 153,
+      "texto": 496
+    },
+    "SAUDE": {
+      "caixa_alta": 84,
+      "escaneado": 85,
+      "quebra_linha": 101,
+      "rodape": 52,
+      "tabela": 168,
+      "texto": 510
+    },
+    "TELEFONE": {
+      "caixa_alta": 84,
+      "escaneado": 78,
+      "quebra_linha": 106,
+      "rodape": 78,
+      "tabela": 170,
+      "texto": 484
+    },
+    "TITULO_ELEITOR": {
+      "caixa_alta": 103,
+      "erro_digitacao": 96,
+      "escaneado": 95,
+      "quebra_linha": 87,
+      "rodape": 64,
+      "tabela": 159,
+      "texto": 396
+    },
+    "VIDA_SEXUAL": {
+      "caixa_alta": 76,
+      "escaneado": 67,
+      "quebra_linha": 92,
+      "rodape": 64,
+      "tabela": 159,
+      "texto": 542
+    }
+  },
+  "casos_por_formato": {
+    "CARGO_UNICO": {
+      "docx": 121,
+      "pdf": 80,
+      "pdf_escaneado": 34,
+      "txt": 78,
+      "xlsx": 21
+    },
+    "CEP": {
+      "docx": 361,
+      "pdf": 246,
+      "pdf_escaneado": 83,
+      "txt": 250,
+      "xlsx": 60
+    },
+    "CNH": {
+      "docx": 342,
+      "pdf": 269,
+      "pdf_escaneado": 76,
+      "txt": 257,
+      "xlsx": 56
+    },
+    "CNPJ_MEI": {
+      "docx": 366,
+      "pdf": 228,
+      "pdf_escaneado": 78,
+      "txt": 274,
+      "xlsx": 54
+    },
+    "CNS": {
+      "docx": 331,
+      "pdf": 261,
+      "pdf_escaneado": 91,
+      "txt": 248,
+      "xlsx": 69
+    },
+    "CONTA_BANCARIA": {
+      "docx": 346,
+      "pdf": 244,
+      "pdf_escaneado": 78,
+      "txt": 256,
+      "xlsx": 76
+    },
+    "CPF": {
+      "docx": 332,
+      "pdf": 256,
+      "pdf_escaneado": 95,
+      "txt": 252,
+      "xlsx": 65
+    },
+    "DATA_LOCAL": {
+      "docx": 111,
+      "pdf": 83,
+      "pdf_escaneado": 30,
+      "txt": 89,
+      "xlsx": 20
+    },
+    "EMAIL": {
+      "docx": 341,
+      "pdf": 260,
+      "pdf_escaneado": 81,
+      "txt": 266,
+      "xlsx": 52
+    },
+    "EMPRESA_INDIVIDUAL": {
+      "docx": 326,
+      "pdf": 250,
+      "pdf_escaneado": 82,
+      "txt": 274,
+      "xlsx": 68
+    },
+    "ENDERECO": {
+      "docx": 329,
+      "pdf": 272,
+      "pdf_escaneado": 84,
+      "txt": 262,
+      "xlsx": 53
+    },
+    "FILIACAO": {
+      "docx": 340,
+      "pdf": 255,
+      "pdf_escaneado": 95,
+      "txt": 256,
+      "xlsx": 54
+    },
+    "FILIACAO_SINDICAL": {
+      "docx": 334,
+      "pdf": 260,
+      "pdf_escaneado": 106,
+      "txt": 250,
+      "xlsx": 50
+    },
+    "FUNCAO_LOTACAO": {
+      "docx": 102,
+      "pdf": 90,
+      "pdf_escaneado": 26,
+      "txt": 95,
+      "xlsx": 20
+    },
+    "GENETICO_BIOMETRICO": {
+      "docx": 370,
+      "pdf": 249,
+      "pdf_escaneado": 95,
+      "txt": 228,
+      "xlsx": 58
+    },
+    "MENOR_DOCUMENTO": {
+      "docx": 78,
+      "pdf": 49,
+      "pdf_escaneado": 25,
+      "txt": 58,
+      "xlsx": 16
+    },
+    "MENOR_ESCOLA": {
+      "docx": 121,
+      "pdf": 104,
+      "pdf_escaneado": 37,
+      "txt": 91,
+      "xlsx": 21
+    },
+    "MENOR_IDADE": {
+      "docx": 199,
+      "pdf": 153,
+      "pdf_escaneado": 62,
+      "txt": 149,
+      "xlsx": 37
+    },
+    "MENOR_INICIAIS": {
+      "docx": 75,
+      "pdf": 58,
+      "pdf_escaneado": 31,
+      "txt": 58,
+      "xlsx": 14
+    },
+    "MENOR_NOME": {
+      "docx": 124,
+      "pdf": 95,
+      "pdf_escaneado": 31,
+      "txt": 91,
+      "xlsx": 23
+    },
+    "NOME": {
+      "docx": 7856,
+      "pdf": 5727,
+      "pdf_escaneado": 2247,
+      "txt": 5904,
+      "xlsx": 512
+    },
+    "OPINIAO_POLITICA": {
+      "docx": 359,
+      "pdf": 244,
+      "pdf_escaneado": 85,
+      "txt": 267,
+      "xlsx": 45
+    },
+    "ORIGEM_RACIAL": {
+      "docx": 357,
+      "pdf": 240,
+      "pdf_escaneado": 80,
+      "txt": 272,
+      "xlsx": 51
+    },
+    "PIS_NIS": {
+      "docx": 345,
+      "pdf": 231,
+      "pdf_escaneado": 82,
+      "txt": 279,
+      "xlsx": 63
+    },
+    "PLACA": {
+      "docx": 358,
+      "pdf": 252,
+      "pdf_escaneado": 82,
+      "txt": 250,
+      "xlsx": 58
+    },
+    "PROCESSO": {
+      "docx": 334,
+      "pdf": 278,
+      "pdf_escaneado": 68,
+      "txt": 255,
+      "xlsx": 65
+    },
+    "RELIGIAO": {
+      "docx": 347,
+      "pdf": 268,
+      "pdf_escaneado": 62,
+      "txt": 264,
+      "xlsx": 59
+    },
+    "RG": {
+      "docx": 336,
+      "pdf": 260,
+      "pdf_escaneado": 78,
+      "txt": 265,
+      "xlsx": 61
+    },
+    "SAUDE": {
+      "docx": 341,
+      "pdf": 243,
+      "pdf_escaneado": 85,
+      "txt": 269,
+      "xlsx": 62
+    },
+    "TELEFONE": {
+      "docx": 348,
+      "pdf": 241,
+      "pdf_escaneado": 78,
+      "txt": 280,
+      "xlsx": 53
+    },
+    "TITULO_ELEITOR": {
+      "docx": 311,
+      "pdf": 250,
+      "pdf_escaneado": 95,
+      "txt": 276,
+      "xlsx": 68
+    },
+    "VIDA_SEXUAL": {
+      "docx": 343,
+      "pdf": 272,
+      "pdf_escaneado": 67,
+      "txt": 262,
+      "xlsx": 56
+    }
+  },
+  "iscas_por_tipo": {
+    "cargo": 1116,
+    "cnpj_empresa": 624,
+    "contrato": 1209,
+    "data": 1495,
+    "email_orgao": 623,
+    "empenho": 585,
+    "empresa": 1209,
+    "endereco_orgao": 623,
+    "lei_com_nome": 630,
+    "lugar_publico": 603,
+    "norma": 2407,
+    "numero_documento": 540,
+    "orgao": 4511,
+    "precedente": 590,
+    "sensivel_generico": 923,
+    "telefone_orgao": 623,
+    "valor": 624
+  }
+}

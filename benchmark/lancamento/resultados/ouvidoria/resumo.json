@@ -1,0 +1,5137 @@
+{
+  "documentos": 765,
+  "erros": {
+    "VazamentoDetectado": 10,
+    "IndexError": 2
+  },
+  "categorias": {
+    "CARGO_UNICO": {
+      "casos": 334,
+      "entregues": 330,
+      "tarjados_ou_tratados": 215,
+      "passaram": 115,
+      "nao_entregues": 4,
+      "passaram_em_parte": 0,
+      "sinalizados": 0,
+      "cobertura": 0.6515,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 42,
+          "entregues": 42,
+          "tarjados_ou_tratados": 21,
+          "passaram": 21,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.5
+        },
+        "escaneado": {
+          "casos": 26,
+          "entregues": 26,
+          "tarjados_ou_tratados": 15,
+          "passaram": 11,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.5769
+        },
+        "quebra_linha": {
+          "casos": 40,
+          "entregues": 39,
+          "tarjados_ou_tratados": 30,
+          "passaram": 9,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7692
+        },
+        "rodape": {
+          "casos": 28,
+          "entregues": 28,
+          "tarjados_ou_tratados": 16,
+          "passaram": 12,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.5714
+        },
+        "tabela": {
+          "casos": 52,
+          "entregues": 52,
+          "tarjados_ou_tratados": 34,
+          "passaram": 18,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.6538
+        },
+        "texto": {
+          "casos": 146,
+          "entregues": 143,
+          "tarjados_ou_tratados": 99,
+          "passaram": 44,
+          "nao_entregues": 3,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.6923
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 111,
+          "entregues": 111,
+          "tarjados_ou_tratados": 73,
+          "passaram": 38,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.6577
+        },
+        "pdf": {
+          "casos": 97,
+          "entregues": 94,
+          "tarjados_ou_tratados": 66,
+          "passaram": 28,
+          "nao_entregues": 3,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7021
+        },
+        "pdf_escaneado": {
+          "casos": 26,
+          "entregues": 26,
+          "tarjados_ou_tratados": 15,
+          "passaram": 11,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.5769
+        },
+        "txt": {
+          "casos": 79,
+          "entregues": 78,
+          "tarjados_ou_tratados": 46,
+          "passaram": 32,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.5897
+        },
+        "xlsx": {
+          "casos": 21,
+          "entregues": 21,
+          "tarjados_ou_tratados": 15,
+          "passaram": 6,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7143
+        }
+      },
+      "sinalizados_por_tipo": {},
+      "sinalizados_quase_identificador": 0,
+      "razoes": {
+        "não detectado": 115
+      },
+      "parciais_o_que_ficou_visivel": {}
+    },
+    "CEP": {
+      "casos": 428,
+      "entregues": 424,
+      "tarjados_ou_tratados": 394,
+      "passaram": 30,
+      "nao_entregues": 4,
+      "passaram_em_parte": 0,
+      "sinalizados": 0,
+      "cobertura": 0.9292,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 51,
+          "entregues": 51,
+          "tarjados_ou_tratados": 48,
+          "passaram": 3,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9412
+        },
+        "escaneado": {
+          "casos": 24,
+          "entregues": 23,
+          "tarjados_ou_tratados": 23,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "quebra_linha": {
+          "casos": 36,
+          "entregues": 35,
+          "tarjados_ou_tratados": 31,
+          "passaram": 4,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8857
+        },
+        "rodape": {
+          "casos": 31,
+          "entregues": 31,
+          "tarjados_ou_tratados": 30,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9677
+        },
+        "tabela": {
+          "casos": 70,
+          "entregues": 70,
+          "tarjados_ou_tratados": 60,
+          "passaram": 10,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8571
+        },
+        "texto": {
+          "casos": 216,
+          "entregues": 214,
+          "tarjados_ou_tratados": 202,
+          "passaram": 12,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9439
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 153,
+          "entregues": 152,
+          "tarjados_ou_tratados": 142,
+          "passaram": 10,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9342
+        },
+        "pdf": {
+          "casos": 108,
+          "entregues": 106,
+          "tarjados_ou_tratados": 100,
+          "passaram": 6,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9434
+        },
+        "pdf_escaneado": {
+          "casos": 24,
+          "entregues": 23,
+          "tarjados_ou_tratados": 23,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "txt": {
+          "casos": 101,
+          "entregues": 101,
+          "tarjados_ou_tratados": 95,
+          "passaram": 6,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9406
+        },
+        "xlsx": {
+          "casos": 42,
+          "entregues": 42,
+          "tarjados_ou_tratados": 34,
+          "passaram": 8,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8095
+        }
+      },
+      "sem_rotulo": {
+        "casos": 116,
+        "entregues": 115,
+        "tarjados_ou_tratados": 99,
+        "passaram": 16,
+        "nao_entregues": 1,
+        "passaram_em_parte": 0,
+        "sinalizados": 0,
+        "cobertura": 0.8609
+      },
+      "razoes": {
+        "não detectado": 30
+      },
+      "parciais_o_que_ficou_visivel": {}
+    },
+    "CNH": {
+      "casos": 439,
+      "entregues": 423,
+      "tarjados_ou_tratados": 345,
+      "passaram": 78,
+      "nao_entregues": 16,
+      "passaram_em_parte": 18,
+      "sinalizados": 1,
+      "cobertura": 0.8156,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 38,
+          "entregues": 36,
+          "tarjados_ou_tratados": 35,
+          "passaram": 1,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9722
+        },
+        "erro_digitacao": {
+          "casos": 52,
+          "entregues": 51,
+          "tarjados_ou_tratados": 48,
+          "passaram": 3,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9412
+        },
+        "escaneado": {
+          "casos": 13,
+          "entregues": 12,
+          "tarjados_ou_tratados": 10,
+          "passaram": 2,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8333
+        },
+        "quebra_linha": {
+          "casos": 43,
+          "entregues": 42,
+          "tarjados_ou_tratados": 0,
+          "passaram": 42,
+          "nao_entregues": 1,
+          "passaram_em_parte": 18,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "rodape": {
+          "casos": 30,
+          "entregues": 28,
+          "tarjados_ou_tratados": 27,
+          "passaram": 1,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9643
+        },
+        "tabela": {
+          "casos": 70,
+          "entregues": 68,
+          "tarjados_ou_tratados": 42,
+          "passaram": 26,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 1,
+          "cobertura": 0.6176
+        },
+        "texto": {
+          "casos": 193,
+          "entregues": 186,
+          "tarjados_ou_tratados": 183,
+          "passaram": 3,
+          "nao_entregues": 7,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9839
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 162,
+          "entregues": 155,
+          "tarjados_ou_tratados": 141,
+          "passaram": 14,
+          "nao_entregues": 7,
+          "passaram_em_parte": 4,
+          "sinalizados": 0,
+          "cobertura": 0.9097
+        },
+        "pdf": {
+          "casos": 111,
+          "entregues": 106,
+          "tarjados_ou_tratados": 82,
+          "passaram": 24,
+          "nao_entregues": 5,
+          "passaram_em_parte": 9,
+          "sinalizados": 0,
+          "cobertura": 0.7736
+        },
+        "pdf_escaneado": {
+          "casos": 13,
+          "entregues": 12,
+          "tarjados_ou_tratados": 10,
+          "passaram": 2,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8333
+        },
+        "txt": {
+          "casos": 122,
+          "entregues": 119,
+          "tarjados_ou_tratados": 107,
+          "passaram": 12,
+          "nao_entregues": 3,
+          "passaram_em_parte": 5,
+          "sinalizados": 0,
+          "cobertura": 0.8992
+        },
+        "xlsx": {
+          "casos": 31,
+          "entregues": 31,
+          "tarjados_ou_tratados": 5,
+          "passaram": 26,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 1,
+          "cobertura": 0.1613
+        }
+      },
+      "sem_rotulo": {
+        "casos": 94,
+        "entregues": 86,
+        "tarjados_ou_tratados": 72,
+        "passaram": 14,
+        "nao_entregues": 8,
+        "passaram_em_parte": 14,
+        "sinalizados": 0,
+        "cobertura": 0.8372
+      },
+      "razoes": {
+        "não detectado": 59,
+        "tarjado só em parte (PROTOCOLO)": 18,
+        "detectado e só sinalizado (SAUDE)": 1
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█ 361945": 1,
+        "█ 430127": 1,
+        "█ 217814": 1,
+        "█ 047507": 1,
+        "█ 140067": 1,
+        "█ 535964": 1,
+        "█ 438247": 1,
+        "█ 734147": 1,
+        "█ 573281": 1,
+        "█ 291112": 1,
+        "█ 247000": 1,
+        "█ 664627": 1,
+        "█ 982840": 1,
+        "█ 080158": 1,
+        "█ 725305": 1,
+        "█ 165730": 1,
+        "█ 247670": 1,
+        "█ 538084": 1
+      }
+    },
+    "CNPJ_MEI": {
+      "casos": 457,
+      "entregues": 452,
+      "tarjados_ou_tratados": 105,
+      "passaram": 347,
+      "nao_entregues": 5,
+      "passaram_em_parte": 12,
+      "sinalizados": 302,
+      "cobertura": 0.2323,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 48,
+          "entregues": 48,
+          "tarjados_ou_tratados": 17,
+          "passaram": 31,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 31,
+          "cobertura": 0.3542
+        },
+        "erro_digitacao": {
+          "casos": 55,
+          "entregues": 54,
+          "tarjados_ou_tratados": 1,
+          "passaram": 53,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 53,
+          "cobertura": 0.0185
+        },
+        "escaneado": {
+          "casos": 26,
+          "entregues": 26,
+          "tarjados_ou_tratados": 16,
+          "passaram": 10,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 9,
+          "cobertura": 0.6154
+        },
+        "quebra_linha": {
+          "casos": 44,
+          "entregues": 44,
+          "tarjados_ou_tratados": 0,
+          "passaram": 44,
+          "nao_entregues": 0,
+          "passaram_em_parte": 12,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "rodape": {
+          "casos": 31,
+          "entregues": 30,
+          "tarjados_ou_tratados": 15,
+          "passaram": 15,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 15,
+          "cobertura": 0.5
+        },
+        "tabela": {
+          "casos": 79,
+          "entregues": 78,
+          "tarjados_ou_tratados": 2,
+          "passaram": 76,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 76,
+          "cobertura": 0.0256
+        },
+        "texto": {
+          "casos": 174,
+          "entregues": 172,
+          "tarjados_ou_tratados": 54,
+          "passaram": 118,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 118,
+          "cobertura": 0.314
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 159,
+          "entregues": 158,
+          "tarjados_ou_tratados": 38,
+          "passaram": 120,
+          "nao_entregues": 1,
+          "passaram_em_parte": 6,
+          "sinalizados": 101,
+          "cobertura": 0.2405
+        },
+        "pdf": {
+          "casos": 123,
+          "entregues": 119,
+          "tarjados_ou_tratados": 31,
+          "passaram": 88,
+          "nao_entregues": 4,
+          "passaram_em_parte": 1,
+          "sinalizados": 77,
+          "cobertura": 0.2605
+        },
+        "pdf_escaneado": {
+          "casos": 26,
+          "entregues": 26,
+          "tarjados_ou_tratados": 16,
+          "passaram": 10,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 9,
+          "cobertura": 0.6154
+        },
+        "txt": {
+          "casos": 107,
+          "entregues": 107,
+          "tarjados_ou_tratados": 19,
+          "passaram": 88,
+          "nao_entregues": 0,
+          "passaram_em_parte": 5,
+          "sinalizados": 74,
+          "cobertura": 0.1776
+        },
+        "xlsx": {
+          "casos": 42,
+          "entregues": 42,
+          "tarjados_ou_tratados": 1,
+          "passaram": 41,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 41,
+          "cobertura": 0.0238
+        }
+      },
+      "sem_rotulo": {
+        "casos": 110,
+        "entregues": 110,
+        "tarjados_ou_tratados": 98,
+        "passaram": 12,
+        "nao_entregues": 0,
+        "passaram_em_parte": 12,
+        "sinalizados": 0,
+        "cobertura": 0.8909
+      },
+      "razoes": {
+        "detectado e só sinalizado (CNPJ)": 302,
+        "não detectado": 33,
+        "tarjado só em parte (DOCUMENTO)": 12
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█.█.█/ 0001-05": 2,
+        "█/ 0001-52": 1,
+        "█.█.█/ 0001-96": 1,
+        "█.█.█/ 0001-47": 1,
+        "█.█.█/ 0001-97": 1,
+        "█.█.█/ 0001-32": 1,
+        "█.█.█/ 0001-00": 1,
+        "█.█.█/ 0001-39": 1,
+        "█.█.█/ 0001-61": 1,
+        "█.█.█/ 0001-64": 1,
+        "█.█.█/ 0001-52": 1
+      }
+    },
+    "CNS": {
+      "casos": 438,
+      "entregues": 431,
+      "tarjados_ou_tratados": 423,
+      "passaram": 8,
+      "nao_entregues": 7,
+      "passaram_em_parte": 0,
+      "sinalizados": 0,
+      "cobertura": 0.9814,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 45,
+          "entregues": 45,
+          "tarjados_ou_tratados": 45,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "erro_digitacao": {
+          "casos": 39,
+          "entregues": 39,
+          "tarjados_ou_tratados": 31,
+          "passaram": 8,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7949
+        },
+        "escaneado": {
+          "casos": 9,
+          "entregues": 8,
+          "tarjados_ou_tratados": 8,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "quebra_linha": {
+          "casos": 43,
+          "entregues": 43,
+          "tarjados_ou_tratados": 43,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "rodape": {
+          "casos": 37,
+          "entregues": 36,
+          "tarjados_ou_tratados": 36,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "tabela": {
+          "casos": 81,
+          "entregues": 81,
+          "tarjados_ou_tratados": 81,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "texto": {
+          "casos": 184,
+          "entregues": 179,
+          "tarjados_ou_tratados": 179,
+          "passaram": 0,
+          "nao_entregues": 5,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 160,
+          "entregues": 158,
+          "tarjados_ou_tratados": 152,
+          "passaram": 6,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.962
+        },
+        "pdf": {
+          "casos": 122,
+          "entregues": 118,
+          "tarjados_ou_tratados": 116,
+          "passaram": 2,
+          "nao_entregues": 4,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9831
+        },
+        "pdf_escaneado": {
+          "casos": 9,
+          "entregues": 8,
+          "tarjados_ou_tratados": 8,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "txt": {
+          "casos": 112,
+          "entregues": 112,
+          "tarjados_ou_tratados": 112,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "xlsx": {
+          "casos": 35,
+          "entregues": 35,
+          "tarjados_ou_tratados": 35,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "sem_rotulo": {
+        "casos": 96,
+        "entregues": 93,
+        "tarjados_ou_tratados": 93,
+        "passaram": 0,
+        "nao_entregues": 3,
+        "passaram_em_parte": 0,
+        "sinalizados": 0,
+        "cobertura": 1.0
+      },
+      "razoes": {
+        "não detectado": 8
+      },
+      "parciais_o_que_ficou_visivel": {}
+    },
+    "CONTA_BANCARIA": {
+      "casos": 465,
+      "entregues": 458,
+      "tarjados_ou_tratados": 358,
+      "passaram": 100,
+      "nao_entregues": 7,
+      "passaram_em_parte": 24,
+      "sinalizados": 0,
+      "cobertura": 0.7817,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 44,
+          "entregues": 43,
+          "tarjados_ou_tratados": 34,
+          "passaram": 9,
+          "nao_entregues": 1,
+          "passaram_em_parte": 2,
+          "sinalizados": 0,
+          "cobertura": 0.7907
+        },
+        "escaneado": {
+          "casos": 17,
+          "entregues": 17,
+          "tarjados_ou_tratados": 13,
+          "passaram": 4,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7647
+        },
+        "quebra_linha": {
+          "casos": 45,
+          "entregues": 42,
+          "tarjados_ou_tratados": 25,
+          "passaram": 17,
+          "nao_entregues": 3,
+          "passaram_em_parte": 9,
+          "sinalizados": 0,
+          "cobertura": 0.5952
+        },
+        "rodape": {
+          "casos": 35,
+          "entregues": 35,
+          "tarjados_ou_tratados": 25,
+          "passaram": 10,
+          "nao_entregues": 0,
+          "passaram_em_parte": 3,
+          "sinalizados": 0,
+          "cobertura": 0.7143
+        },
+        "tabela": {
+          "casos": 90,
+          "entregues": 90,
+          "tarjados_ou_tratados": 90,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "texto": {
+          "casos": 234,
+          "entregues": 231,
+          "tarjados_ou_tratados": 171,
+          "passaram": 60,
+          "nao_entregues": 3,
+          "passaram_em_parte": 10,
+          "sinalizados": 0,
+          "cobertura": 0.7403
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 166,
+          "entregues": 165,
+          "tarjados_ou_tratados": 130,
+          "passaram": 35,
+          "nao_entregues": 1,
+          "passaram_em_parte": 13,
+          "sinalizados": 0,
+          "cobertura": 0.7879
+        },
+        "pdf": {
+          "casos": 116,
+          "entregues": 113,
+          "tarjados_ou_tratados": 75,
+          "passaram": 38,
+          "nao_entregues": 3,
+          "passaram_em_parte": 7,
+          "sinalizados": 0,
+          "cobertura": 0.6637
+        },
+        "pdf_escaneado": {
+          "casos": 17,
+          "entregues": 17,
+          "tarjados_ou_tratados": 13,
+          "passaram": 4,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7647
+        },
+        "txt": {
+          "casos": 122,
+          "entregues": 119,
+          "tarjados_ou_tratados": 96,
+          "passaram": 23,
+          "nao_entregues": 3,
+          "passaram_em_parte": 4,
+          "sinalizados": 0,
+          "cobertura": 0.8067
+        },
+        "xlsx": {
+          "casos": 44,
+          "entregues": 44,
+          "tarjados_ou_tratados": 44,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "sem_rotulo": {
+        "casos": 109,
+        "entregues": 106,
+        "tarjados_ou_tratados": 15,
+        "passaram": 91,
+        "nao_entregues": 3,
+        "passaram_em_parte": 15,
+        "sinalizados": 0,
+        "cobertura": 0.1415
+      },
+      "razoes": {
+        "não detectado": 76,
+        "tarjado só em parte (CONTA_BANCARIA)": 22,
+        "tarjado só em parte (TELEFONE)": 1,
+        "tarjado só em parte (DOCUMENTO)": 1
+      },
+      "parciais_o_que_ficou_visivel": {
+        "39 27 | █-█": 1,
+        "56 89 | █-█": 1,
+        "98 34 | █": 1,
+        "89 29 | █-█": 1,
+        "4502 | █": 1,
+        "0829 | █": 1,
+        "█ | █-X": 1,
+        "0911 | █": 1,
+        "4352 | █": 1,
+        "1231 | █-█": 1,
+        "8821 | █-█": 1,
+        "4847 | █-█": 1,
+        "34 55 | █-█": 1,
+        "59 57 | █-█": 1,
+        "93 29 | █-█": 1,
+        "7603 | █-█": 1,
+        "1961 | █-█": 1,
+        "0102 | █-█": 1,
+        "33 25 | █-█": 1,
+        "63 47 | █-█": 1
+      }
+    },
+    "CPF": {
+      "casos": 455,
+      "entregues": 447,
+      "tarjados_ou_tratados": 441,
+      "passaram": 6,
+      "nao_entregues": 8,
+      "passaram_em_parte": 2,
+      "sinalizados": 0,
+      "cobertura": 0.9866,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 53,
+          "entregues": 51,
+          "tarjados_ou_tratados": 51,
+          "passaram": 0,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "erro_digitacao": {
+          "casos": 45,
+          "entregues": 45,
+          "tarjados_ou_tratados": 45,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "escaneado": {
+          "casos": 16,
+          "entregues": 16,
+          "tarjados_ou_tratados": 16,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "quebra_linha": {
+          "casos": 44,
+          "entregues": 44,
+          "tarjados_ou_tratados": 38,
+          "passaram": 6,
+          "nao_entregues": 0,
+          "passaram_em_parte": 2,
+          "sinalizados": 0,
+          "cobertura": 0.8636
+        },
+        "rodape": {
+          "casos": 34,
+          "entregues": 34,
+          "tarjados_ou_tratados": 34,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "tabela": {
+          "casos": 72,
+          "entregues": 70,
+          "tarjados_ou_tratados": 70,
+          "passaram": 0,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "texto": {
+          "casos": 191,
+          "entregues": 187,
+          "tarjados_ou_tratados": 187,
+          "passaram": 0,
+          "nao_entregues": 4,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 166,
+          "entregues": 161,
+          "tarjados_ou_tratados": 158,
+          "passaram": 3,
+          "nao_entregues": 5,
+          "passaram_em_parte": 1,
+          "sinalizados": 0,
+          "cobertura": 0.9814
+        },
+        "pdf": {
+          "casos": 125,
+          "entregues": 123,
+          "tarjados_ou_tratados": 122,
+          "passaram": 1,
+          "nao_entregues": 2,
+          "passaram_em_parte": 1,
+          "sinalizados": 0,
+          "cobertura": 0.9919
+        },
+        "pdf_escaneado": {
+          "casos": 16,
+          "entregues": 16,
+          "tarjados_ou_tratados": 16,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "txt": {
+          "casos": 117,
+          "entregues": 116,
+          "tarjados_ou_tratados": 114,
+          "passaram": 2,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9828
+        },
+        "xlsx": {
+          "casos": 31,
+          "entregues": 31,
+          "tarjados_ou_tratados": 31,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "sem_rotulo": {
+        "casos": 96,
+        "entregues": 94,
+        "tarjados_ou_tratados": 92,
+        "passaram": 2,
+        "nao_entregues": 2,
+        "passaram_em_parte": 1,
+        "sinalizados": 0,
+        "cobertura": 0.9787
+      },
+      "razoes": {
+        "não detectado": 4,
+        "tarjado só em parte (PROTOCOLO)": 1,
+        "tarjado só em parte (SAUDE)": 1
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█ 865026": 1,
+        "56715 █": 1
+      }
+    },
+    "DATA_LOCAL": {
+      "casos": 333,
+      "entregues": 328,
+      "tarjados_ou_tratados": 253,
+      "passaram": 75,
+      "nao_entregues": 5,
+      "passaram_em_parte": 0,
+      "sinalizados": 1,
+      "cobertura": 0.7713,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 37,
+          "entregues": 36,
+          "tarjados_ou_tratados": 16,
+          "passaram": 20,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 1,
+          "cobertura": 0.4444
+        },
+        "escaneado": {
+          "casos": 27,
+          "entregues": 26,
+          "tarjados_ou_tratados": 19,
+          "passaram": 7,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7308
+        },
+        "quebra_linha": {
+          "casos": 31,
+          "entregues": 31,
+          "tarjados_ou_tratados": 25,
+          "passaram": 6,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8065
+        },
+        "rodape": {
+          "casos": 20,
+          "entregues": 20,
+          "tarjados_ou_tratados": 16,
+          "passaram": 4,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8
+        },
+        "tabela": {
+          "casos": 48,
+          "entregues": 48,
+          "tarjados_ou_tratados": 43,
+          "passaram": 5,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8958
+        },
+        "texto": {
+          "casos": 170,
+          "entregues": 167,
+          "tarjados_ou_tratados": 134,
+          "passaram": 33,
+          "nao_entregues": 3,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8024
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 119,
+          "entregues": 116,
+          "tarjados_ou_tratados": 89,
+          "passaram": 27,
+          "nao_entregues": 3,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7672
+        },
+        "pdf": {
+          "casos": 81,
+          "entregues": 80,
+          "tarjados_ou_tratados": 57,
+          "passaram": 23,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 1,
+          "cobertura": 0.7125
+        },
+        "pdf_escaneado": {
+          "casos": 27,
+          "entregues": 26,
+          "tarjados_ou_tratados": 19,
+          "passaram": 7,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7308
+        },
+        "txt": {
+          "casos": 84,
+          "entregues": 84,
+          "tarjados_ou_tratados": 68,
+          "passaram": 16,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8095
+        },
+        "xlsx": {
+          "casos": 22,
+          "entregues": 22,
+          "tarjados_ou_tratados": 20,
+          "passaram": 2,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9091
+        }
+      },
+      "sinalizados_por_tipo": {
+        "SAUDE": 1
+      },
+      "sinalizados_quase_identificador": 0,
+      "razoes": {
+        "não detectado": 75
+      },
+      "parciais_o_que_ficou_visivel": {}
+    },
+    "EMAIL": {
+      "casos": 464,
+      "entregues": 457,
+      "tarjados_ou_tratados": 407,
+      "passaram": 50,
+      "nao_entregues": 7,
+      "passaram_em_parte": 3,
+      "sinalizados": 0,
+      "cobertura": 0.8906,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 63,
+          "entregues": 63,
+          "tarjados_ou_tratados": 63,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "escaneado": {
+          "casos": 9,
+          "entregues": 8,
+          "tarjados_ou_tratados": 8,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "quebra_linha": {
+          "casos": 50,
+          "entregues": 50,
+          "tarjados_ou_tratados": 0,
+          "passaram": 50,
+          "nao_entregues": 0,
+          "passaram_em_parte": 3,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "rodape": {
+          "casos": 43,
+          "entregues": 43,
+          "tarjados_ou_tratados": 43,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "tabela": {
+          "casos": 81,
+          "entregues": 79,
+          "tarjados_ou_tratados": 79,
+          "passaram": 0,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "texto": {
+          "casos": 218,
+          "entregues": 214,
+          "tarjados_ou_tratados": 214,
+          "passaram": 0,
+          "nao_entregues": 4,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 181,
+          "entregues": 179,
+          "tarjados_ou_tratados": 160,
+          "passaram": 19,
+          "nao_entregues": 2,
+          "passaram_em_parte": 2,
+          "sinalizados": 0,
+          "cobertura": 0.8939
+        },
+        "pdf": {
+          "casos": 125,
+          "entregues": 122,
+          "tarjados_ou_tratados": 102,
+          "passaram": 20,
+          "nao_entregues": 3,
+          "passaram_em_parte": 1,
+          "sinalizados": 0,
+          "cobertura": 0.8361
+        },
+        "pdf_escaneado": {
+          "casos": 9,
+          "entregues": 8,
+          "tarjados_ou_tratados": 8,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "txt": {
+          "casos": 122,
+          "entregues": 121,
+          "tarjados_ou_tratados": 110,
+          "passaram": 11,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9091
+        },
+        "xlsx": {
+          "casos": 27,
+          "entregues": 27,
+          "tarjados_ou_tratados": 27,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "sem_rotulo": {
+        "casos": 108,
+        "entregues": 106,
+        "tarjados_ou_tratados": 93,
+        "passaram": 13,
+        "nao_entregues": 2,
+        "passaram_em_parte": 2,
+        "sinalizados": 0,
+        "cobertura": 0.8774
+      },
+      "razoes": {
+        "não detectado": 44,
+        "detectado para tarja, mas legível (NOME)": 3,
+        "tarjado só em parte (NOME)": 1,
+        "tarjado só em parte": 1,
+        "tarjado só em parte (SAUDE)": 1
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█.█@ example.org": 1,
+        "█.paranhos@ example.org": 1,
+        "█_█@ example.org": 1
+      }
+    },
+    "EMPRESA_INDIVIDUAL": {
+      "casos": 423,
+      "entregues": 418,
+      "tarjados_ou_tratados": 320,
+      "passaram": 98,
+      "nao_entregues": 5,
+      "passaram_em_parte": 51,
+      "sinalizados": 0,
+      "cobertura": 0.7656,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 52,
+          "entregues": 52,
+          "tarjados_ou_tratados": 38,
+          "passaram": 14,
+          "nao_entregues": 0,
+          "passaram_em_parte": 6,
+          "sinalizados": 0,
+          "cobertura": 0.7308
+        },
+        "escaneado": {
+          "casos": 21,
+          "entregues": 21,
+          "tarjados_ou_tratados": 15,
+          "passaram": 6,
+          "nao_entregues": 0,
+          "passaram_em_parte": 2,
+          "sinalizados": 0,
+          "cobertura": 0.7143
+        },
+        "quebra_linha": {
+          "casos": 43,
+          "entregues": 43,
+          "tarjados_ou_tratados": 19,
+          "passaram": 24,
+          "nao_entregues": 0,
+          "passaram_em_parte": 23,
+          "sinalizados": 0,
+          "cobertura": 0.4419
+        },
+        "rodape": {
+          "casos": 22,
+          "entregues": 22,
+          "tarjados_ou_tratados": 15,
+          "passaram": 7,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.6818
+        },
+        "tabela": {
+          "casos": 62,
+          "entregues": 61,
+          "tarjados_ou_tratados": 52,
+          "passaram": 9,
+          "nao_entregues": 1,
+          "passaram_em_parte": 3,
+          "sinalizados": 0,
+          "cobertura": 0.8525
+        },
+        "texto": {
+          "casos": 223,
+          "entregues": 219,
+          "tarjados_ou_tratados": 181,
+          "passaram": 38,
+          "nao_entregues": 4,
+          "passaram_em_parte": 17,
+          "sinalizados": 0,
+          "cobertura": 0.8265
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 163,
+          "entregues": 162,
+          "tarjados_ou_tratados": 122,
+          "passaram": 40,
+          "nao_entregues": 1,
+          "passaram_em_parte": 21,
+          "sinalizados": 0,
+          "cobertura": 0.7531
+        },
+        "pdf": {
+          "casos": 106,
+          "entregues": 102,
+          "tarjados_ou_tratados": 82,
+          "passaram": 20,
+          "nao_entregues": 4,
+          "passaram_em_parte": 11,
+          "sinalizados": 0,
+          "cobertura": 0.8039
+        },
+        "pdf_escaneado": {
+          "casos": 21,
+          "entregues": 21,
+          "tarjados_ou_tratados": 15,
+          "passaram": 6,
+          "nao_entregues": 0,
+          "passaram_em_parte": 2,
+          "sinalizados": 0,
+          "cobertura": 0.7143
+        },
+        "txt": {
+          "casos": 106,
+          "entregues": 106,
+          "tarjados_ou_tratados": 79,
+          "passaram": 27,
+          "nao_entregues": 0,
+          "passaram_em_parte": 15,
+          "sinalizados": 0,
+          "cobertura": 0.7453
+        },
+        "xlsx": {
+          "casos": 27,
+          "entregues": 27,
+          "tarjados_ou_tratados": 22,
+          "passaram": 5,
+          "nao_entregues": 0,
+          "passaram_em_parte": 2,
+          "sinalizados": 0,
+          "cobertura": 0.8148
+        }
+      },
+      "por_subtipo": {
+        "mei_nome_cpf": {
+          "casos": 193,
+          "entregues": 190,
+          "tarjados_ou_tratados": 163,
+          "passaram": 27,
+          "nao_entregues": 3,
+          "passaram_em_parte": 26,
+          "sinalizados": 0,
+          "cobertura": 0.8579
+        },
+        "nome_ramo": {
+          "casos": 101,
+          "entregues": 101,
+          "tarjados_ou_tratados": 89,
+          "passaram": 12,
+          "nao_entregues": 0,
+          "passaram_em_parte": 11,
+          "sinalizados": 0,
+          "cobertura": 0.8812
+        },
+        "nome_sufixo": {
+          "casos": 129,
+          "entregues": 127,
+          "tarjados_ou_tratados": 68,
+          "passaram": 59,
+          "nao_entregues": 2,
+          "passaram_em_parte": 14,
+          "sinalizados": 0,
+          "cobertura": 0.5354
+        }
+      },
+      "razoes": {
+        "não detectado": 47,
+        "tarjado só em parte (NOME)": 26,
+        "tarjado só em parte (CPF,NOME)": 11,
+        "tarjado só em parte (CPF)": 7,
+        "tarjado só em parte": 5,
+        "tarjado só em parte (LOCALIDADE)": 2
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█ █ Araújo": 2,
+        "Anna █ █": 1,
+        "AYSHA █ UCHÔA █": 1,
+        "█ █ MACEDO █": 1,
+        "█ █ █ FERREIRA █": 1,
+        "AYSHA █ █ █": 1,
+        "█ █ BRITO █": 1,
+        "█ █ Siqueira da █": 1,
+        "THIERRY DA LUZ █ PACHECO █": 1,
+        "ALÍCIA █ █ █": 1,
+        "█ █ █ Câmara": 1,
+        "IASMIN RIOS █": 1,
+        "█ Abreu Pacheco": 1,
+        "LUCAS GABRIEL DE █": 1,
+        "█ █ Ribeiro": 1,
+        "█ Fonseca": 1,
+        "Anthony Oliveira Farias da █": 1,
+        "█ █ █ Vasconcelos": 1,
+        "█ █ FONSECA █": 1,
+        "ERISVALDO █ █": 1
+      }
+    },
+    "ENDERECO": {
+      "casos": 436,
+      "entregues": 435,
+      "tarjados_ou_tratados": 420,
+      "passaram": 15,
+      "nao_entregues": 1,
+      "passaram_em_parte": 5,
+      "sinalizados": 0,
+      "cobertura": 0.9655,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 44,
+          "entregues": 44,
+          "tarjados_ou_tratados": 42,
+          "passaram": 2,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9545
+        },
+        "escaneado": {
+          "casos": 17,
+          "entregues": 16,
+          "tarjados_ou_tratados": 11,
+          "passaram": 5,
+          "nao_entregues": 1,
+          "passaram_em_parte": 3,
+          "sinalizados": 0,
+          "cobertura": 0.6875
+        },
+        "quebra_linha": {
+          "casos": 39,
+          "entregues": 39,
+          "tarjados_ou_tratados": 31,
+          "passaram": 8,
+          "nao_entregues": 0,
+          "passaram_em_parte": 2,
+          "sinalizados": 0,
+          "cobertura": 0.7949
+        },
+        "rodape": {
+          "casos": 19,
+          "entregues": 19,
+          "tarjados_ou_tratados": 19,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "tabela": {
+          "casos": 80,
+          "entregues": 80,
+          "tarjados_ou_tratados": 80,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "texto": {
+          "casos": 237,
+          "entregues": 237,
+          "tarjados_ou_tratados": 237,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 150,
+          "entregues": 150,
+          "tarjados_ou_tratados": 145,
+          "passaram": 5,
+          "nao_entregues": 0,
+          "passaram_em_parte": 1,
+          "sinalizados": 0,
+          "cobertura": 0.9667
+        },
+        "pdf": {
+          "casos": 103,
+          "entregues": 103,
+          "tarjados_ou_tratados": 98,
+          "passaram": 5,
+          "nao_entregues": 0,
+          "passaram_em_parte": 1,
+          "sinalizados": 0,
+          "cobertura": 0.9515
+        },
+        "pdf_escaneado": {
+          "casos": 17,
+          "entregues": 16,
+          "tarjados_ou_tratados": 11,
+          "passaram": 5,
+          "nao_entregues": 1,
+          "passaram_em_parte": 3,
+          "sinalizados": 0,
+          "cobertura": 0.6875
+        },
+        "txt": {
+          "casos": 124,
+          "entregues": 124,
+          "tarjados_ou_tratados": 124,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "xlsx": {
+          "casos": 42,
+          "entregues": 42,
+          "tarjados_ou_tratados": 42,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "razoes": {
+        "não detectado": 10,
+        "tarjado só em parte": 2,
+        "tarjado só em parte (ENDERECO)": 1,
+        "tarjado só em parte (NOME)": 1,
+        "tarjado só em parte (LOCALIDADE)": 1
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█ █ █nifácio, nº 2290, casa 10": 1,
+        "Rua José █, nº s/n": 1,
+        "Alameda Visconde de █, nº 2354": 1,
+        "Rua █ █, nº 651": 1,
+        "Avenida █ █, nº s/n, apto. 1047": 1
+      }
+    },
+    "FILIACAO": {
+      "casos": 445,
+      "entregues": 432,
+      "tarjados_ou_tratados": 394,
+      "passaram": 38,
+      "nao_entregues": 13,
+      "passaram_em_parte": 37,
+      "sinalizados": 0,
+      "cobertura": 0.912,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 45,
+          "entregues": 42,
+          "tarjados_ou_tratados": 35,
+          "passaram": 7,
+          "nao_entregues": 3,
+          "passaram_em_parte": 7,
+          "sinalizados": 0,
+          "cobertura": 0.8333
+        },
+        "escaneado": {
+          "casos": 21,
+          "entregues": 21,
+          "tarjados_ou_tratados": 16,
+          "passaram": 5,
+          "nao_entregues": 0,
+          "passaram_em_parte": 4,
+          "sinalizados": 0,
+          "cobertura": 0.7619
+        },
+        "quebra_linha": {
+          "casos": 48,
+          "entregues": 47,
+          "tarjados_ou_tratados": 34,
+          "passaram": 13,
+          "nao_entregues": 1,
+          "passaram_em_parte": 13,
+          "sinalizados": 0,
+          "cobertura": 0.7234
+        },
+        "rodape": {
+          "casos": 38,
+          "entregues": 35,
+          "tarjados_ou_tratados": 33,
+          "passaram": 2,
+          "nao_entregues": 3,
+          "passaram_em_parte": 2,
+          "sinalizados": 0,
+          "cobertura": 0.9429
+        },
+        "tabela": {
+          "casos": 78,
+          "entregues": 78,
+          "tarjados_ou_tratados": 77,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 1,
+          "sinalizados": 0,
+          "cobertura": 0.9872
+        },
+        "texto": {
+          "casos": 215,
+          "entregues": 209,
+          "tarjados_ou_tratados": 199,
+          "passaram": 10,
+          "nao_entregues": 6,
+          "passaram_em_parte": 10,
+          "sinalizados": 0,
+          "cobertura": 0.9522
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 171,
+          "entregues": 165,
+          "tarjados_ou_tratados": 157,
+          "passaram": 8,
+          "nao_entregues": 6,
+          "passaram_em_parte": 8,
+          "sinalizados": 0,
+          "cobertura": 0.9515
+        },
+        "pdf": {
+          "casos": 113,
+          "entregues": 107,
+          "tarjados_ou_tratados": 91,
+          "passaram": 16,
+          "nao_entregues": 6,
+          "passaram_em_parte": 16,
+          "sinalizados": 0,
+          "cobertura": 0.8505
+        },
+        "pdf_escaneado": {
+          "casos": 21,
+          "entregues": 21,
+          "tarjados_ou_tratados": 16,
+          "passaram": 5,
+          "nao_entregues": 0,
+          "passaram_em_parte": 4,
+          "sinalizados": 0,
+          "cobertura": 0.7619
+        },
+        "txt": {
+          "casos": 106,
+          "entregues": 105,
+          "tarjados_ou_tratados": 96,
+          "passaram": 9,
+          "nao_entregues": 1,
+          "passaram_em_parte": 9,
+          "sinalizados": 0,
+          "cobertura": 0.9143
+        },
+        "xlsx": {
+          "casos": 34,
+          "entregues": 34,
+          "tarjados_ou_tratados": 34,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "razoes": {
+        "tarjado só em parte (NOME)": 34,
+        "tarjado só em parte (LOCALIDADE,NOME)": 3,
+        "não detectado": 1
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█ Sampaio | █ █ █ █": 1,
+        "█ █ Damasceno": 1,
+        "█ █ Leão █ █ | █ █ █": 1,
+        "GUILHERME █ █ █ █ █ | █ █ █ █": 1,
+        "█ █ de Damasceno": 1,
+        "█ █ █ da █ █ | █ █ █ █": 1,
+        "█ █ █ █ | Clarice da Rocha Rezende": 1,
+        "Dom █ █ █ | █ █ █ █": 1,
+        "Uelton █ █ █ | █ █": 1,
+        "█ █ █ | Kaylane █ █ █ █ █": 1,
+        "█ █ | █ █ Guimarães": 1,
+        "UELTON █ █ █ █ | █ █ █ █": 1,
+        "█ █ Pimenta da Rosa | █ █ █ █": 1,
+        "█ █ █ Aparecida | █ █ █": 1,
+        "█ █ Cardoso | █ █": 1,
+        "█ █ | █ █ Cavalcante": 1,
+        "█ █ de Brandão": 1,
+        "BENICIO █ █ █ █ | █ █ █": 1,
+        "█ █ █ | █ █ Macedo": 1,
+        "Ranieri █ | █ █ █ █": 1
+      }
+    },
+    "FILIACAO_SINDICAL": {
+      "casos": 427,
+      "entregues": 421,
+      "tarjados_ou_tratados": 210,
+      "passaram": 211,
+      "nao_entregues": 6,
+      "passaram_em_parte": 162,
+      "sinalizados": 3,
+      "cobertura": 0.4988,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 34,
+          "entregues": 34,
+          "tarjados_ou_tratados": 19,
+          "passaram": 15,
+          "nao_entregues": 0,
+          "passaram_em_parte": 9,
+          "sinalizados": 1,
+          "cobertura": 0.5588
+        },
+        "escaneado": {
+          "casos": 21,
+          "entregues": 21,
+          "tarjados_ou_tratados": 7,
+          "passaram": 14,
+          "nao_entregues": 0,
+          "passaram_em_parte": 12,
+          "sinalizados": 0,
+          "cobertura": 0.3333
+        },
+        "quebra_linha": {
+          "casos": 46,
+          "entregues": 45,
+          "tarjados_ou_tratados": 22,
+          "passaram": 23,
+          "nao_entregues": 1,
+          "passaram_em_parte": 19,
+          "sinalizados": 0,
+          "cobertura": 0.4889
+        },
+        "rodape": {
+          "casos": 29,
+          "entregues": 28,
+          "tarjados_ou_tratados": 10,
+          "passaram": 18,
+          "nao_entregues": 1,
+          "passaram_em_parte": 15,
+          "sinalizados": 0,
+          "cobertura": 0.3571
+        },
+        "tabela": {
+          "casos": 65,
+          "entregues": 65,
+          "tarjados_ou_tratados": 31,
+          "passaram": 34,
+          "nao_entregues": 0,
+          "passaram_em_parte": 26,
+          "sinalizados": 0,
+          "cobertura": 0.4769
+        },
+        "texto": {
+          "casos": 232,
+          "entregues": 228,
+          "tarjados_ou_tratados": 121,
+          "passaram": 107,
+          "nao_entregues": 4,
+          "passaram_em_parte": 81,
+          "sinalizados": 2,
+          "cobertura": 0.5307
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 163,
+          "entregues": 163,
+          "tarjados_ou_tratados": 82,
+          "passaram": 81,
+          "nao_entregues": 0,
+          "passaram_em_parte": 61,
+          "sinalizados": 1,
+          "cobertura": 0.5031
+        },
+        "pdf": {
+          "casos": 104,
+          "entregues": 99,
+          "tarjados_ou_tratados": 57,
+          "passaram": 42,
+          "nao_entregues": 5,
+          "passaram_em_parte": 33,
+          "sinalizados": 0,
+          "cobertura": 0.5758
+        },
+        "pdf_escaneado": {
+          "casos": 21,
+          "entregues": 21,
+          "tarjados_ou_tratados": 7,
+          "passaram": 14,
+          "nao_entregues": 0,
+          "passaram_em_parte": 12,
+          "sinalizados": 0,
+          "cobertura": 0.3333
+        },
+        "txt": {
+          "casos": 107,
+          "entregues": 106,
+          "tarjados_ou_tratados": 49,
+          "passaram": 57,
+          "nao_entregues": 1,
+          "passaram_em_parte": 42,
+          "sinalizados": 2,
+          "cobertura": 0.4623
+        },
+        "xlsx": {
+          "casos": 32,
+          "entregues": 32,
+          "tarjados_ou_tratados": 15,
+          "passaram": 17,
+          "nao_entregues": 0,
+          "passaram_em_parte": 14,
+          "sinalizados": 0,
+          "cobertura": 0.4688
+        }
+      },
+      "razoes": {
+        "tarjado só em parte (FILIACAO_SINDICAL)": 162,
+        "não detectado": 46,
+        "detectado e só sinalizado (FILIACAO_SINDICAL)": 3
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█ █ █ █ Trabalhadores em Saúde": 53,
+        "█ █ dos professores da rede pública": 51,
+        "█ ao SINPRO-DF": 49,
+        "█ AO SINPRO-DF": 4,
+        "█ █ █ █ TRABALHADORES EM SAÚDE": 3,
+        "█ █ DOS PROFESSORES DA REDE PÚBLICA": 2
+      }
+    },
+    "FUNCAO_LOTACAO": {
+      "casos": 333,
+      "entregues": 328,
+      "tarjados_ou_tratados": 256,
+      "passaram": 72,
+      "nao_entregues": 5,
+      "passaram_em_parte": 0,
+      "sinalizados": 2,
+      "cobertura": 0.7805,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 31,
+          "entregues": 30,
+          "tarjados_ou_tratados": 23,
+          "passaram": 7,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7667
+        },
+        "escaneado": {
+          "casos": 28,
+          "entregues": 28,
+          "tarjados_ou_tratados": 18,
+          "passaram": 10,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.6429
+        },
+        "quebra_linha": {
+          "casos": 36,
+          "entregues": 35,
+          "tarjados_ou_tratados": 33,
+          "passaram": 2,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9429
+        },
+        "rodape": {
+          "casos": 25,
+          "entregues": 25,
+          "tarjados_ou_tratados": 20,
+          "passaram": 5,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8
+        },
+        "tabela": {
+          "casos": 58,
+          "entregues": 56,
+          "tarjados_ou_tratados": 30,
+          "passaram": 26,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 2,
+          "cobertura": 0.5357
+        },
+        "texto": {
+          "casos": 155,
+          "entregues": 154,
+          "tarjados_ou_tratados": 132,
+          "passaram": 22,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8571
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 125,
+          "entregues": 124,
+          "tarjados_ou_tratados": 101,
+          "passaram": 23,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8145
+        },
+        "pdf": {
+          "casos": 90,
+          "entregues": 86,
+          "tarjados_ou_tratados": 70,
+          "passaram": 16,
+          "nao_entregues": 4,
+          "passaram_em_parte": 0,
+          "sinalizados": 1,
+          "cobertura": 0.814
+        },
+        "pdf_escaneado": {
+          "casos": 28,
+          "entregues": 28,
+          "tarjados_ou_tratados": 18,
+          "passaram": 10,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.6429
+        },
+        "txt": {
+          "casos": 73,
+          "entregues": 73,
+          "tarjados_ou_tratados": 59,
+          "passaram": 14,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8082
+        },
+        "xlsx": {
+          "casos": 17,
+          "entregues": 17,
+          "tarjados_ou_tratados": 8,
+          "passaram": 9,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 1,
+          "cobertura": 0.4706
+        }
+      },
+      "sinalizados_por_tipo": {
+        "SAUDE": 2
+      },
+      "sinalizados_quase_identificador": 0,
+      "razoes": {
+        "não detectado": 71,
+        "detectado para tarja, mas legível (QUASE_IDENTIFICADOR)": 1
+      },
+      "parciais_o_que_ficou_visivel": {}
+    },
+    "GENETICO_BIOMETRICO": {
+      "casos": 441,
+      "entregues": 433,
+      "tarjados_ou_tratados": 36,
+      "passaram": 397,
+      "nao_entregues": 8,
+      "passaram_em_parte": 124,
+      "sinalizados": 2,
+      "cobertura": 0.0831,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 55,
+          "entregues": 54,
+          "tarjados_ou_tratados": 0,
+          "passaram": 54,
+          "nao_entregues": 1,
+          "passaram_em_parte": 29,
+          "sinalizados": 2,
+          "cobertura": 0.0
+        },
+        "escaneado": {
+          "casos": 14,
+          "entregues": 14,
+          "tarjados_ou_tratados": 0,
+          "passaram": 14,
+          "nao_entregues": 0,
+          "passaram_em_parte": 6,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "quebra_linha": {
+          "casos": 48,
+          "entregues": 45,
+          "tarjados_ou_tratados": 0,
+          "passaram": 45,
+          "nao_entregues": 3,
+          "passaram_em_parte": 18,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "rodape": {
+          "casos": 38,
+          "entregues": 38,
+          "tarjados_ou_tratados": 4,
+          "passaram": 34,
+          "nao_entregues": 0,
+          "passaram_em_parte": 11,
+          "sinalizados": 0,
+          "cobertura": 0.1053
+        },
+        "tabela": {
+          "casos": 66,
+          "entregues": 65,
+          "tarjados_ou_tratados": 6,
+          "passaram": 59,
+          "nao_entregues": 1,
+          "passaram_em_parte": 10,
+          "sinalizados": 0,
+          "cobertura": 0.0923
+        },
+        "texto": {
+          "casos": 220,
+          "entregues": 217,
+          "tarjados_ou_tratados": 26,
+          "passaram": 191,
+          "nao_entregues": 3,
+          "passaram_em_parte": 50,
+          "sinalizados": 0,
+          "cobertura": 0.1198
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 149,
+          "entregues": 145,
+          "tarjados_ou_tratados": 12,
+          "passaram": 133,
+          "nao_entregues": 4,
+          "passaram_em_parte": 38,
+          "sinalizados": 0,
+          "cobertura": 0.0828
+        },
+        "pdf": {
+          "casos": 131,
+          "entregues": 128,
+          "tarjados_ou_tratados": 9,
+          "passaram": 119,
+          "nao_entregues": 3,
+          "passaram_em_parte": 39,
+          "sinalizados": 2,
+          "cobertura": 0.0703
+        },
+        "pdf_escaneado": {
+          "casos": 14,
+          "entregues": 14,
+          "tarjados_ou_tratados": 0,
+          "passaram": 14,
+          "nao_entregues": 0,
+          "passaram_em_parte": 6,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "txt": {
+          "casos": 115,
+          "entregues": 114,
+          "tarjados_ou_tratados": 15,
+          "passaram": 99,
+          "nao_entregues": 1,
+          "passaram_em_parte": 34,
+          "sinalizados": 0,
+          "cobertura": 0.1316
+        },
+        "xlsx": {
+          "casos": 32,
+          "entregues": 32,
+          "tarjados_ou_tratados": 0,
+          "passaram": 32,
+          "nao_entregues": 0,
+          "passaram_em_parte": 7,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        }
+      },
+      "razoes": {
+        "não detectado": 270,
+        "tarjado só em parte (SAUDE)": 64,
+        "tarjado só em parte (GENETICO_BIOMETRICO)": 36,
+        "tarjado só em parte (NOME)": 13,
+        "tarjado só em parte": 10,
+        "detectado e só sinalizado (SAUDE)": 1,
+        "detectado e só sinalizado (GENETICO_BIOMETRICO)": 1,
+        "tarjado só em parte (NOME,SAUDE)": 1,
+        "detectado para tarja, mas legível (NOME)": 1
+      },
+      "parciais_o_que_ficou_visivel": {
+        "positivo no █ █ para a █ █ █": 41,
+        "o padrão de █ █": 35,
+        "█ █ no █ █": 9,
+        "O █ BIOMÉTRICO FACIAL": 7,
+        "MUTAÇÃO PATOGÊNICA NO █ █": 5,
+        "█ 47,XXY": 5,
+        "█ █ █ DE 99,99%": 5,
+        "POSITIVO NO █ █ PARA A █ █ █": 3,
+        "o modelo █ █": 3,
+        "mutação █ █ █ █": 2,
+        "█ █ █ █ █ CFTR": 1,
+        "█ DE PATERNIDADE DE 99,99%": 1,
+        "positivo no █ █ para a █ de █": 1,
+        "█ PATOGÊNICA NO █ █": 1,
+        "█ █ NO █ █": 1,
+        "a variante patogênica no █ █": 1,
+        "█ █ █ █NA": 1,
+        "O PADRÃO DE █ █": 1,
+        "█ █ no gene BRCA1": 1
+      }
+    },
+    "MENOR_DOCUMENTO": {
+      "casos": 109,
+      "entregues": 107,
+      "tarjados_ou_tratados": 107,
+      "passaram": 0,
+      "nao_entregues": 2,
+      "passaram_em_parte": 0,
+      "sinalizados": 0,
+      "cobertura": 1.0,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 12,
+          "entregues": 11,
+          "tarjados_ou_tratados": 11,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "escaneado": {
+          "casos": 4,
+          "entregues": 4,
+          "tarjados_ou_tratados": 4,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "quebra_linha": {
+          "casos": 6,
+          "entregues": 5,
+          "tarjados_ou_tratados": 5,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "rodape": {
+          "casos": 7,
+          "entregues": 7,
+          "tarjados_ou_tratados": 7,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "tabela": {
+          "casos": 17,
+          "entregues": 17,
+          "tarjados_ou_tratados": 17,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "texto": {
+          "casos": 63,
+          "entregues": 63,
+          "tarjados_ou_tratados": 63,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 42,
+          "entregues": 42,
+          "tarjados_ou_tratados": 42,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "pdf": {
+          "casos": 25,
+          "entregues": 23,
+          "tarjados_ou_tratados": 23,
+          "passaram": 0,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "pdf_escaneado": {
+          "casos": 4,
+          "entregues": 4,
+          "tarjados_ou_tratados": 4,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "txt": {
+          "casos": 28,
+          "entregues": 28,
+          "tarjados_ou_tratados": 28,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "xlsx": {
+          "casos": 10,
+          "entregues": 10,
+          "tarjados_ou_tratados": 10,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "por_subtipo": {
+        "CPF": {
+          "casos": 56,
+          "entregues": 55,
+          "tarjados_ou_tratados": 55,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "cartão SUS": {
+          "casos": 53,
+          "entregues": 52,
+          "tarjados_ou_tratados": 52,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "razoes": {},
+      "parciais_o_que_ficou_visivel": {}
+    },
+    "MENOR_ESCOLA": {
+      "casos": 140,
+      "entregues": 138,
+      "tarjados_ou_tratados": 0,
+      "passaram": 138,
+      "nao_entregues": 2,
+      "passaram_em_parte": 111,
+      "sinalizados": 0,
+      "cobertura": 0.0,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 16,
+          "entregues": 15,
+          "tarjados_ou_tratados": 0,
+          "passaram": 15,
+          "nao_entregues": 1,
+          "passaram_em_parte": 10,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "escaneado": {
+          "casos": 3,
+          "entregues": 3,
+          "tarjados_ou_tratados": 0,
+          "passaram": 3,
+          "nao_entregues": 0,
+          "passaram_em_parte": 3,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "quebra_linha": {
+          "casos": 10,
+          "entregues": 10,
+          "tarjados_ou_tratados": 0,
+          "passaram": 10,
+          "nao_entregues": 0,
+          "passaram_em_parte": 9,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "rodape": {
+          "casos": 13,
+          "entregues": 13,
+          "tarjados_ou_tratados": 0,
+          "passaram": 13,
+          "nao_entregues": 0,
+          "passaram_em_parte": 10,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "tabela": {
+          "casos": 23,
+          "entregues": 23,
+          "tarjados_ou_tratados": 0,
+          "passaram": 23,
+          "nao_entregues": 0,
+          "passaram_em_parte": 17,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "texto": {
+          "casos": 75,
+          "entregues": 74,
+          "tarjados_ou_tratados": 0,
+          "passaram": 74,
+          "nao_entregues": 1,
+          "passaram_em_parte": 62,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 52,
+          "entregues": 52,
+          "tarjados_ou_tratados": 0,
+          "passaram": 52,
+          "nao_entregues": 0,
+          "passaram_em_parte": 42,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "pdf": {
+          "casos": 34,
+          "entregues": 32,
+          "tarjados_ou_tratados": 0,
+          "passaram": 32,
+          "nao_entregues": 2,
+          "passaram_em_parte": 28,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "pdf_escaneado": {
+          "casos": 3,
+          "entregues": 3,
+          "tarjados_ou_tratados": 0,
+          "passaram": 3,
+          "nao_entregues": 0,
+          "passaram_em_parte": 3,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "txt": {
+          "casos": 41,
+          "entregues": 41,
+          "tarjados_ou_tratados": 0,
+          "passaram": 41,
+          "nao_entregues": 0,
+          "passaram_em_parte": 33,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "xlsx": {
+          "casos": 10,
+          "entregues": 10,
+          "tarjados_ou_tratados": 0,
+          "passaram": 10,
+          "nao_entregues": 0,
+          "passaram_em_parte": 5,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        }
+      },
+      "razoes": {
+        "tarjado só em parte (LOCALIDADE)": 80,
+        "tarjado só em parte": 30,
+        "não detectado": 27,
+        "tarjado só em parte (ENDERECO,LOCALIDADE)": 1
+      },
+      "parciais_o_que_ficou_visivel": {
+        "Escola Municipal █ █": 12,
+        "Escola Estadual █ █ II": 12,
+        "Centro de Educação Infantil 27 de █ █": 3,
+        "Escola Classe 17 de █": 3,
+        "Centro de Ensino Médio 05 de █": 3,
+        "Centro de Educação Infantil 09 de █ █": 3,
+        "Escola Classe 22 de █": 2,
+        "Escola Classe 12 de █": 2,
+        "Centro de Ensino Fundamental 18 do █": 2,
+        "Escola Classe 24 de █": 2,
+        "ESCOLA ESTADUAL █ █ II": 2,
+        "Centro de Educação Infantil 21 de █ █": 2,
+        "Centro de Ensino Fundamental 15 do █": 2,
+        "Jardim de Infância 20 de █": 2,
+        "Centro de Ensino Fundamental 02 do █": 2,
+        "Escola Classe 10 de █": 2,
+        "Escola Classe 04 de █": 2,
+        "Escola Classe 25 de █": 1,
+        "Centro de Ensino Fundamental 26 do █": 1,
+        "JARDIM DE INFÂNCIA 18 DE █": 1
+      }
+    },
+    "MENOR_IDADE": {
+      "casos": 249,
+      "entregues": 245,
+      "tarjados_ou_tratados": 228,
+      "passaram": 17,
+      "nao_entregues": 4,
+      "passaram_em_parte": 0,
+      "sinalizados": 0,
+      "cobertura": 0.9306,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 28,
+          "entregues": 26,
+          "tarjados_ou_tratados": 22,
+          "passaram": 4,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8462
+        },
+        "escaneado": {
+          "casos": 7,
+          "entregues": 7,
+          "tarjados_ou_tratados": 7,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "quebra_linha": {
+          "casos": 16,
+          "entregues": 15,
+          "tarjados_ou_tratados": 11,
+          "passaram": 4,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7333
+        },
+        "rodape": {
+          "casos": 20,
+          "entregues": 20,
+          "tarjados_ou_tratados": 19,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.95
+        },
+        "tabela": {
+          "casos": 40,
+          "entregues": 40,
+          "tarjados_ou_tratados": 39,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.975
+        },
+        "texto": {
+          "casos": 138,
+          "entregues": 137,
+          "tarjados_ou_tratados": 130,
+          "passaram": 7,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9489
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 94,
+          "entregues": 94,
+          "tarjados_ou_tratados": 88,
+          "passaram": 6,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9362
+        },
+        "pdf": {
+          "casos": 59,
+          "entregues": 55,
+          "tarjados_ou_tratados": 50,
+          "passaram": 5,
+          "nao_entregues": 4,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9091
+        },
+        "pdf_escaneado": {
+          "casos": 7,
+          "entregues": 7,
+          "tarjados_ou_tratados": 7,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "txt": {
+          "casos": 69,
+          "entregues": 69,
+          "tarjados_ou_tratados": 64,
+          "passaram": 5,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9275
+        },
+        "xlsx": {
+          "casos": 20,
+          "entregues": 20,
+          "tarjados_ou_tratados": 19,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.95
+        }
+      },
+      "razoes": {
+        "não detectado": 17
+      },
+      "parciais_o_que_ficou_visivel": {}
+    },
+    "MENOR_INICIAIS": {
+      "casos": 91,
+      "entregues": 90,
+      "tarjados_ou_tratados": 65,
+      "passaram": 25,
+      "nao_entregues": 1,
+      "passaram_em_parte": 4,
+      "sinalizados": 1,
+      "cobertura": 0.7222,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 9,
+          "entregues": 9,
+          "tarjados_ou_tratados": 6,
+          "passaram": 3,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.6667
+        },
+        "escaneado": {
+          "casos": 2,
+          "entregues": 2,
+          "tarjados_ou_tratados": 1,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.5
+        },
+        "quebra_linha": {
+          "casos": 8,
+          "entregues": 8,
+          "tarjados_ou_tratados": 3,
+          "passaram": 5,
+          "nao_entregues": 0,
+          "passaram_em_parte": 4,
+          "sinalizados": 0,
+          "cobertura": 0.375
+        },
+        "rodape": {
+          "casos": 9,
+          "entregues": 9,
+          "tarjados_ou_tratados": 7,
+          "passaram": 2,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7778
+        },
+        "tabela": {
+          "casos": 13,
+          "entregues": 13,
+          "tarjados_ou_tratados": 11,
+          "passaram": 2,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8462
+        },
+        "texto": {
+          "casos": 50,
+          "entregues": 49,
+          "tarjados_ou_tratados": 37,
+          "passaram": 12,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 1,
+          "cobertura": 0.7551
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 39,
+          "entregues": 39,
+          "tarjados_ou_tratados": 28,
+          "passaram": 11,
+          "nao_entregues": 0,
+          "passaram_em_parte": 2,
+          "sinalizados": 1,
+          "cobertura": 0.7179
+        },
+        "pdf": {
+          "casos": 17,
+          "entregues": 16,
+          "tarjados_ou_tratados": 13,
+          "passaram": 3,
+          "nao_entregues": 1,
+          "passaram_em_parte": 1,
+          "sinalizados": 0,
+          "cobertura": 0.8125
+        },
+        "pdf_escaneado": {
+          "casos": 2,
+          "entregues": 2,
+          "tarjados_ou_tratados": 1,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.5
+        },
+        "txt": {
+          "casos": 27,
+          "entregues": 27,
+          "tarjados_ou_tratados": 18,
+          "passaram": 9,
+          "nao_entregues": 0,
+          "passaram_em_parte": 1,
+          "sinalizados": 0,
+          "cobertura": 0.6667
+        },
+        "xlsx": {
+          "casos": 6,
+          "entregues": 6,
+          "tarjados_ou_tratados": 5,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8333
+        }
+      },
+      "razoes": {
+        "não detectado": 21,
+        "tarjado só em parte": 3,
+        "tarjado só em parte (NOME)": 1
+      },
+      "parciais_o_que_ficou_visivel": {
+        "B. █": 1,
+        "S. █.": 1,
+        "E.M. █.█.": 1,
+        "█.█. D.": 1
+      }
+    },
+    "MENOR_NOME": {
+      "casos": 158,
+      "entregues": 155,
+      "tarjados_ou_tratados": 152,
+      "passaram": 3,
+      "nao_entregues": 3,
+      "passaram_em_parte": 3,
+      "sinalizados": 0,
+      "cobertura": 0.9806,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 19,
+          "entregues": 17,
+          "tarjados_ou_tratados": 17,
+          "passaram": 0,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "escaneado": {
+          "casos": 5,
+          "entregues": 5,
+          "tarjados_ou_tratados": 5,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "quebra_linha": {
+          "casos": 8,
+          "entregues": 7,
+          "tarjados_ou_tratados": 4,
+          "passaram": 3,
+          "nao_entregues": 1,
+          "passaram_em_parte": 3,
+          "sinalizados": 0,
+          "cobertura": 0.5714
+        },
+        "rodape": {
+          "casos": 11,
+          "entregues": 11,
+          "tarjados_ou_tratados": 11,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "tabela": {
+          "casos": 27,
+          "entregues": 27,
+          "tarjados_ou_tratados": 27,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "texto": {
+          "casos": 88,
+          "entregues": 88,
+          "tarjados_ou_tratados": 88,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 55,
+          "entregues": 55,
+          "tarjados_ou_tratados": 54,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 1,
+          "sinalizados": 0,
+          "cobertura": 0.9818
+        },
+        "pdf": {
+          "casos": 42,
+          "entregues": 39,
+          "tarjados_ou_tratados": 37,
+          "passaram": 2,
+          "nao_entregues": 3,
+          "passaram_em_parte": 2,
+          "sinalizados": 0,
+          "cobertura": 0.9487
+        },
+        "pdf_escaneado": {
+          "casos": 5,
+          "entregues": 5,
+          "tarjados_ou_tratados": 5,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "txt": {
+          "casos": 42,
+          "entregues": 42,
+          "tarjados_ou_tratados": 42,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "xlsx": {
+          "casos": 14,
+          "entregues": 14,
+          "tarjados_ou_tratados": 14,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "razoes": {
+        "tarjado só em parte (NOME)": 3
+      },
+      "parciais_o_que_ficou_visivel": {
+        "Uelton █ █": 1,
+        "█ █ da Rocha Pacheco": 1,
+        "█ █ Sales Sampaio": 1
+      }
+    },
+    "NOME": {
+      "casos": 9715,
+      "entregues": 9556,
+      "tarjados_ou_tratados": 9344,
+      "passaram": 212,
+      "nao_entregues": 159,
+      "passaram_em_parte": 150,
+      "sinalizados": 0,
+      "cobertura": 0.9778,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 1054,
+          "entregues": 1036,
+          "tarjados_ou_tratados": 966,
+          "passaram": 70,
+          "nao_entregues": 18,
+          "passaram_em_parte": 44,
+          "sinalizados": 0,
+          "cobertura": 0.9324
+        },
+        "erro_digitacao": {
+          "casos": 354,
+          "entregues": 349,
+          "tarjados_ou_tratados": 345,
+          "passaram": 4,
+          "nao_entregues": 5,
+          "passaram_em_parte": 4,
+          "sinalizados": 0,
+          "cobertura": 0.9885
+        },
+        "escaneado": {
+          "casos": 443,
+          "entregues": 436,
+          "tarjados_ou_tratados": 397,
+          "passaram": 39,
+          "nao_entregues": 7,
+          "passaram_em_parte": 22,
+          "sinalizados": 0,
+          "cobertura": 0.9106
+        },
+        "quebra_linha": {
+          "casos": 964,
+          "entregues": 943,
+          "tarjados_ou_tratados": 924,
+          "passaram": 19,
+          "nao_entregues": 21,
+          "passaram_em_parte": 16,
+          "sinalizados": 0,
+          "cobertura": 0.9799
+        },
+        "rodape": {
+          "casos": 713,
+          "entregues": 700,
+          "tarjados_ou_tratados": 696,
+          "passaram": 4,
+          "nao_entregues": 13,
+          "passaram_em_parte": 4,
+          "sinalizados": 0,
+          "cobertura": 0.9943
+        },
+        "tabela": {
+          "casos": 621,
+          "entregues": 615,
+          "tarjados_ou_tratados": 613,
+          "passaram": 2,
+          "nao_entregues": 6,
+          "passaram_em_parte": 1,
+          "sinalizados": 0,
+          "cobertura": 0.9967
+        },
+        "texto": {
+          "casos": 5566,
+          "entregues": 5477,
+          "tarjados_ou_tratados": 5403,
+          "passaram": 74,
+          "nao_entregues": 89,
+          "passaram_em_parte": 59,
+          "sinalizados": 0,
+          "cobertura": 0.9865
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 3709,
+          "entregues": 3654,
+          "tarjados_ou_tratados": 3616,
+          "passaram": 38,
+          "nao_entregues": 55,
+          "passaram_em_parte": 26,
+          "sinalizados": 0,
+          "cobertura": 0.9896
+        },
+        "pdf": {
+          "casos": 2721,
+          "entregues": 2637,
+          "tarjados_ou_tratados": 2531,
+          "passaram": 106,
+          "nao_entregues": 84,
+          "passaram_em_parte": 88,
+          "sinalizados": 0,
+          "cobertura": 0.9598
+        },
+        "pdf_escaneado": {
+          "casos": 443,
+          "entregues": 436,
+          "tarjados_ou_tratados": 397,
+          "passaram": 39,
+          "nao_entregues": 7,
+          "passaram_em_parte": 22,
+          "sinalizados": 0,
+          "cobertura": 0.9106
+        },
+        "txt": {
+          "casos": 2517,
+          "entregues": 2504,
+          "tarjados_ou_tratados": 2476,
+          "passaram": 28,
+          "nao_entregues": 13,
+          "passaram_em_parte": 14,
+          "sinalizados": 0,
+          "cobertura": 0.9888
+        },
+        "xlsx": {
+          "casos": 325,
+          "entregues": 325,
+          "tarjados_ou_tratados": 324,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9969
+        }
+      },
+      "por_papel": {
+        "principal": {
+          "casos": 459,
+          "entregues": 452,
+          "tarjados_ou_tratados": 433,
+          "passaram": 19,
+          "nao_entregues": 7,
+          "passaram_em_parte": 15,
+          "sinalizados": 0,
+          "cobertura": 0.958
+        },
+        "secundario": {
+          "casos": 8261,
+          "entregues": 8124,
+          "tarjados_ou_tratados": 7946,
+          "passaram": 178,
+          "nao_entregues": 137,
+          "passaram_em_parte": 123,
+          "sinalizados": 0,
+          "cobertura": 0.9781
+        },
+        "assinatura": {
+          "casos": 611,
+          "entregues": 601,
+          "tarjados_ou_tratados": 598,
+          "passaram": 3,
+          "nao_entregues": 10,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.995
+        },
+        "ata": {
+          "casos": 344,
+          "entregues": 339,
+          "tarjados_ou_tratados": 327,
+          "passaram": 12,
+          "nao_entregues": 5,
+          "passaram_em_parte": 12,
+          "sinalizados": 0,
+          "cobertura": 0.9646
+        },
+        "responsavel": {
+          "casos": 40,
+          "entregues": 40,
+          "tarjados_ou_tratados": 40,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "razoes": {
+        "tarjado só em parte (NOME)": 127,
+        "não detectado": 62,
+        "tarjado só em parte (LOCALIDADE)": 11,
+        "tarjado só em parte": 7,
+        "tarjado só em parte (LOCALIDADE,NOME)": 5
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█ █ Câmara": 3,
+        "█ █ Sampaio": 2,
+        "█ █ Freitas": 2,
+        "█ █ Cavalcante": 2,
+        "█ █ Guerra": 2,
+        "█ █ █ Guerra": 2,
+        "ADAILTON █ █": 2,
+        "█ Rios Cardoso": 1,
+        "█ █ █ █ Pacheco": 1,
+        "JHONATAN █ █ █": 1,
+        "█ █ █ Azevedo": 1,
+        "Ketlyn Sampaio █ █ Fernandes": 1,
+        "█ █ █ █ Rodrigues": 1,
+        "█ █ █ Vargas": 1,
+        "█ █ █ Farias": 1,
+        "█ Mendonça": 1,
+        "█ █ Sousa": 1,
+        "█ █ █ █ █ █ Câmara": 1,
+        "█ █ █ █ DA ROSA": 1,
+        "█ █ █ █ da Rosa": 1
+      }
+    },
+    "OPINIAO_POLITICA": {
+      "casos": 479,
+      "entregues": 469,
+      "tarjados_ou_tratados": 333,
+      "passaram": 136,
+      "nao_entregues": 10,
+      "passaram_em_parte": 19,
+      "sinalizados": 8,
+      "cobertura": 0.71,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 52,
+          "entregues": 51,
+          "tarjados_ou_tratados": 28,
+          "passaram": 23,
+          "nao_entregues": 1,
+          "passaram_em_parte": 3,
+          "sinalizados": 7,
+          "cobertura": 0.549
+        },
+        "escaneado": {
+          "casos": 11,
+          "entregues": 11,
+          "tarjados_ou_tratados": 9,
+          "passaram": 2,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8182
+        },
+        "quebra_linha": {
+          "casos": 44,
+          "entregues": 43,
+          "tarjados_ou_tratados": 34,
+          "passaram": 9,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7907
+        },
+        "rodape": {
+          "casos": 44,
+          "entregues": 44,
+          "tarjados_ou_tratados": 35,
+          "passaram": 9,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7955
+        },
+        "tabela": {
+          "casos": 93,
+          "entregues": 92,
+          "tarjados_ou_tratados": 66,
+          "passaram": 26,
+          "nao_entregues": 1,
+          "passaram_em_parte": 5,
+          "sinalizados": 0,
+          "cobertura": 0.7174
+        },
+        "texto": {
+          "casos": 235,
+          "entregues": 228,
+          "tarjados_ou_tratados": 161,
+          "passaram": 67,
+          "nao_entregues": 7,
+          "passaram_em_parte": 11,
+          "sinalizados": 1,
+          "cobertura": 0.7061
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 166,
+          "entregues": 160,
+          "tarjados_ou_tratados": 114,
+          "passaram": 46,
+          "nao_entregues": 6,
+          "passaram_em_parte": 6,
+          "sinalizados": 0,
+          "cobertura": 0.7125
+        },
+        "pdf": {
+          "casos": 135,
+          "entregues": 131,
+          "tarjados_ou_tratados": 91,
+          "passaram": 40,
+          "nao_entregues": 4,
+          "passaram_em_parte": 7,
+          "sinalizados": 7,
+          "cobertura": 0.6947
+        },
+        "pdf_escaneado": {
+          "casos": 11,
+          "entregues": 11,
+          "tarjados_ou_tratados": 9,
+          "passaram": 2,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8182
+        },
+        "txt": {
+          "casos": 120,
+          "entregues": 120,
+          "tarjados_ou_tratados": 86,
+          "passaram": 34,
+          "nao_entregues": 0,
+          "passaram_em_parte": 1,
+          "sinalizados": 1,
+          "cobertura": 0.7167
+        },
+        "xlsx": {
+          "casos": 47,
+          "entregues": 47,
+          "tarjados_ou_tratados": 33,
+          "passaram": 14,
+          "nao_entregues": 0,
+          "passaram_em_parte": 5,
+          "sinalizados": 0,
+          "cobertura": 0.7021
+        }
+      },
+      "razoes": {
+        "não detectado": 109,
+        "tarjado só em parte (OPINIAO_POLITICA)": 19,
+        "detectado e só sinalizado (OPINIAO_POLITICA)": 6,
+        "detectado para tarja, mas legível (OPINIAO_POLITICA)": 2
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█ █ █ monarquista": 16,
+        "█ █ █ MONARQUISTA": 3
+      }
+    },
+    "ORIGEM_RACIAL": {
+      "casos": 435,
+      "entregues": 426,
+      "tarjados_ou_tratados": 300,
+      "passaram": 126,
+      "nao_entregues": 9,
+      "passaram_em_parte": 61,
+      "sinalizados": 18,
+      "cobertura": 0.7042,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 42,
+          "entregues": 40,
+          "tarjados_ou_tratados": 19,
+          "passaram": 21,
+          "nao_entregues": 2,
+          "passaram_em_parte": 1,
+          "sinalizados": 17,
+          "cobertura": 0.475
+        },
+        "escaneado": {
+          "casos": 22,
+          "entregues": 22,
+          "tarjados_ou_tratados": 17,
+          "passaram": 5,
+          "nao_entregues": 0,
+          "passaram_em_parte": 2,
+          "sinalizados": 1,
+          "cobertura": 0.7727
+        },
+        "quebra_linha": {
+          "casos": 47,
+          "entregues": 47,
+          "tarjados_ou_tratados": 15,
+          "passaram": 32,
+          "nao_entregues": 0,
+          "passaram_em_parte": 13,
+          "sinalizados": 0,
+          "cobertura": 0.3191
+        },
+        "rodape": {
+          "casos": 28,
+          "entregues": 27,
+          "tarjados_ou_tratados": 22,
+          "passaram": 5,
+          "nao_entregues": 1,
+          "passaram_em_parte": 2,
+          "sinalizados": 0,
+          "cobertura": 0.8148
+        },
+        "tabela": {
+          "casos": 58,
+          "entregues": 57,
+          "tarjados_ou_tratados": 51,
+          "passaram": 6,
+          "nao_entregues": 1,
+          "passaram_em_parte": 2,
+          "sinalizados": 0,
+          "cobertura": 0.8947
+        },
+        "texto": {
+          "casos": 238,
+          "entregues": 233,
+          "tarjados_ou_tratados": 176,
+          "passaram": 57,
+          "nao_entregues": 5,
+          "passaram_em_parte": 41,
+          "sinalizados": 0,
+          "cobertura": 0.7554
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 174,
+          "entregues": 171,
+          "tarjados_ou_tratados": 123,
+          "passaram": 48,
+          "nao_entregues": 3,
+          "passaram_em_parte": 22,
+          "sinalizados": 9,
+          "cobertura": 0.7193
+        },
+        "pdf": {
+          "casos": 119,
+          "entregues": 113,
+          "tarjados_ou_tratados": 77,
+          "passaram": 36,
+          "nao_entregues": 6,
+          "passaram_em_parte": 18,
+          "sinalizados": 6,
+          "cobertura": 0.6814
+        },
+        "pdf_escaneado": {
+          "casos": 22,
+          "entregues": 22,
+          "tarjados_ou_tratados": 17,
+          "passaram": 5,
+          "nao_entregues": 0,
+          "passaram_em_parte": 2,
+          "sinalizados": 1,
+          "cobertura": 0.7727
+        },
+        "txt": {
+          "casos": 90,
+          "entregues": 90,
+          "tarjados_ou_tratados": 58,
+          "passaram": 32,
+          "nao_entregues": 0,
+          "passaram_em_parte": 17,
+          "sinalizados": 2,
+          "cobertura": 0.6444
+        },
+        "xlsx": {
+          "casos": 30,
+          "entregues": 30,
+          "tarjados_ou_tratados": 25,
+          "passaram": 5,
+          "nao_entregues": 0,
+          "passaram_em_parte": 2,
+          "sinalizados": 0,
+          "cobertura": 0.8333
+        }
+      },
+      "razoes": {
+        "tarjado só em parte (ORIGEM_RACIAL)": 48,
+        "não detectado": 48,
+        "detectado e só sinalizado (ORIGEM_RACIAL)": 17,
+        "tarjado só em parte": 10,
+        "tarjado só em parte (SAUDE)": 3
+      },
+      "parciais_o_que_ficou_visivel": {
+        "de origem █": 35,
+        "█ origem █": 8,
+        "█ do povo Xavante": 7,
+        "█ gena": 3,
+        "█ █ █ █-Kaiowá": 3,
+        "█ rela": 1,
+        "indígena da █ █": 1,
+        "█ gra": 1,
+        "█ mbola": 1,
+        "█ DO POVO XAVANTE": 1
+      }
+    },
+    "PIS_NIS": {
+      "casos": 446,
+      "entregues": 441,
+      "tarjados_ou_tratados": 390,
+      "passaram": 51,
+      "nao_entregues": 5,
+      "passaram_em_parte": 16,
+      "sinalizados": 0,
+      "cobertura": 0.8844,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 53,
+          "entregues": 52,
+          "tarjados_ou_tratados": 52,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "erro_digitacao": {
+          "casos": 44,
+          "entregues": 44,
+          "tarjados_ou_tratados": 44,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "escaneado": {
+          "casos": 11,
+          "entregues": 11,
+          "tarjados_ou_tratados": 11,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "quebra_linha": {
+          "casos": 45,
+          "entregues": 43,
+          "tarjados_ou_tratados": 0,
+          "passaram": 43,
+          "nao_entregues": 2,
+          "passaram_em_parte": 16,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "rodape": {
+          "casos": 38,
+          "entregues": 38,
+          "tarjados_ou_tratados": 38,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "tabela": {
+          "casos": 62,
+          "entregues": 62,
+          "tarjados_ou_tratados": 54,
+          "passaram": 8,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.871
+        },
+        "texto": {
+          "casos": 193,
+          "entregues": 191,
+          "tarjados_ou_tratados": 191,
+          "passaram": 0,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 178,
+          "entregues": 177,
+          "tarjados_ou_tratados": 161,
+          "passaram": 16,
+          "nao_entregues": 1,
+          "passaram_em_parte": 3,
+          "sinalizados": 0,
+          "cobertura": 0.9096
+        },
+        "pdf": {
+          "casos": 115,
+          "entregues": 112,
+          "tarjados_ou_tratados": 97,
+          "passaram": 15,
+          "nao_entregues": 3,
+          "passaram_em_parte": 7,
+          "sinalizados": 0,
+          "cobertura": 0.8661
+        },
+        "pdf_escaneado": {
+          "casos": 11,
+          "entregues": 11,
+          "tarjados_ou_tratados": 11,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "txt": {
+          "casos": 115,
+          "entregues": 114,
+          "tarjados_ou_tratados": 102,
+          "passaram": 12,
+          "nao_entregues": 1,
+          "passaram_em_parte": 6,
+          "sinalizados": 0,
+          "cobertura": 0.8947
+        },
+        "xlsx": {
+          "casos": 27,
+          "entregues": 27,
+          "tarjados_ou_tratados": 19,
+          "passaram": 8,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7037
+        }
+      },
+      "sem_rotulo": {
+        "casos": 93,
+        "entregues": 92,
+        "tarjados_ou_tratados": 80,
+        "passaram": 12,
+        "nao_entregues": 1,
+        "passaram_em_parte": 12,
+        "sinalizados": 0,
+        "cobertura": 0.8696
+      },
+      "razoes": {
+        "não detectado": 35,
+        "tarjado só em parte (PROTOCOLO)": 8,
+        "tarjado só em parte (DOCUMENTO)": 8
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█. 23-1": 1,
+        "█.█. 00-6": 1,
+        "█.█. 33-5": 1,
+        "█ 566934": 1,
+        "█.█. 53-5": 1,
+        "█.█. 95-5": 1,
+        "█ 267130": 1,
+        "█. 50-0": 1,
+        "█ 614928": 1,
+        "█. 83-0": 1,
+        "█.█. 62-9": 1,
+        "█.█. 24-9": 1,
+        "█. 39-2": 1,
+        "█. 33-2": 1,
+        "█ 293038": 1,
+        "█. 48-6": 1
+      }
+    },
+    "PLACA": {
+      "casos": 422,
+      "entregues": 417,
+      "tarjados_ou_tratados": 408,
+      "passaram": 9,
+      "nao_entregues": 5,
+      "passaram_em_parte": 0,
+      "sinalizados": 1,
+      "cobertura": 0.9784,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 41,
+          "entregues": 40,
+          "tarjados_ou_tratados": 40,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "escaneado": {
+          "casos": 13,
+          "entregues": 13,
+          "tarjados_ou_tratados": 13,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "quebra_linha": {
+          "casos": 48,
+          "entregues": 46,
+          "tarjados_ou_tratados": 44,
+          "passaram": 2,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9565
+        },
+        "rodape": {
+          "casos": 21,
+          "entregues": 20,
+          "tarjados_ou_tratados": 20,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "tabela": {
+          "casos": 88,
+          "entregues": 88,
+          "tarjados_ou_tratados": 81,
+          "passaram": 7,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 1,
+          "cobertura": 0.9205
+        },
+        "texto": {
+          "casos": 211,
+          "entregues": 210,
+          "tarjados_ou_tratados": 210,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 152,
+          "entregues": 148,
+          "tarjados_ou_tratados": 147,
+          "passaram": 1,
+          "nao_entregues": 4,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9932
+        },
+        "pdf": {
+          "casos": 111,
+          "entregues": 110,
+          "tarjados_ou_tratados": 110,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "pdf_escaneado": {
+          "casos": 13,
+          "entregues": 13,
+          "tarjados_ou_tratados": 13,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "txt": {
+          "casos": 107,
+          "entregues": 107,
+          "tarjados_ou_tratados": 106,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9907
+        },
+        "xlsx": {
+          "casos": 39,
+          "entregues": 39,
+          "tarjados_ou_tratados": 32,
+          "passaram": 7,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 1,
+          "cobertura": 0.8205
+        }
+      },
+      "sem_rotulo": {
+        "casos": 95,
+        "entregues": 94,
+        "tarjados_ou_tratados": 94,
+        "passaram": 0,
+        "nao_entregues": 1,
+        "passaram_em_parte": 0,
+        "sinalizados": 0,
+        "cobertura": 1.0
+      },
+      "razoes": {
+        "não detectado": 8,
+        "detectado e só sinalizado (SAUDE)": 1
+      },
+      "parciais_o_que_ficou_visivel": {}
+    },
+    "PROCESSO": {
+      "casos": 403,
+      "entregues": 399,
+      "tarjados_ou_tratados": 358,
+      "passaram": 41,
+      "nao_entregues": 4,
+      "passaram_em_parte": 26,
+      "sinalizados": 0,
+      "cobertura": 0.8972,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 41,
+          "entregues": 41,
+          "tarjados_ou_tratados": 41,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "erro_digitacao": {
+          "casos": 50,
+          "entregues": 49,
+          "tarjados_ou_tratados": 49,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "escaneado": {
+          "casos": 12,
+          "entregues": 12,
+          "tarjados_ou_tratados": 12,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "quebra_linha": {
+          "casos": 43,
+          "entregues": 42,
+          "tarjados_ou_tratados": 1,
+          "passaram": 41,
+          "nao_entregues": 1,
+          "passaram_em_parte": 26,
+          "sinalizados": 0,
+          "cobertura": 0.0238
+        },
+        "rodape": {
+          "casos": 25,
+          "entregues": 25,
+          "tarjados_ou_tratados": 25,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "tabela": {
+          "casos": 67,
+          "entregues": 67,
+          "tarjados_ou_tratados": 67,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "texto": {
+          "casos": 165,
+          "entregues": 163,
+          "tarjados_ou_tratados": 163,
+          "passaram": 0,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 149,
+          "entregues": 147,
+          "tarjados_ou_tratados": 132,
+          "passaram": 15,
+          "nao_entregues": 2,
+          "passaram_em_parte": 10,
+          "sinalizados": 0,
+          "cobertura": 0.898
+        },
+        "pdf": {
+          "casos": 109,
+          "entregues": 107,
+          "tarjados_ou_tratados": 96,
+          "passaram": 11,
+          "nao_entregues": 2,
+          "passaram_em_parte": 7,
+          "sinalizados": 0,
+          "cobertura": 0.8972
+        },
+        "pdf_escaneado": {
+          "casos": 12,
+          "entregues": 12,
+          "tarjados_ou_tratados": 12,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "txt": {
+          "casos": 99,
+          "entregues": 99,
+          "tarjados_ou_tratados": 84,
+          "passaram": 15,
+          "nao_entregues": 0,
+          "passaram_em_parte": 9,
+          "sinalizados": 0,
+          "cobertura": 0.8485
+        },
+        "xlsx": {
+          "casos": 34,
+          "entregues": 34,
+          "tarjados_ou_tratados": 34,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "sem_rotulo": {
+        "casos": 79,
+        "entregues": 77,
+        "tarjados_ou_tratados": 61,
+        "passaram": 16,
+        "nao_entregues": 2,
+        "passaram_em_parte": 8,
+        "sinalizados": 0,
+        "cobertura": 0.7922
+      },
+      "por_subtipo": {
+        "cnj": {
+          "casos": 236,
+          "entregues": 233,
+          "tarjados_ou_tratados": 207,
+          "passaram": 26,
+          "nao_entregues": 3,
+          "passaram_em_parte": 14,
+          "sinalizados": 0,
+          "cobertura": 0.8884
+        },
+        "nup": {
+          "casos": 67,
+          "entregues": 66,
+          "tarjados_ou_tratados": 62,
+          "passaram": 4,
+          "nao_entregues": 1,
+          "passaram_em_parte": 2,
+          "sinalizados": 0,
+          "cobertura": 0.9394
+        },
+        "sei": {
+          "casos": 100,
+          "entregues": 100,
+          "tarjados_ou_tratados": 89,
+          "passaram": 11,
+          "nao_entregues": 0,
+          "passaram_em_parte": 10,
+          "sinalizados": 0,
+          "cobertura": 0.89
+        }
+      },
+      "razoes": {
+        "tarjado só em parte (PROCESSO_ADMINISTRATIVO)": 25,
+        "não detectado": 15,
+        "tarjado só em parte (PROCESSO_ADMINISTRATIVO,PROTOCOLO)": 1
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█-█. 2022.8.07.5912": 1,
+        "█-█. 2012.8.07.1363": 1,
+        "█/ 2016-46": 1,
+        "█-█. 2023.8.07.6835": 1,
+        "█. 2023.8.07.8621": 1,
+        "█.█/ 2021-74": 1,
+        "█-█. 2017.8.07.9860": 1,
+        "█-█/ 2022-75": 1,
+        "█/ 2015-94": 1,
+        "█. 2018.8.07.1235": 1,
+        "█-█. 2021.8.07.9380": 1,
+        "█-█/ 2019-41": 1,
+        "█-█/ 2016-12": 1,
+        "█-█. 2021.8.07.5144": 1,
+        "█-█. 2015.8.07.6278": 1,
+        "█-█/ 2019-51": 1,
+        "█-█/ 2019-67": 1,
+        "█/ 2019-43": 1,
+        "█-█. 2008.8.07.4553": 1,
+        "█.█/ 2019-66": 1
+      }
+    },
+    "RELIGIAO": {
+      "casos": 448,
+      "entregues": 444,
+      "tarjados_ou_tratados": 337,
+      "passaram": 107,
+      "nao_entregues": 4,
+      "passaram_em_parte": 48,
+      "sinalizados": 53,
+      "cobertura": 0.759,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 59,
+          "entregues": 59,
+          "tarjados_ou_tratados": 9,
+          "passaram": 50,
+          "nao_entregues": 0,
+          "passaram_em_parte": 3,
+          "sinalizados": 48,
+          "cobertura": 0.1525
+        },
+        "escaneado": {
+          "casos": 21,
+          "entregues": 20,
+          "tarjados_ou_tratados": 12,
+          "passaram": 8,
+          "nao_entregues": 1,
+          "passaram_em_parte": 8,
+          "sinalizados": 0,
+          "cobertura": 0.6
+        },
+        "quebra_linha": {
+          "casos": 32,
+          "entregues": 32,
+          "tarjados_ou_tratados": 11,
+          "passaram": 21,
+          "nao_entregues": 0,
+          "passaram_em_parte": 10,
+          "sinalizados": 0,
+          "cobertura": 0.3438
+        },
+        "rodape": {
+          "casos": 30,
+          "entregues": 30,
+          "tarjados_ou_tratados": 25,
+          "passaram": 5,
+          "nao_entregues": 0,
+          "passaram_em_parte": 5,
+          "sinalizados": 1,
+          "cobertura": 0.8333
+        },
+        "tabela": {
+          "casos": 63,
+          "entregues": 62,
+          "tarjados_ou_tratados": 54,
+          "passaram": 8,
+          "nao_entregues": 1,
+          "passaram_em_parte": 8,
+          "sinalizados": 1,
+          "cobertura": 0.871
+        },
+        "texto": {
+          "casos": 243,
+          "entregues": 241,
+          "tarjados_ou_tratados": 226,
+          "passaram": 15,
+          "nao_entregues": 2,
+          "passaram_em_parte": 14,
+          "sinalizados": 3,
+          "cobertura": 0.9378
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 156,
+          "entregues": 155,
+          "tarjados_ou_tratados": 115,
+          "passaram": 40,
+          "nao_entregues": 1,
+          "passaram_em_parte": 16,
+          "sinalizados": 19,
+          "cobertura": 0.7419
+        },
+        "pdf": {
+          "casos": 129,
+          "entregues": 127,
+          "tarjados_ou_tratados": 98,
+          "passaram": 29,
+          "nao_entregues": 2,
+          "passaram_em_parte": 12,
+          "sinalizados": 15,
+          "cobertura": 0.7717
+        },
+        "pdf_escaneado": {
+          "casos": 21,
+          "entregues": 20,
+          "tarjados_ou_tratados": 12,
+          "passaram": 8,
+          "nao_entregues": 1,
+          "passaram_em_parte": 8,
+          "sinalizados": 0,
+          "cobertura": 0.6
+        },
+        "txt": {
+          "casos": 111,
+          "entregues": 111,
+          "tarjados_ou_tratados": 87,
+          "passaram": 24,
+          "nao_entregues": 0,
+          "passaram_em_parte": 6,
+          "sinalizados": 19,
+          "cobertura": 0.7838
+        },
+        "xlsx": {
+          "casos": 31,
+          "entregues": 31,
+          "tarjados_ou_tratados": 25,
+          "passaram": 6,
+          "nao_entregues": 0,
+          "passaram_em_parte": 6,
+          "sinalizados": 0,
+          "cobertura": 0.8065
+        }
+      },
+      "razoes": {
+        "tarjado só em parte (RELIGIAO)": 47,
+        "detectado e só sinalizado (RELIGIAO)": 40,
+        "não detectado": 11,
+        "detectado para tarja, mas legível (RELIGIAO)": 4,
+        "detectado e só sinalizado (RELIGIAO,SAUDE)": 2,
+        "detectado para tarja, mas legível (RELIGIAO,SAUDE)": 1,
+        "detectado e só sinalizado (SAUDE)": 1,
+        "tarjado só em parte": 1
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█ do sétimo dia": 33,
+        "█ da Assembleia de Deus": 7,
+        "praticante do █": 5,
+        "█ PRATICANTE": 1,
+        "█ DO SÉTIMO DIA": 1,
+        "█ DA ASSEMBLEIA DE DEUS": 1
+      }
+    },
+    "RG": {
+      "casos": 436,
+      "entregues": 428,
+      "tarjados_ou_tratados": 270,
+      "passaram": 158,
+      "nao_entregues": 8,
+      "passaram_em_parte": 22,
+      "sinalizados": 0,
+      "cobertura": 0.6308,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 52,
+          "entregues": 49,
+          "tarjados_ou_tratados": 39,
+          "passaram": 10,
+          "nao_entregues": 3,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7959
+        },
+        "escaneado": {
+          "casos": 22,
+          "entregues": 21,
+          "tarjados_ou_tratados": 15,
+          "passaram": 6,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7143
+        },
+        "quebra_linha": {
+          "casos": 43,
+          "entregues": 42,
+          "tarjados_ou_tratados": 0,
+          "passaram": 42,
+          "nao_entregues": 1,
+          "passaram_em_parte": 22,
+          "sinalizados": 0,
+          "cobertura": 0.0
+        },
+        "rodape": {
+          "casos": 38,
+          "entregues": 38,
+          "tarjados_ou_tratados": 24,
+          "passaram": 14,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.6316
+        },
+        "tabela": {
+          "casos": 72,
+          "entregues": 72,
+          "tarjados_ou_tratados": 35,
+          "passaram": 37,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.4861
+        },
+        "texto": {
+          "casos": 209,
+          "entregues": 206,
+          "tarjados_ou_tratados": 157,
+          "passaram": 49,
+          "nao_entregues": 3,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7621
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 151,
+          "entregues": 150,
+          "tarjados_ou_tratados": 102,
+          "passaram": 48,
+          "nao_entregues": 1,
+          "passaram_em_parte": 9,
+          "sinalizados": 0,
+          "cobertura": 0.68
+        },
+        "pdf": {
+          "casos": 121,
+          "entregues": 115,
+          "tarjados_ou_tratados": 82,
+          "passaram": 33,
+          "nao_entregues": 6,
+          "passaram_em_parte": 6,
+          "sinalizados": 0,
+          "cobertura": 0.713
+        },
+        "pdf_escaneado": {
+          "casos": 22,
+          "entregues": 21,
+          "tarjados_ou_tratados": 15,
+          "passaram": 6,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.7143
+        },
+        "txt": {
+          "casos": 113,
+          "entregues": 113,
+          "tarjados_ou_tratados": 67,
+          "passaram": 46,
+          "nao_entregues": 0,
+          "passaram_em_parte": 7,
+          "sinalizados": 0,
+          "cobertura": 0.5929
+        },
+        "xlsx": {
+          "casos": 29,
+          "entregues": 29,
+          "tarjados_ou_tratados": 4,
+          "passaram": 25,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.1379
+        }
+      },
+      "sem_rotulo": {
+        "casos": 115,
+        "entregues": 110,
+        "tarjados_ou_tratados": 24,
+        "passaram": 86,
+        "nao_entregues": 5,
+        "passaram_em_parte": 0,
+        "sinalizados": 0,
+        "cobertura": 0.2182
+      },
+      "razoes": {
+        "não detectado": 136,
+        "tarjado só em parte (RG)": 22
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█.█. 879": 1,
+        "█.█. 227": 1,
+        "█. 556-6": 1,
+        "█.█. 475": 1,
+        "█. 520-9": 1,
+        "█.█. 840": 1,
+        "█. 160-6": 1,
+        "█.█. 991-3": 1,
+        "█.█. 318-7": 1,
+        "█.█. 485": 1,
+        "█.█. 994": 1,
+        "█. 694": 1,
+        "█. 274-6": 1,
+        "█.█. 627-3": 1,
+        "█.█. 226": 1,
+        "█.█. 652-8": 1,
+        "█.█. 798-4": 1,
+        "█.█. 457": 1,
+        "█. 515": 1,
+        "█.█. 292": 1
+      }
+    },
+    "SAUDE": {
+      "casos": 444,
+      "entregues": 436,
+      "tarjados_ou_tratados": 415,
+      "passaram": 21,
+      "nao_entregues": 8,
+      "passaram_em_parte": 7,
+      "sinalizados": 11,
+      "cobertura": 0.9518,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 56,
+          "entregues": 55,
+          "tarjados_ou_tratados": 42,
+          "passaram": 13,
+          "nao_entregues": 1,
+          "passaram_em_parte": 2,
+          "sinalizados": 11,
+          "cobertura": 0.7636
+        },
+        "escaneado": {
+          "casos": 11,
+          "entregues": 11,
+          "tarjados_ou_tratados": 9,
+          "passaram": 2,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8182
+        },
+        "quebra_linha": {
+          "casos": 44,
+          "entregues": 42,
+          "tarjados_ou_tratados": 36,
+          "passaram": 6,
+          "nao_entregues": 2,
+          "passaram_em_parte": 5,
+          "sinalizados": 0,
+          "cobertura": 0.8571
+        },
+        "rodape": {
+          "casos": 25,
+          "entregues": 25,
+          "tarjados_ou_tratados": 25,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "tabela": {
+          "casos": 74,
+          "entregues": 74,
+          "tarjados_ou_tratados": 74,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "texto": {
+          "casos": 234,
+          "entregues": 229,
+          "tarjados_ou_tratados": 229,
+          "passaram": 0,
+          "nao_entregues": 5,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 167,
+          "entregues": 166,
+          "tarjados_ou_tratados": 159,
+          "passaram": 7,
+          "nao_entregues": 1,
+          "passaram_em_parte": 2,
+          "sinalizados": 4,
+          "cobertura": 0.9578
+        },
+        "pdf": {
+          "casos": 111,
+          "entregues": 105,
+          "tarjados_ou_tratados": 97,
+          "passaram": 8,
+          "nao_entregues": 6,
+          "passaram_em_parte": 4,
+          "sinalizados": 4,
+          "cobertura": 0.9238
+        },
+        "pdf_escaneado": {
+          "casos": 11,
+          "entregues": 11,
+          "tarjados_ou_tratados": 9,
+          "passaram": 2,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8182
+        },
+        "txt": {
+          "casos": 120,
+          "entregues": 119,
+          "tarjados_ou_tratados": 115,
+          "passaram": 4,
+          "nao_entregues": 1,
+          "passaram_em_parte": 1,
+          "sinalizados": 3,
+          "cobertura": 0.9664
+        },
+        "xlsx": {
+          "casos": 35,
+          "entregues": 35,
+          "tarjados_ou_tratados": 35,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "razoes": {
+        "detectado e só sinalizado (SAUDE)": 11,
+        "tarjado só em parte (SAUDE)": 5,
+        "não detectado": 3,
+        "tarjado só em parte": 2
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█ níase": 2,
+        "H IV | █ █": 1,
+        "█ PARANOIDE | █ █": 1,
+        "SÍNDROME DO █": 1,
+        "hanse níase | █ █": 1,
+        "epil epsia | █ █": 1
+      }
+    },
+    "TELEFONE": {
+      "casos": 426,
+      "entregues": 424,
+      "tarjados_ou_tratados": 418,
+      "passaram": 6,
+      "nao_entregues": 2,
+      "passaram_em_parte": 1,
+      "sinalizados": 0,
+      "cobertura": 0.9858,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 37,
+          "entregues": 37,
+          "tarjados_ou_tratados": 37,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "escaneado": {
+          "casos": 16,
+          "entregues": 16,
+          "tarjados_ou_tratados": 15,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 1,
+          "sinalizados": 0,
+          "cobertura": 0.9375
+        },
+        "quebra_linha": {
+          "casos": 43,
+          "entregues": 43,
+          "tarjados_ou_tratados": 38,
+          "passaram": 5,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8837
+        },
+        "rodape": {
+          "casos": 29,
+          "entregues": 29,
+          "tarjados_ou_tratados": 29,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "tabela": {
+          "casos": 80,
+          "entregues": 80,
+          "tarjados_ou_tratados": 80,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "texto": {
+          "casos": 221,
+          "entregues": 219,
+          "tarjados_ou_tratados": 219,
+          "passaram": 0,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 152,
+          "entregues": 150,
+          "tarjados_ou_tratados": 147,
+          "passaram": 3,
+          "nao_entregues": 2,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.98
+        },
+        "pdf": {
+          "casos": 104,
+          "entregues": 104,
+          "tarjados_ou_tratados": 103,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9904
+        },
+        "pdf_escaneado": {
+          "casos": 16,
+          "entregues": 16,
+          "tarjados_ou_tratados": 15,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 1,
+          "sinalizados": 0,
+          "cobertura": 0.9375
+        },
+        "txt": {
+          "casos": 117,
+          "entregues": 117,
+          "tarjados_ou_tratados": 116,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.9915
+        },
+        "xlsx": {
+          "casos": 37,
+          "entregues": 37,
+          "tarjados_ou_tratados": 37,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "sem_rotulo": {
+        "casos": 99,
+        "entregues": 99,
+        "tarjados_ou_tratados": 99,
+        "passaram": 0,
+        "nao_entregues": 0,
+        "passaram_em_parte": 0,
+        "sinalizados": 0,
+        "cobertura": 1.0
+      },
+      "razoes": {
+        "não detectado": 5,
+        "tarjado só em parte (TELEFONE)": 1
+      },
+      "parciais_o_que_ficou_visivel": {
+        "(11) █": 1
+      }
+    },
+    "TITULO_ELEITOR": {
+      "casos": 448,
+      "entregues": 438,
+      "tarjados_ou_tratados": 415,
+      "passaram": 23,
+      "nao_entregues": 10,
+      "passaram_em_parte": 2,
+      "sinalizados": 0,
+      "cobertura": 0.9475,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 41,
+          "entregues": 40,
+          "tarjados_ou_tratados": 40,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "erro_digitacao": {
+          "casos": 43,
+          "entregues": 42,
+          "tarjados_ou_tratados": 42,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "escaneado": {
+          "casos": 15,
+          "entregues": 15,
+          "tarjados_ou_tratados": 13,
+          "passaram": 2,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8667
+        },
+        "quebra_linha": {
+          "casos": 52,
+          "entregues": 51,
+          "tarjados_ou_tratados": 30,
+          "passaram": 21,
+          "nao_entregues": 1,
+          "passaram_em_parte": 2,
+          "sinalizados": 0,
+          "cobertura": 0.5882
+        },
+        "rodape": {
+          "casos": 36,
+          "entregues": 35,
+          "tarjados_ou_tratados": 35,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "tabela": {
+          "casos": 80,
+          "entregues": 79,
+          "tarjados_ou_tratados": 79,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "texto": {
+          "casos": 181,
+          "entregues": 176,
+          "tarjados_ou_tratados": 176,
+          "passaram": 0,
+          "nao_entregues": 5,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 158,
+          "entregues": 153,
+          "tarjados_ou_tratados": 145,
+          "passaram": 8,
+          "nao_entregues": 5,
+          "passaram_em_parte": 1,
+          "sinalizados": 0,
+          "cobertura": 0.9477
+        },
+        "pdf": {
+          "casos": 131,
+          "entregues": 126,
+          "tarjados_ou_tratados": 116,
+          "passaram": 10,
+          "nao_entregues": 5,
+          "passaram_em_parte": 1,
+          "sinalizados": 0,
+          "cobertura": 0.9206
+        },
+        "pdf_escaneado": {
+          "casos": 15,
+          "entregues": 15,
+          "tarjados_ou_tratados": 13,
+          "passaram": 2,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.8667
+        },
+        "txt": {
+          "casos": 111,
+          "entregues": 111,
+          "tarjados_ou_tratados": 108,
+          "passaram": 3,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 0.973
+        },
+        "xlsx": {
+          "casos": 33,
+          "entregues": 33,
+          "tarjados_ou_tratados": 33,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "sem_rotulo": {
+        "casos": 107,
+        "entregues": 106,
+        "tarjados_ou_tratados": 98,
+        "passaram": 8,
+        "nao_entregues": 1,
+        "passaram_em_parte": 0,
+        "sinalizados": 0,
+        "cobertura": 0.9245
+      },
+      "razoes": {
+        "não detectado": 21,
+        "tarjado só em parte (PROTOCOLO)": 2
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█ 312801": 1,
+        "█ 251279": 1
+      }
+    },
+    "VIDA_SEXUAL": {
+      "casos": 444,
+      "entregues": 440,
+      "tarjados_ou_tratados": 406,
+      "passaram": 34,
+      "nao_entregues": 4,
+      "passaram_em_parte": 7,
+      "sinalizados": 9,
+      "cobertura": 0.9227,
+      "por_forma": {
+        "caixa_alta": {
+          "casos": 51,
+          "entregues": 51,
+          "tarjados_ou_tratados": 45,
+          "passaram": 6,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 8,
+          "cobertura": 0.8824
+        },
+        "escaneado": {
+          "casos": 17,
+          "entregues": 17,
+          "tarjados_ou_tratados": 17,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "quebra_linha": {
+          "casos": 38,
+          "entregues": 38,
+          "tarjados_ou_tratados": 12,
+          "passaram": 26,
+          "nao_entregues": 0,
+          "passaram_em_parte": 6,
+          "sinalizados": 0,
+          "cobertura": 0.3158
+        },
+        "rodape": {
+          "casos": 24,
+          "entregues": 23,
+          "tarjados_ou_tratados": 23,
+          "passaram": 0,
+          "nao_entregues": 1,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "tabela": {
+          "casos": 84,
+          "entregues": 84,
+          "tarjados_ou_tratados": 83,
+          "passaram": 1,
+          "nao_entregues": 0,
+          "passaram_em_parte": 1,
+          "sinalizados": 0,
+          "cobertura": 0.9881
+        },
+        "texto": {
+          "casos": 230,
+          "entregues": 227,
+          "tarjados_ou_tratados": 226,
+          "passaram": 1,
+          "nao_entregues": 3,
+          "passaram_em_parte": 0,
+          "sinalizados": 1,
+          "cobertura": 0.9956
+        }
+      },
+      "por_formato": {
+        "docx": {
+          "casos": 177,
+          "entregues": 176,
+          "tarjados_ou_tratados": 161,
+          "passaram": 15,
+          "nao_entregues": 1,
+          "passaram_em_parte": 2,
+          "sinalizados": 4,
+          "cobertura": 0.9148
+        },
+        "pdf": {
+          "casos": 120,
+          "entregues": 117,
+          "tarjados_ou_tratados": 107,
+          "passaram": 10,
+          "nao_entregues": 3,
+          "passaram_em_parte": 2,
+          "sinalizados": 4,
+          "cobertura": 0.9145
+        },
+        "pdf_escaneado": {
+          "casos": 17,
+          "entregues": 17,
+          "tarjados_ou_tratados": 17,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        },
+        "txt": {
+          "casos": 91,
+          "entregues": 91,
+          "tarjados_ou_tratados": 82,
+          "passaram": 9,
+          "nao_entregues": 0,
+          "passaram_em_parte": 3,
+          "sinalizados": 1,
+          "cobertura": 0.9011
+        },
+        "xlsx": {
+          "casos": 39,
+          "entregues": 39,
+          "tarjados_ou_tratados": 39,
+          "passaram": 0,
+          "nao_entregues": 0,
+          "passaram_em_parte": 0,
+          "sinalizados": 0,
+          "cobertura": 1.0
+        }
+      },
+      "razoes": {
+        "não detectado": 18,
+        "tarjado só em parte (VIDA_SEXUAL)": 7,
+        "detectado e só sinalizado (VIDA_SEXUAL)": 6,
+        "detectado para tarja, mas legível (VIDA_SEXUAL)": 3
+      },
+      "parciais_o_que_ficou_visivel": {
+        "█ exual": 6,
+        "█l": 1
+      }
+    }
+  },
+  "iscas": {
+    "iscas": 8381,
+    "preservadas": 7295,
+    "taxa": 0.8704,
+    "por_tipo": {
+      "cargo": {
+        "iscas": 504,
+        "preservadas": 503,
+        "taxa": 0.998
+      },
+      "cnpj_empresa": {
+        "iscas": 269,
+        "preservadas": 268,
+        "taxa": 0.9963
+      },
+      "contrato": {
+        "iscas": 528,
+        "preservadas": 526,
+        "taxa": 0.9962
+      },
+      "data": {
+        "iscas": 653,
+        "preservadas": 653,
+        "taxa": 1.0
+      },
+      "email_orgao": {
+        "iscas": 277,
+        "preservadas": 0,
+        "taxa": 0.0
+      },
+      "empenho": {
+        "iscas": 259,
+        "preservadas": 259,
+        "taxa": 1.0
+      },
+      "empresa": {
+        "iscas": 528,
+        "preservadas": 394,
+        "taxa": 0.7462
+      },
+      "endereco_orgao": {
+        "iscas": 277,
+        "preservadas": 0,
+        "taxa": 0.0
+      },
+      "lei_com_nome": {
+        "iscas": 299,
+        "preservadas": 270,
+        "taxa": 0.903
+      },
+      "lugar_publico": {
+        "iscas": 261,
+        "preservadas": 254,
+        "taxa": 0.9732
+      },
+      "norma": {
+        "iscas": 1077,
+        "preservadas": 1069,
+        "taxa": 0.9926
+      },
+      "numero_documento": {
+        "iscas": 249,
+        "preservadas": 249,
+        "taxa": 1.0
+      },
+      "orgao": {
+        "iscas": 2000,
+        "preservadas": 1932,
+        "taxa": 0.966
+      },
+      "precedente": {
+        "iscas": 248,
+        "preservadas": 248,
+        "taxa": 1.0
+      },
+      "sensivel_generico": {
+        "iscas": 406,
+        "preservadas": 401,
+        "taxa": 0.9877
+      },
+      "telefone_orgao": {
+        "iscas": 277,
+        "preservadas": 1,
+        "taxa": 0.0036
+      },
+      "valor": {
+        "iscas": 269,
+        "preservadas": 268,
+        "taxa": 0.9963
+      }
+    }
+  },
+  "tarjas": {
+    "trechos_tarjados": 24218,
+    "em_caso_ou_neutro": 22148,
+    "falsos_positivos": 2070,
+    "fp_em_isca": 1101,
+    "fp_em_texto_comum": 969,
+    "precisao": 0.9145,
+    "por_tipo_themis": {
+      "?": {
+        "acertos": 14,
+        "falsos_positivos": 1,
+        "precisao": 0.9333
+      },
+      "CARTAO": {
+        "acertos": 5,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "CEP": {
+        "acertos": 393,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "CNH": {
+        "acertos": 219,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "CNS": {
+        "acertos": 499,
+        "falsos_positivos": 1,
+        "precisao": 0.998
+      },
+      "CONTA_BANCARIA": {
+        "acertos": 734,
+        "falsos_positivos": 1,
+        "precisao": 0.9986
+      },
+      "CPF": {
+        "acertos": 690,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "DADO_DE_MENOR": {
+        "acertos": 0,
+        "falsos_positivos": 25,
+        "precisao": 0.0
+      },
+      "DATA_NASCIMENTO": {
+        "acertos": 140,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "DOCUMENTO": {
+        "acertos": 189,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "EMAIL": {
+        "acertos": 397,
+        "falsos_positivos": 278,
+        "precisao": 0.5881
+      },
+      "ENDERECO": {
+        "acertos": 667,
+        "falsos_positivos": 211,
+        "precisao": 0.7597
+      },
+      "FILIACAO_SINDICAL": {
+        "acertos": 386,
+        "falsos_positivos": 34,
+        "precisao": 0.919
+      },
+      "GENETICO_BIOMETRICO": {
+        "acertos": 84,
+        "falsos_positivos": 118,
+        "precisao": 0.4158
+      },
+      "IDADE": {
+        "acertos": 230,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "LOCALIDADE": {
+        "acertos": 862,
+        "falsos_positivos": 496,
+        "precisao": 0.6348
+      },
+      "MATRICULA": {
+        "acertos": 503,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "NOME": {
+        "acertos": 11013,
+        "falsos_positivos": 47,
+        "precisao": 0.9958
+      },
+      "OPINIAO_POLITICA": {
+        "acertos": 430,
+        "falsos_positivos": 182,
+        "precisao": 0.7026
+      },
+      "ORIGEM_RACIAL": {
+        "acertos": 364,
+        "falsos_positivos": 2,
+        "precisao": 0.9945
+      },
+      "PIS": {
+        "acertos": 351,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "PLACA": {
+        "acertos": 421,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "PROCESSO_ADMINISTRATIVO": {
+        "acertos": 167,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "PROCESSO_JUDICIAL": {
+        "acertos": 206,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "PROTOCOLO": {
+        "acertos": 63,
+        "falsos_positivos": 6,
+        "precisao": 0.913
+      },
+      "QUASE_IDENTIFICADOR": {
+        "acertos": 396,
+        "falsos_positivos": 58,
+        "precisao": 0.8722
+      },
+      "REGISTRO_PROFISSIONAL": {
+        "acertos": 97,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "RELIGIAO": {
+        "acertos": 391,
+        "falsos_positivos": 1,
+        "precisao": 0.9974
+      },
+      "RENAVAM": {
+        "acertos": 3,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "RG": {
+        "acertos": 289,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "SAUDE": {
+        "acertos": 641,
+        "falsos_positivos": 184,
+        "precisao": 0.777
+      },
+      "TELEFONE": {
+        "acertos": 473,
+        "falsos_positivos": 287,
+        "precisao": 0.6224
+      },
+      "TITULO_ELEITOR": {
+        "acertos": 430,
+        "falsos_positivos": 0,
+        "precisao": 1.0
+      },
+      "VIDA_SEXUAL": {
+        "acertos": 401,
+        "falsos_positivos": 44,
+        "precisao": 0.9011
+      },
+      "VIOLENCIA": {
+        "acertos": 0,
+        "falsos_positivos": 94,
+        "precisao": 0.0
+      }
+    }
+  },
+  "camada_texto_pdf": 511,
+  "casos_com_letra_coberta": 19436,
+  "iscas_com_letra_coberta": 1086,
+  "tempo_por_formato": {
+    "docx": {
+      "documentos": 273,
+      "mediana_s": 0.32,
+      "maximo_s": 0.74,
+      "total_min": 1.6
+    },
+    "pdf": {
+      "documentos": 198,
+      "mediana_s": 0.59,
+      "maximo_s": 1.05,
+      "total_min": 2.0
+    },
+    "pdf_escaneado": {
+      "documentos": 68,
+      "mediana_s": 17.68,
+      "maximo_s": 21.29,
+      "total_min": 18.1
+    },
+    "txt": {
+      "documentos": 186,
+      "mediana_s": 0.16,
+      "maximo_s": 0.3,
+      "total_min": 0.5
+    },
+    "xlsx": {
+      "documentos": 40,
+      "mediana_s": 0.16,
+      "maximo_s": 0.29,
+      "total_min": 0.1
+    }
+  },
+  "perfil": "ouvidoria",
+  "versao": {
+    "themis": "1.1.0.dev0",
+    "themis_caminho": "c:\\dev\\themis-lgpd\\.claude\\worktrees\\testes\\src\\themis_lgpd",
+    "commit": "8279c35dd2fd8628fe26d30b35bf009588f25230",
+    "src_alterado": false,
+    "base_sha256": "3f7d0fc136522a03847b1f0d36348f5f401ef2264618ab873c9b191e084cc687",
+    "python": "3.11.9",
+    "sistema": "Windows-10-10.0.26200-SP0"
+  },
+  "reprocessados_por_falta_de_memoria": [],
+  "falta_de_memoria_restante": []
+}
