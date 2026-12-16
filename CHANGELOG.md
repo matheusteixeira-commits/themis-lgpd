@@ -3,7 +3,24 @@
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto adota
 [versionamento semântico](https://semver.org/lang/pt-BR/).
 
-## Não publicado
+## 1.1.1 — 2026-12-16
+
+Destaques:
+- **Aviso de privacidade na demonstração pública,** com o contato dos responsáveis pela instância
+  (`THEMIS_CONTATO`).
+- **Demonstração pública mais enxuta:** o aviso sai do topo da página e vai para o rodapé, com links
+  para instalar o Themis e baixar o pacote para Windows.
+- **Abas antes das opções:** primeiro o que anonimizar (texto ou arquivos), depois como.
+- **Implantação com a imagem publicada,** sem construir a aplicação no servidor.
+
+### Dependências
+
+- FastAPI 0.168.0 e regex 2026.12.10; imagem do Caddy de `deploy/` atualizada.
+
+### Corrigido — README
+
+- O exemplo de Docker sem rede gravava o PDF anonimizado num arquivo chamado `saida`, sem extensão:
+  `-o /dados/saida` passa a `-o /dados/saida/`, uma pasta, como nos demais exemplos.
 
 ### Adicionado — aviso de privacidade na demonstração pública
 
@@ -25,7 +42,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Alterado — demonstração pública com a imagem publicada
 
-- `deploy/docker-compose.yml` usa a imagem publicada no GHCR (`THEMIS_IMAGEM`, padrão: a versão 1.1.0)
+- `deploy/docker-compose.yml` usa a imagem publicada no GHCR (`THEMIS_IMAGEM`, padrão: a versão publicada, 1.1.1)
   em vez de construí-la no servidor, onde a construção falhava sem a interface compilada. Só o Caddy é
   construído. `docs/DEPLOY.md` traz a conferência da assinatura com cosign.
 

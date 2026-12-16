@@ -54,7 +54,7 @@ o computador": clique em **Mais informações** e em **Executar assim mesmo**. D
 A imagem traz o modelo de linguagem e o OCR, roda sem root e é assinada:
 
 ```bash
-docker run --rm -p 127.0.0.1:8501:8501 ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.0
+docker run --rm -p 127.0.0.1:8501:8501 ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.1
 # abra http://127.0.0.1:8501
 ```
 
@@ -85,16 +85,16 @@ Não é preciso confiar: dá para conferir.
 
   ```bash
   echo "Eu, Maria Souza, CPF 529.982.247-25" \
-    | docker run --rm -i --network none ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.0 anonimizar -
+    | docker run --rm -i --network none ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.1 anonimizar -
   docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/dados" \
-    ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.0 anonimizar /dados/despacho.pdf -o /dados/saida
+    ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.1 anonimizar /dados/despacho.pdf -o /dados/saida/
   ```
 
 - **SHA-256:** cada versão publica o resumo de cada arquivo: o `.sha256` do pacote do Windows e o
   `SHA256SUMS.txt` dos pacotes Python. Compare com o arquivo baixado:
 
   ```powershell
-  Get-FileHash .\themis-lgpd-1.1.0-windows-x64.zip -Algorithm SHA256    # Windows
+  Get-FileHash .\themis-lgpd-1.1.1-windows-x64.zip -Algorithm SHA256    # Windows
   ```
 
   ```bash
@@ -105,7 +105,7 @@ Não é preciso confiar: dá para conferir.
   deste repositório, sem chave guardada:
 
   ```bash
-  cosign verify ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.0 \
+  cosign verify ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.1 \
     --certificate-identity-regexp '^https://github.com/matheusteixeira-commits/themis-lgpd/\.github/workflows/release\.yml@refs/tags/v' \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com
   ```
