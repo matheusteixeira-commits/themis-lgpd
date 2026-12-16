@@ -1,0 +1,1630 @@
+/* Themis LGPD no design system "matheus oliveira".
+ * Papel, preto e verde; Bricolage Grotesque (títulos, rótulos, botões), Source Serif 4 (texto),
+ * Geist Mono (dados). Sem cantos arredondados e sem sombras: a hierarquia vem da tipografia e dos fios.
+ * Movimento (emilkowalski/skills): na interface de uso diário, só o que responde ao gesto, com curvas de
+ * saída fortes e abaixo de 300 ms; os passos novos chegam em um único gesto (bloco e marcas juntos). A
+ * única encenação é a da capa, vista uma vez ao abrir a página: a tarja cobre e revela o título.
+ * Teclado não anima; movimento reduzido fica só com opacidade e cor.
+ */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./fontes/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 400 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("./fontes/SourceSerif4.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("./fontes/SourceSerif4-Italico.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+/* Raleway 800 (fontsource, OFL, sem modificação): só na assinatura de Gilson Maciel, no rodapé. */
+@font-face {
+  font-family: "Raleway";
+  src: url("./fontes/Raleway-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fontes/GeistMono.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  --cor-papel: #f3f1ec;
+  --cor-papel-claro: #faf9f6;
+  --cor-preto: #0f1110;
+  --cor-verde: #0b5c3d;
+  --cor-esmeralda: #083d29;
+  --cor-esmeralda-clara: #4cebae;
+  --cor-cinza: #585f5a;
+  --cor-nevoa: #b8c9c0;
+  --cor-linha: #d9dcd7;
+  --cor-linha-verde: #0e4a33;
+  --cor-alerta: #9b2c1d;
+  /* Marcas da revisão: tarjar (vermelho sóbrio), alertar (âmbar), manter (esmeralda). */
+  --cor-tarjar-fundo: #f4e0db;
+  --cor-ambar-fundo: #f6eacd;
+  --cor-ambar-traco: #a86b00;
+  --cor-ambar-texto: #7a4f00;
+  --cor-manter-fundo: #dde9e2;
+
+  --f-titulo: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --f-texto: "Source Serif 4", Georgia, serif;
+  --f-dado: "Geist Mono", ui-monospace, monospace;
+
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 24px;
+  --e-6: 32px;
+  --e-7: 48px;
+  --e-8: 64px;
+  --e-9: 96px;
+  --margem: 56px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* entrar e sair */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* mover o que já está na tela */
+  --d-toque: 160ms; /* resposta ao clique */
+  --d-troca: 200ms; /* troca de estado, listas, seletores */
+  --d-passo: 320ms; /* um passo novo do fluxo entra */
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Barra de rolagem sempre reservada: no Windows ela ocupa espaço, e a página não pula quando um
+   * seletor trava a rolagem ou quando o conteúdo passa a rolar. */
+  scrollbar-gutter: stable;
+  background: var(--cor-papel);
+  color: var(--cor-preto);
+  font-family: var(--f-texto);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+body {
+  margin: 0;
+}
+::selection {
+  background: var(--cor-verde);
+  color: var(--cor-papel);
+}
+:focus-visible {
+  outline: 2px solid var(--cor-esmeralda);
+  outline-offset: 3px;
+}
+a {
+  color: var(--cor-esmeralda);
+  text-underline-offset: 3px;
+}
+
+.conteudo {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 var(--margem);
+}
+
+/* ------------------------------------------------------------ blocos verdes
+ * Um por dobra de tela: o topo com a capa, e o rodapé. No verde: texto papel, secundário em névoa,
+ * acento em esmeralda-clara (nunca esmeralda, que some no verde). */
+.verde {
+  background: var(--cor-verde);
+  color: var(--cor-papel);
+}
+.verde .dado {
+  color: var(--cor-nevoa);
+}
+.verde .dado b,
+.verde a,
+.verde a.dado {
+  color: var(--cor-esmeralda-clara);
+  text-decoration-color: transparent;
+  text-decoration-line: underline;
+  transition: text-decoration-color 150ms ease;
+}
+.verde a:focus-visible {
+  text-decoration-color: currentColor;
+}
+@media (hover: hover) and (pointer: fine) {
+  .verde a:hover {
+    text-decoration-color: currentColor;
+  }
+}
+.verde .losango {
+  background: var(--cor-esmeralda-clara);
+}
+.verde :focus-visible {
+  outline-color: var(--cor-esmeralda-clara);
+}
+.verde ::selection {
+  background: var(--cor-esmeralda-clara);
+  color: var(--cor-verde);
+}
+
+/* ------------------------------------------------------------ tipografia de apoio */
+.dado {
+  font-family: var(--f-dado);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-cinza);
+  font-variant-numeric: tabular-nums;
+}
+.dado b {
+  font-weight: 500;
+  color: var(--cor-esmeralda);
+}
+.losango {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.07em;
+  background: var(--cor-esmeralda);
+  transform: rotate(45deg) translateY(-0.04em);
+}
+
+/* ------------------------------------------------------------ cabeçalho e capa */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--e-5);
+  padding-top: var(--e-5);
+  padding-bottom: 14px;
+}
+header.verde {
+  border-bottom: 1px solid var(--cor-linha-verde);
+}
+.assinatura {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+/* Capa compacta: título numa linha em telas largas (ocupa ~80% da largura), para que a área de
+ * trabalho apareça sem rolagem. */
+.capa {
+  padding: var(--e-5) 0 var(--e-6);
+}
+.capa > .conteudo > .dado {
+  color: var(--cor-esmeralda-clara); /* etiqueta de pilar */
+}
+.capa h1 {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: clamp(40px, 5.5vw, 84px); /* ~80% da largura acima de 720 px, sempre numa linha */
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  margin: var(--e-2) 0 var(--e-4);
+  text-wrap: balance;
+}
+/* Preenchimento só "backwards": acabada, a animação sai de cena (getAnimations vazio) e o estado final
+ * é o estilo normal do elemento.
+ * Capa, uma vez por visita: a tarja (o gesto do próprio produto) passa sobre o título e o revela; a
+ * etiqueta e o texto de apoio chegam junto, com menos deslocamento. Nada aqui bloqueia o uso: a área
+ * de trabalho já está pronta embaixo, e as durações somadas ficam abaixo de 1 s. */
+.tarja-entrada {
+  position: relative;
+  display: inline-block;
+  animation: capa-texto 900ms steps(1, end) backwards;
+}
+.tarja-entrada::after {
+  content: "";
+  position: absolute;
+  inset: 0.04em -0.06em 0.02em;
+  background: var(--cor-esmeralda-clara);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: capa-tarja 900ms var(--ease-in-out) backwards;
+  pointer-events: none;
+}
+@keyframes capa-tarja {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  48% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  52% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+/* O texto aparece no instante em que a tarja o cobre inteiro. */
+@keyframes capa-texto {
+  0% {
+    color: transparent;
+  }
+  50% {
+    color: inherit;
+  }
+}
+.capa .conteudo > .dado,
+.capa .aviso {
+  animation: subir 500ms var(--ease-out) 80ms backwards;
+}
+.capa .apoio {
+  animation: subir 600ms var(--ease-out) 380ms backwards;
+}
+.topo .losango {
+  animation: losango 700ms var(--ease-out) 200ms backwards;
+}
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes losango {
+  from {
+    opacity: 0;
+    transform: rotate(-135deg) translateY(-0.04em) scale(0.6);
+  }
+}
+.apoio {
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.5;
+  max-width: 80%;
+  margin: 0;
+  text-wrap: pretty;
+}
+.apoio em {
+  color: var(--cor-nevoa);
+}
+/* Aviso da demonstração, dentro do bloco verde do topo: separado por fio, sem caixa nem filete. */
+.aviso {
+  margin: 0 0 var(--e-4);
+  padding-bottom: var(--e-4);
+  border-bottom: 1px solid var(--cor-linha-verde);
+  font-size: 17px;
+}
+.verde .aviso .dado {
+  display: block;
+  color: var(--cor-esmeralda-clara);
+}
+.area-de-trabalho {
+  padding-top: var(--e-5);
+}
+.erro {
+  border-left: 3px solid var(--cor-alerta);
+  padding: var(--e-3) var(--e-4);
+  background: var(--cor-papel-claro);
+}
+
+/* ------------------------------------------------------------ campos */
+.rotulo {
+  display: block;
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.2;
+  margin-bottom: var(--e-2);
+}
+.rotulo small {
+  font-family: var(--f-dado);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-cinza);
+  margin-left: 6px;
+}
+.area {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--cor-preto);
+  background: var(--cor-papel-claro);
+  border: 1px solid var(--cor-cinza);
+  border-radius: 0;
+  padding: var(--e-4) var(--e-5);
+  transition: border-color 150ms ease;
+}
+.area:focus {
+  outline: none;
+  border-color: var(--cor-esmeralda);
+  box-shadow: inset 0 0 0 1px var(--cor-esmeralda);
+}
+.area::placeholder {
+  color: var(--cor-cinza);
+  font-style: italic;
+}
+.area-pequena {
+  font-size: 16px;
+  padding: var(--e-3) var(--e-4);
+  margin-bottom: var(--e-4);
+}
+
+/* ------------------------------------------------------------ opções */
+.opcoes {
+  padding-top: 0;
+}
+.opcoes-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto;
+  gap: var(--e-3) var(--e-5);
+  align-items: start;
+}
+.mais-opcoes {
+  margin-top: 26px;
+}
+.opcoes-descricao {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--cor-cinza);
+  max-width: 80%;
+  text-wrap: pretty;
+}
+.campo-detalhe {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--cor-cinza);
+}
+.seletor {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--e-4);
+  font-family: var(--f-texto);
+  font-size: 17px;
+  background: var(--cor-papel-claro);
+  border: 1px solid var(--cor-cinza);
+  cursor: default;
+  transition: border-color 150ms ease;
+}
+.seletor:focus-visible {
+  outline: 2px solid var(--cor-esmeralda);
+  outline-offset: 2px;
+}
+.seletor[data-popup-open] .seletor-seta {
+  transform: rotate(180deg);
+}
+.seletor-seta {
+  display: flex;
+  transition: transform 200ms var(--ease-out);
+}
+.seletor-posicao,
+.popover-posicao {
+  z-index: 10;
+}
+.seletor-lista {
+  min-width: var(--anchor-width);
+  background: var(--cor-papel-claro);
+  border: 1px solid var(--cor-preto);
+  padding: 4px 0;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+.seletor-lista[data-starting-style],
+.seletor-lista[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+/* Fechar é resposta do sistema: mais rápido que abrir. */
+.seletor-lista[data-ending-style],
+.popover[data-ending-style] {
+  transition-duration: 120ms;
+}
+.seletor-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-4);
+  padding: 10px var(--e-4);
+  font-size: 17px;
+  cursor: default;
+  outline: none;
+}
+.seletor-item[data-highlighted] {
+  background: var(--cor-verde);
+  color: var(--cor-papel);
+}
+.seletor-item[data-highlighted] .losango {
+  background: var(--cor-esmeralda-clara);
+}
+.seletor-marca .losango {
+  width: 8px;
+  height: 8px;
+  margin: 0;
+}
+
+.popover {
+  width: min(420px, calc(100vw - 40px));
+  background: var(--cor-papel-claro);
+  border: 1px solid var(--cor-preto);
+  padding: var(--e-5);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+.popover[data-starting-style],
+.popover[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+.popover-titulo {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 24px;
+  line-height: 1;
+  margin: 0 0 var(--e-5);
+}
+.caixa {
+  display: flex;
+  gap: var(--e-3);
+  align-items: flex-start;
+  margin-bottom: var(--e-5);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.caixa input {
+  accent-color: var(--cor-verde);
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.caixa small {
+  display: block;
+  color: var(--cor-cinza);
+  font-size: 14px;
+}
+
+/* ------------------------------------------------------------ botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 var(--e-5);
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1;
+  border: 1px solid transparent;
+  border-radius: 0;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+.botao:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.botao:disabled {
+  cursor: not-allowed;
+}
+.botao-primario {
+  background: var(--cor-verde);
+  color: var(--cor-papel);
+}
+.botao-primario:disabled {
+  background: var(--cor-linha);
+  color: var(--cor-cinza);
+}
+.botao-contorno {
+  background: transparent;
+  color: var(--cor-preto);
+  border-color: var(--cor-preto);
+}
+.botao-contorno[data-popup-open] {
+  background: var(--cor-preto);
+  color: var(--cor-papel);
+}
+/* Passar o mouse num botão repete o gesto do produto: uma tarja corre da esquerda e cobre o botão
+ * (clip-path, 200 ms, saída forte); ao sair, ela recua mais depressa. Não é só troca de cor. */
+.botao-primario,
+.botao-contorno {
+  position: relative;
+  isolation: isolate;
+}
+/* O texto fica sobre a tarja; o selo de contagem de "Mais opções" mantém a posição própria. */
+:is(.botao-primario, .botao-contorno) > :not(.contagem) {
+  position: relative;
+}
+.botao-primario::before,
+.botao-contorno::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 140ms var(--ease-out);
+  pointer-events: none;
+}
+.botao-primario::before {
+  background: var(--cor-esmeralda);
+}
+.botao-contorno::before {
+  background: var(--cor-preto);
+}
+@media (hover: hover) and (pointer: fine) {
+  .botao-primario:hover:not(:disabled)::before,
+  .botao-contorno:hover::before {
+    clip-path: inset(0 0 0 0);
+    transition-duration: 220ms;
+  }
+  .botao-contorno:hover {
+    color: var(--cor-papel);
+  }
+  .seletor:hover {
+    border-color: var(--cor-preto);
+  }
+  .aba:not([data-active]):hover {
+    color: var(--cor-preto);
+  }
+}
+.passo {
+  font-family: var(--f-dado);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+.mais-opcoes {
+  position: relative;
+}
+.contagem {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  font-family: var(--f-dado);
+  font-size: 11px;
+  line-height: 1.6;
+  min-width: 18px;
+  padding: 0 4px;
+  background: var(--cor-verde);
+  color: var(--cor-papel);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-4);
+  margin-top: var(--e-4);
+}
+/* Rótulo que troca durante o processamento (RotuloTroca.tsx): os dois textos na mesma célula, com a
+ * largura do maior, para que o botão não mude de tamanho no clique nem quando o pedido termina. */
+.rotulo-troca {
+  display: inline-grid;
+  justify-items: center;
+}
+.rotulo-troca > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--d-troca) ease,
+    filter var(--d-troca) ease;
+}
+/* O desfoque leve funde os dois rótulos: lê-se como um texto que muda, não dois que se cruzam. */
+.rotulo-troca > [data-oculto] {
+  opacity: 0;
+  filter: blur(2px);
+}
+/* Trabalhando: um fio corre na base do botão (movimento constante, linear), só enquanto há pedido. */
+.botao[aria-busy="true"] {
+  position: relative;
+  overflow: hidden;
+}
+.botao[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40%;
+  height: 2px;
+  background: var(--cor-esmeralda-clara);
+  animation: fio-ocupado 1100ms linear infinite;
+}
+@keyframes fio-ocupado {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* ------------------------------------------------------------ abas */
+.abas {
+  margin-top: var(--e-6);
+}
+.abas-lista {
+  position: relative;
+  display: flex;
+  gap: var(--e-6);
+  border-bottom: 1px solid var(--cor-linha);
+}
+.aba {
+  all: unset;
+  padding: 0 0 var(--e-3);
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 17px;
+  color: var(--cor-cinza);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+.aba[data-active] {
+  color: var(--cor-preto);
+}
+.aba:focus-visible {
+  outline: 2px solid var(--cor-esmeralda);
+  outline-offset: 4px;
+}
+.aba-detalhe {
+  font-family: var(--f-dado);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-left: 6px;
+}
+/* O fio ocupa a lista toda e o clip-path recorta a aba ativa: muda de aba sem animar largura. */
+.abas-indicador {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--cor-verde);
+  clip-path: inset(0 calc(100% - var(--active-tab-left) - var(--active-tab-width)) 0 var(--active-tab-left));
+  transition: clip-path 200ms var(--ease-out);
+}
+.painel {
+  padding-top: var(--e-6);
+  /* Trocar de aba com o mouse: o painel novo surge num esmaecimento curto, sem corte seco. Pelo teclado
+   * não anima (data-teclado). */
+  transition: opacity 180ms ease;
+  @starting-style {
+    opacity: 0;
+  }
+}
+.painel:focus-visible {
+  outline: none;
+}
+
+/* ------------------------------------------------------------ fluxo de texto */
+.estado-modelo {
+  font-size: 15px;
+  color: var(--cor-cinza);
+}
+.estado-modelo:empty {
+  display: none;
+}
+.nota-apoio {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--cor-cinza);
+  margin: var(--e-3) 0 0;
+}
+.desatualizado {
+  border-left: 3px solid var(--cor-ambar-traco);
+  padding-left: var(--e-3);
+  color: var(--cor-preto);
+}
+/* Cada passo abre com fio de 2 px, como um grupo novo. Uma entrada por bloco: o bloco sobe pouco e
+ * aparece; o fio é desenhado da esquerda no mesmo tempo, como a linha de um formulário que se abre. */
+.passo-bloco {
+  position: relative;
+  margin-top: var(--e-7);
+  padding-top: var(--e-5);
+  border-top: 2px solid transparent;
+  animation: subir var(--d-passo) var(--ease-out) backwards;
+}
+.passo-bloco::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--cor-preto);
+  transform-origin: left;
+  animation: fio 560ms var(--ease-out) backwards;
+}
+@keyframes fio {
+  from {
+    transform: scaleX(0);
+  }
+}
+.passo-titulo {
+  font-family: var(--f-titulo);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--e-5);
+}
+.passo-titulo:focus-visible {
+  outline: none;
+}
+.passo-numero {
+  color: var(--cor-verde);
+}
+.subtitulo {
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 17px;
+  margin: var(--e-6) 0 var(--e-3);
+}
+.rotulo-espacado {
+  margin-top: var(--e-6);
+}
+
+.aviso-revisao {
+  margin: 0 0 var(--e-5);
+  padding-top: var(--e-3);
+  border-top: 2px solid var(--cor-alerta);
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 80%;
+}
+.aviso-revisao > .dado {
+  color: var(--cor-alerta);
+  margin: 0 0 var(--e-2);
+}
+.aviso-revisao p {
+  margin: 0 0 var(--e-2);
+}
+.aviso-revisao ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+.aviso-revisao li .dado {
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+/* Texto com marcas: a ação nunca depende só da cor (sublinhado, símbolo e rótulo do tipo). */
+.texto-marcado {
+  font-size: 18px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 520px;
+  overflow-y: auto;
+  padding: var(--e-4) var(--e-5);
+  background: var(--cor-papel-claro);
+  border: 1px solid var(--cor-linha);
+}
+.marca {
+  color: var(--cor-preto);
+  padding: 0 2px;
+  border-bottom: 2px solid;
+}
+.marca-tarjar {
+  --fundo: var(--cor-tarjar-fundo);
+  background: var(--cor-tarjar-fundo);
+  border-bottom-color: var(--cor-alerta);
+}
+.marca-alertar {
+  --fundo: var(--cor-ambar-fundo);
+  background: var(--cor-ambar-fundo);
+  border-bottom: 2px dashed var(--cor-ambar-traco);
+}
+.marca-manter {
+  --fundo: var(--cor-manter-fundo);
+  background: var(--cor-manter-fundo);
+  border-bottom: 2px dotted var(--cor-esmeralda);
+}
+.marca-substituida {
+  --fundo: var(--cor-verde);
+  background: var(--cor-verde);
+  color: var(--cor-papel);
+  border-bottom-color: var(--cor-verde);
+}
+/* Marcas chegam junto com o bloco, como tarjas passadas da esquerda para a direita sobre o texto, que
+ * fica legível o tempo todo: mesmo instante e mesma curva para todas (um gesto só, sem fila). Só no
+ * texto; a legenda é estática. */
+.texto-marcado .marca {
+  background-image: linear-gradient(var(--fundo), var(--fundo));
+  background-repeat: no-repeat;
+  animation: tarjar var(--d-passo) var(--ease-out) 120ms backwards;
+}
+.texto-marcado .marca-substituida {
+  animation-name: tarjar-substituida;
+}
+.texto-marcado .marca-rotulo {
+  animation: aparecer var(--d-passo) ease 200ms backwards;
+}
+@keyframes tarjar {
+  from {
+    background-color: transparent;
+    background-size: 0% 100%;
+  }
+}
+/* No resultado, a etiqueta é texto papel sobre verde: antes de a tarja passar, ela é verde sobre papel. */
+@keyframes tarjar-substituida {
+  from {
+    background-color: transparent;
+    background-size: 0% 100%;
+    color: var(--cor-verde);
+  }
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+.marca-rotulo {
+  font-family: var(--f-dado);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  margin-left: 3px;
+  white-space: nowrap;
+}
+.marca-tarjar + .marca-rotulo {
+  color: var(--cor-alerta);
+}
+.marca-alertar + .marca-rotulo {
+  color: var(--cor-ambar-texto);
+}
+.marca-manter + .marca-rotulo {
+  color: var(--cor-esmeralda);
+}
+
+.legenda {
+  margin-top: var(--e-3);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.legenda ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2) var(--e-5);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--e-2);
+}
+.legenda .marca {
+  padding: 0 5px;
+}
+.legenda-sublinhado {
+  color: var(--cor-cinza);
+}
+.legenda p {
+  margin: 0;
+  color: var(--cor-cinza);
+}
+
+/* Tabela de revisão */
+.revisao {
+  margin-top: var(--e-6);
+}
+.revisao-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--e-2) var(--e-5);
+  margin-bottom: var(--e-2);
+}
+.revisao-topo .dado {
+  margin: 0;
+}
+.revisao-todos {
+  display: flex;
+  gap: var(--e-4);
+}
+.botao-texto {
+  all: unset;
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--cor-esmeralda);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 6px 0;
+  transition: transform 160ms var(--ease-out);
+}
+.botao-texto:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.botao-texto:focus-visible {
+  outline: 2px solid var(--cor-esmeralda);
+  outline-offset: 2px;
+}
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.tabela th {
+  font-family: var(--f-dado);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-cinza);
+  text-align: left;
+  padding: var(--e-2) var(--e-3) var(--e-2) 0;
+  border-bottom: 1px solid var(--cor-preto);
+}
+.tabela td {
+  padding: 10px var(--e-3) 10px 0;
+  border-bottom: 1px solid var(--cor-linha);
+  vertical-align: top;
+}
+.tabela .numero {
+  text-align: right;
+  font-family: var(--f-dado);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  padding-right: 0;
+}
+.tabela input[type="checkbox"] {
+  accent-color: var(--cor-verde);
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+}
+.tabela .trecho {
+  overflow-wrap: anywhere;
+}
+.tabela .fundamento {
+  color: var(--cor-cinza);
+  font-size: 15px;
+}
+.tabela tr[data-acao="alertar"] .trecho {
+  text-decoration: underline dashed var(--cor-ambar-traco);
+  text-underline-offset: 4px;
+}
+.mantido {
+  font-size: 14px;
+  color: var(--cor-esmeralda);
+  white-space: nowrap;
+}
+
+/* Resultado */
+.resultado-numeros {
+  margin: calc(var(--e-3) * -1) 0 var(--e-4);
+}
+.avisos {
+  list-style: none;
+  padding: 0;
+  margin: var(--e-4) 0 0;
+  font-size: 16px;
+}
+.avisos li {
+  border-left: 3px solid var(--cor-ambar-traco);
+  padding: 2px 0 2px var(--e-3);
+  margin-bottom: var(--e-2);
+}
+.relatorios-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+}
+.interno {
+  margin-top: var(--e-5);
+  border-top: 1px solid var(--cor-linha);
+  padding-top: var(--e-3);
+}
+.interno summary {
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.interno summary:focus-visible {
+  outline: 2px solid var(--cor-esmeralda);
+  outline-offset: 2px;
+}
+.interno-aviso {
+  color: var(--cor-alerta);
+  font-size: 16px;
+  margin: var(--e-3) 0;
+}
+.interno .caixa {
+  margin-bottom: var(--e-3);
+}
+
+@media (max-width: 720px) {
+  .passo-titulo {
+    font-size: 32px;
+  }
+  .aviso-revisao {
+    max-width: none;
+  }
+  .texto-marcado {
+    padding: var(--e-3) var(--e-4);
+    max-height: 420px;
+  }
+  /* Na tela estreita, cada achado vira um bloco com os rótulos das colunas. */
+  .tabela thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .tabela tr {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 2px var(--e-3);
+    padding: var(--e-3) 0;
+    border-bottom: 1px solid var(--cor-linha);
+  }
+  .tabela td {
+    padding: 0;
+    border: 0;
+  }
+  .tabela td.numero {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .tabela td[data-rotulo="Trecho"],
+  .tabela td[data-rotulo="Motivo / base legal"] {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ------------------------------------------------------------ fluxo de arquivos */
+.botao-texto:disabled {
+  color: var(--cor-cinza);
+  text-decoration: none;
+  cursor: default;
+}
+/* Área de envio: o campo de arquivo fica invisível e focável; o rótulo dele é o botão. */
+.soltar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3) var(--e-4);
+  padding: var(--e-5);
+  background: var(--cor-papel-claro);
+  border: 1px dashed var(--cor-cinza);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+.soltar[data-arrastando] {
+  border-style: solid;
+  border-color: var(--cor-verde);
+  background: var(--cor-manter-fundo);
+}
+.soltar-campo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.soltar-campo:focus-visible + label {
+  outline: 2px solid var(--cor-esmeralda);
+  outline-offset: 3px;
+}
+.soltar-campo:disabled + label {
+  border-color: var(--cor-linha);
+  color: var(--cor-cinza);
+  cursor: not-allowed;
+  transform: none;
+}
+.soltar-texto {
+  font-size: 16px;
+  color: var(--cor-cinza);
+}
+.soltar-limites {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--cor-cinza);
+}
+.soltar-nota {
+  flex-basis: 100%;
+  margin: calc(var(--e-3) * -1) 0 0;
+}
+.escolhidos {
+  list-style: none;
+  padding: 0;
+  margin: var(--e-4) 0 0;
+  font-size: 16px;
+}
+.escolhidos li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--e-4);
+  padding: var(--e-2) 0;
+  border-bottom: 1px solid var(--cor-linha);
+  /* Arquivo escolhido entra na lista com um passo curto (ocasional: ao soltar ou escolher arquivos). */
+  transition:
+    opacity var(--d-troca) var(--ease-out),
+    transform var(--d-troca) var(--ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.escolhido-nome {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+/* Pré-visualização e regiões */
+.previa {
+  margin-top: var(--e-6);
+}
+.previa-barra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--e-3) var(--e-5);
+  max-width: 760px;
+}
+.chave {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-3);
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.chave small {
+  display: block;
+  font-family: var(--f-dado);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-cinza);
+}
+.chave-trilho {
+  all: unset;
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 22px;
+  border: 1px solid var(--cor-preto);
+  background: var(--cor-papel-claro);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+.chave-trilho[data-checked] {
+  background: var(--cor-verde);
+  border-color: var(--cor-verde);
+}
+.chave-trilho:focus-visible {
+  outline: 2px solid var(--cor-esmeralda);
+  outline-offset: 3px;
+}
+.chave-botao {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: var(--cor-preto);
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 150ms ease;
+}
+.chave-botao[data-checked] {
+  transform: translateX(18px);
+  background: var(--cor-papel);
+}
+.paginacao {
+  display: flex;
+  align-items: center;
+  gap: var(--e-4);
+}
+.paginacao-campo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+}
+.paginacao-campo input {
+  width: 56px;
+  font: inherit;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-preto);
+  background: var(--cor-papel-claro);
+  border: 1px solid var(--cor-cinza);
+  border-radius: 0;
+  padding: 4px 6px;
+}
+.previa-instrucao {
+  max-width: 760px;
+}
+.previa-folha {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin-top: var(--e-3);
+  background: #fff;
+  border: 1px solid var(--cor-linha);
+}
+.previa-folha canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: opacity 150ms ease;
+}
+/* Enquanto a próxima página chega, a anterior fica esmaecida: o quadro não fica vazio nem muda de tamanho. */
+.previa-folha[aria-busy="true"] canvas {
+  opacity: 0.4;
+}
+.previa-camada {
+  position: absolute;
+  inset: 0;
+}
+.previa-marcando {
+  cursor: crosshair;
+  touch-action: none;
+  outline: 2px solid var(--cor-verde);
+  outline-offset: -1px;
+}
+/* Região: tarja (vermelho sóbrio). Contínua quando já aplicada; tracejada enquanto pendente. */
+.regiao {
+  position: absolute;
+  border: 2px solid var(--cor-alerta);
+  background: rgb(155 44 29 / 0.14);
+  pointer-events: none;
+}
+.regiao-pendente,
+.regiao-desenho {
+  border-style: dashed;
+}
+.regioes {
+  list-style: none;
+  padding: 0;
+  margin: var(--e-4) 0 0;
+  max-width: 760px;
+  font-size: 16px;
+}
+.regioes li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--e-2) var(--e-4);
+  padding: var(--e-2) 0;
+  border-bottom: 1px solid var(--cor-linha);
+}
+.regioes li > span:nth-child(2) {
+  flex: 1;
+}
+.regiao-estado {
+  color: var(--cor-alerta);
+  min-width: 9ch;
+}
+.regiao-estado-pendente {
+  color: var(--cor-ambar-texto);
+}
+.coordenadas {
+  border: 0;
+  padding: 0;
+  margin: var(--e-4) 0 0;
+  max-width: 760px;
+}
+.coordenadas legend {
+  padding: 0;
+  margin-bottom: var(--e-3);
+}
+.coordenadas-campos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--e-3);
+}
+.campo-numero {
+  width: 110px;
+}
+.area-numero {
+  font-family: var(--f-dado);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  padding: 10px var(--e-3);
+  resize: none;
+}
+.alerta-rotulo {
+  font-size: 14px;
+  color: var(--cor-ambar-texto);
+  white-space: nowrap;
+}
+/* Situação das mudanças: sempre presente; âmbar quando há o que aplicar. O botão guarda o lugar mesmo
+ * escondido, para que nada abaixo se mova quando as mudanças são aplicadas. */
+.pendente {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3) var(--e-5);
+  margin-top: var(--e-6);
+  padding-left: var(--e-3);
+  border-left: 3px solid var(--cor-linha);
+  color: var(--cor-cinza);
+}
+.pendente[data-ativo] {
+  border-left-color: var(--cor-ambar-traco);
+  color: var(--cor-preto);
+}
+.pendente p {
+  flex: 1 1 420px;
+  margin: 0;
+  font-size: 16px;
+}
+.pendente > [data-oculto] {
+  visibility: hidden;
+}
+.baixar-arquivo {
+  margin-top: var(--e-6);
+}
+/* Botão com o nome do arquivo gerado: nomes longos, sem espaços, quebram em vez de vazar da tela. */
+.botao-longo {
+  max-width: 100%;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  line-height: 1.3;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.tabela-lote tr[data-situacao="removido"] td[data-rotulo="Situação"] {
+  color: var(--cor-alerta);
+}
+
+@media (max-width: 720px) {
+  .soltar {
+    padding: var(--e-4);
+  }
+  .tabela-lote tr {
+    grid-template-columns: 1fr auto;
+  }
+  .tabela-lote td[data-rotulo="Arquivo"] {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .tabela-lote td.numero {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .tabela-lote td[data-rotulo="Situação"],
+  .tabela-lote td[data-rotulo="Motivo"] {
+    grid-column: 1 / -1;
+  }
+  .tabela-lote td[data-rotulo="Motivo"]:empty {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------ rodapé */
+.rodape-verde {
+  margin-top: var(--e-9);
+  padding: var(--e-7) 0 var(--e-6);
+}
+.garantias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--e-5) var(--e-7);
+}
+.garantias p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.garantias .dado {
+  display: block;
+  margin-bottom: var(--e-2);
+  color: var(--cor-esmeralda-clara);
+}
+.realizacao {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--e-3) var(--e-6);
+  margin-top: var(--e-7);
+  padding-top: var(--e-4);
+  border-top: 1px solid var(--cor-linha-verde);
+}
+.marcas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--e-4) var(--e-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* O arquivo da assinatura já traz o respiro (a altura do "m" em volta): não recortar. A margem
+ * negativa só alinha a parte visível com a coluna de texto (respiro lateral = 509/1773 da altura). */
+.marca-matheus {
+  --altura: 80px;
+  display: block;
+  height: var(--altura);
+  width: auto;
+  margin-left: calc(var(--altura) * -509 / 1773);
+}
+.marca-gilson {
+  font-family: "Raleway", var(--f-titulo);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--cor-papel);
+}
+/* Ponto rubi da assinatura do Gilson: o rubi claro da paleta dele, porque o rubi base some no verde. */
+.marca-gilson-ponto {
+  color: #e86a74;
+}
+.rodape {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e-5);
+  flex-wrap: wrap;
+  margin-top: var(--e-4);
+  padding-top: 14px;
+  border-top: 1px solid var(--cor-linha-verde);
+}
+
+/* ------------------------------------------------------------ telas estreitas */
+@media (max-width: 720px) {
+  :root {
+    --margem: 20px;
+  }
+  .apoio {
+    max-width: none;
+  }
+  .opcoes-linha {
+    grid-template-columns: 1fr;
+    row-gap: var(--e-5);
+  }
+  .mais-opcoes {
+    margin-top: 0;
+    justify-self: start;
+  }
+  .topo .dado {
+    display: none;
+  }
+  /* Perfil, a descrição dele, o modo e "Mais opções", nessa ordem. */
+  .campo-perfil {
+    order: 1;
+  }
+  .opcoes-descricao {
+    order: 2;
+    max-width: none;
+    margin-top: calc(var(--e-3) - var(--e-5)); /* junto do campo que descreve */
+  }
+  .opcoes-linha > :not(.campo-perfil, .opcoes-descricao) {
+    order: 3;
+  }
+  .aba-detalhe {
+    display: none;
+  }
+  /* O estado do modelo vai para a linha de baixo: ao sumir, não puxa o botão ao lado para cima. */
+  .acoes .estado-modelo {
+    flex-basis: 100%;
+  }
+}
+
+/* Ações de teclado não animam (data-teclado, ver main.tsx): seletores, abas, campos, chaves e botões
+ * respondem na hora, sem exceção (por isso o !important, acima de qualquer regra de componente). O
+ * primeiro clique ou toque devolve as transições. */
+[data-teclado] *,
+[data-teclado] *::before,
+[data-teclado] *::after {
+  transition: none !important;
+  animation: none !important;
+}
+/* O fio de trabalho não é a resposta a um gesto, é estado: continua correndo depois do Ctrl+Enter. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-teclado] .botao[aria-busy="true"]::after {
+    animation: fio-ocupado 1100ms linear infinite !important;
+  }
+}
+[data-teclado] .botao:active,
+[data-teclado] .botao-texto:active {
+  transform: none;
+}
+
+/* Movimento reduzido: menos e mais suave, não zero. Saem os deslocamentos e as escalas; ficam as
+ * mudanças de cor e de opacidade, que ajudam a perceber o que mudou. */
+@media (prefers-reduced-motion: reduce) {
+  .seletor-lista[data-starting-style],
+  .seletor-lista[data-ending-style],
+  .popover[data-starting-style],
+  .popover[data-ending-style] {
+    transform: none;
+  }
+  .botao:active:not(:disabled),
+  .botao-texto:active:not(:disabled) {
+    transform: none;
+  }
+  .chave-botao {
+    transition: background-color 150ms ease;
+  }
+  .abas-indicador,
+  .seletor-seta {
+    transition: none;
+  }
+  /* Entradas: só opacidade. A tarja da capa e o fio dos passos não varrem; o texto aparece. */
+  .tarja-entrada,
+  .tarja-entrada::after,
+  .topo .losango,
+  .passo-bloco::before,
+  .texto-marcado .marca {
+    animation: none;
+  }
+  .capa .conteudo > .dado,
+  .capa .aviso,
+  .capa .apoio,
+  .passo-bloco {
+    animation-name: aparecer;
+  }
+  .escolhidos li {
+    @starting-style {
+      transform: none;
+    }
+  }
+  .botao-primario::before,
+  .botao-contorno::before {
+    transition: none;
+  }
+  .botao[aria-busy="true"]::after {
+    animation: none;
+    width: 100%;
+    opacity: 0.6;
+  }
+}

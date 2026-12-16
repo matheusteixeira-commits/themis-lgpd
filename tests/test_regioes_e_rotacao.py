@@ -172,7 +172,7 @@ def test_regiao_pela_api(monkeypatch):
 
     monkeypatch.setenv("THEMIS_LIMITE_REQ_MINUTO", "1000")
     modulo = importlib.reload(modulo)
-    with TestClient(modulo.app) as cliente:
+    with TestClient(modulo.app, base_url="http://127.0.0.1") as cliente:
         r = cliente.post("/v1/arquivos/anonimizar", files={"arquivo": ("assinado.pdf", _pdf(), "application/pdf")},
                          data={"regiao": [str(ASSINATURA)]})
         assert r.status_code == 200, r.text

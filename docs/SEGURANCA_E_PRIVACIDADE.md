@@ -364,16 +364,17 @@ catálogo original não podem ser redefinidos.
 
 ## Interface e API
 
-**Interface (Streamlit):** todo o conteúdo dos documentos é exibido com escape de HTML; telemetria
-desativada (`gatherUsageStats=false`); consultas de endereço desativadas (o Streamlit, iniciado em
-`0.0.0.0` e sem navegador, como no contêiner, consultaria `checkip.amazonaws.com` e abriria um socket
-para `8.8.8.8`; o lançador `themis_lgpd.ui.iniciar` as substitui por funções sem rede); proteção XSRF
-ativa; detalhes de erro ocultos; observação de arquivos desativada. Os arquivos enviados ficam em
-memória. Na demonstração pública, o limite é de 40 análises por sessão por hora, o modo
-`hmac` e o relatório com valores ficam indisponíveis e uma faixa orienta a não enviar documentos reais.
-O componente de marcação de regiões com o mouse (`streamlit-image-coordinates`) é servido pelo
-próprio servidor da interface e recebe a página como imagem embutida (`data:`), sem nenhum recurso
-externo. Vários arquivos enviados de uma vez são processados em memória como um ZIP, com as mesmas
+**Interface (`themis interface`):** a página, os scripts, os estilos e as fontes vêm do próprio
+pacote, e a CSP (`default-src 'none'`, tudo o mais só `'self'`) proíbe qualquer recurso de outro
+endereço; não há telemetria. O conteúdo dos documentos é sempre texto do React, escapado na
+renderização: nenhum trecho vira HTML (testado no navegador com os mesmos ataques da interface antiga).
+As páginas da pré-visualização chegam por `fetch`, com o token de sessão, e são desenhadas num
+`<canvas>`, sem URL `blob:` nem `data:`. O token de sessão, gerado a cada início, é exigido em todas as
+rotas `/v1`, e as checagens de `Host` e `Origin` impedem que outro site use a API local. Nada é gravado no
+navegador, e o resultado guardado no servidor para os relatórios é descartado ao substituí-lo ou ao
+fechar a página. Na demonstração pública, o limite de pedidos por cliente é menor
+(`THEMIS_LIMITE_REQ_MINUTO`), o modo `hmac` e o relatório com valores ficam indisponíveis e uma faixa
+orienta a usar só dados fictícios. Vários arquivos enviados de uma vez são processados em memória como um ZIP, com as mesmas
 proteções descritas em [ZIP](#zip-exportação-de-processos).
 
 **API (FastAPI):** limite de corpo (413); arquivo enviado mantido em memória (o Starlette gravaria em
@@ -386,7 +387,10 @@ padrão e sem credenciais, cabeçalhos `Cache-Control: no-store`, `X-Content-Typ
 `Referrer-Policy`, `X-Frame-Options` e CSP; erros de validação sem eco da entrada; documentação
 interativa desativável. Tarefas assíncronas: identificador aleatório de 192 bits, visível apenas para
 a chave de API que criou a tarefa; arquivo e resultado só em memória, apagados após o download, a
-exclusão ou o prazo `THEMIS_TAREFA_TTL_S`; quantidade limitada (`THEMIS_MAX_TAREFAS`). Com processos
+exclusão ou o prazo `THEMIS_TAREFA_TTL_S`; quantidade limitada (`THEMIS_MAX_TAREFAS`). Resultados
+guardados para a revisão na interface (`guardar`): mesmas regras, apagados pela exclusão, após
+`THEMIS_TAREFA_TTL_S` sem uso ou acima de `THEMIS_MAX_RESULTADOS`; o relatório com os valores
+originais exige confirmação explícita no pedido e não existe na demonstração. Com processos
 de trabalho (`THEMIS_PROCESSOS`), o conteúdo transita apenas entre processos da mesma máquina, em
 memória. Detalhes em [API.md](API.md).
 

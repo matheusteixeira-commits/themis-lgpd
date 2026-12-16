@@ -26,7 +26,7 @@ def _modulo(monkeypatch, **env):
 @pytest.fixture
 def api(monkeypatch):
     modulo = _modulo(monkeypatch, THEMIS_LIMITE_REQ_MINUTO=1000, THEMIS_USAR_NER=0)
-    with TestClient(modulo.app) as cliente:
+    with TestClient(modulo.app, base_url="http://127.0.0.1") as cliente:
         yield modulo, cliente
 
 
@@ -103,7 +103,7 @@ def test_resultado_expira(api):
 
 def test_tarefa_so_e_acessivel_pela_chave_que_a_criou(monkeypatch):
     modulo = _modulo(monkeypatch, THEMIS_LIMITE_REQ_MINUTO=1000, THEMIS_USAR_NER=0, THEMIS_CHAVES_API="chave-a,chave-b")
-    with TestClient(modulo.app) as cliente:
+    with TestClient(modulo.app, base_url="http://127.0.0.1") as cliente:
         id_tarefa = cliente.post("/v1/tarefas", files=_arquivo(f"CPF {CPF}"), headers={"X-API-Key": "chave-a"}).json()["id"]
         _aguardar(cliente, id_tarefa, headers={"X-API-Key": "chave-a"})
         assert cliente.get(f"/v1/tarefas/{id_tarefa}/resultado", headers={"X-API-Key": "chave-b"}).status_code == 404
@@ -112,7 +112,7 @@ def test_tarefa_so_e_acessivel_pela_chave_que_a_criou(monkeypatch):
 
 def test_limite_de_tarefas(monkeypatch):
     modulo = _modulo(monkeypatch, THEMIS_LIMITE_REQ_MINUTO=1000, THEMIS_USAR_NER=0, THEMIS_MAX_TAREFAS=1)
-    with TestClient(modulo.app) as cliente:
+    with TestClient(modulo.app, base_url="http://127.0.0.1") as cliente:
         assert cliente.post("/v1/tarefas", files=_arquivo("texto")).status_code == 202
         assert cliente.post("/v1/tarefas", files=_arquivo("texto")).status_code == 503
 
@@ -128,7 +128,7 @@ def test_apagar_tarefa(api):
 def test_configuracao_do_orgao_na_api(monkeypatch):
     modulo = _modulo(monkeypatch, THEMIS_LIMITE_REQ_MINUTO=1000, THEMIS_USAR_NER=0,
                      THEMIS_CONFIG=RAIZ / "exemplos" / "orgao.toml")
-    with TestClient(modulo.app) as cliente:
+    with TestClient(modulo.app, base_url="http://127.0.0.1") as cliente:
         perfis = cliente.get("/v1/perfis").json()
         assert perfis["padrao"] == "ouvidoria_estadual"
         assert "ouvidoria_estadual" in [p["nome"] for p in perfis["perfis"]]
@@ -151,7 +151,7 @@ def test_configuracao_invalida_impede_o_inicio(monkeypatch, tmp_path):
 def test_processos_de_trabalho(monkeypatch):
     modulo = _modulo(monkeypatch, THEMIS_LIMITE_REQ_MINUTO=1000, THEMIS_USAR_NER=0, THEMIS_PROCESSOS=2)
     try:
-        with TestClient(modulo.app) as cliente:
+        with TestClient(modulo.app, base_url="http://127.0.0.1") as cliente:
             r = cliente.post("/v1/anonimizar", json={"texto": f"CPF {CPF}"})
             assert r.status_code == 200 and r.json()["texto_anonimizado"] == "CPF [CPF]"
             assert modulo._POOL is not None and cliente.get("/saude").json()["processos"] == 2
@@ -160,7 +160,24 @@ def test_processos_de_trabalho(monkeypatch):
             modulo._POOL.shutdown()
 
 
+def _versao_travada(pacote: str) -> str | None:
+    """Versão de ``pacote`` fixada em ``requirements/producao.txt`` (``None`` se não estiver fixada)."""
+    for linha in (RAIZ / "requirements" / "producao.txt").read_text(encoding="utf-8").splitlines():
+        nome, _, versao = linha.split("#")[0].strip().partition("==")
+        if nome.split("[")[0].strip().lower() == pacote and versao:
+            return versao.strip()
+    return None
+
+
 def test_openapi_versionado_esta_sincronizado():
+    # A especificação é gerada pela FastAPI e muda de uma versão para outra. Ela é comparada só com a
+    # versão travada da produção (job "versões travadas" do CI); com outra versão instalada, como nos
+    # jobs que instalam as dependências mais recentes, a comparação não diz nada sobre o Themis.
+    import fastapi
+
+    travada = _versao_travada("fastapi")
+    if travada and fastapi.__version__ != travada:
+        pytest.skip(f"FastAPI {fastapi.__version__} instalada; a especificação é gerada com a {travada}")
     r = subprocess.run([sys.executable, str(RAIZ / "scripts" / "gerar_openapi.py"), "--verificar"],  # noqa: S603
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr

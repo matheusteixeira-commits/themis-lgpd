@@ -75,28 +75,3 @@ def test_rapidocr_sem_modelo_fica_indisponivel_sem_baixar(sem_rede, monkeypatch)
     finally:
         ocr._rapidocr.cache_clear()
     assert sem_rede == []
-
-
-def test_interface_nao_consulta_o_ip_da_maquina(sem_rede, monkeypatch):
-    """O lançador da interface desativa as consultas do Streamlit a checkip.amazonaws.com e a 8.8.8.8."""
-    net_util = pytest.importorskip("streamlit.net_util")
-    from themis_lgpd.ui import iniciar
-
-    monkeypatch.setattr(net_util, "get_external_ip", net_util.get_external_ip)  # restaurado ao fim do teste
-    monkeypatch.setattr(net_util, "get_internal_ip", net_util.get_internal_ip)
-    iniciar.desativar_consultas()
-    assert net_util.get_external_ip() is None and net_util.get_internal_ip() is None
-    assert sem_rede == []
-
-
-def test_cli_inicia_a_interface_pelo_lancador(monkeypatch):
-    import subprocess  # nosec B404
-
-    from themis_lgpd import cli
-
-    chamadas = []
-    monkeypatch.setattr(subprocess, "call", lambda cmd: chamadas.append(cmd) or 0)
-    assert cli.main(["interface"]) == 0
-    cmd = chamadas[0]
-    assert cmd[1:4] == ["-m", "themis_lgpd.ui.iniciar", "run"]
-    assert cmd[cmd.index("--browser.gatherUsageStats") + 1] == "false"

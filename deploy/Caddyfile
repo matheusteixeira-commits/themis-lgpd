@@ -28,8 +28,9 @@
 		Referrer-Policy "no-referrer"
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
 		Cross-Origin-Opener-Policy "same-origin"
-		# img-src sem domínios externos: nenhum conteúdo de documento consegue disparar requisição a terceiros
-		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' wss: ws:; worker-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"
+		# A mesma política da interface (themis_lgpd.web.CSP_INTERFACE): tudo só do próprio servidor, sem
+		# script ou estilo embutido e sem nenhum domínio externo.
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"
 		-Server
 	}
 

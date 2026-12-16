@@ -3,13 +3,197 @@
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto adota
 [versionamento semântico](https://semver.org/lang/pt-BR/).
 
-## Não publicado
+## 1.1.0 — 2026-12-23
+
+Destaques:
+- **Nova interface,** no lugar do Streamlit. Funciona no navegador (`themis interface`) ou numa janela própria no Windows (`themis app`), com revisão acessível, pré-visualização, tarja manual por região e vários arquivos por envio.
+- **Proteção da API local** contra páginas da web.
+- **Pacote portátil para Windows** que abre a janela, com resumos SHA-256 publicados.
+- **README** com a instalação local primeiro.
+
+### Correções da bateria de testes de lançamento
+
+Defeitos achados na medição sobre a base fictícia de lançamento (`benchmark/lancamento`, branch
+`testes/bateria-lancamento`):
+
+- Número de documento partido por quebra de linha sem hífen passa a ser reunido na detecção: com
+  separador junto à quebra ("853.131.↵063-68", "2.719.↵631", processo "…8.07.↵0001") ou, sem
+  pontuação, quando o número reunido tem dígito verificador válido ("05250↵395546"). Antes, só a parte
+  de cima era tarjada, ou nenhuma. Item de lista ("2. …") e fim de frase depois de um ano não são
+  reunidos.
+- E-mail partido junto ao "@" ou ao ponto e nome de pessoa continuado na linha seguinte ("Gustavo de
+  Brandão↵Sousa", com a mesma grafia dos dois lados) passam a ser tarjados por inteiro.
+- Algarismo sobrescrito de chamada de nota ("13.709/2018).¹") não se cola mais ao valor anterior: o
+  número da lei deixava de ser lido como telefone, e a verificação final bloqueava a entrega do arquivo.
+- Nome invertido seguido só de conector ("OLIVEIRA, DE 9 ANOS") não interrompe mais a análise com
+  `IndexError`.
+- Contato e endereço do órgão sujeito da frase ("A Ouvidoria…, com sede em…, atende pelo telefone… e
+  pelo e-mail…") passam a ser institucionais (visíveis, com alerta, no perfil `lai`); "administração
+  regional" passa a designar órgão. Contato de pessoa na mesma construção continua tarjado.
+- Ajustes nas correções acima, achados na medição sobre a segunda base de lançamento:
+  - e-mail completo no fim da frase ("….gov.br.↵Registre-se") não se junta mais à palavra da linha
+    seguinte. A junção apagava o limite da frase: termo de saúde genérico da frase seguinte era tarjado,
+    o e-mail do órgão deixava de ser institucional e um telefone de pessoa podia ser lido como do órgão;
+  - a frase que atravessa quebras de linha para na pontuação do fim da linha, mesmo depois de palavra
+    curta ("gov.br.");
+  - só a primeira expressão de sede vale para o órgão: em linhas unidas de páginas diferentes, o
+    "situado em" do imóvel de uma pessoa não torna o endereço dela institucional;
+  - algarismo sobrescrito seguido de espaço some, em vez de virar um segundo espaço (no início da linha
+    de rodapé, o primeiro nome da pessoa deixava de ser reconhecido);
+  - iniciais partidas com "E." no início da linha não interrompem mais a análise com `IndexError`.
+
+### Segurança — API local protegida contra páginas da web
+
+- A API passa a aceitar só os nomes de `THEMIS_HOSTS` no cabeçalho `Host` (padrão: o próprio
+  computador). Sem isso, uma página aberta no navegador podia usar *DNS rebinding* para chamar a API
+  em `127.0.0.1` e ler o resultado.
+- Requisições `POST` e `DELETE` com `Origin` de outro site são recusadas (403), salvo as origens de
+  `THEMIS_CORS_ORIGENS`.
+- Token de sessão opcional (`THEMIS_TOKEN_SESSAO`, cabeçalho `X-Themis-Sessao`) exigido em todas as
+  rotas `/v1`, para a interface de área de trabalho.
+
+### API para a nova interface
+
+- `/v1/anonimizar` aceita as decisões da revisão humana (`decisoes`, com `inicio`, `fim`, `tipo` e
+  `acao`) e trechos adicionais (`tarjar_tambem`), com o mesmo resultado da etapa "gerar" da interface:
+  nova análise com os trechos extras e reaplicação de cada decisão.
+- Resultados guardados em memória para a revisão (`guardar`): páginas do arquivo gerado em PNG
+  (`GET /v1/resultados/{id}/paginas/{n}`) e relatórios para download (`POST /v1/resultados/{id}/relatorio`:
+  XLSX, JSON, nota de tarjamento e, fora da demonstração e com confirmação explícita, o CSV interno com
+  os valores). Expiram após `THEMIS_TAREFA_TTL_S` sem uso; no máximo `THEMIS_MAX_RESULTADOS`.
+- `/saude` informa a carga do modelo de linguagem (`modelo`: `sob_demanda`, `carregando`, `pronto` ou
+  `falhou`); a interface local poderá carregá-lo em segundo plano ao iniciar.
+
+### Nova interface — fluxo de texto
+
+- Colar → **1 · Analisar** (também com Ctrl+Enter) → **2 · Revise**: texto com as marcas (tarjar,
+  alerta e mantido, cada uma com símbolo, sublinhado e rótulo do tipo, e não só cor), legenda e tabela
+  em que desmarcar um achado o deixa como alerta → "Tarjar também" → **3 · Gerar versão anonimizada**
+  → resultado com as substituições destacadas, avisos, texto em TXT e relatórios (XLSX, JSON, nota e,
+  fora da demonstração e com confirmação, o CSV interno).
+- O aviso de revisão humana mostra a taxa de escape medida no conjunto de referência (documentos com
+  algum dado que escapou e recall por dado) e os tipos que mais escapam; os números vêm de
+  `themis_lgpd.qualidade` e um teste os confere com o benchmark.
+- A interface carrega o modelo de linguagem em segundo plano ao iniciar e mostra "Preparando o modelo
+  de linguagem…" sem travar a digitação.
+- Posições dos achados convertidas de caracteres Unicode para o JavaScript: emojis e outros caracteres
+  fora do plano básico não deslocam as marcas.
+- Testes no navegador (Playwright) do fluxo inteiro, inclusive um texto com `<img src=x onerror=…>`
+  que aparece escapado.
+
+### Nova interface — fluxo de arquivos
+
+- Um arquivo: **Anonimizar arquivo** → tarjados, alertas e regiões tarjadas à mão → pré-visualização
+  paginada → "Tarjar regiões manualmente (assinaturas, fotos, carimbos)", arrastando sobre a página
+  (Pointer Events) ou digitando as coordenadas em porcentagem, com as regiões ainda não aplicadas
+  avisadas → tabela de revisão, em que os trechos desmarcados entram em "Nunca tarjar" na execução
+  seguinte → download do arquivo e dos relatórios.
+- Vários arquivos (até 50, ou 10 na demonstração, que juntos respeitam `THEMIS_MAX_MB`): um ZIP com os
+  arquivos anonimizados, o manifesto e a situação de cada arquivo na tela.
+- API: `POST /v1/arquivos/lote` (vários arquivos num envio, com `THEMIS_MAX_ARQUIVOS`) e
+  `GET /v1/resultados/{id}` (totais, avisos, páginas, achados agrupados por trecho e tipo e, em ZIPs, o
+  manifesto).
+- A pré-visualização desenha as páginas num `<canvas>`, e a CSP da interface volta a aceitar imagens só
+  do próprio servidor (sem `blob:`).
+- As abas Texto e Arquivos ficam montadas ao trocar de uma para a outra: o trabalho em andamento não se
+  perde.
+- Novo exemplo fictício: `exemplos/despacho_ficticio_digitalizado.png`, o despacho digitalizado com uma
+  rubrica, para o OCR e a tarja por região.
+- Testes no navegador com os PDFs e as imagens fictícios de `exemplos/`.
+
+### Nova interface — acabamento e acessibilidade
+
+- Nada se move sem ação de quem usa:
+  - os botões mantêm a largura quando o rótulo muda para "Analisando…", "Gerando…" ou "Processando…";
+  - o botão Analisar não sobe quando o modelo de linguagem termina de carregar;
+  - a página da pré-visualização não desce ao ligar a tarja de regiões;
+  - o botão de baixar não sobe quando as mudanças pendentes são aplicadas;
+  - o quadro da pré-visualização já tem a proporção da página antes de a imagem chegar.
+- API: `GET /v1/resultados/{id}` informa a largura e a altura de cada página da pré-visualização
+  (`tamanhos`).
+- Movimento com a tarja como gesto da interface:
+  - ao abrir a página, uma tarja cobre e revela o título, uma vez, em menos de 1 s, sem bloquear o uso;
+  - os passos "Revise" e "Resultado" entram num gesto só: o bloco sobe, o fio é desenhado da esquerda e
+    as marcas recebem a tarja sobre o texto, que fica legível o tempo todo;
+  - nos botões, a tarja corre da esquerda ao passar o mouse; o rótulo troca com esmaecimento, e um fio
+    corre na base enquanto há pedido;
+  - a troca de aba com o mouse e os arquivos escolhidos entram com um esmaecimento curto.
+- Ações de teclado não animam (nem transições nem animações). Com movimento reduzido, saem deslocamentos
+  e escalas, e ficam as mudanças de cor e de opacidade.
+- O desenho de regiões ignora um segundo toque durante o arrasto e não renderiza a pré-visualização a
+  cada movimento do ponteiro.
+- Leitores de tela:
+  - anúncios ao marcar ou remover regiões, ao trocar de página e quando a análise ou a revisão ficam
+    desatualizadas;
+  - os símbolos (■, □, ✓, ?, ‹, ›) não são lidos;
+  - as listas dos seletores e o popover ficam dentro do conteúdo principal.
+- Testes no navegador com o axe-core (WCAG 2.2 AA e boas práticas) em cada estado, em 1400 e 390 px,
+  mais testes de ordem do Tab, foco visível, regiões vivas, largura dos botões e movimento.
+- A dependência `motion`, que não era usada, saiu do frontend; o `axe-core` entra só como dependência de
+  desenvolvimento.
+
+### Alterado — `themis interface` abre a nova interface, e o Streamlit sai
+
+- `themis interface` serve a nova interface e a API no mesmo servidor local (Uvicorn em `127.0.0.1:8501`,
+  com token de sessão) e abre a página no navegador quando o servidor fica pronto. Com `--sem-navegador`,
+  não abre; com `--endereco 0.0.0.0` (contêiner), também não.
+- **Removidos:**
+  - a interface Streamlit (`src/themis_lgpd/ui/`, `.streamlit/` e `tests/test_interface.py`);
+  - o extra `ui`: a interface precisa só do extra `api`, e `completo` passa a ser `arquivos`, `ocr` e `api`;
+  - Streamlit, streamlit-image-coordinates e pandas de `requirements/producao.txt`.
+- Paridade: cada recurso da interface Streamlit tem um teste no navegador
+  (`tests/test_interface_web_paridade.py`, com a tabela que liga cada recurso ao seu teste). Os ataques
+  de HTML que o antigo `ui/realce.py` testava agora são testados na página.
+- `themis saude` consulta `/saude` na porta 8501, no lugar do endereço de saúde do Streamlit.
+- Demonstração atrás do Caddy:
+  - o proxy envia a mesma CSP da interface, sem `unsafe-inline`, `unsafe-eval` nem WebSocket;
+  - o serviço da interface aceita o domínio público em `THEMIS_HOSTS`.
+- Empacotamento:
+  - um job Node no CI (`npm ci && npm run build`, com `npm audit`) entrega a interface compilada aos
+    testes, à roda, à imagem Docker e ao pacote do Windows;
+  - a roda e o sdist levam `web/estatico`, conferido em teste e no CI, que também abre a interface a
+    partir da roda instalada;
+  - a imagem não é construída sem a interface;
+  - o verificador do pacote do Windows abre a interface com o Python do pacote e confere a página, a
+    CSP, os arquivos locais e o token de sessão;
+  - os testes no navegador rodam no CI, com o Chromium do Playwright no Linux e o Edge e o Chrome dos
+    runners no Windows e no macOS.
+
+### Documentação — README com a instalação local primeiro
+
+- O aviso de revisão humana abre o README, com os números do conjunto de referência: 93,6% dos dados
+  tarjados e metade dos documentos ainda com algum dado visível, mais as categorias que mais escapam.
+- Instalação local primeiro: pacote portátil do Windows, Docker e pip.
+- Nova seção "Confira que nada sai da sua máquina": uso sem rede, `docker run --network none`, resumos
+  SHA-256 e `cosign verify`.
+- Resultados abrem com o conjunto de referência de documentos oficiais.
+
+### Adicionado — `themis app`, o Themis numa janela própria no Windows
+
+- `themis app` sobe o servidor da interface numa porta livre de `127.0.0.1` e abre a página numa janela
+  do pywebview, desenhada pelo WebView2 do Windows. Fechar a janela encerra o servidor. A janela usa o
+  modo privado (nada de cache, cookies ou armazenamento fica gravado), aceita downloads, abre links
+  externos no navegador e não acessa arquivos locais por `file://`.
+- Sem o WebView2 (conferido no registro, como recomenda a Microsoft), sem o pywebview ou fora do Windows,
+  o comando abre no navegador padrão. `--navegador` força esse modo.
+- Novo extra `app` (`api` e, no Windows, o pywebview), incluído em `completo`. Em
+  `requirements/producao.txt`, o pywebview entra só no Windows.
+- Pacote portátil:
+  - `Iniciar Themis.bat` abre o `themis app` e esconde o console quando a janela abre;
+  - o verificador abre a janela com a rede cortada para ela e a dirige pela porta de depuração do
+    WebView2, que só abre com uma opção explícita;
+  - ele anonimiza os exemplos fictícios pela interface (um arquivo e os dois num ZIP), confere que não
+    houve erro de console, violação da CSP nem pedido para fora, e que fechar a janela encerra o
+    aplicativo.
+- O pacote não é assinado. O zip sai com o SHA-256 em `.zip.sha256`, e a publicação no PyPI gera
+  `SHA256SUMS.txt`. O guia de instalação explica como conferir o resumo e o aviso do SmartScreen.
+- O guia de uso descreve a nova interface.
 
 ### Segurança — rede e arquivos temporários
 
 - Interface: o Streamlit, iniciado em `0.0.0.0` sem navegador (padrão do contêiner), consultava
-  `checkip.amazonaws.com` e abria um socket para `8.8.8.8`; o novo lançador `themis_lgpd.ui.iniciar`
-  desativa essas consultas.
+  `checkip.amazonaws.com` e abria um socket para `8.8.8.8`; essas consultas saem junto com a interface
+  Streamlit, substituída pela nova interface, que não faz nenhum pedido de rede.
 - OCR: o RapidOCR recebe o caminho de cada modelo do pacote e não baixa mais modelo ausente ou
   alterado de `modelscope.cn`; sem os modelos, fica indisponível (falha fechada). Telemetria do ONNX
   Runtime desligada.

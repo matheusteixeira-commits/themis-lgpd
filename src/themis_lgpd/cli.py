@@ -264,19 +264,6 @@ def cmd_reverter(args) -> int:
     return 0
 
 
-#: Opções do Streamlit aplicadas pela CLI: sem telemetria, proteção contra XSRF e mensagens de erro
-#: sem detalhes (que poderiam exibir trechos do documento).
-STREAMLIT_SEGURO = [
-    "--browser.gatherUsageStats", "false",
-    "--server.enableXsrfProtection", "true",
-    "--server.enableCORS", "true",
-    "--client.showErrorDetails", "none",
-    "--client.toolbarMode", "minimal",
-    "--server.fileWatcherType", "none",
-    "--theme.base", "light",
-]
-
-
 def _validar_config_servico(args) -> bool:
     """Valida ``--config`` antes de iniciar um serviço e o repassa pela variável ``THEMIS_CONFIG``."""
     from .configuracao import ConfiguracaoInvalida, carregar
@@ -292,18 +279,39 @@ def _validar_config_servico(args) -> bool:
 
 
 def cmd_interface(args) -> int:
-    """Inicia a interface web local (Streamlit) com as opções de :data:`STREAMLIT_SEGURO`, sem consultas de rede."""
-    import subprocess  # noqa: S404  # nosec B404
-
-    from .config import carregar
-
+    """Inicia a interface web local (:func:`themis_lgpd.web.servir`): a página e a API no mesmo servidor,
+    com token de sessão, sem telemetria, sem log de acesso e sem nenhum recurso de fora da máquina."""
     if not _validar_config_servico(args):
         return 1
-    app = Path(__file__).with_name("ui") / "app.py"
-    # Pelo lançador do Themis, que desativa as consultas de IP do Streamlit (ver ui/iniciar.py).
-    cmd = [sys.executable, "-m", "themis_lgpd.ui.iniciar", "run", str(app), "--server.port", str(args.porta),
-           "--server.address", args.endereco, "--server.maxUploadSize", str(carregar().max_mb), *STREAMLIT_SEGURO]
-    return subprocess.call(cmd)  # noqa: S603 - executa o próprio Streamlit, sem shell  # nosec B603
+    try:
+        from . import web
+    except ImportError:
+        print("✗ a interface precisa do extra api: pip install 'themis-lgpd[api]'.", file=sys.stderr)
+        return 1
+    if not web.disponivel():
+        print("✗ a interface não está neste pacote (frontend não compilado). Numa cópia do repositório, rode "
+              "`npm ci && npm run build` em frontend/.", file=sys.stderr)
+        return 1
+    web.servir(args.endereco, args.porta, abrir_navegador=not args.sem_navegador)
+    return 0
+
+
+def cmd_app(args) -> int:
+    """Abre o Themis numa janela própria (WebView2, no Windows); sem ela, no navegador padrão. Fechar a
+    janela encerra o servidor."""
+    if not _validar_config_servico(args):
+        return 1
+    try:
+        from . import aplicativo, web
+    except ImportError:
+        print("✗ o aplicativo precisa do extra api: pip install 'themis-lgpd[app]'.", file=sys.stderr)
+        return 1
+    if not web.disponivel():
+        print("✗ a interface não está neste pacote (frontend não compilado). Numa cópia do repositório, rode "
+              "`npm ci && npm run build` em frontend/.", file=sys.stderr)
+        return 1
+    return aplicativo.abrir(janela=not args.navegador, porta=args.porta, porta_depuracao=args.porta_depuracao,
+                            ocultar_console=args.ocultar_console)
 
 
 def cmd_api(args) -> int:
@@ -324,7 +332,7 @@ def cmd_api(args) -> int:
 
 
 #: Endereços verificados por ``themis saude``: a API e a interface, nas portas padrão.
-URLS_SAUDE = ("http://127.0.0.1:8000/saude", "http://127.0.0.1:8501/_stcore/health")
+URLS_SAUDE = ("http://127.0.0.1:8000/saude", "http://127.0.0.1:8501/saude")
 
 
 def cmd_saude(args) -> int:
@@ -416,11 +424,22 @@ def main(argv: list[str] | None = None) -> int:
     c = sub.add_parser("perfis", help="lista perfis e modos")
     c.set_defaults(func=cmd_perfis)
 
-    ui = sub.add_parser("interface", help="abre a interface web local (Streamlit)")
+    ui = sub.add_parser("interface", help="abre a interface web local no navegador")
     ui.add_argument("--porta", type=int, default=8501)
     ui.add_argument("--endereco", default="127.0.0.1", help="use 0.0.0.0 só atrás de um proxy com HTTPS")
     ui.add_argument("--config", metavar="ARQ", help="configuração do órgão (themis.toml)")
+    ui.add_argument("--sem-navegador", action="store_true", help="não abre o navegador ao iniciar")
     ui.set_defaults(func=cmd_interface)
+
+    app = sub.add_parser("app", help="abre o Themis numa janela própria (Windows, WebView2)")
+    app.add_argument("--config", metavar="ARQ", help="configuração do órgão (themis.toml)")
+    app.add_argument("--navegador", action="store_true", help="abre no navegador padrão, sem a janela própria")
+    app.add_argument("--porta", type=int, help="porta do servidor local (padrão: uma porta livre)")
+    # Para automação (verificação do pacote portátil): abre a porta de depuração do WebView2.
+    app.add_argument("--porta-depuracao", type=int, help=argparse.SUPPRESS)
+    # Usado pelo "Iniciar Themis.bat": esconde o console depois que a janela abre.
+    app.add_argument("--ocultar-console", action="store_true", help=argparse.SUPPRESS)
+    app.set_defaults(func=cmd_app)
 
     api = sub.add_parser("api", help="inicia a API HTTP local")
     api.add_argument("--porta", type=int, default=8000)

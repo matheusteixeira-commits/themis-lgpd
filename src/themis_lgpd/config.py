@@ -9,6 +9,9 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 
+#: Nomes do próprio computador, aceitos por padrão no cabeçalho ``Host`` da API.
+HOSTS_LOCAIS = ("127.0.0.1", "localhost", "::1")
+
 
 def _bool(nome: str, padrao: bool) -> bool:
     v = os.environ.get(nome)
@@ -45,6 +48,10 @@ class Config:
         docs: Publica a documentação interativa em ``/docs`` (``THEMIS_DOCS``).
         confiar_proxy: Usa o cabeçalho ``X-Forwarded-For`` para identificar o cliente; só deve ser
             ativado atrás de um proxy reverso confiável (``THEMIS_CONFIAR_PROXY``).
+        hosts: Nomes aceitos no cabeçalho ``Host`` da API (``THEMIS_HOSTS``); o padrão aceita só o
+            próprio computador. ``*`` desativa a verificação (somente atrás de um proxy que a faça).
+        token_sessao: Token exigido no cabeçalho ``X-Themis-Sessao`` em todas as rotas ``/v1``
+            (``THEMIS_TOKEN_SESSAO``); vazio desativa a exigência.
         usar_ner: Usa o modelo de linguagem no reconhecimento de nomes (``THEMIS_USAR_NER``).
         modelo_spacy: Pacote do modelo spaCy (``THEMIS_MODELO_SPACY``).
         processos: Processos de análise da API; com mais de um, cada análise roda num processo
@@ -54,6 +61,11 @@ class Config:
             segundos; depois disso é apagado (``THEMIS_TAREFA_TTL_S``).
         tarefa_timeout_s: Tempo máximo de processamento de uma tarefa assíncrona, em segundos
             (``THEMIS_TAREFA_TIMEOUT_S``).
+        max_resultados: Resultados guardados em memória para a revisão na interface (relatórios e
+            pré-visualização de páginas); acima disso, o usado há mais tempo é apagado
+            (``THEMIS_MAX_RESULTADOS``). Cada um expira após ``tarefa_ttl_s`` sem uso.
+        max_arquivos: Arquivos aceitos num único envio de vários arquivos (``THEMIS_MAX_ARQUIVOS``); juntos,
+            eles respeitam ``max_mb``, como um ZIP.
     """
 
     demo: bool
@@ -67,12 +79,16 @@ class Config:
     cors_origens: tuple[str, ...]
     docs: bool
     confiar_proxy: bool
+    hosts: tuple[str, ...]
+    token_sessao: str
     usar_ner: bool
     modelo_spacy: str
     processos: int
     max_tarefas: int
     tarefa_ttl_s: int
     tarefa_timeout_s: int
+    max_resultados: int
+    max_arquivos: int
 
 
 def carregar() -> Config:
@@ -90,10 +106,14 @@ def carregar() -> Config:
         cors_origens=tuple(_lista("THEMIS_CORS_ORIGENS")),
         docs=_bool("THEMIS_DOCS", not demo),
         confiar_proxy=_bool("THEMIS_CONFIAR_PROXY", False),
+        hosts=tuple(h.lower() for h in _lista("THEMIS_HOSTS")) or HOSTS_LOCAIS,
+        token_sessao=os.environ.get("THEMIS_TOKEN_SESSAO", "").strip(),
         usar_ner=_bool("THEMIS_USAR_NER", True),
         modelo_spacy=os.environ.get("THEMIS_MODELO_SPACY", "pt_core_news_lg"),
         processos=max(1, _int("THEMIS_PROCESSOS", 1)),
         max_tarefas=max(1, _int("THEMIS_MAX_TAREFAS", 2 if demo else 20)),
         tarefa_ttl_s=max(30, _int("THEMIS_TAREFA_TTL_S", 900)),
         tarefa_timeout_s=max(60, _int("THEMIS_TAREFA_TIMEOUT_S", 300 if demo else 3600)),
+        max_resultados=max(1, _int("THEMIS_MAX_RESULTADOS", 10 if demo else 20)),
+        max_arquivos=max(1, _int("THEMIS_MAX_ARQUIVOS", 10 if demo else 50)),
     )

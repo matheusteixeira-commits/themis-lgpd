@@ -237,6 +237,8 @@ def _nome_proprio_no_fim(trecho: str) -> bool:
     if m is None:
         return False
     palavras = [p for p in m.group("n").split() if dobrar(p) not in _CONECTORES_NOME]
+    if not palavras:  # Só conectores ("E." no início de linha): não há nome.
+        return False
     for p in palavras:
         d = dobrar(p.strip("'’"))
         if d in NAO_INICIAM_NOME or d in PALAVRAS_COMUNS or d in _BENS:

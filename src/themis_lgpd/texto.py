@@ -3,13 +3,19 @@
 A detecção é feita sobre uma versão normalizada do texto, que neutraliza variações de escrita
 usadas — intencionalmente ou não — para escapar de reconhecedores:
 
-* forma de compatibilidade Unicode (NFKC): dígitos de largura total, ligaduras, sobrescritos;
+* forma de compatibilidade Unicode (NFKC): dígitos de largura total, ligaduras;
+* algarismos sobrescritos (chamada de nota, expoente) tratados como espaço, para que não se colem ao
+  valor anterior ("13.709/2018).¹" lido como telefone, "…-09²" deixando de ser CPF);
 * remoção de caracteres invisíveis (espaço de largura zero, marcas de direção de texto);
 * espaços especiais convertidos em espaço comum;
 * homóglifos: letras cirílicas e gregas idênticas às latinas ("Мaria" com M cirílico);
 * hifenização de fim de linha desfeita ("Apa-\\nrecida" → "Aparecida"), também em caixa alta
   ("PE-\\nREIRA"), com "¬" ou hífen condicional e com espaço depois do hífen ("Bor- \\nges");
 * número partido depois do hífen reunido, com o hífen ("027-\\n09" → "027-09");
+* número de documento partido por quebra de linha sem hífen reunido ("853.131.\\n063-68", e
+  "05250\\n395546" quando o número reunido tem dígito verificador válido), e-mail partido junto ao
+  "@" ou ao ponto ("anna.novaes@\\nexample.net") e nome de pessoa continuado na linha seguinte
+  ("Gustavo de Brandão\\nSousa", em que a quebra vira espaço);
 * campos de formulário em quadrícula, com um caractere por casa ("M A R I A   D E" → "MARIA DE");
 * espaço depois de rótulo colado ao valor ("Nome:FULANO" → "Nome: FULANO");
 * letras confundidas com dígitos pelo OCR, apenas em trechos majoritariamente numéricos; o zero no
@@ -46,6 +52,10 @@ INVISIVEIS = frozenset(chr(c) for c in (
 ESPACOS = frozenset(chr(c) for c in (
     0x00A0, 0x1680, *range(0x2000, 0x200B), 0x202F, 0x205F, 0x3000,
 ))
+
+#: Algarismos sobrescritos: chamada de nota de rodapé ("2018).¹") ou expoente ("m²"). A forma NFKC os
+#: converteria em algarismos comuns colados ao valor anterior; na detecção, viram espaço.
+SOBRESCRITOS = frozenset(chr(c) for c in (0x00B9, 0x00B2, 0x00B3, 0x2070, *range(0x2074, 0x207A)))
 
 #: Letras cirílicas e gregas visualmente idênticas às latinas, convertidas para o equivalente latino.
 HOMOGLIFOS = str.maketrans({
@@ -216,6 +226,115 @@ def _hifenizacao(saida: list[str], texto: str, c: str, k: int) -> str:
     return ""
 
 
+#: Caracteres de número de documento: algarismos e a pontuação usual.
+_CARACTERES_NUMERO = frozenset("0123456789./-")
+#: Caracteres de endereço de e-mail.
+_CARACTERES_EMAIL = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._%+-@")
+_EMAIL_INTEIRO = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+#: Número de item de lista no início da linha ("2. Assim…", "3) …"): não continua o número de cima.
+_ITEM_DE_LISTA = re.compile(r"\d{1,2}[.)](?:\s|$)")
+#: Conectores que podem terminar a linha no meio de um nome ("Gustavo de\nBrandão").
+_CONECTORES_NOME = frozenset({"de", "da", "do", "das", "dos", "e"})
+
+
+def _sufixo(saida: list[str], permitidos: frozenset[str]) -> str:
+    """Caracteres já emitidos, do fim para trás, enquanto pertencem a ``permitidos``."""
+    k = len(saida)
+    while k > 0 and saida[k - 1] in permitidos:
+        k -= 1
+    return "".join(saida[k:])
+
+
+def _prefixo(texto: str, k: int, permitidos: frozenset[str]) -> str:
+    """Caracteres do texto a partir de ``k``, enquanto pertencem a ``permitidos``."""
+    f = k
+    while f < len(texto) and texto[f] in permitidos:
+        f += 1
+    return texto[k:f]
+
+
+def _documento_com_dv(digitos: str) -> bool:
+    """Indica se os algarismos formam documento com dígito verificador válido."""
+    from .validadores import (
+        cnh_valida,
+        cnpj_valido,
+        cns_valido,
+        cpf_valido,
+        pis_valido,
+        titulo_eleitor_valido,
+    )
+
+    return any(v(digitos) for v in (cpf_valido, cnpj_valido, cnh_valida, pis_valido, titulo_eleitor_valido,
+                                    cns_valido))
+
+
+@lru_cache(maxsize=1)
+def _nomes_de_pessoa() -> frozenset[str]:
+    """Prenomes e sobrenomes, sem acentos e em minúsculas."""
+    # Importação tardia: o módulo de nomes depende deste.
+    from .reconhecedores.nomes import prenomes, sobrenomes
+
+    return prenomes() | sobrenomes()
+
+
+def _continua_nome(saida: list[str], texto: str, k: int) -> bool:
+    """Indica se a linha seguinte (que começa em ``k``) continua o nome de pessoa que termina a linha:
+    a última palavra (ou a anterior a um conector, "Gustavo de\\nBrandão") e a primeira da linha
+    seguinte são prenomes ou sobrenomes conhecidos, com inicial maiúscula."""
+    direita = _fragmento_seguinte(texto, k)
+    if len(direita) < 2 or not direita[0].isupper():
+        return False
+    lexico = _nomes_de_pessoa()
+    if _sem_acento(direita) not in lexico:
+        return False
+    palavras = "".join(saida[-80:]).split()
+    if not palavras:
+        return False
+    ultima = palavras[-1]
+    if _sem_acento(ultima) in _CONECTORES_NOME and len(palavras) >= 2:
+        ultima = palavras[-2]
+    # Mesma grafia dos dois lados: o cabeçalho em caixa alta seguido de texto ("…DE BENTO GONÇALVES\nBento
+    # Gonçalves ampliou…") não é um nome continuado.
+    if ultima.isupper() != direita.isupper():
+        return False
+    return len(ultima) >= 2 and ultima.isalpha() and ultima[0].isupper() and _sem_acento(ultima) in lexico
+
+
+def _quebra_dentro_de_valor(saida: list[str], texto: str, k: int) -> str:
+    """Decide o tratamento de uma quebra de linha sem hífen; ``k`` é o início da linha seguinte.
+
+    Returns:
+        ``"juntar"`` quando a quebra parte um número de documento ou um e-mail e deve sair do texto de
+        detecção; ``"espaco"`` quando separa duas partes de um nome de pessoa e vira espaço; ``""``
+        quando a linha termina ali.
+
+    Número: a quebra encosta num separador depois de um grupo de algarismos ("853.131.\\n063-68",
+    "2.719.\\n631") ou os algarismos reunidos formam documento com dígito verificador válido
+    ("05250\\n395546"). Item de lista na linha seguinte ("2. Assim…") e fim de frase depois de um número
+    sem grupos ("em 2018.\\n…") não são reunidos. E-mail: a quebra encosta no "@" ou num ponto e as duas
+    partes formam um endereço completo.
+    """
+    esquerda = _sufixo(saida, _CARACTERES_NUMERO)
+    direita = _prefixo(texto, k, _CARACTERES_NUMERO)
+    if (any(c.isdigit() for c in esquerda) and direita.lstrip("./-")[:1].isdigit()
+            and not _ITEM_DE_LISTA.match(texto, k)):
+        if esquerda[-1] in "./-" or direita[0] in "./-":
+            if any(c in "./-" for c in esquerda.strip("./-")):
+                return "juntar"
+        elif _documento_com_dv(esquerda + _prefixo(texto, k, frozenset("0123456789"))):
+            return "juntar"
+    esquerda = _sufixo(saida, _CARACTERES_EMAIL)
+    direita = _prefixo(texto, k, _CARACTERES_EMAIL).rstrip(".-")
+    if esquerda.endswith(".") and direita[:1].isupper() and _EMAIL_INTEIRO.fullmatch(esquerda.rstrip(".")):
+        return ""  # e-mail completo no fim da frase; a linha seguinte começa outra
+    if (esquerda and direita and (esquerda[-1] in "@.-_" or direita[0] in "@.")
+            and _EMAIL_INTEIRO.fullmatch(esquerda + direita)):
+        return "juntar"
+    if _continua_nome(saida, texto, k):
+        return "espaco"
+    return ""
+
+
 #: Campo em quadrícula: caracteres isolados separados por um a três espaços ("M A R I A   D E"). Os
 #: separadores de tabela e as operações ("|", ";", "+") não ocupam casas de formulário.
 _QUADRICULA = re.compile(r"(?<!\S)[^\s|;+](?!\S)(?: {1,3}[^\s|;+](?!\S))+")
@@ -367,10 +486,26 @@ def normalizar(texto: str) -> TextoNormalizado:
                 fim.append(j)
                 i = k
                 continue
+        # Quebra de linha sem hífen no meio de um número de documento, de um e-mail ou de um nome.
+        if (c == "\n" or (c == "\r" and original.startswith("\n", j))) and saida and not saida[-1].isspace():
+            k = _continuacao_de_linha(original, i)
+            tratamento = _quebra_dentro_de_valor(saida, original, k) if k > 0 else ""
+            if tratamento == "juntar":
+                i = k
+                continue
+            if tratamento == "espaco":
+                saida.append(" ")
+                ini.append(i)
+                fim.append(k)
+                i = k
+                continue
         if c in INVISIVEIS:
             i = j
             continue
-        if c in ESPACOS:
+        if c in SOBRESCRITOS and (j >= len(original) or original[j].isspace()):
+            i = j  # nota de rodapé antes de espaço: some, para não deixar dois espaços
+            continue
+        if c in ESPACOS or c in SOBRESCRITOS:
             norm = " "
         elif unicodedata.category(c) == "Cc" and c not in "\n\r\t":
             i = j

@@ -333,7 +333,8 @@ src/themis_lgpd/
 ├── api/
 │   ├── app.py           API HTTP (FastAPI): rotas, proteções e tarefas assíncronas
 │   └── trabalho.py      Análises executadas em thread ou em processo de trabalho
-├── ui/                  Interface web (Streamlit) e realce seguro de HTML
+├── web/                 Interface web (themis interface): página servida pela API, com o build do
+│                        frontend React em estatico/ (compilado de frontend/ no CI)
 └── dados/               Prenomes (inclusive do Censo 2010), sobrenomes, nomes ambíguos, municípios e medicamentos
 ```
 
