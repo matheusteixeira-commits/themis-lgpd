@@ -1,4 +1,4 @@
-import { type DragEvent, useLayoutEffect, useId, useMemo, useRef, useState } from "react";
+import { type DragEvent, type ReactNode, useLayoutEffect, useId, useMemo, useRef, useState } from "react";
 import {
   type Achado,
   api,
@@ -25,6 +25,8 @@ type Props = {
   modelo?: EstadoModelo;
   qualidade?: Qualidade;
   limites?: DadosIniciais["limites"];
+  /** Perfil e forma de substituição, entre os arquivos escolhidos e o botão de anonimizar. */
+  configuracao?: ReactNode;
 };
 
 /** O que foi enviado na última execução, para avisar das mudanças ainda não aplicadas. */
@@ -47,7 +49,7 @@ const extensao = (nome: string) => (nome.includes(".") ? `.${nome.split(".").pop
  * próxima execução → download do arquivo e dos relatórios. Vários arquivos: um ZIP com o manifesto e
  * a situação de cada arquivo. Os arquivos ficam só na memória da página e do servidor local.
  */
-export function FluxoArquivos({ opcoes, demo, ocr, modelo, qualidade, limites }: Props) {
+export function FluxoArquivos({ opcoes, demo, ocr, modelo, qualidade, limites, configuracao }: Props) {
   const id = useId();
   const maxArquivos = limites?.max_arquivos ?? (demo ? 10 : 50);
   const maxMb = limites?.max_mb ?? (demo ? 5 : 50);
@@ -228,6 +230,7 @@ export function FluxoArquivos({ opcoes, demo, ocr, modelo, qualidade, limites }:
         </p>
       )}
 
+      {configuracao}
       <div className="acoes">
         <button
           type="button"

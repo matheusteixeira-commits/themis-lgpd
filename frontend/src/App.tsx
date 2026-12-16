@@ -8,6 +8,15 @@ import logoMatheus from "./marcas/matheus-oliveira-negativa-losango-amarelo.svg"
 
 const INICIAIS = dadosIniciais();
 
+type Aba = "texto" | "arquivos";
+
+// Páginas dos autores, nas assinaturas do rodapé.
+const SITE_MATHEUS = "https://matheustoliveira.com.br/";
+const SITE_GILSON = "https://gilsonmaciel.com.br/";
+// Instalação local, oferecida na demonstração pública.
+const INSTALAR = "https://github.com/matheusteixeira-commits/themis-lgpd#instale-na-sua-m%C3%A1quina";
+const BAIXAR_WINDOWS = "https://github.com/matheusteixeira-commits/themis-lgpd/releases/latest";
+
 const OPCOES_INICIAIS: OpcoesAnonimizacao = {
   perfil: INICIAIS?.catalogo.padrao ?? "",
   modo: "etiqueta",
@@ -48,6 +57,16 @@ export function App() {
   }, [modelo]);
 
   const mudar = (parcial: Partial<OpcoesAnonimizacao>) => setOpcoes((o) => ({ ...o, ...parcial }));
+  // As opções são as mesmas para as duas abas; aparecem só na ativa (os painéis ficam montados).
+  const [aba, setAba] = useState<Aba>("texto");
+  const configuracao = (
+    <Opcoes catalogo={catalogo} demo={!!saude?.demo} opcoes={opcoes} mudar={mudar} camada={camada} />
+  );
+  // THEMIS_CONTATO: um ou mais e-mails, separados por vírgula.
+  const contatos = (saude?.contato ?? "")
+    .split(",")
+    .map((c) => c.trim())
+    .filter(Boolean);
 
   // Dois blocos verdes, um em cada dobra (regra do design system): o topo, com a capa, e o rodapé.
   return (
@@ -59,6 +78,12 @@ export function App() {
           </span>
           <span className="dado">
             {saude && <>v{saude.versao} · </>}LGPD · LAI · <b>processamento local</b>
+            {saude?.demo && (
+              <>
+                {" · "}
+                <a href="#demonstracao">demonstração pública</a>
+              </>
+            )}
           </span>
         </div>
       </header>
@@ -66,28 +91,6 @@ export function App() {
       <main>
         <section className="verde capa">
           <div className="conteudo">
-            {saude?.demo && (
-              <div className="aviso" role="note">
-                <p>
-                  <span className="dado">Demonstração pública</span>
-                  Use só dados fictícios. Para uso real, instale o Themis no seu computador: é gratuito e funciona
-                  sem internet.
-                </p>
-                <details className="privacidade">
-                  <summary>Aviso de privacidade</summary>
-                  <p>
-                    Esta demonstração processa o texto e os arquivos enviados apenas em memória, para gerar a versão
-                    anonimizada, e os descarta ao fim da sessão. Nada é armazenado, registrado em log ou compartilhado.
-                    Não envie documentos reais com dados pessoais: para uso real, instale o Themis LGPD localmente.
-                  </p>
-                  {saude.contato && (
-                    <p>
-                      Contato do responsável: <a href={`mailto:${saude.contato}`}>{saude.contato}</a>
-                    </p>
-                  )}
-                </details>
-              </div>
-            )}
             <p className="dado">Transparência · Privacidade</p>
             {/* A tarja de entrada (estilo.css, "capa") cobre e revela o título uma vez, ao abrir a página. */}
             <h1>
@@ -108,9 +111,8 @@ export function App() {
             </p>
           )}
 
-          <Opcoes catalogo={catalogo} demo={!!saude?.demo} opcoes={opcoes} mudar={mudar} camada={camada} />
-
-          <Tabs.Root defaultValue="texto" className="abas">
+          {/* Jornada: escolher texto ou arquivos, colar ou enviar, escolher perfil e substituição, executar. */}
+          <Tabs.Root value={aba} onValueChange={(v) => setAba(v as Aba)} className="abas">
             <Tabs.List className="abas-lista" aria-label="O que anonimizar" activateOnFocus>
               <Tabs.Tab value="texto" className="aba">
                 Texto
@@ -129,6 +131,7 @@ export function App() {
                 modelo={modelo}
                 qualidade={INICIAIS?.qualidade}
                 maxCaracteres={INICIAIS?.limites?.max_caracteres}
+                configuracao={aba === "texto" ? configuracao : null}
               />
             </Tabs.Panel>
             <Tabs.Panel value="arquivos" className="painel" tabIndex={-1} keepMounted>
@@ -139,6 +142,7 @@ export function App() {
                 modelo={modelo}
                 qualidade={INICIAIS?.qualidade}
                 limites={INICIAIS?.limites}
+                configuracao={aba === "arquivos" ? configuracao : null}
               />
             </Tabs.Panel>
           </Tabs.Root>
@@ -158,22 +162,60 @@ export function App() {
               <span className="dado">Revisão humana</span>A ferramenta apoia, mas não substitui, a revisão humana
               do documento antes da publicação.
             </p>
+            {saude?.demo && (
+              <div id="demonstracao" className="demonstracao" role="note">
+                <p>
+                  <span className="dado">Demonstração pública</span>Use só dados fictícios. Para uso real,{" "}
+                  <a href={INSTALAR} rel="noopener noreferrer" target="_blank">
+                    instale o Themis no seu computador
+                  </a>
+                  : é gratuito e funciona sem internet.
+                </p>
+                <p className="baixar">
+                  <a href={BAIXAR_WINDOWS} rel="noopener noreferrer" target="_blank">
+                    Baixar para Windows
+                  </a>{" "}
+                  · pacote portátil, sem instalar Python
+                </p>
+                <details className="privacidade">
+                  <summary>Aviso de privacidade</summary>
+                  <p>
+                    Esta demonstração processa o texto e os arquivos enviados apenas em memória, para gerar a versão
+                    anonimizada, e os descarta ao fim da sessão. Nada é armazenado, registrado em log ou compartilhado.
+                    Não envie documentos reais com dados pessoais: para uso real, instale o Themis LGPD localmente.
+                  </p>
+                  {contatos.length > 0 && (
+                    <p>
+                      {contatos.length > 1 ? "Contato dos responsáveis: " : "Contato do responsável: "}
+                      {contatos.map((email, i) => (
+                        <span key={email}>
+                          {i > 0 && ", "}
+                          <a href={`mailto:${email}`}>{email}</a>
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                </details>
+              </div>
+            )}
           </div>
           <div className="realizacao">
             <span className="dado">Realização</span>
             <ul className="marcas">
               <li>
                 {/* Arquivo oficial da assinatura (horizontal, negativa), com o losango em amarelo a pedido do autor. */}
-                <img src={logoMatheus} width={6519} height={1773} alt="matheus oliveira" className="marca-matheus" />
+                <a href={SITE_MATHEUS} rel="noopener noreferrer" target="_blank" className="marca-link">
+                  <img src={logoMatheus} width={6519} height={1773} alt="matheus oliveira" className="marca-matheus" />
+                </a>
               </li>
               <li>
                 {/* Assinatura de Gilson Maciel, com o ponto rubi do próprio site dele. */}
-                <span className="marca-gilson">
+                <a href={SITE_GILSON} rel="noopener noreferrer" target="_blank" className="marca-link marca-gilson">
                   Gilson Maciel
                   <span className="marca-gilson-ponto" aria-hidden>
                     .
                   </span>
-                </span>
+                </a>
               </li>
             </ul>
           </div>

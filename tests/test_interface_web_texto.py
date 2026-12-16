@@ -5,6 +5,8 @@ porta livre, sem o modelo de linguagem. O navegador é o Chromium do Playwright 
 (ver os fixtures em ``conftest.py``).
 """
 
+import re
+
 import pytest
 
 from apoio.navegador import abrir_pagina
@@ -122,17 +124,51 @@ def test_mudar_o_texto_pede_nova_analise(pagina):
 
 def test_demonstracao_sem_relatorio_interno(navegador, servidor_demo):
     p = abrir_pagina(navegador, servidor_demo)
-    sync_api.expect(p.get_by_text("Demonstração pública")).to_be_visible()
-    # Aviso de privacidade fechado na faixa; aberto, mostra o tratamento e o contato do responsável.
+    # No topo, só um link discreto; o aviso fica no rodapé.
+    sync_api.expect(p.get_by_role("link", name="demonstração pública")).to_have_attribute("href", "#demonstracao")
+    sync_api.expect(p.locator(".capa").get_by_text("Use só dados fictícios")).to_have_count(0)
+    sync_api.expect(p.locator("footer #demonstracao").get_by_text("Use só dados fictícios")).to_be_attached()
+    # Quem quer uso real encontra onde instalar e o pacote do Windows.
+    sync_api.expect(p.get_by_role("link", name="instale o Themis no seu computador")).to_have_attribute(
+        "href", re.compile(r"github\.com/matheusteixeira-commits/themis-lgpd#instale"))
+    sync_api.expect(p.get_by_role("link", name="Baixar para Windows")).to_have_attribute(
+        "href", re.compile(r"/releases/latest$"))
+    # As assinaturas levam à página de cada autor.
+    sync_api.expect(p.get_by_role("link", name="matheus oliveira")).to_have_attribute(
+        "href", "https://matheustoliveira.com.br/")
+    sync_api.expect(p.get_by_role("link", name="Gilson Maciel")).to_have_attribute("href", "https://gilsonmaciel.com.br/")
+    # Aviso de privacidade fechado; aberto, mostra o tratamento e o contato do responsável.
     aviso = p.get_by_text("Nada é armazenado, registrado em log ou compartilhado", exact=False)
     sync_api.expect(aviso).to_be_hidden()
     p.get_by_text("Aviso de privacidade").click()
     sync_api.expect(aviso).to_be_visible()
-    sync_api.expect(p.get_by_role("link", name="responsavel@example.org")).to_have_attribute(
-        "href", "mailto:responsavel@example.org")
+    sync_api.expect(p.get_by_text("Contato dos responsáveis")).to_be_visible()
+    for email in ("responsavel@example.org", "segunda@example.org"):
+        sync_api.expect(p.get_by_role("link", name=email)).to_have_attribute("href", f"mailto:{email}")
     _analisar(p, TEXTO)
     _gerar(p)
     sync_api.expect(p.get_by_role("button", name="Relatório (JSON)")).to_be_visible()
     sync_api.expect(p.get_by_text("Relatório interno com os valores originais")).to_have_count(0)
+    assert p.problemas == []
+    p.context.close()
+
+
+def test_jornada_entrada_depois_opcoes_depois_executar(navegador, servidor):
+    """Na tela, a ordem é a da jornada: escolher texto ou arquivos, colar ou enviar, escolher o perfil e a
+    substituição, executar. As opções aparecem só na aba ativa, sem campos duplicados na página."""
+    p = abrir_pagina(navegador, servidor)
+
+    def y(alvo):
+        return alvo.bounding_box()["y"]
+
+    perfil = p.get_by_role("combobox", name="Perfil")
+    sync_api.expect(perfil).to_have_count(1)
+    assert y(p.get_by_role("tab", name="Texto")) < y(p.get_by_label("Cole o texto")) < y(perfil)
+    assert y(perfil) < y(p.get_by_role("button", name="Analisar"))
+
+    p.get_by_role("tab", name="Arquivos").click()
+    perfil = p.get_by_role("combobox", name="Perfil")
+    sync_api.expect(perfil).to_have_count(1)
+    assert y(p.get_by_text("ou arraste para cá")) < y(perfil) < y(p.get_by_role("button", name="Anonimizar arquivo"))
     assert p.problemas == []
     p.context.close()

@@ -270,8 +270,7 @@ header.verde {
     color: inherit;
   }
 }
-.capa .conteudo > .dado,
-.capa .aviso {
+.capa .conteudo > .dado {
   animation: subir 500ms var(--ease-out) 80ms backwards;
 }
 .capa .apoio {
@@ -302,34 +301,29 @@ header.verde {
 .apoio em {
   color: var(--cor-nevoa);
 }
-/* Aviso da demonstração, dentro do bloco verde do topo: separado por fio, sem caixa nem filete. */
-.aviso {
-  margin: 0 0 var(--e-4);
-  padding-bottom: var(--e-4);
-  border-bottom: 1px solid var(--cor-linha-verde);
-  font-size: 17px;
-}
-.verde .aviso .dado {
-  display: block;
-  color: var(--cor-esmeralda-clara);
-}
-.aviso p {
-  margin: 0;
-}
-/* Aviso de privacidade da demonstração: fechado, uma linha abaixo da faixa. */
-.privacidade {
+/* Demonstração pública, no rodapé: terceiro item das garantias, com o aviso de privacidade fechado. */
+.demonstracao .baixar {
   margin-top: var(--e-3);
   font-size: 15px;
+  color: var(--cor-nevoa);
+}
+.demonstracao a {
+  text-decoration-color: currentColor;
+}
+.demonstracao .privacidade {
+  margin-top: var(--e-3);
 }
 .privacidade summary {
   cursor: pointer;
-  color: var(--cor-esmeralda-clara);
   width: fit-content;
+  font-size: 15px;
+  color: var(--cor-esmeralda-clara);
 }
-.privacidade p {
+/* Mais específico que ".garantias p", que vem depois e zeraria a margem. */
+.demonstracao .privacidade p {
   margin-top: var(--e-2);
+  font-size: 15px;
   color: var(--cor-nevoa);
-  max-width: 72ch;
 }
 .area-de-trabalho {
   padding-top: var(--e-5);
@@ -700,7 +694,11 @@ header.verde {
 
 /* ------------------------------------------------------------ abas */
 .abas {
-  margin-top: var(--e-6);
+  margin-top: 0;
+}
+/* As opções ficam dentro do painel, entre a entrada (texto ou arquivos) e o botão de executar. */
+.painel .opcoes {
+  margin-top: var(--e-5);
 }
 .abas-lista {
   position: relative;
@@ -1523,6 +1521,21 @@ header.verde {
   white-space: nowrap;
   color: var(--cor-papel);
 }
+/* As assinaturas são links para a página de cada autor, sem mudar a aparência: nada de sublinhado nem
+ * da cor de link do bloco verde. */
+.marca-link {
+  display: inline-block;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+.verde a.marca-gilson {
+  color: var(--cor-papel);
+}
+@media (hover: hover) and (pointer: fine) {
+  .marca-link:hover {
+    opacity: 0.8;
+  }
+}
 /* Ponto rubi da assinatura do Gilson: o rubi claro da paleta dele, porque o rubi base some no verde. */
 .marca-gilson-ponto {
   color: #e86a74;
@@ -1626,7 +1639,6 @@ header.verde {
     animation: none;
   }
   .capa .conteudo > .dado,
-  .capa .aviso,
   .capa .apoio,
   .passo-bloco {
     animation-name: aparecer;

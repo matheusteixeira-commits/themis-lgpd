@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useLayoutEffect, useRef, useState } from "react";
+import { type KeyboardEvent, type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import {
   type Acao,
   api,
@@ -23,6 +23,8 @@ type Props = {
   modelo?: EstadoModelo;
   qualidade?: Qualidade;
   maxCaracteres?: number;
+  /** Perfil e forma de substituição, entre o texto colado e o botão de analisar. */
+  configuracao?: ReactNode;
 };
 
 type Analise = { assinatura: string; texto: string; entidades: Entidade[] };
@@ -44,7 +46,7 @@ const porcentagem = (v: number) => `${Math.round(v * 100)}%`;
  * 3 · Gerar versão anonimizada → resultado, avisos e downloads. A revisão humana é obrigatória: não há
  * atalho do texto colado direto para o resultado.
  */
-export function FluxoTexto({ opcoes, demo, modelo, qualidade, maxCaracteres }: Props) {
+export function FluxoTexto({ opcoes, demo, modelo, qualidade, maxCaracteres, configuracao }: Props) {
   const [texto, setTexto] = useState("");
   const [analise, setAnalise] = useState<Analise | null>(null);
   const [tarjar, setTarjar] = useState<boolean[]>([]);
@@ -162,6 +164,7 @@ export function FluxoTexto({ opcoes, demo, modelo, qualidade, maxCaracteres }: P
         aria-describedby="texto-atalho"
         placeholder="Ex.: Eu, Maria Aparecida Souza, CPF 529.982.247-25, moradora da QNM 12 Conjunto B Casa 4, solicito cópia do processo 00410.002123/2024-11…"
       />
+      {configuracao}
       <div className="acoes">
         <button
           type="button"

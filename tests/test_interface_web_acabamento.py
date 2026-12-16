@@ -132,7 +132,8 @@ def test_ordem_do_tab_foco_visivel_e_regioes_vivas(pagina):
     nomes = [f["nome"] for f in paradas]
     assert [f["nome"] for f in paradas if not f["visivel"]] == []  # foco visível em todas as paradas
     assert not any(f["painel"] for f in paradas)  # nada da aba escondida recebe foco
-    esperado = ["Mais opções", "Escolher arquivos", "Retirar despacho_ficticio.pdf", "Anonimizar arquivo",
+    # A ordem da jornada: os arquivos, depois perfil e substituição, depois executar.
+    esperado = ["Escolher arquivos", "Retirar despacho_ficticio.pdf", "Mais opções", "Anonimizar arquivo",
                 "Tarjar regiões manualmente", "Esquerda (%)", "Adicionar região na página 1", "Marcar todos",
                 "Anonimizar de novo", "Baixar despacho_ficticio_anonimizado.pdf", "Relatório (JSON)"]
     posicoes = [next(i for i, n in enumerate(nomes) if n.startswith(e)) for e in esperado]

@@ -94,8 +94,9 @@ permite gerar clientes para sistemas como o SEI ou portais de transparência.
 `modelo` informa a carga do modelo de linguagem: `sob_demanda` (carregado na primeira análise, como na
 API usada por integrações), `carregando`, `pronto` ou `falhou`. A interface local carrega o modelo em
 segundo plano assim que o serviço inicia (cerca de 20 s) e mostra que ele está sendo preparado; uma
-análise pedida antes disso espera o fim da carga. `contato` é o responsável pela instância
-(`THEMIS_CONTATO`), mostrado no aviso de privacidade da demonstração; `null` quando não definido.
+análise pedida antes disso espera o fim da carga. `contato` traz os responsáveis pela instância
+(`THEMIS_CONTATO`, um ou mais e-mails separados por vírgula), mostrados no aviso de privacidade da
+demonstração; `null` quando não definido.
 
 ### `GET /v1/perfis`
 
