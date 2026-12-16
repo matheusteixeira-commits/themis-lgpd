@@ -26,4 +26,4 @@ uvicorn[standard]==0.56.0
 python-multipart==0.0.34
 # Janela do `themis app` no Windows (pacote portátil); na imagem Docker, Linux, não entra.
 pywebview==6.2.1 ; sys_platform == "win32"
-cryptography==51.0.1
+cryptography==50.0.2
