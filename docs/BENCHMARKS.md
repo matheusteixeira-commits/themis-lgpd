@@ -1,10 +1,14 @@
 # Benchmarks
 
 O Themis é avaliado em sete conjuntos, todos reproduzíveis a partir do repositório. Os números
-abaixo foram medidos com a versão 1.0.0 e com a versão em desenvolvimento (coluna "Versão atual"),
-perfil `lai` salvo indicação em contrário, em CPU comum, sem GPU. A detecção da versão atual foi
-melhorada em ciclos de treinamento orientados por medição, descritos em
+abaixo foram medidos com a versão 1.0.0 e com o código de 16/11/2026, ao fim do treinamento da 1.1.0
+(coluna "Versão atual"), perfil `lai` salvo indicação em contrário, em CPU comum, sem GPU. A detecção
+foi melhorada em ciclos de treinamento orientados por medição, descritos em
 [Treinamento das regras](#treinamento-das-regras).
+
+A versão 1.1.0 publicada traz, depois dessa medição, as correções da bateria de testes de lançamento
+(seção de mesmo nome no [CHANGELOG](../CHANGELOG.md)). Os conjuntos abaixo não foram medidos de novo
+com elas; as três travas da [integração contínua](#integração-contínua) passaram no código publicado.
 
 ## Conjuntos
 
