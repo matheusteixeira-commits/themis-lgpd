@@ -155,20 +155,31 @@ def test_demonstracao_sem_relatorio_interno(navegador, servidor_demo):
 
 def test_jornada_entrada_depois_opcoes_depois_executar(navegador, servidor):
     """Na tela, a ordem é a da jornada: escolher texto ou arquivos, colar ou enviar, escolher o perfil e a
-    substituição, executar. As opções aparecem só na aba ativa, sem campos duplicados na página."""
+    substituição, executar. As opções aparecem só na aba ativa, sem campos duplicados na página.
+
+    Compara a ordem no documento (e não coordenadas, que mudam durante a troca de aba), dentro do painel
+    visível, depois que a troca terminou."""
     p = abrir_pagina(navegador, servidor)
 
-    def y(alvo):
-        return alvo.bounding_box()["y"]
+    def em_ordem(*alvos):
+        elementos = [a.element_handle() for a in alvos]
+        return all(p.evaluate("([a, b]) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)",
+                              [a, b]) for a, b in zip(elementos, elementos[1:]))
 
-    perfil = p.get_by_role("combobox", name="Perfil")
-    sync_api.expect(perfil).to_have_count(1)
-    assert y(p.get_by_role("tab", name="Texto")) < y(p.get_by_label("Cole o texto")) < y(perfil)
-    assert y(perfil) < y(p.get_by_role("button", name="Analisar"))
+    painel = p.locator("[role=tabpanel]:not([hidden])")
+    perfil = painel.get_by_role("combobox", name="Perfil")
+    sync_api.expect(perfil).to_be_visible()
+    sync_api.expect(p.get_by_role("combobox", name="Perfil")).to_have_count(1)
+    assert em_ordem(p.get_by_role("tab", name="Texto"), painel.get_by_label("Cole o texto"), perfil,
+                    painel.get_by_role("button", name="Analisar"))
 
     p.get_by_role("tab", name="Arquivos").click()
-    perfil = p.get_by_role("combobox", name="Perfil")
-    sync_api.expect(perfil).to_have_count(1)
-    assert y(p.get_by_text("ou arraste para cá")) < y(perfil) < y(p.get_by_role("button", name="Anonimizar arquivo"))
+    sync_api.expect(p.get_by_role("button", name="Anonimizar arquivo")).to_be_visible()
+    sync_api.expect(painel.get_by_label("Cole o texto")).to_have_count(0)  # a troca de painel terminou
+    perfil = painel.get_by_role("combobox", name="Perfil")
+    sync_api.expect(perfil).to_be_visible()
+    sync_api.expect(p.get_by_role("combobox", name="Perfil")).to_have_count(1)
+    assert em_ordem(painel.get_by_text("ou arraste para cá"), perfil,
+                    painel.get_by_role("button", name="Anonimizar arquivo"))
     assert p.problemas == []
     p.context.close()
