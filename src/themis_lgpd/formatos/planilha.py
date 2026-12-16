@@ -287,14 +287,20 @@ def _unidades_da_aba(ws) -> list[X.Unidade]:
     return unidades
 
 
-def _titulo_valido(texto: str, usados: set[str]) -> str:
-    """Título de aba válido para o Excel (sem ``[]:*?/\\``, até 31 caracteres) e não repetido."""
+def _titulo_valido(texto: str, usados: set[str], proximos: dict[str, int] | None = None) -> str:
+    """Título de aba válido para o Excel (sem ``[]:*?/\\``, até 31 caracteres) e não repetido.
+
+    ``proximos`` guarda, por título base, o próximo sufixo a tentar: muitas abas com o mesmo título não
+    recomeçam a busca do " (2)" a cada uma.
+    """
     base = _PROIBIDOS_ABA.sub("", texto).strip().strip("'").strip()[:_LIMITE_TITULO_ABA] or "Planilha"
-    titulo, n = base, 2
+    proximos = {} if proximos is None else proximos
+    titulo, n = base, proximos.get(base.lower(), 2)
     while titulo.lower() in usados:
         sufixo = f" ({n})"
         titulo = base[:_LIMITE_TITULO_ABA - len(sufixo)] + sufixo
         n += 1
+    proximos[base.lower()] = n
     return titulo
 
 
@@ -312,9 +318,10 @@ def _renomear_abas(wb, novos: dict) -> dict[str, str]:
     """Aplica os novos títulos e atualiza as referências nas fórmulas da pasta de trabalho."""
     folhas = list(wb.worksheets) + list(wb.chartsheets)
     usados = {f.title.lower() for f in folhas if f not in novos}
+    proximos: dict[str, int] = {}
     mapa: dict[str, str] = {}
     for folha, texto in novos.items():
-        titulo = _titulo_valido(texto, usados)
+        titulo = _titulo_valido(texto, usados, proximos)
         usados.add(titulo.lower())
         mapa[folha.title] = titulo
         folha.title = titulo

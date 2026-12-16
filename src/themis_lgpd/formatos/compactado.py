@@ -71,6 +71,11 @@ def _nome_decodificado(info: zipfile.ZipInfo) -> str:
         return bruto.decode("cp850")
 
 
+#: Pastas e arquivo num caminho de entrada, e tamanho do nome: acima disso, o ZIP é recusado.
+MAX_COMPONENTES = 64
+MAX_NOME = 1024
+
+
 def _componentes(nome: str) -> list[str]:
     """Pastas e arquivo do caminho, sem raiz, unidade, ``.`` ou ``..`` (proteção contra *zip slip*)."""
     partes = [p.strip() for p in nome.replace("\\", "/").split("/")]
@@ -140,7 +145,10 @@ def anonimizar_zip(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
         for info in arquivo_zip.infolist():
             if info.is_dir():
                 continue
-            componentes = _componentes(_nome_decodificado(info))
+            nome_entrada = _nome_decodificado(info)
+            componentes = _componentes(nome_entrada)
+            if len(nome_entrada) > MAX_NOME or len(componentes) > MAX_COMPONENTES:
+                raise ArquivoInvalido("O arquivo compactado tem entradas com caminhos longos ou profundos demais.")
             if not componentes:
                 continue
             if _de_sistema(componentes):
@@ -250,20 +258,19 @@ def _nomes_de_saida(entradas: list[_Entrada], anon: Anonimizador, resultados: li
     Sublinhados e pontos separam palavras em nomes de arquivo (``requerimento_maria_souza``) e são
     trocados por espaços na análise. Os valores tarjados nos documentos são propagados para os nomes.
     """
-    textos: list[str] = []
+    vistos: dict[str, None] = {}  # conjunto que preserva a ordem
     for entrada in entradas:
         for i, componente in enumerate(entrada.componentes):
             base = componente
             if i == len(entrada.componentes) - 1 and "." in componente.strip("."):
                 base = componente.rsplit(".", 1)[0]
-            texto = base.replace("_", " ").replace(".", " ")
-            if texto not in textos:
-                textos.append(texto)
+            vistos.setdefault(base.replace("_", " ").replace(".", " "))
+    textos = list(vistos)
     externos = [(tipo, valor) for valor, tipo in valores_tarjados(resultados).items()]
     analisados = anon.anonimizar_lote(textos, mesmo_documento=True, externos=externos)
     por_texto = dict(zip(textos, analisados))
 
-    nomes, ocupados = [], {MANIFESTO.lower()}
+    nomes, ocupados, proximos = [], {MANIFESTO.lower()}, {}
     for entrada in entradas:
         pastas = []
         for i, componente in enumerate(entrada.componentes):
@@ -274,10 +281,12 @@ def _nomes_de_saida(entradas: list[_Entrada], anon: Anonimizador, resultados: li
             pastas.append(_limpar_nome(texto, "documento" if ultimo else "pasta"))
         extensao = entrada.resultado.nome.rsplit(".", 1)[-1] if entrada.resultado else entrada.extensao_original
         caminho = posixpath.join(*pastas) + (f".{extensao}" if extensao else "")
-        candidato, n = caminho, 2
+        # O próximo sufixo de cada caminho é guardado: entradas de mesmo nome não recomeçam do " (2)".
+        candidato, n = caminho, proximos.get(caminho.lower(), 2)
+        raiz, ext = posixpath.splitext(caminho)
         while candidato.lower() in ocupados:
-            raiz, ext = posixpath.splitext(caminho)
             candidato, n = f"{raiz} ({n}){ext}", n + 1
+        proximos[caminho.lower()] = n
         ocupados.add(candidato.lower())
         nomes.append(candidato)
     tarjados = sum(1 for r in analisados if r.tarjadas)
