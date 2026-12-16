@@ -42,6 +42,10 @@ class ImagemInvalida(ValueError):
     """A estrutura da imagem não pôde ser interpretada."""
 
 
+class ImagemGrandeDemais(ImagemInvalida):
+    """Imagem acima dos limites de pixels ou de páginas."""
+
+
 # ---------------------------------------------------------------------------- JPEG
 def _segmentos_jpeg(dados: bytes):
     """Percorre os segmentos de um JPEG.
@@ -250,18 +254,48 @@ def limpar_webp(dados: bytes) -> bytes:
 
 
 # ---------------------------------------------------------------------------- TIFF
+#: Páginas aceitas num TIFF incorporado a um documento (o TIFF avulso tem o limite de páginas do pedido).
+MAX_PAGINAS_TIFF = 500
+
+
 def limpar_tiff(dados: bytes) -> bytes:
-    """TIFF regravado apenas com os pixels de cada página (compressão sem perdas)."""
+    """TIFF regravado apenas com os pixels de cada página (compressão sem perdas).
+
+    As páginas são convertidas e gravadas uma a uma, sem manter todas em memória.
+
+    Raises:
+        ImagemGrandeDemais: Páginas ou pixels acima dos limites.
+    """
     from PIL import Image, ImageSequence
 
-    with Image.open(io.BytesIO(dados)) as original:
-        paginas = []
-        for quadro in ImageSequence.Iterator(original):
-            modo = quadro.mode if quadro.mode in ("1", "L", "RGB", "RGBA", "CMYK") else "RGB"
-            pixels = quadro.convert(modo)
-            paginas.append(Image.frombytes(modo, pixels.size, pixels.tobytes()))
-    saida = io.BytesIO()
-    paginas[0].save(saida, format="TIFF", save_all=True, append_images=paginas[1:], compression="tiff_deflate")
+    from . import ArquivoInvalido
+    from .imagem import MAX_PIXELS, conferir_pixels
+
+    Image.MAX_IMAGE_PIXELS = MAX_PIXELS
+    try:
+        original = Image.open(io.BytesIO(dados))
+    except Image.DecompressionBombError as erro:
+        raise ImagemGrandeDemais("Imagem TIFF acima do limite de pixels.") from erro
+    with original:
+        if getattr(original, "n_frames", 1) > MAX_PAGINAS_TIFF:
+            raise ImagemGrandeDemais(f"Imagem TIFF com mais de {MAX_PAGINAS_TIFF} páginas.")
+        try:
+            total = 0
+            for quadro in ImageSequence.Iterator(original):
+                total = conferir_pixels(quadro.size, total)
+        except ArquivoInvalido as erro:
+            raise ImagemGrandeDemais(str(erro)) from erro
+
+        def paginas():
+            for quadro in ImageSequence.Iterator(original):
+                modo = quadro.mode if quadro.mode in ("1", "L", "RGB", "RGBA", "CMYK") else "RGB"
+                pixels = quadro.convert(modo)
+                yield Image.frombytes(modo, pixels.size, pixels.tobytes())
+
+        sequencia = paginas()
+        primeira = next(sequencia)
+        saida = io.BytesIO()
+        primeira.save(saida, format="TIFF", save_all=True, append_images=sequencia, compression="tiff_deflate")
     return saida.getvalue()
 
 
@@ -344,6 +378,8 @@ def limpar_imagens(partes: Mapping[str, bytes], nomes: Iterable[str]) -> dict[st
         if formato_imagem(partes[nome]):
             try:
                 novas[nome] = limpar_imagem(partes[nome])
+            except ImagemGrandeDemais as erro:
+                raise ArquivoInvalido(f"O documento contém uma imagem grande demais: {erro}") from erro
             except (ImagemInvalida, OSError, struct.error, IndexError) as erro:
                 raise ArquivoInvalido("O documento contém uma imagem corrompida.") from erro
     return novas
