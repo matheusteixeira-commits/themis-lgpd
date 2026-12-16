@@ -146,11 +146,15 @@ class _PadraoVizinhoDeVeiculo(Padrao):
 
     def detectar(self, texto: str) -> list[Deteccao]:
         saida = []
+        vizinhanca: dict[tuple[int, int], bool] = {}  # candidatos da mesma linha têm a mesma janela
         for d in super().detectar(texto):
             a = texto.rfind("\n", 0, max(0, texto.rfind("\n", 0, d.inicio))) + 1
             fim_linha = texto.find("\n", d.fim)
             b = len(texto) if fim_linha < 0 else texto.find("\n", fim_linha + 1)
-            if _PLACA_OU_CHASSI.search(texto, a, len(texto) if b < 0 else b):
+            janela = (a, len(texto) if b < 0 else b)
+            if janela not in vizinhanca:
+                vizinhanca[janela] = _PLACA_OU_CHASSI.search(texto, *janela) is not None
+            if vizinhanca[janela]:
                 saida.append(d)
         return saida
 
