@@ -115,6 +115,37 @@ if CFG.cors_origens:
     app.add_middleware(CORSMiddleware, allow_origins=list(CFG.cors_origens), allow_credentials=False,
                        allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type", "X-API-Key", "X-Themis-Sessao"])
 
+class _LimiteDeCorpo:
+    """Limita os bytes efetivamente recebidos no corpo da requisição.
+
+    A verificação de :func:`protecoes` usa o cabeçalho ``Content-Length``; um corpo enviado em partes
+    (``Transfer-Encoding: chunked``) não o tem. Aqui, cada parte recebida é contada, e a leitura é
+    interrompida com 413 ao passar de :data:`LIMITE_REQUISICAO`, antes de o corpo inteiro ir para a
+    memória.
+    """
+
+    def __init__(self, app_asgi):
+        self.app = app_asgi
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        recebidos = 0
+
+        async def receber():
+            nonlocal recebidos
+            mensagem = await receive()
+            if mensagem["type"] == "http.request":
+                recebidos += len(mensagem.get("body", b""))
+                if recebidos > LIMITE_REQUISICAO:
+                    raise HTTPException(status_code=413, detail=f"Requisição maior que {CFG.max_mb} MB.")
+            return mensagem
+
+        return await self.app(scope, receber, send)
+
+
+app.add_middleware(_LimiteDeCorpo)
+
 _SEMAFORO = asyncio.Semaphore(max(1, CFG.concorrencia, CFG.processos))
 _JANELAS: dict[str, deque] = defaultdict(deque)
 _TRAVA_JANELAS = threading.Lock()
