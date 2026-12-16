@@ -122,8 +122,11 @@ def test_mudar_o_texto_pede_nova_analise(pagina):
 
 def test_demonstracao_sem_relatorio_interno(navegador, servidor_demo):
     p = abrir_pagina(navegador, servidor_demo)
-    sync_api.expect(p.get_by_text("Demonstração pública")).to_be_visible()
-    # Aviso de privacidade fechado na faixa; aberto, mostra o tratamento e o contato do responsável.
+    # No topo, só um link discreto; o aviso fica no rodapé.
+    sync_api.expect(p.get_by_role("link", name="demonstração pública")).to_have_attribute("href", "#demonstracao")
+    sync_api.expect(p.locator(".capa").get_by_text("Use só dados fictícios")).to_have_count(0)
+    sync_api.expect(p.locator("footer #demonstracao").get_by_text("Use só dados fictícios")).to_be_attached()
+    # Aviso de privacidade fechado; aberto, mostra o tratamento e o contato do responsável.
     aviso = p.get_by_text("Nada é armazenado, registrado em log ou compartilhado", exact=False)
     sync_api.expect(aviso).to_be_hidden()
     p.get_by_text("Aviso de privacidade").click()

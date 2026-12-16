@@ -87,7 +87,7 @@ O arquivo `.env` não deve ser versionado. As demais variáveis estão em [CONFI
 ## Aviso de privacidade
 
 Ao operar uma instância pública, o mantenedor passa a ser agente de tratamento dos dados que os
-visitantes enviarem (LGPD, art. 5º). No modo de demonstração, a faixa do topo da interface traz um
+visitantes enviarem (LGPD, art. 5º). No modo de demonstração, o rodapé da interface traz um
 "Aviso de privacidade" com o texto abaixo e, com `THEMIS_CONTATO` definido, o contato do responsável.
 A imagem 1.1.0 ainda não tem esse aviso: nela, publique-o por outro meio. O texto é:
 
