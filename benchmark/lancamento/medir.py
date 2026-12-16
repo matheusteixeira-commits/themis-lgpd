@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import json
 import multiprocessing as mp
+import os
 import platform
 import re
 import statistics
@@ -45,9 +46,12 @@ sys.path.insert(0, str(AQUI))
 
 import extrair  # noqa: E402
 
-BASE = AQUI / "base"
-SAIDA = AQUI / "saida"
-RESULTADOS = AQUI / "resultados"
+# Base e rótulo vêm do ambiente para valerem também nos processos filhos (``--base`` e ``--rotulo``):
+# a base congelada da semente 20261210 em ``base/``; outra base, com outra semente, para medir correções.
+BASE = Path(os.environ.get("THEMIS_BATERIA_BASE") or AQUI / "base")
+_ROTULO = os.environ.get("THEMIS_BATERIA_ROTULO", "")
+SAIDA = AQUI / "saida" / _ROTULO if _ROTULO else AQUI / "saida"
+RESULTADOS = AQUI / "resultados" / _ROTULO if _ROTULO else AQUI / "resultados"
 
 REIDENTIFICACAO = {"CARGO_UNICO", "FUNCAO_LOTACAO", "DATA_LOCAL"}
 TARJA = "█"
@@ -549,17 +553,27 @@ def consolidar(docs: list[dict]) -> dict:
 
 def _versao() -> dict:
     import themis_lgpd
+    # O commit é o da cópia do repositório de onde o Themis foi importado (pode ser outra, com correções).
+    pacote = Path(themis_lgpd.__file__).parent
     try:
-        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=AQUI, capture_output=True, text=True,  # noqa: S607
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=pacote, capture_output=True, text=True,  # noqa: S607
                                 check=True).stdout.strip()
-        sujo = bool(subprocess.run(["git", "status", "--porcelain", "--", "src"], cwd=AQUI.parent.parent,  # noqa: S607
+        sujo = bool(subprocess.run(["git", "status", "--porcelain", "--", "."], cwd=pacote,  # noqa: S607
                                    capture_output=True, text=True, check=True).stdout.strip())
     except (OSError, subprocess.CalledProcessError):
         commit, sujo = None, None
     congelamento = json.loads((BASE / "CONGELAMENTO.json").read_text(encoding="utf-8"))
+    from importlib.metadata import PackageNotFoundError, version
+    bibliotecas = {}
+    for nome in ("presidio-analyzer", "spacy", "pt-core-news-lg", "rapidocr", "onnxruntime", "phonenumbers", "regex",
+                 "pdfplumber", "pypdfium2", "pikepdf", "reportlab", "python-docx", "openpyxl", "opencv-python-headless"):
+        try:
+            bibliotecas[nome] = version(nome)
+        except PackageNotFoundError:
+            bibliotecas[nome] = None
     return {"themis": getattr(themis_lgpd, "__version__", None), "themis_caminho": str(Path(themis_lgpd.__file__).parent),
             "commit": commit, "src_alterado": sujo, "base_sha256": congelamento.get("sha256_total"),
-            "python": platform.python_version(), "sistema": platform.platform()}
+            "bibliotecas": bibliotecas, "python": platform.python_version(), "sistema": platform.platform()}
 
 
 def medir(perfil: str, docs: list[dict], processos: int, controle: bool = False) -> dict:
@@ -596,6 +610,22 @@ def medir(perfil: str, docs: list[dict], processos: int, controle: bool = False)
     return resumo
 
 
+def _sem_base_rotulo(argv: list[str]) -> list[str]:
+    """Argumentos sem ``--base`` e ``--rotulo`` (com ou sem "="), já passados pelo ambiente."""
+    saida, pular = [], False
+    for a in argv:
+        if pular:
+            pular = False
+            continue
+        if a in ("--base", "--rotulo"):
+            pular = True
+            continue
+        if a.startswith(("--base=", "--rotulo=")):
+            continue
+        saida.append(a)
+    return saida
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--perfil", choices=["lai", "ouvidoria"], action="append")
@@ -604,8 +634,17 @@ def main() -> int:
     ap.add_argument("--controle", action="store_true", help="mede os originais (controle negativo)")
     ap.add_argument("--refazer-memoria", action="store_true",
                     help="reprocessa os documentos que falharam por falta de memória da máquina")
+    ap.add_argument("--base", help="pasta de outra base (gerada com outra semente); padrão: base/")
+    ap.add_argument("--rotulo", help="subpasta de saida/ e resultados/ desta medição (ex.: s20261211_main)")
     ap.add_argument("--docs", help="só os documentos com estes ids, separados por vírgula (teste)")
     args = ap.parse_args()
+    if args.base or args.rotulo:
+        # Os caminhos são lidos na importação: o processo se reinicia com o ambiente ajustado.
+        if args.base:
+            os.environ["THEMIS_BATERIA_BASE"] = str(Path(args.base).resolve())
+        if args.rotulo:
+            os.environ["THEMIS_BATERIA_ROTULO"] = args.rotulo
+        return subprocess.run([sys.executable, __file__, *_sem_base_rotulo(sys.argv[1:])], check=False).returncode
     gabarito = carregar_gabarito()
     if args.docs:
         alvo = set(args.docs.split(","))

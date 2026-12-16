@@ -1,2 +1,3 @@
 saida/
 resultados/controle/*.jsonl
+resultados/*/controle/*.jsonl
