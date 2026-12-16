@@ -1,0 +1,7 @@
+# Recriados por gerar.py (documentos, gabarito, páginas) e por medir.py (saída e detalhes por caso):
+# o repositório guarda só o código, os resumos e o congelamento de cada base.
+saida/
+base*/documentos/
+base*/gabarito.jsonl
+base*/paginas.jsonl
+resultados/**/*.jsonl
