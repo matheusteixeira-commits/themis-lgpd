@@ -968,7 +968,7 @@
     },
     "/v1/tarefas/{id_tarefa}": {
       "delete": {
-        "description": "Apaga a tarefa e o seu resultado; uma análise em andamento termina, mas o resultado é descartado.",
+        "description": "Apaga a tarefa e o seu resultado; a análise na fila não é executada, e a em andamento é encerrada\n(com o isolamento) ou termina com o resultado descartado (sem ele).",
         "operationId": "apagar_tarefa_v1_tarefas__id_tarefa__delete",
         "parameters": [
           {

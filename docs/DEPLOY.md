@@ -123,8 +123,11 @@ docker compose --profile api up -d
 O serviço fica acessível na rede interna da composição e no próprio servidor (`127.0.0.1:8000`), para
 integração com sistemas do órgão instalados na mesma máquina, com as mesmas restrições do serviço da
 interface (sistema de arquivos somente leitura, sem capabilities, limites de memória e processos). A
-verificação de saúde da imagem (`themis saude`) consulta a API e a interface. Para análises em
-paralelo, defina `THEMIS_PROCESSOS` (cerca de 1 GB de memória por processo; ajuste `mem_limit`).
+verificação de saúde da imagem (`themis saude`) consulta a API e a interface. Cada vaga de análise
+(`THEMIS_CONCORRENCIA`, ou `THEMIS_PROCESSOS` se maior) é um processo de trabalho com o próprio modelo:
+cerca de 1 GB por vaga, mais a memória da análise, limitada por `THEMIS_MEMORIA_MB`. Mantenha
+`mem_limit` acima de vagas × `THEMIS_MEMORIA_MB` mais cerca de 200 MB (o processo da API). Na demonstração
+(2 vagas de 1400 MB), isso dá os 3 GB da composição.
 
 Para publicar a API pelo proxy, acrescente ao Caddyfile, antes do `reverse_proxy themis:8501` (que
 passa a ficar dentro de um bloco `handle`):

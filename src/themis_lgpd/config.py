@@ -66,6 +66,10 @@ class Config:
             (``THEMIS_MAX_RESULTADOS``). Cada um expira após ``tarefa_ttl_s`` sem uso.
         max_arquivos: Arquivos aceitos num único envio de vários arquivos (``THEMIS_MAX_ARQUIVOS``); juntos,
             eles respeitam ``max_mb``, como um ZIP.
+        isolar: Executa cada análise num processo de trabalho que é encerrado à força ao passar do tempo
+            ou da memória (``THEMIS_ISOLAR``; ver :mod:`themis_lgpd.isolamento`).
+        memoria_mb: Memória máxima de um processo de trabalho, em MB, incluindo o modelo de linguagem
+            (``THEMIS_MEMORIA_MB``).
         contato: Contato dos responsáveis por uma instância pública, mostrado no aviso de privacidade da
             demonstração (``THEMIS_CONTATO``): um ou mais e-mails, separados por vírgula; vazio omite a
             linha de contato.
@@ -92,6 +96,8 @@ class Config:
     tarefa_timeout_s: int
     max_resultados: int
     max_arquivos: int
+    isolar: bool
+    memoria_mb: int
     contato: str = ""
 
 
@@ -120,5 +126,7 @@ def carregar() -> Config:
         tarefa_timeout_s=max(60, _int("THEMIS_TAREFA_TIMEOUT_S", 300 if demo else 3600)),
         max_resultados=max(1, _int("THEMIS_MAX_RESULTADOS", 10 if demo else 20)),
         max_arquivos=max(1, _int("THEMIS_MAX_ARQUIVOS", 10 if demo else 50)),
+        isolar=_bool("THEMIS_ISOLAR", True),
+        memoria_mb=max(256, _int("THEMIS_MEMORIA_MB", 1400 if demo else 4096)),
         contato=os.environ.get("THEMIS_CONTATO", "").strip(),
     )

@@ -40,8 +40,8 @@ import threading
 import time
 import zipfile
 from collections import defaultdict, deque
-from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass
+from concurrent.futures import Future, ProcessPoolExecutor
+from dataclasses import dataclass, field
 from functools import partial
 from typing import Literal
 from urllib.parse import quote
@@ -54,7 +54,7 @@ from pydantic import BaseModel, Field, ValidationError, field_validator
 from starlette.concurrency import run_in_threadpool
 from starlette.formparsers import MultiPartParser
 
-from .. import __version__, relatorio
+from .. import __version__, isolamento, relatorio
 from ..catalogo import CATEGORIAS, TIPOS
 from ..config import carregar
 from ..formatos import ArquivoInvalido, FalhaOCR, ResultadoArquivo, VazamentoDetectado, previa
@@ -126,14 +126,31 @@ _ESPERA_VAGA_S = 15
 _POOL: ProcessPoolExecutor | None = None
 
 
+def _supervisor() -> isolamento.Supervisor | None:
+    """Processos de trabalho isolados (``THEMIS_ISOLAR``, padrão): um por vaga de análise.
+
+    Cada processo carrega o próprio modelo ao iniciar e é encerrado à força quando uma análise passa do
+    tempo ou da memória (ver :mod:`themis_lgpd.isolamento`). O supervisor é compartilhado enquanto a
+    configuração não mudar.
+    """
+    if not CFG.isolar:
+        return None
+    return isolamento.compartilhado(
+        "api", max(1, CFG.concorrencia, CFG.processos),
+        preparo=("themis_lgpd.api.trabalho:preparar_processo",
+                 ({"usar_ner": CFG.usar_ner, "modelo_spacy": CFG.modelo_spacy},)),
+        memoria_padrao_mb=CFG.memoria_mb)
+
+
 def _pool() -> ProcessPoolExecutor | None:
-    """Processos de análise, criados no primeiro uso (``THEMIS_PROCESSOS`` > 1).
+    """Processos de análise sem isolamento, criados no primeiro uso (``THEMIS_PROCESSOS`` > 1 e
+    ``THEMIS_ISOLAR`` desligado).
 
     Iniciados por "spawn" em todas as plataformas: o servidor já tem threads em execução, que um
     "fork" copiaria em estado inconsistente.
     """
     global _POOL
-    if CFG.processos > 1 and _POOL is None:
+    if CFG.processos > 1 and not CFG.isolar and _POOL is None:
         _POOL = ProcessPoolExecutor(max_workers=CFG.processos, mp_context=multiprocessing.get_context("spawn"))
     return _POOL
 
@@ -279,38 +296,73 @@ def _liberar(tarefa: asyncio.Future) -> None:
     if tarefa.cancelled():
         return
     erro = tarefa.exception()
-    if erro is not None and not isinstance(erro, _ERROS_PREVISTOS):
+    if erro is not None and not isinstance(erro, (*_ERROS_PREVISTOS, isolamento.LimiteExcedido)):
         log.error("Erro interno (%s)", type(erro).__name__)
 
 
-def _iniciar_analise(func, *args) -> asyncio.Future:
-    """Agenda a análise numa thread ou, com ``THEMIS_PROCESSOS`` > 1, num processo de trabalho."""
+#: Folga sobre o tempo da análise isolada: espera da substituição de um processo encerrado (carga do
+#: modelo) e transferência dos dados. O tempo da análise em si é controlado pelo supervisor.
+_FOLGA_ISOLADA_S = 180
+
+
+def _iniciar_analise(func, *args, limite_s: float) -> tuple[Future | None, asyncio.Future]:
+    """Agenda a análise num processo de trabalho isolado ou, sem isolamento, numa thread (ou no
+    ``ProcessPoolExecutor`` de ``THEMIS_PROCESSOS``).
+
+    Returns:
+        O futuro do supervisor (``None`` sem isolamento) e o futuro do laço de eventos.
+    """
+    sup = _supervisor()
+    if sup is not None:
+        limites = isolamento.Limites(tempo_s=limite_s, memoria_mb=CFG.memoria_mb, cpu_s=4 * limite_s)
+        futuro = sup.enviar(func, *args, limites=limites)
+        return futuro, asyncio.wrap_future(futuro)
     pool = _pool()
     if pool is not None:
-        return asyncio.get_running_loop().run_in_executor(pool, partial(func, *args))
-    return asyncio.ensure_future(run_in_threadpool(func, *args))
+        return None, asyncio.get_running_loop().run_in_executor(pool, partial(func, *args))
+    return None, asyncio.ensure_future(run_in_threadpool(func, *args))
 
 
 async def _executar(func, *args, espera_vaga: float | None = _ESPERA_VAGA_S, limite_s: float | None = None):
     """Executa uma análise respeitando o limite de concorrência e o tempo máximo.
 
-    Uma thread ou um processo em execução não pode ser interrompido: quando o tempo limite é
-    atingido, o cliente recebe 503, mas a vaga só é liberada quando a análise termina. Assim, o
-    número de análises em execução nunca excede o limite configurado.
+    Com o isolamento (padrão), a análise que passa do tempo ou da memória é encerrada à força e a vaga
+    volta na hora. Sem ele, uma thread não pode ser interrompida: o cliente recebe 503 no tempo limite,
+    mas a vaga só é liberada quando a análise termina. Em ambos os casos, o número de análises em
+    execução nunca excede o limite configurado.
 
     Raises:
-        HTTPException: 503 se não houver vaga ou se o tempo limite for atingido; 500 em erro interno.
+        HTTPException: 503 se não houver vaga ou se o tempo limite for atingido; 422 se a análise passar
+            do limite de memória ou de CPU; 500 em erro interno.
     """
     try:
         await asyncio.wait_for(_SEMAFORO.acquire(), timeout=espera_vaga)
     except TimeoutError as erro:
         raise HTTPException(status_code=503, detail="Servidor ocupado. Tente novamente.") from erro
-    tarefa = _iniciar_analise(func, *args)
-    tarefa.add_done_callback(_liberar)
+    limite = limite_s or CFG.timeout_s
     try:
-        return await asyncio.wait_for(asyncio.shield(tarefa), timeout=limite_s or CFG.timeout_s)
+        isolado, tarefa = _iniciar_analise(func, *args, limite_s=limite)
+    except BaseException:
+        _SEMAFORO.release()
+        raise
+    tarefa.add_done_callback(_liberar)
+    espera = limite + _FOLGA_ISOLADA_S if isolado is not None else limite
+    try:
+        return await asyncio.wait_for(asyncio.shield(tarefa), timeout=espera)
     except TimeoutError as erro:
+        if isolado is not None:
+            _supervisor().cancelar(isolado)
         raise HTTPException(status_code=503, detail="Tempo de processamento excedido.") from erro
+    except asyncio.CancelledError:
+        if isolado is not None:
+            _supervisor().cancelar(isolado)
+        raise
+    except isolamento.LimiteExcedido as erro:
+        status = 422 if erro.tipo in ("memoria", "cpu") else 503
+        detalhe = ("Tempo de processamento excedido." if erro.tipo == "tempo" else
+                   f"{erro} O arquivo não foi anonimizado: divida o documento ou processe-o numa "
+                   "instalação local com limites maiores." if status == 422 else str(erro))
+        raise HTTPException(status_code=status, detail=detalhe) from erro
     except _ERROS_PREVISTOS:
         raise
     except Exception as erro:  # noqa: BLE001 - convertido em resposta genérica, sem a mensagem
@@ -551,19 +603,25 @@ def saude():
 
     return {"status": "ok", "versao": __version__, "ocr": ocr_disponivel(), "demo": CFG.demo,
             "contato": CFG.contato or None, "processos": CFG.processos,
-            "configuracao_do_orgao": bool(ORGAO.origem), "modelo": trabalho.estado_modelo()}
+            "configuracao_do_orgao": bool(ORGAO.origem),
+            "modelo": sup.estado if (sup := _supervisor()) is not None else trabalho.estado_modelo()}
 
 
 def iniciar_carga_do_modelo():
     """Carrega o modelo de linguagem numa thread assim que o serviço inicia (usado por ``themis interface``).
 
     A interface fica disponível de imediato e mostra que o modelo está sendo preparado; uma análise
-    pedida antes do fim da carga espera por ela. Com ``THEMIS_PROCESSOS`` > 1, cada processo de
-    trabalho carrega o seu modelo, e nada é feito aqui.
+    pedida antes do fim da carga espera por ela. Com o isolamento (padrão), os processos de trabalho são
+    iniciados aqui e cada um carrega o seu modelo; com ``THEMIS_PROCESSOS`` > 1 sem isolamento, a carga
+    fica para os processos, e nada é feito aqui.
 
     Returns:
-        A thread da carga, ou ``None`` se não houver carga a fazer.
+        A thread da carga, ou ``None`` se não houver carga a fazer nesta thread.
     """
+    sup = _supervisor()
+    if sup is not None:
+        sup.iniciar()
+        return None
     if CFG.processos > 1:
         return None
     return trabalho.carregar_modelo_em_segundo_plano({"usar_ner": CFG.usar_ner, "modelo_spacy": CFG.modelo_spacy})
@@ -716,6 +774,7 @@ class _Tarefa:
     concluida_em: float | None = None
     resultado: ResultadoArquivo | None = None
     mensagem: str | None = None
+    execucao: asyncio.Task | None = field(default=None, repr=False, compare=False)
 
 
 _TAREFAS: dict[str, _Tarefa] = {}
@@ -747,7 +806,8 @@ async def _rodar(t: _Tarefa, pedido: _PedidoArquivo) -> None:
     t.situacao = "processando"
     try:
         t.resultado = await _executar(trabalho.anonimizar_arquivo, pedido.opcoes.sobrepor(), pedido.dados,
-                                      pedido.nome, pedido.arquivo, espera_vaga=None, limite_s=CFG.tarefa_timeout_s)
+                                      pedido.nome, pedido.arquivo, espera_vaga=CFG.tarefa_timeout_s,
+                                      limite_s=CFG.tarefa_timeout_s)
         t.situacao = "concluida"
     except _ERROS_PREVISTOS as erro:
         t.situacao, t.mensagem = "falhou", str(erro)
@@ -782,7 +842,8 @@ async def criar_tarefa(
 ):
     """Agenda a anonimização de um arquivo."""
     _expurgar()
-    if len(_TAREFAS) >= CFG.max_tarefas:
+    # Conta as tarefas guardadas e as execuções vivas: apagar uma tarefa da fila não abre vaga extra.
+    if max(len(_TAREFAS), len(_EXECUCOES)) >= CFG.max_tarefas:
         raise HTTPException(status_code=503, detail="Limite de tarefas em andamento atingido. Tente mais tarde.",
                             headers={"Retry-After": "60"})
     pedido = await _pedido_arquivo(arquivo, perfil, modo, permitir, bloquear, preservar_agentes_publicos,
@@ -790,6 +851,7 @@ async def criar_tarefa(
     t = _Tarefa(id=secrets.token_urlsafe(24), dono=_dono(request), resposta=pedido.resposta)
     _TAREFAS[t.id] = t
     execucao = asyncio.create_task(_rodar(t, pedido))
+    t.execucao = execucao
     _EXECUCOES.add(execucao)
     execucao.add_done_callback(_EXECUCOES.discard)
     return {"id": t.id, "situacao": t.situacao, "consulta": f"/v1/tarefas/{t.id}",
@@ -822,9 +884,12 @@ def baixar_resultado(id_tarefa: str, request: Request):
 
 @app.delete("/v1/tarefas/{id_tarefa}", status_code=204, dependencies=[Depends(exigir_chave)])
 def apagar_tarefa(id_tarefa: str, request: Request):
-    """Apaga a tarefa e o seu resultado; uma análise em andamento termina, mas o resultado é descartado."""
+    """Apaga a tarefa e o seu resultado; a análise na fila não é executada, e a em andamento é encerrada
+    (com o isolamento) ou termina com o resultado descartado (sem ele)."""
     t = _obter(id_tarefa, request)
     del _TAREFAS[t.id]
+    if t.execucao is not None and not t.execucao.done():
+        t.execucao.cancel()
     return Response(status_code=204)
 
 

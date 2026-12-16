@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
 
-from . import __version__
+from . import __version__, isolamento
 
 #: Extensões incluídas ao percorrer pastas. Arquivos indicados explicitamente são aceitos com qualquer
 #: extensão, pois o formato é identificado pelo conteúdo.
@@ -282,12 +282,34 @@ def processar(tarefa: Tarefa) -> dict:
     return {**linha, "_resultados": resultados}
 
 
-def executar(tarefas: list[Tarefa], opcoes: Opcoes, trabalhos: int = 1) -> Iterator[dict]:
+def _processar_isolado(opcoes: Opcoes, tarefa: Tarefa) -> dict:
+    """Processa uma tarefa num processo de trabalho isolado, preparando-o na primeira vez."""
+    if opcoes != _OPCOES:
+        _iniciar(opcoes)
+    return processar(tarefa)
+
+
+def _linha_interrompida(tarefa: Tarefa, opcoes: Opcoes, erro: Exception) -> dict:
+    """Linha do manifesto de um arquivo cuja análise foi interrompida por um limite (sem o conteúdo)."""
+    return {"arquivo": tarefa.relativo.as_posix(), "inicio": datetime.now(UTC).isoformat(timespec="seconds"),
+            "versao": __version__, "configuracao": opcoes.identificador(), "situacao": REJEITADO,
+            "mensagem": f"{erro} Nenhum arquivo foi gerado.", "_resultados": []}
+
+
+def executar(tarefas: list[Tarefa], opcoes: Opcoes, trabalhos: int = 1, *,
+             limites: isolamento.Limites | None = None) -> Iterator[dict]:
     """Processa as tarefas, em paralelo com ``trabalhos`` > 1, devolvendo cada linha assim que concluída.
+
+    Com ``limites`` (o padrão da linha de comando), cada arquivo é analisado num processo de trabalho
+    isolado, encerrado à força se passar do tempo ou da memória: o arquivo vira uma linha ``rejeitado``
+    e o lote segue. Sem ``limites``, um único trabalho roda neste processo.
 
     Cada processo de trabalho carrega o próprio modelo de linguagem; a memória cresce na mesma
     proporção (cerca de 1 GB por processo com o modelo ``pt_core_news_lg``).
     """
+    if limites is not None and tarefas:
+        yield from _executar_isolado(tarefas, opcoes, trabalhos, limites)
+        return
     if trabalhos <= 1 or len(tarefas) <= 1:
         _iniciar(opcoes)
         for t in tarefas:
@@ -305,6 +327,26 @@ def executar(tarefas: list[Tarefa], opcoes: Opcoes, trabalhos: int = 1) -> Itera
         finally:
             for futuro in futuros:
                 futuro.cancel()
+
+
+def _executar_isolado(tarefas: list[Tarefa], opcoes: Opcoes, trabalhos: int,
+                      limites: isolamento.Limites) -> Iterator[dict]:
+    sup = isolamento.compartilhado("lote", max(1, min(trabalhos, len(tarefas))),
+                                   memoria_padrao_mb=limites.memoria_mb)
+    futuros = {sup.enviar(_processar_isolado, opcoes, t, limites=limites): t for t in tarefas}
+    try:
+        for futuro in as_completed(futuros):
+            try:
+                yield futuro.result()
+            except isolamento.LimiteExcedido as erro:
+                yield _linha_interrompida(futuros[futuro], opcoes, erro)
+            except Exception as erro:  # noqa: BLE001 - registrado no manifesto só pelo tipo
+                linha = _linha_interrompida(futuros[futuro], opcoes, erro)
+                linha.update(situacao=ERRO, mensagem=f"erro interno ({type(erro).__name__}); nenhum arquivo foi gerado")
+                yield linha
+    finally:
+        for futuro in futuros:
+            sup.cancelar(futuro)
 
 
 class Manifesto:

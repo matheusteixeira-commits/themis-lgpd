@@ -22,9 +22,17 @@ import os
 import sys
 from pathlib import Path
 
-from . import __version__
+from . import __version__, isolamento
 from .operadores import MODOS
 from .perfis import PERFIL_PADRAO, PERFIS
+
+
+def _int_env(nome: str, padrao: int) -> int:
+    """Inteiro positivo de uma variável de ambiente, ou ``padrao`` se ausente ou inválida."""
+    try:
+        return max(1, int(os.environ.get(nome, "")))
+    except ValueError:
+        return padrao
 
 
 def _ler_lista(valores: list[str] | None, arquivo: str | None) -> list[str]:
@@ -170,7 +178,9 @@ def cmd_anonimizar(args) -> int:
     manifesto = lote.Manifesto(args.manifesto)
     concluidas, codigo = [], 0
     try:
-        for linha in lote.executar(tarefas, opcoes, args.trabalhos):
+        limites = None if args.sem_isolamento else isolamento.Limites(
+            tempo_s=args.limite_tempo, memoria_mb=args.limite_memoria, cpu_s=4 * args.limite_tempo)
+        for linha in lote.executar(tarefas, opcoes, args.trabalhos, limites=limites):
             manifesto.registrar(linha)
             codigo = max(codigo, lote.CODIGOS[linha["situacao"]])
             if linha["situacao"] != lote.OK:
@@ -413,6 +423,14 @@ def main(argv: list[str] | None = None) -> int:
                    help="(texto) cofre cifrado para reverter a pseudonimização: um arquivo para uma entrada ou "
                         "uma pasta com um .cofre por documento; senha via THEMIS_SENHA_COFRE")
     a.add_argument("--limite-mb", type=int, default=50)
+    a.add_argument("--limite-tempo", type=int, metavar="SEG", default=_int_env("THEMIS_TIMEOUT_ARQUIVO_S", 1800),
+                   help="tempo máximo de análise de cada arquivo; acima dele, a análise é interrompida e o arquivo "
+                        "rejeitado (padrão: 1800, ou THEMIS_TIMEOUT_ARQUIVO_S)")
+    a.add_argument("--limite-memoria", type=int, metavar="MB", default=_int_env("THEMIS_MEMORIA_MB", 4096),
+                   help="memória máxima do processo que analisa cada arquivo, incluindo o modelo de linguagem "
+                        "(padrão: 4096, ou THEMIS_MEMORIA_MB)")
+    a.add_argument("--sem-isolamento", action="store_true",
+                   help="analisa neste processo, sem limites de tempo e de memória (para depuração)")
     _opcoes_motor(a)
     a.set_defaults(func=cmd_anonimizar)
 

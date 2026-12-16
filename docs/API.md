@@ -311,14 +311,18 @@ lista `detalhes`.
 | 413 | Arquivo maior que `THEMIS_MAX_MB` | `{"erro": "Arquivo maior que N MB."}` |
 | 422 | Parâmetros inválidos (perfil ou modo inexistente, texto vazio ou longo demais), em qualquer rota | `{"erro": "Requisição inválida.", "detalhes": [{"campo": "body.perfil", "erro": "..."}]}` |
 | 422 | Arquivo inválido, corrompido, protegido por senha, de formato não suportado ou acima dos limites | `{"erro": "<mensagem>"}` |
+| 422 | A análise passou do limite de memória (`THEMIS_MEMORIA_MB`) ou de CPU e foi interrompida; nenhum arquivo é devolvido | `{"erro": "O processamento excedeu o limite de memória e foi interrompido. …"}` |
 | 429 | Limite de requisições por IP por minuto excedido; cabeçalho `Retry-After: 60` | `{"erro": "Muitas requisições. Tente novamente em instantes."}` |
 | 500 | A verificação final encontrou valor tarjado no arquivo gerado; nenhum arquivo é devolvido | `{"erro": "N trecho(s) tarjado(s) ainda ..."}` |
 | 500 | Erro interno | `{"erro": "Erro interno ao processar."}` |
 | 503 | Concorrência máxima atingida por mais de 15 segundos, ou processamento acima de `THEMIS_TIMEOUT_S` | `{"erro": "Servidor ocupado. Tente novamente."}` ou `{"erro": "Tempo de processamento excedido."}` |
 | 503 | O arquivo exige OCR (PDF digitalizado, imagem ou texto em contornos) e nenhum mecanismo está instalado, ou o OCR falhou | `{"erro": "<mensagem>"}` |
 
-Após o tempo limite, o cliente recebe 503, mas a vaga de concorrência só é liberada quando a análise
-termina de fato: o número de análises em execução nunca excede `THEMIS_CONCORRENCIA`.
+Cada análise roda num processo de trabalho isolado (`THEMIS_ISOLAR`, padrão). No tempo limite, ou acima
+do limite de memória, o processo é encerrado à força, com os programas que ele iniciou (LibreOffice,
+Tesseract), e a vaga de concorrência volta na hora; um novo processo é preparado em seguida. O número de
+análises em execução nunca excede `THEMIS_CONCORRENCIA`. `DELETE /v1/tarefas/{id}` retira da fila uma
+tarefa que ainda não começou e encerra a que está em andamento.
 
 Erros de validação nunca devolvem o valor recebido, e nenhuma mensagem contém trechos do texto ou do
 arquivo enviado.

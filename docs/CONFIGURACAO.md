@@ -69,7 +69,10 @@ A regra de cada perfil por categoria está em [TIPOS_DE_DADOS.md](TIPOS_DE_DADOS
 | `THEMIS_USAR_NER` | `true` | `true` | Usa o modelo de linguagem no reconhecimento de nomes |
 | `THEMIS_MODELO_SPACY` | `pt_core_news_lg` | `pt_core_news_lg` | Pacote do modelo spaCy |
 | `THEMIS_CONFIG` | vazio | vazio | Arquivo `themis.toml` da configuração do órgão |
-| `THEMIS_PROCESSOS` | `1` | `1` | Processos de análise da API (`themis api --processos`); com mais de um, cada análise roda num processo de trabalho, com o próprio modelo (cerca de 1 GB por processo). A concorrência passa a ser o maior entre este valor e `THEMIS_CONCORRENCIA` |
+| `THEMIS_PROCESSOS` | `1` | `1` | Processos de análise da API (`themis api --processos`). A concorrência passa a ser o maior entre este valor e `THEMIS_CONCORRENCIA` |
+| `THEMIS_ISOLAR` | `true` | `true` | Cada análise da API, da interface e do lote roda num processo de trabalho, com o próprio modelo (cerca de 1 GB por processo), encerrado à força quando passa do tempo (`THEMIS_TIMEOUT_S`, `THEMIS_TAREFA_TIMEOUT_S`, `THEMIS_TIMEOUT_ARQUIVO_S`) ou da memória (`THEMIS_MEMORIA_MB`); a vaga volta na hora. `false` analisa no próprio processo, sem esses limites |
+| `THEMIS_MEMORIA_MB` | `4096` | `1400` | Memória máxima de um processo de trabalho, incluído o modelo de linguagem; acima dela, a análise é interrompida (422 na API, arquivo rejeitado no lote). Também o padrão de `--limite-memoria` na CLI |
+| `THEMIS_TIMEOUT_ARQUIVO_S` | `1800` | `1800` | Tempo máximo de análise de cada arquivo na linha de comando (`--limite-tempo`) |
 | `THEMIS_MAX_TAREFAS` | `20` | `2` | Tarefas assíncronas (`/v1/tarefas`) mantidas em memória ao mesmo tempo, incluídas as concluídas ainda não baixadas; acima disso, 503 |
 | `THEMIS_TAREFA_TTL_S` | `900` | `900` | Tempo, em segundos, em que o resultado de uma tarefa concluída aguarda o download antes de ser apagado da memória; também o prazo, sem uso, de um resultado guardado para a revisão |
 | `THEMIS_MAX_RESULTADOS` | `20` | `10` | Resultados guardados em memória para a revisão na interface (`guardar` em `/v1/anonimizar` e `/v1/arquivos/anonimizar`); acima disso, o usado há mais tempo é apagado |

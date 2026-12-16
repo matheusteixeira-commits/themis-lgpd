@@ -107,9 +107,10 @@ def test_interrupcao_mantem_manifesto_parcial(arvore, tmp_path, monkeypatch):
             raise KeyboardInterrupt
         return original(tarefa)
 
-    monkeypatch.setattr(lote, "processar", interrompe)
+    monkeypatch.setattr(lote, "processar", interrompe)  # vale neste processo: sem isolamento
     manifesto = tmp_path / "m.jsonl"
-    codigo = main(["anonimizar", str(arvore), "-R", "-o", str(tmp_path / "s"), "--manifesto", str(manifesto), "--sem-ner"])
+    codigo = main(["anonimizar", str(arvore), "-R", "-o", str(tmp_path / "s"), "--manifesto", str(manifesto), "--sem-ner",
+                   "--sem-isolamento"])
     assert codigo == 130
     assert len(_manifesto(manifesto)) == 1
 
@@ -121,9 +122,9 @@ def test_codigo_de_saida_e_a_maior_gravidade(arvore, tmp_path, monkeypatch):
         return original(tarefa)
 
     original = lote.processar
-    monkeypatch.setattr(lote, "processar", falha_interna)
+    monkeypatch.setattr(lote, "processar", falha_interna)  # vale neste processo: sem isolamento
     # O erro interno (2) não é rebaixado pelo arquivo rejeitado (1) processado depois.
-    assert main(["anonimizar", str(arvore), "-R", "-o", str(tmp_path / "s"), "--sem-ner"]) == 2
+    assert main(["anonimizar", str(arvore), "-R", "-o", str(tmp_path / "s"), "--sem-ner", "--sem-isolamento"]) == 2
 
 
 def test_relatorio_consolidado_identifica_o_arquivo(arvore, tmp_path):
@@ -154,3 +155,17 @@ def test_analisar_e_reverter_com_arquivo_inexistente(tmp_path, capsys):
 
 def test_entrada_inexistente(tmp_path):
     assert main(["anonimizar", str(tmp_path / "nao-existe")]) == 1
+
+
+def test_arquivo_que_excede_o_limite_de_tempo_e_rejeitado_e_o_lote_segue(arvore, tmp_path):
+    longo = "Requerente com CPF 111.444.777-35, residente em Brasília, solicita cópia do processo. " * 3_500
+    (arvore / "a" / "longo.txt").write_text(longo, encoding="utf-8")
+    manifesto = tmp_path / "m.jsonl"
+    codigo = main(["anonimizar", str(arvore / "a"), "-o", str(tmp_path / "s"), "--manifesto", str(manifesto),
+                   "--sem-ner", "--limite-tempo", "1"])
+    linhas = {item["arquivo"]: item for item in _manifesto(manifesto)}
+    assert codigo == 1
+    assert linhas["longo.txt"]["situacao"] == "rejeitado" and "tempo máximo" in linhas["longo.txt"]["mensagem"]
+    assert "111.444" not in linhas["longo.txt"]["mensagem"]
+    assert linhas["despacho.txt"]["situacao"] == "ok"
+    assert not (tmp_path / "s" / "longo_anonimizado.txt").exists()

@@ -5,6 +5,16 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## Não publicado
 
+### Segurança
+- Cada análise da API, da interface e do lote da linha de comando roda num processo de trabalho com
+  limite de tempo, de memória e de CPU, encerrado à força no limite junto com os programas que iniciou;
+  a vaga de análise volta na hora (`THEMIS_ISOLAR`, `THEMIS_MEMORIA_MB`, `THEMIS_TIMEOUT_ARQUIVO_S`;
+  na CLI, `--limite-tempo`, `--limite-memoria` e `--sem-isolamento`). Na API, o limite de memória
+  responde 422; no lote, o arquivo é rejeitado e os demais seguem.
+- `DELETE /v1/tarefas/{id}` retira da fila a tarefa que ainda não começou e encerra a que está em
+  andamento; o limite de tarefas conta também as execuções em andamento, e a espera por vaga de uma
+  tarefa passa a ter prazo (`THEMIS_TAREFA_TIMEOUT_S`).
+
 ## 1.1.2 — 2026-12-16
 
 Destaques:

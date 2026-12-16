@@ -351,7 +351,9 @@ src/themis_lgpd/
   planilha. Uma instância não deve ser compartilhada entre threads quando o modo depende de estado
   (`pseudonimo`).
 - A API limita a concorrência com um semáforo (`THEMIS_CONCORRENCIA`) e o tempo de cada requisição
-  (`THEMIS_TIMEOUT_S`).
+  (`THEMIS_TIMEOUT_S`). Cada análise roda num processo de trabalho (`themis_lgpd.isolamento`), que o
+  supervisor encerra à força acima do tempo ou da memória (`THEMIS_MEMORIA_MB`); o lote da linha de
+  comando usa o mesmo supervisor.
 
 No benchmark esic-ner, o tempo médio fica entre 17 e 22 ms por pedido em CPU comum
 ([BENCHMARKS.md](BENCHMARKS.md)). Em PDFs, a rasterização e o OCR dominam o tempo de processamento.

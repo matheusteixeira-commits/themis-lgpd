@@ -380,8 +380,9 @@ proteções descritas em [ZIP](#zip-exportação-de-processos).
 **API (FastAPI):** limite de corpo (413); arquivo enviado mantido em memória (o Starlette gravaria em
 disco, sem tarja, todo arquivo acima de 1 MB) e envio de arquivo sem `Content-Length` recusado (411),
 para que nenhum excedente chegue ao disco; limite de requisições por IP por minuto (429), concorrência e
-tempo máximos (503; após o tempo limite, a vaga só é liberada quando a análise termina de fato, de
-modo que o número de análises em execução nunca excede o configurado), OCR indisponível (503), chave
+tempo máximos (503) e memória máxima por análise (422): cada análise roda num processo de trabalho
+encerrado à força no limite, com os programas externos que iniciou, e a vaga volta na hora (o número de
+análises em execução nunca excede o configurado), OCR indisponível (503), chave
 de API opcional com comparação em tempo constante (401), CORS fechado por
 padrão e sem credenciais, cabeçalhos `Cache-Control: no-store`, `X-Content-Type-Options`,
 `Referrer-Policy`, `X-Frame-Options` e CSP; erros de validação sem eco da entrada; documentação
@@ -390,9 +391,9 @@ a chave de API que criou a tarefa; arquivo e resultado só em memória, apagados
 exclusão ou o prazo `THEMIS_TAREFA_TTL_S`; quantidade limitada (`THEMIS_MAX_TAREFAS`). Resultados
 guardados para a revisão na interface (`guardar`): mesmas regras, apagados pela exclusão, após
 `THEMIS_TAREFA_TTL_S` sem uso ou acima de `THEMIS_MAX_RESULTADOS`; o relatório com os valores
-originais exige confirmação explícita no pedido e não existe na demonstração. Com processos
-de trabalho (`THEMIS_PROCESSOS`), o conteúdo transita apenas entre processos da mesma máquina, em
-memória. Detalhes em [API.md](API.md).
+originais exige confirmação explícita no pedido e não existe na demonstração. Nos processos
+de trabalho (`THEMIS_ISOLAR`, `THEMIS_PROCESSOS`), o conteúdo transita apenas entre processos da mesma
+máquina, em memória. Detalhes em [API.md](API.md).
 
 **Demonstração pública:** contêiner sem root, sem capabilities, com sistema de arquivos somente
 leitura e temporários em memória; proxy Caddy com HTTPS, HSTS, limite de corpo, limite por IP, CSP sem

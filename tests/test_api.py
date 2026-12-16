@@ -78,8 +78,11 @@ def test_arquivo_invalido(cliente):
     assert r.status_code == 422
 
 
-def test_erro_interno_nao_expoe_conteudo_na_resposta_nem_no_log(cliente, monkeypatch, caplog):
+def test_erro_interno_nao_expoe_conteudo_na_resposta_nem_no_log(monkeypatch, caplog):
     from themis_lgpd.motor import Anonimizador
+
+    # A troca do método vale só neste processo: a análise roda na thread, sem processo de trabalho.
+    cliente = _cliente(monkeypatch, THEMIS_LIMITE_REQ_MINUTO=1000, THEMIS_ISOLAR=0)
 
     def falhar(self, texto):
         raise ValueError(f"falha ao processar {texto}")

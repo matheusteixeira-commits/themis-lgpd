@@ -254,8 +254,12 @@ def test_tamanhos_das_paginas_conferem_com_a_previa():
 # ------------------------------------------------------------------ carga do modelo
 @pytest.fixture
 def carga(monkeypatch):
-    """Módulo da API com o estado da carga do modelo zerado e um anonimizador controlado pelo teste."""
-    modulo = _modulo(monkeypatch)
+    """Módulo da API com o estado da carga do modelo zerado e um anonimizador controlado pelo teste.
+
+    Carga na thread do próprio servidor, sem processos de trabalho (``THEMIS_ISOLAR=0``): a troca do
+    anonimizador vale só neste processo.
+    """
+    modulo = _modulo(monkeypatch, THEMIS_ISOLAR=0)
     trabalho = modulo.trabalho
     monkeypatch.setattr(trabalho, "_ESTADO_MODELO", "sob_demanda")
     liberar = threading.Event()
