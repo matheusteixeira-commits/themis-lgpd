@@ -5,6 +5,26 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## Não publicado
 
+### Correções da bateria de testes de lançamento
+
+Defeitos achados na medição sobre a base fictícia de lançamento (`benchmark/lancamento`, branch
+`testes/bateria-lancamento`):
+
+- Número de documento partido por quebra de linha sem hífen passa a ser reunido na detecção: com
+  separador junto à quebra ("853.131.↵063-68", "2.719.↵631", processo "…8.07.↵0001") ou, sem
+  pontuação, quando o número reunido tem dígito verificador válido ("05250↵395546"). Antes, só a parte
+  de cima era tarjada, ou nenhuma. Item de lista ("2. …") e fim de frase depois de um ano não são
+  reunidos.
+- E-mail partido junto ao "@" ou ao ponto e nome de pessoa continuado na linha seguinte ("Gustavo de
+  Brandão↵Sousa", com a mesma grafia dos dois lados) passam a ser tarjados por inteiro.
+- Algarismo sobrescrito de chamada de nota ("13.709/2018).¹") não se cola mais ao valor anterior: o
+  número da lei deixava de ser lido como telefone, e a verificação final bloqueava a entrega do arquivo.
+- Nome invertido seguido só de conector ("OLIVEIRA, DE 9 ANOS") não interrompe mais a análise com
+  `IndexError`.
+- Contato e endereço do órgão sujeito da frase ("A Ouvidoria…, com sede em…, atende pelo telefone… e
+  pelo e-mail…") passam a ser institucionais (visíveis, com alerta, no perfil `lai`); "administração
+  regional" passa a designar órgão. Contato de pessoa na mesma construção continua tarjado.
+
 ### Segurança — API local protegida contra páginas da web
 
 - A API passa a aceitar só os nomes de `THEMIS_HOSTS` no cabeçalho `Host` (padrão: o próprio
