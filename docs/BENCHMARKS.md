@@ -7,8 +7,10 @@ foi melhorada em ciclos de treinamento orientados por medição, descritos em
 [Treinamento das regras](#treinamento-das-regras).
 
 A versão 1.1.0 publicada traz, depois dessa medição, as correções da bateria de testes de lançamento
-(seção de mesmo nome no [CHANGELOG](../CHANGELOG.md)). Os conjuntos abaixo não foram medidos de novo
-com elas; as três travas da [integração contínua](#integração-contínua) passaram no código publicado.
+(seção de mesmo nome no [CHANGELOG](../CHANGELOG.md)). Em 16/12/2026, todos os conjuntos foram medidos
+de novo com a tag `v1.1.0`: os resultados são os mesmos, exceto na partição de treino do esic-ner, em
+que um documento pessoal deixou de ser tarjado ([tabela](#esic-ner--partição-de-treino-desenvolvimento)). Os tempos são os da medição original;
+a nova foi feita em outra máquina, cerca de três vezes mais rápida, e não é comparável.
 
 ## Conjuntos
 
@@ -146,10 +148,10 @@ devem ser lidos como estimativa de desempenho.
 |---|---|---|---|
 | Entidades pessoais tarjadas | 90,3% | 91,8% | **97,1%** |
 | Recall estrito | 85,0% | 86,9% | **87,2%** |
-| Pedidos com algum vazamento | 21,6% | 17,0% | **7,2%** |
+| Pedidos com algum vazamento | 21,6% | 17,0% | **7,3%** |
 | Triagem: F1 | 0,962 | 0,962 | **0,972** |
 | Tarja fora do gabarito | 6,5% | 7,0% | 7,2% |
-| Não tarjadas: sinalizadas / não detectadas | 97 / 798 | 170 / 591 | 178 / **86** |
+| Não tarjadas: sinalizadas / não detectadas | 97 / 798 | 170 / 591 | 178 / **87** |
 | `DADO_SAUDE` (810 entidades) | 45,6% | 56,3% | **75,8%** |
 | `DOC_PROFISSIONAL` (470) — estrito | 71,3% | 83,4% | 21,5% |
 | `ENDERECO` (678) — tarjados / estrito | 94,8% / 61,7% | 96,5% / 64,6% | **98,8%** / **73,9%** |
