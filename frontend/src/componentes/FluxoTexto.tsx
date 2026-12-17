@@ -150,36 +150,43 @@ export function FluxoTexto({ opcoes, demo, modelo, qualidade, maxCaracteres, con
 
   return (
     <>
-      <label className="rotulo" htmlFor="texto">
-        Cole o texto
-      </label>
-      <textarea
-        id="texto"
-        className="area"
-        rows={7}
-        value={texto}
-        maxLength={maxCaracteres}
-        onChange={(e) => setTexto(e.target.value)}
-        onKeyDown={atalho(analisar)}
-        aria-describedby="texto-atalho"
-        placeholder="Ex.: Eu, Maria Aparecida Souza, CPF 529.982.247-25, moradora da QNM 12 Conjunto B Casa 4, solicito cópia do processo 00410.002123/2024-11…"
-      />
-      {configuracao}
-      <div className="acoes">
-        <button
-          type="button"
-          className="botao botao-primario"
-          disabled={!texto.trim() || ocupado !== null}
-          aria-busy={ocupado === "analisar"}
-          onClick={analisar}
-        >
-          <span className="passo">1</span>{" "}
-          <RotuloTroca ocupado={ocupado === "analisar"} normal="Analisar" durante="Analisando…" />
-        </button>
-        <span id="texto-atalho" className="dado">
-          Ctrl+Enter
-        </span>
-        <EstadoDoModelo modelo={modelo} />
+      {/* Entrada à esquerda (cerca de 3/4); opções e o botão de executar na lateral, na ordem da jornada. */}
+      <div className="entrada-e-opcoes">
+        <div className="entrada">
+          <label className="rotulo" htmlFor="texto">
+            Cole o texto
+          </label>
+          <textarea
+            id="texto"
+            className="area"
+            rows={7}
+            value={texto}
+            maxLength={maxCaracteres}
+            onChange={(e) => setTexto(e.target.value)}
+            onKeyDown={atalho(analisar)}
+            aria-describedby="texto-atalho"
+            placeholder="Ex.: Eu, Maria Aparecida Souza, CPF 529.982.247-25, moradora da QNM 12 Conjunto B Casa 4, solicito cópia do processo 00410.002123/2024-11…"
+          />
+        </div>
+        <div className="lateral">
+          {configuracao}
+          <div className="acoes">
+            <button
+              type="button"
+              className="botao botao-primario"
+              disabled={!texto.trim() || ocupado !== null}
+              aria-busy={ocupado === "analisar"}
+              onClick={analisar}
+            >
+              <span className="passo">1</span>{" "}
+              <RotuloTroca ocupado={ocupado === "analisar"} normal="Analisar" durante="Analisando…" />
+            </button>
+            <span id="texto-atalho" className="dado">
+              Ctrl+Enter
+            </span>
+            <EstadoDoModelo modelo={modelo} />
+          </div>
+        </div>
       </div>
 
       <p className="so-leitor" role="status" aria-live="polite">
