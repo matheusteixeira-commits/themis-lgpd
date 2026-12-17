@@ -21,10 +21,13 @@ from .base import ANTES_NUM, CONTEXTUAL, DEPOIS_NUM, Deteccao, Padrao
 from .pessoais import DATA_POR_EXTENSO, MES_ROMANO, MESES, NASCEU_SEM_PESSOA
 
 #: Indicação opcional de número entre a palavra-chave e o valor: "nº", "n.", "número", "de número".
-_NUM = r"(?:(?:de\s+)?n(?:[º°o]|úm(?:ero)?|um(?:ero)?)?\.?\s*)?"
+#: Os ``\s*+`` possessivos não mudam os achados (nada do que vem depois começa por espaço) e evitam que o
+#: motor redistribua um trecho longo de espaços entre quantificadores vizinhos, o que tornava a busca
+#: quadrática no comprimento do trecho.
+_NUM = r"(?:(?:de\s+)?n(?:[º°o]|úm(?:ero)?|um(?:ero)?)?\.?\s*+)?"
 #: Separador opcional entre a palavra-chave e o valor: "RG: 123", "RG - 123", "meu RG é 123",
 #: "meu RG é o 123", "inscrito sob o nº 123", "o RG dele é 123".
-_SEP = r"\s*(?:\b(?:dele|dela|deles|delas)\b\s*)?(?:[:\-–]|\b(?:é|e|era|sendo|seria)\b(?:\s+(?:o|a)\b)?|\bsob\s+o\b)?\s*"
+_SEP = r"\s*+(?:\b(?:dele|dela|deles|delas)\b\s*+)?(?:[:\-–]|\b(?:é|e|era|sendo|seria)\b(?:\s+(?:o|a)\b)?|\bsob\s+o\b)?\s*+"
 
 #: Contexto do CPF; "CIC" é a denominação antiga do documento.
 CTX_CPF = ("cpf", r"c\.p\.f\.?", "cadastro de pessoas? f[íi]sicas?", r"inscrit[oa] no", "cic")
@@ -341,7 +344,7 @@ PADROES: list[Padrao | ColunasIdentificadoras] = [
     # "registro" ("Data do registro: 12/05/2025") é a data do próprio ato, não um número de documento.
     Padrao("DOCUMENTO",
            r"(?:\bdocumento|\binscri[çc][ãa]o(?: estadual| municipal)?|\bRNE|\bRNM|\bCRNM|\bDPRNM|\bNIRF|\bCAEPF|"
-           r"\bregistro(?: civil)?)\s*(?:de identifica[çc][ãa]o\s*)?" + _SEP + _NUM + _SEP +
+           r"\bregistro(?: civil)?)\s*+(?:de identifica[çc][ãa]o\s*+)?" + _SEP + _NUM + _SEP +
            r"(?P<v>(?:[A-Z]{0,3}\d[\d.\-/]{5,20}\d|(?-i:[A-Z]{1,3})\d{5,6})(?:-(?-i:[0-9A-Z])(?![\w])|-x(?![\w]))?)",
            0.75, camada=CONTEXTUAL, grupo="v", validador=lambda valor: not _DATA.fullmatch(valor),
            nome="documento:contexto"),

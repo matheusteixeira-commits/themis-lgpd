@@ -1932,7 +1932,10 @@ _INDIVIDUALIZA = re.compile(
     r"conduz|presta)\b"
     r"|\brespons[áa]vel\s+pel[oa]s?\b|\bencarregad[oa]\s+d[eoa]s?\b|\bde\s+plant[ãa]o\b|\b[úu]nic[oa]\s",
     re.IGNORECASE)
-_FUNCAO = (rf"(?:{_INTRODUZ}(?:ex-)?(?:(?:atual|[úu]nic[oa]|mesm[oa]|referid[oa])\s+)?(?:{'|'.join(_FUNCOES)})"
+#: O ``(?=\w)`` inicial não muda os achados (toda alternativa começa por letra) e evita avaliar o lookbehind
+#: de comprimento variável de :data:`_INTRODUZ` em cada posição de um trecho de espaços, o que tornava a
+#: busca quadrática no comprimento do trecho.
+_FUNCAO = (rf"(?=\w)(?:{_INTRODUZ}(?:ex-)?(?:(?:atual|[úu]nic[oa]|mesm[oa]|referid[oa])\s+)?(?:{'|'.join(_FUNCOES)})"
            rf"|{_INTRODUZ_MASC}(?:seguran[çc]a|guarda\s+(?:municipal|civil|patrimonial)|"
            rf"caixa(?!\s+(?:eletr[ôo]nico|econ[ôo]mica|d['’]?[áa]gua|postal|de\s+(?:entrada|som|correio|texto))))"
            # "Único" já determina a pessoa, mesmo sem artigo ("a noticiante, única professora surda da escola").

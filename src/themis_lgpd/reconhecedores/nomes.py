@@ -1214,8 +1214,12 @@ _GENTILICOS = (r"(?:(?:brasileir|venezuelan|bolivian|haitian|paraguai|peruan|col
 #: Identificador ou qualificação que segue o nome de uma pessoa em atos e registros oficiais
 #: ("FULANO DE TAL, matrícula", "Fulano de Tal – Matr.", "Fulano de Tal, RG", "Fulano de Tal, 42 anos",
 #: "FULANO DE TAL, venezuelano").
+#: O ``(?<![ \t])`` inicial não muda os achados de ``finditer`` (o achado começa sempre no início do
+#: trecho de espaços) e evita reexaminar o trecho a partir de cada uma das suas posições, o que tornava
+#: a busca quadrática no comprimento do trecho.
 _IDENTIFICADOR_APOS_NOME = re.compile(
-    r"[ \t]*(?:,|[–—-]|\()[ \t]*(?:matr[íi]cula|matr?\.|mat\b|rg\b|r\.g\.|cpf\b|c\.p\.f\.|siape\b|masp\b|rf\b|cns\b|"
+    r"(?<![ \t])[ \t]*(?:,|[–—-]|\()[ \t]*"
+    r"(?:matr[íi]cula|matr?\.|mat\b|rg\b|r\.g\.|cpf\b|c\.p\.f\.|siape\b|masp\b|rf\b|cns\b|"
     r"ctps\b|n[ºo°.]?[ \t]*funcional|identidade\b|inscrit[oa][ \t]+no[ \t]+cpf|portador[a]?[ \t]+d[oa]|"
     r"brasileir[oa]|nascid[oa][ \t]+em|natural[ \t]+de|filh[oa][ \t]+de|\d{1,3}[ \t]+anos\b|"
     r"sexo[ \t]+(?:masculino|feminino)|(?:crm|coren|cress|crp|oab|crea|cro|crf|crefito|crfa)\b|"
@@ -1237,7 +1241,8 @@ _CARGO = (r"(?:(?:vice|sub|pr[óo])-?)?(?:secret(?:[áa]rio|ária)|diretor[a]?|s
           r"legista|economista|administrador[a]?|motorista)\b")
 #: Cargo ou função que segue o nome após vírgula ou travessão ("FULANO – Membro", "Fulano de Tal,
 #: Secretário de Estado").
-_CARGO_APOS_NOME = re.compile(r"[ \t]*(?:,|[–—-])[ \t]*" + _CARGO, re.IGNORECASE)
+#: O ``(?<![ \t])`` inicial tem o mesmo papel que em :data:`_IDENTIFICADOR_APOS_NOME`.
+_CARGO_APOS_NOME = re.compile(r"(?<![ \t])[ \t]*(?:,|[–—-])[ \t]*" + _CARGO, re.IGNORECASE)
 #: Linha de cargo, função ou registro sob o nome no bloco de assinatura.
 _LINHA_DE_CARGO = re.compile(
     r"[ \t]*(?:" + _CARGO + r"|(?:matr[íi]cula|matr?\.|siape|masp|crm|coren|cress|crp|crefito|crfa|cro|crf|crea|"
