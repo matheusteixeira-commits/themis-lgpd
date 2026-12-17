@@ -69,3 +69,16 @@ def test_titulos():
              "ção", "SAÚDE", "-", "123", "A" * 40, "B" * 60]
     for t in _textos(5, pecas, 50_000, 12):
         assert [m.span() for m in S._TITULO.finditer(t)] == [m.span() for m in anterior.finditer(t)], t
+
+
+def test_registro_com_sigla_depois_do_numero():
+    from themis_lgpd.reconhecedores import documentos
+
+    regra = next(p for p in documentos.PADROES if getattr(p, "nome", "") == "registro:numero-sigla")
+    anterior = re.compile(re.sub(r"\(\?=\[\\d\.\]\+\+.*?\)\)", "", regra.regex, count=1), regra._re.flags)
+    assert anterior.pattern != regra.regex
+    pecas = ["1", "12", "123", "1234", ".", "-", "/", " ", "  ", "OAB", "CRM", "COREN", "CREA", "DF", "SP", "a",
+             "\n", "1.234", "OAB/DF", "..", "9"]
+    for t in _textos(17, pecas, 50_000):
+        assert [(m.span(), m.span("v")) for m in regra._re.finditer(t)] == \
+            [(m.span(), m.span("v")) for m in anterior.finditer(t)], t

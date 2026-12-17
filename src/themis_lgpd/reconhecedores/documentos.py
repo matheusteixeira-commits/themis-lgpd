@@ -302,8 +302,11 @@ PADROES: list[Padrao | ColunasIdentificadoras] = [
            _NAO_ATO_CONSELHO + r"\b(?:oab|crm|cro|crp|coren|crea|cau|crf|crn|crefito|crmv|crc|cress|cref|crq|creci)\s*[-/]\s*"
            r"[a-z]{2}\b\s*(?:sob\s+o\s+)?" + _NUM + r"[:\-]?\s*(?P<v>(?:\d{1,3}(?:\.\d{3})+|\d{3,})"
            r"(?:\s*[-/]\s*[a-z0-9]{1,2}\b)?)", 0.9, grupo="v", nome="registro:minusculas"),
+    # O lookahead é condição necessária (o número é a sequência inteira de dígitos e pontos antes da sigla)
+    # e não muda os achados; sem ele, a busca é quadrática numa sequência longa de dígitos.
     Padrao("REGISTRO_PROFISSIONAL",
-           r"(?P<v>\b\d{1,3}(?:\.?\d{3})*)\s*[-/]?\s*(?:OAB|CRM|CREA|CRO|CRP|COREN|CAU)\s*[-/]\s*[A-Z]{2}\b", 0.9,
+           r"(?P<v>\b(?=[\d.]++\s*[-/]?\s*(?:OAB|CRM|CREA|CRO|CRP|COREN|CAU))\d{1,3}(?:\.?\d{3})*)\s*[-/]?\s*"
+           r"(?:OAB|CRM|CREA|CRO|CRP|COREN|CAU)\s*[-/]\s*[A-Z]{2}\b", 0.9,
            ignorar_caixa=False, grupo="v", nome="registro:numero-sigla"),
     # ---------------- Data de nascimento: só a data precedida de expressão de nascimento; datas
     # isoladas são frequentes em documentos públicos e não são dado pessoal por si. Formatos: numérico
