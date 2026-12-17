@@ -186,8 +186,8 @@ pastas (`formatos/compactado.py`):
 - **caminhos** são normalizados: componentes `..`, raiz e letra de unidade são descartados (proteção
   contra *zip slip*), e caracteres inválidos em nomes de arquivo, substituídos;
 - **manifesto** (`manifesto_anonimizacao.json`, na raiz): para cada arquivo, o nome de saída, a
-  situação, o motivo de remoção, o formato, os SHA-256 de entrada e de saída, a contagem de dados
-  tarjados por tipo e os avisos — sem nomes originais nem conteúdo.
+  situação, o motivo de remoção, o formato, o SHA-256 do arquivo gerado, a contagem de dados
+  tarjados por tipo e os avisos — sem nomes originais, conteúdo nem resumo dos arquivos originais.
 
 ZIPs dentro de ZIPs e mensagens de e-mail anexadas são processados até três níveis, contados juntos;
 além disso, a entrada é removida e o motivo, registrado. Valem os mesmos limites de tamanho

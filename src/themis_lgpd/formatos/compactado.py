@@ -10,8 +10,9 @@ outro ZIP…) e gravado num ZIP novo, com a mesma estrutura de pastas:
   criptografados, ilegíveis) são removidos, assim como arquivos de sistema (``__MACOSX``,
   ``Thumbs.db``, ``.DS_Store``, ``desktop.ini``) e ligações simbólicas;
 * **manifesto** (``manifesto_anonimizacao.json``, na raiz): para cada arquivo, o nome de saída, o
-  formato, a situação, o motivo de remoção, os SHA-256 de entrada e de saída, a contagem de dados
-  tarjados por tipo e os avisos. O manifesto não contém nomes originais nem conteúdo;
+  formato, a situação, o motivo de remoção, o SHA-256 do arquivo gerado, a contagem de dados
+  tarjados por tipo e os avisos. O manifesto não contém nomes originais, conteúdo nem resumo (hash)
+  dos arquivos originais, que permitiria confirmar um palpite sobre o conteúdo;
 * comentários do ZIP, datas, atributos e campos extras das entradas não são copiados.
 
 Mensagens anexadas e ZIPs dentro de ZIPs são processados até :data:`PROFUNDIDADE_MAXIMA` níveis, contados
@@ -27,6 +28,7 @@ import hashlib
 import io
 import json
 import posixpath
+import re
 import zipfile
 from collections import Counter
 
@@ -115,8 +117,20 @@ class _Entrada:
 
     @property
     def extensao_original(self) -> str:
-        arquivo = self.componentes[-1]
-        return arquivo.rsplit(".", 1)[-1].lower() if "." in arquivo.strip(".") else ""
+        return _separar_extensao(self.componentes[-1])[1].lower()
+
+
+#: Extensão de nome de arquivo: o que vem depois do último ponto só é extensão se tiver esta forma.
+_EXTENSAO = re.compile(r"[A-Za-z0-9]{1,10}")
+
+
+def _separar_extensao(arquivo: str) -> tuple[str, str]:
+    """``(base, extensão)`` do nome; sem extensão reconhecível, o nome inteiro é a base e vai à análise."""
+    if "." in arquivo.strip("."):
+        base, extensao = arquivo.rsplit(".", 1)
+        if _EXTENSAO.fullmatch(extensao):
+            return base, extensao
+    return arquivo, ""
 
 
 def anonimizar_zip(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = True, verificar: bool = True,
@@ -202,7 +216,7 @@ def anonimizar_zip(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
     with zipfile.ZipFile(saida_zip, "w", zipfile.ZIP_DEFLATED) as novo:
         for entrada, caminho in zip(entradas, caminhos.nomes):
             res = entrada.resultado
-            linha = {"arquivo": caminho, "sha256_entrada": _sha256(entrada.conteudo) if entrada.conteudo else None}
+            linha = {"arquivo": caminho}
             if res is None:
                 linha.update(situacao="removido", motivo=entrada.motivo)
             else:
@@ -261,9 +275,7 @@ def _nomes_de_saida(entradas: list[_Entrada], anon: Anonimizador, resultados: li
     vistos: dict[str, None] = {}  # conjunto que preserva a ordem
     for entrada in entradas:
         for i, componente in enumerate(entrada.componentes):
-            base = componente
-            if i == len(entrada.componentes) - 1 and "." in componente.strip("."):
-                base = componente.rsplit(".", 1)[0]
+            base = _separar_extensao(componente)[0] if i == len(entrada.componentes) - 1 else componente
             vistos.setdefault(base.replace("_", " ").replace(".", " "))
     textos = list(vistos)
     externos = [(tipo, valor) for valor, tipo in valores_tarjados(resultados).items()]
@@ -275,7 +287,7 @@ def _nomes_de_saida(entradas: list[_Entrada], anon: Anonimizador, resultados: li
         pastas = []
         for i, componente in enumerate(entrada.componentes):
             ultimo = i == len(entrada.componentes) - 1
-            base = componente.rsplit(".", 1)[0] if ultimo and "." in componente.strip(".") else componente
+            base = _separar_extensao(componente)[0] if ultimo else componente
             r = por_texto[base.replace("_", " ").replace(".", " ")]
             texto = r.texto if r.tarjadas else base
             pastas.append(_limpar_nome(texto, "documento" if ultimo else "pasta"))

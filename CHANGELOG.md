@@ -24,6 +24,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
   detecções já aceitas, verificações do começo da linha, sequências de nomes, endereços e valores,
   tabelas e expressões passam a examinar cada trecho uma vez. O modelo de linguagem recebe os
   trechos sem espaço em partes de até 256 caracteres. Os achados não mudam.
+- O manifesto do ZIP gerado não registra mais o SHA-256 dos arquivos originais, e o que vem depois do
+  último ponto de um nome de arquivo só é tratado como extensão se tiver a forma de uma.
 
 ## 1.1.2 — 2026-12-16
 
