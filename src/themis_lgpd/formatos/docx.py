@@ -300,9 +300,10 @@ def anonimizar_ooxml(dados: bytes, anon: Anonimizador, nome: str, *, formato: st
     arvores: dict[str, object] = {}
     unidades: list[X.Unidade] = []
     revisoes = comentarios = 0
+    partes_xml = pacote.partes_xml()
     for parte in pacote.ordem:
         if (parte not in manter or parte in pacote.relacionamentos or parte in (nucleo, TIPOS_CONTEUDO)
-                or not parte.lower().endswith((".xml", ".vml", ".svg"))):
+                or parte not in partes_xml):
             continue
         raiz = ler_xml(pacote.partes[parte], dtd_externa=parte.lower().endswith(".svg"))
         if isinstance(raiz.tag, str) and raiz.tag.startswith("{" + _NS_STRICT):

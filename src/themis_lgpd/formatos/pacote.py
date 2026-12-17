@@ -135,6 +135,31 @@ class Pacote:
         pacote.relacionamentos = {n: ler_xml(c) for n, c in partes.items() if n.lower().endswith(".rels")}
         return pacote
 
+    def partes_xml(self) -> set[str]:
+        """Partes de conteúdo XML: pela extensão ou pelo tipo declarado em ``[Content_Types].xml``.
+
+        O Office lê a parte pelo tipo declarado, qualquer que seja a extensão do nome ("body.dat",
+        "header1.XML").
+        """
+        xml = {n for n in self.partes if n.lower().endswith((".xml", ".vml", ".svg"))}
+        if TIPOS_CONTEUDO not in self.partes:
+            return xml
+        padroes, especificos = {}, {}
+        for el in ler_xml(self.partes[TIPOS_CONTEUDO]):
+            if not isinstance(el.tag, str):
+                continue
+            tipo = el.get("ContentType") or ""
+            if el.tag == f"{{{NS_TIPOS}}}Default":
+                padroes[(el.get("Extension") or "").lower()] = tipo
+            elif el.tag == f"{{{NS_TIPOS}}}Override":
+                especificos[unquote(el.get("PartName") or "").lstrip("/").lower()] = tipo
+        for nome in self.partes:
+            chave = nome.lower()
+            tipo = especificos.get(chave, padroes.get(posixpath.splitext(chave)[1].lstrip("."), ""))
+            if tipo.endswith(("+xml", "/xml")) or tipo.endswith(".vmlDrawing"):
+                xml.add(nome)
+        return xml
+
     def localizar(self, nome: str) -> str | None:
         """Nome real de uma parte; nomes de partes OPC não distinguem maiúsculas de minúsculas."""
         if nome in self.partes:

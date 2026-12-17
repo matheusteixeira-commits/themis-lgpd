@@ -217,6 +217,24 @@ def imagens_com_metadados(dados: bytes) -> list[str]:
     return achados
 
 
+def _texto_xml(conteudo: bytes) -> str | None:
+    """Texto de uma parte de pacote que é XML, ou ``None``.
+
+    A parte é reconhecida pelo conteúdo, não pela extensão do nome: o Office lê partes XML com qualquer
+    extensão ("body.dat", "header1.XML"). Aceita UTF-8 e UTF-16, com ou sem marca de ordem de bytes.
+    """
+    inicio = conteudo[:4]
+    if inicio.startswith((b"\xff\xfe", b"\xfe\xff")):
+        texto = conteudo.decode("utf-16", errors="ignore")
+    elif inicio.startswith(b"<\x00"):
+        texto = conteudo.decode("utf-16-le", errors="ignore")
+    elif inicio.startswith(b"\x00<"):
+        texto = conteudo.decode("utf-16-be", errors="ignore")
+    else:
+        texto = conteudo.decode("utf-8", errors="ignore")
+    return texto if texto.lstrip("\ufeff \t\r\n").startswith("<") else None
+
+
 def texto_de_pacote(dados: bytes) -> str:
     """Todo o texto de um pacote Office (DOCX/XLSX).
 
@@ -230,8 +248,8 @@ def texto_de_pacote(dados: bytes) -> str:
     with zipfile.ZipFile(io.BytesIO(dados)) as pacote:
         for nome in pacote.namelist():
             conteudo = pacote.read(nome)
-            if nome.endswith((".xml", ".rels", ".vml", ".svg")):
-                xml = conteudo.decode("utf-8", errors="ignore")
+            xml = _texto_xml(conteudo)
+            if xml is not None:
                 partes.append(html.unescape(_TAG_XML.sub(" ", xml)))
                 partes.extend(html.unescape(v) for v in _ATRIBUTO_XML.findall(xml))
             elif metarquivo.tipo_metarquivo(conteudo):
