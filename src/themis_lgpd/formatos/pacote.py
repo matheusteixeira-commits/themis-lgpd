@@ -58,7 +58,28 @@ def ler_xml(conteudo: bytes, *, dtd_externa: bool = False):
         sem_subconjunto = interna is None or (not list(interna.iterentities()) and not list(interna.elements()))
         if not (dtd_externa and sem_subconjunto):
             raise ArquivoInvalido("O documento contém declaração de DTD, que não é permitida em arquivos Office.")
+    _remover_entidades(raiz)
     return raiz
+
+
+def _remover_entidades(raiz) -> None:
+    """Remove as referências a entidades não resolvidas, preservando o texto que as segue.
+
+    O texto depois de uma referência (``&x;Maria``) fica no ``tail`` do nó da entidade, que não é um
+    elemento e não seria analisado; ele passa para o nó anterior.
+    """
+    from lxml import etree
+
+    for entidade in list(raiz.iter(etree.Entity)):
+        pai, texto = entidade.getparent(), entidade.tail or ""
+        if pai is None:
+            continue
+        anterior = entidade.getprevious()
+        if anterior is not None:
+            anterior.tail = (anterior.tail or "") + texto
+        else:
+            pai.text = (pai.text or "") + texto
+        pai.remove(entidade)
 
 
 def gravar_xml(raiz) -> bytes:
