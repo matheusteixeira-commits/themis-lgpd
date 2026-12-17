@@ -38,7 +38,8 @@ def _contexto(r: Resultado, e: Entidade, largura: int = 45) -> str:
         return ""
     a = max(0, e.inicio_saida - largura)
     b = min(len(r.texto), (e.fim_saida or e.inicio_saida) + largura)
-    return ("…" if a else "") + r.texto[a:b].replace("\n", " ") + ("…" if b < len(r.texto) else "")
+    trecho = r.texto[a:b].replace("\n", " ").replace("\r", " ").replace("\t", " ")
+    return ("…" if a else "") + trecho + ("…" if b < len(r.texto) else "")
 
 
 def linhas(resultados: list[Resultado], incluir_valores: bool = False, incluir_alertas: bool = True,
@@ -148,12 +149,19 @@ def para_csv(resultados: list[Resultado], incluir_valores: bool = False,
 
 
 def _sem_formula(item: dict) -> dict:
-    """Neutraliza injeção de fórmula em planilhas (células iniciadas por ``=``, ``+``, ``-`` ou ``@``).
+    """Neutraliza injeção de fórmula em planilhas.
 
     O contexto do relatório vem do documento analisado, que pode conter texto preparado para ser
-    executado como fórmula ao abrir o relatório no Excel.
+    executado como fórmula ao abrir o relatório numa planilha. A célula recebe ``'`` no início quando,
+    depois de espaços e caracteres de controle, começa por ``=``, ``+``, ``-`` ou ``@``, e também quando
+    começa por tabulação ou retorno de carro, que alguns programas descartam antes de interpretar.
     """
-    return {k: ("'" + v if isinstance(v, str) and v[:1] and v[:1] in "=+-@" else v) for k, v in item.items()}
+    def neutro(v):
+        if not isinstance(v, str) or not v:
+            return v
+        perigoso = v.lstrip(" \t\r\n\x0b\x0c")[:1] in tuple("=+-@") or v[0] in "\t\r"
+        return "'" + v if perigoso else v
+    return {k: neutro(v) for k, v in item.items()}
 
 
 def para_xlsx(resultados: list[Resultado], incluir_valores: bool = False,
