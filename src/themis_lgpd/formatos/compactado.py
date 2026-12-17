@@ -10,11 +10,14 @@ outro ZIP…) e gravado num ZIP novo, com a mesma estrutura de pastas:
   criptografados, ilegíveis) são removidos, assim como arquivos de sistema (``__MACOSX``,
   ``Thumbs.db``, ``.DS_Store``, ``desktop.ini``) e ligações simbólicas;
 * **manifesto** (``manifesto_anonimizacao.json``, na raiz): para cada arquivo, o nome de saída, o
-  formato, a situação, o motivo de remoção, os SHA-256 de entrada e de saída, a contagem de dados
-  tarjados por tipo e os avisos. O manifesto não contém nomes originais nem conteúdo;
+  formato, a situação, o motivo de remoção, o SHA-256 do arquivo gerado, a contagem de dados
+  tarjados por tipo e os avisos. O manifesto não contém nomes originais, conteúdo nem resumo (hash)
+  dos arquivos originais, que permitiria confirmar um palpite sobre o conteúdo;
 * comentários do ZIP, datas, atributos e campos extras das entradas não são copiados.
 
-Mensagens anexadas e ZIPs dentro de ZIPs são processados até :data:`PROFUNDIDADE_MAXIMA` níveis.
+Mensagens anexadas e ZIPs dentro de ZIPs são processados até :data:`PROFUNDIDADE_MAXIMA` níveis, contados
+juntos, e todo o envio compartilha um único orçamento de bytes descompactados e de entradas
+(:class:`themis_lgpd.formatos.Orcamento`).
 Os nomes gravados e o manifesto passam pela verificação final; cada arquivo, pela verificação do
 seu formato.
 """
@@ -25,16 +28,24 @@ import hashlib
 import io
 import json
 import posixpath
+import re
 import zipfile
 from collections import Counter
 
 from .. import __version__
 from ..motor import Anonimizador, Resultado
-from . import ArquivoInvalido, FalhaOCR, ResultadoArquivo, VazamentoDetectado, detectar_formato, verificar_zip
+from . import (
+    PROFUNDIDADE_MAXIMA,  # noqa: F401 - reexportado: o limite vale para ZIP e e-mail juntos
+    ArquivoInvalido,
+    FalhaOCR,
+    Orcamento,
+    ResultadoArquivo,
+    VazamentoDetectado,
+    detectar_formato,
+    verificar_zip,
+)
 from .verificacao import texto_visivel, valores_protegidos, valores_tarjados, verificar_ausencia
 
-#: Profundidade máxima de ZIPs dentro de ZIPs.
-PROFUNDIDADE_MAXIMA = 3
 #: Nome do manifesto gravado na raiz do ZIP gerado.
 MANIFESTO = "manifesto_anonimizacao.json"
 #: Arquivos e pastas criados pelo sistema operacional, sem conteúdo do processo; registram nomes de
@@ -60,6 +71,11 @@ def _nome_decodificado(info: zipfile.ZipInfo) -> str:
         return bruto.decode("utf-8")
     except UnicodeDecodeError:
         return bruto.decode("cp850")
+
+
+#: Pastas e arquivo num caminho de entrada, e tamanho do nome: acima disso, o ZIP é recusado.
+MAX_COMPONENTES = 64
+MAX_NOME = 1024
 
 
 def _componentes(nome: str) -> list[str]:
@@ -101,13 +117,25 @@ class _Entrada:
 
     @property
     def extensao_original(self) -> str:
-        arquivo = self.componentes[-1]
-        return arquivo.rsplit(".", 1)[-1].lower() if "." in arquivo.strip(".") else ""
+        return _separar_extensao(self.componentes[-1])[1].lower()
+
+
+#: Extensão de nome de arquivo: o que vem depois do último ponto só é extensão se tiver esta forma.
+_EXTENSAO = re.compile(r"[A-Za-z0-9]{1,10}")
+
+
+def _separar_extensao(arquivo: str) -> tuple[str, str]:
+    """``(base, extensão)`` do nome; sem extensão reconhecível, o nome inteiro é a base e vai à análise."""
+    if "." in arquivo.strip("."):
+        base, extensao = arquivo.rsplit(".", 1)
+        if _EXTENSAO.fullmatch(extensao):
+            return base, extensao
+    return arquivo, ""
 
 
 def anonimizar_zip(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = True, verificar: bool = True,
                    limite_paginas: int = 500, limite_bytes: int | None = None, colunas_integrais=None,
-                   pdfa: bool = False, profundidade: int = 0) -> ResultadoArquivo:
+                   pdfa: bool = False, profundidade: int = 0, orcamento: Orcamento | None = None) -> ResultadoArquivo:
     """Anonimiza os arquivos de um ZIP (ver a descrição do módulo).
 
     Raises:
@@ -116,11 +144,11 @@ def anonimizar_zip(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
     """
     from . import LIMITE_BYTES_PADRAO, anonimizar_arquivo
 
-    if profundidade > PROFUNDIDADE_MAXIMA:
-        raise ArquivoInvalido("Arquivos ZIP dentro de outros além do limite de profundidade.")
+    orcamento = orcamento or Orcamento(profundidade=profundidade)
+    orcamento.conferir_profundidade()
     limite_bytes = limite_bytes or LIMITE_BYTES_PADRAO
     try:
-        verificar_zip(dados)
+        verificar_zip(dados, orcamento=orcamento)
         arquivo_zip = zipfile.ZipFile(io.BytesIO(dados))
     except zipfile.BadZipFile as erro:
         raise ArquivoInvalido("Arquivo compactado corrompido.") from erro
@@ -131,7 +159,10 @@ def anonimizar_zip(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
         for info in arquivo_zip.infolist():
             if info.is_dir():
                 continue
-            componentes = _componentes(_nome_decodificado(info))
+            nome_entrada = _nome_decodificado(info)
+            componentes = _componentes(nome_entrada)
+            if len(nome_entrada) > MAX_NOME or len(componentes) > MAX_COMPONENTES:
+                raise ArquivoInvalido("O arquivo compactado tem entradas com caminhos longos ou profundos demais.")
             if not componentes:
                 continue
             if _de_sistema(componentes):
@@ -161,14 +192,16 @@ def anonimizar_zip(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
         try:
             if not entrada.conteudo:
                 raise ArquivoInvalido("Arquivo vazio.")
+            if len(entrada.conteudo) > limite_bytes:
+                raise ArquivoInvalido(f"Arquivo maior que o limite de {limite_bytes // (1024 * 1024)} MB.")
             if detectar_formato(entrada.conteudo, arquivo) == "zip":
                 res = anonimizar_zip(entrada.conteudo, anon, arquivo, ocr=ocr, verificar=verificar,
                                      limite_paginas=limite_paginas, limite_bytes=limite_bytes,
-                                     colunas_integrais=colunas_integrais, pdfa=pdfa, profundidade=profundidade + 1)
+                                     colunas_integrais=colunas_integrais, pdfa=pdfa, orcamento=orcamento.filho())
             else:
                 res = anonimizar_arquivo(entrada.conteudo, arquivo, anon, ocr=ocr, limite_bytes=limite_bytes,
                                          limite_paginas=limite_paginas, colunas_integrais=colunas_integrais,
-                                         verificar=verificar, pdfa=pdfa)
+                                         verificar=verificar, pdfa=pdfa, orcamento=orcamento.filho())
         except (ArquivoInvalido, FalhaOCR) as erro:
             entrada.motivo = str(erro)
             continue
@@ -183,7 +216,7 @@ def anonimizar_zip(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
     with zipfile.ZipFile(saida_zip, "w", zipfile.ZIP_DEFLATED) as novo:
         for entrada, caminho in zip(entradas, caminhos.nomes):
             res = entrada.resultado
-            linha = {"arquivo": caminho, "sha256_entrada": _sha256(entrada.conteudo) if entrada.conteudo else None}
+            linha = {"arquivo": caminho}
             if res is None:
                 linha.update(situacao="removido", motivo=entrada.motivo)
             else:
@@ -239,34 +272,33 @@ def _nomes_de_saida(entradas: list[_Entrada], anon: Anonimizador, resultados: li
     Sublinhados e pontos separam palavras em nomes de arquivo (``requerimento_maria_souza``) e são
     trocados por espaços na análise. Os valores tarjados nos documentos são propagados para os nomes.
     """
-    textos: list[str] = []
+    vistos: dict[str, None] = {}  # conjunto que preserva a ordem
     for entrada in entradas:
         for i, componente in enumerate(entrada.componentes):
-            base = componente
-            if i == len(entrada.componentes) - 1 and "." in componente.strip("."):
-                base = componente.rsplit(".", 1)[0]
-            texto = base.replace("_", " ").replace(".", " ")
-            if texto not in textos:
-                textos.append(texto)
+            base = _separar_extensao(componente)[0] if i == len(entrada.componentes) - 1 else componente
+            vistos.setdefault(base.replace("_", " ").replace(".", " "))
+    textos = list(vistos)
     externos = [(tipo, valor) for valor, tipo in valores_tarjados(resultados).items()]
     analisados = anon.anonimizar_lote(textos, mesmo_documento=True, externos=externos)
     por_texto = dict(zip(textos, analisados))
 
-    nomes, ocupados = [], {MANIFESTO.lower()}
+    nomes, ocupados, proximos = [], {MANIFESTO.lower()}, {}
     for entrada in entradas:
         pastas = []
         for i, componente in enumerate(entrada.componentes):
             ultimo = i == len(entrada.componentes) - 1
-            base = componente.rsplit(".", 1)[0] if ultimo and "." in componente.strip(".") else componente
+            base = _separar_extensao(componente)[0] if ultimo else componente
             r = por_texto[base.replace("_", " ").replace(".", " ")]
             texto = r.texto if r.tarjadas else base
             pastas.append(_limpar_nome(texto, "documento" if ultimo else "pasta"))
         extensao = entrada.resultado.nome.rsplit(".", 1)[-1] if entrada.resultado else entrada.extensao_original
         caminho = posixpath.join(*pastas) + (f".{extensao}" if extensao else "")
-        candidato, n = caminho, 2
+        # O próximo sufixo de cada caminho é guardado: entradas de mesmo nome não recomeçam do " (2)".
+        candidato, n = caminho, proximos.get(caminho.lower(), 2)
+        raiz, ext = posixpath.splitext(caminho)
         while candidato.lower() in ocupados:
-            raiz, ext = posixpath.splitext(caminho)
             candidato, n = f"{raiz} ({n}){ext}", n + 1
+        proximos[caminho.lower()] = n
         ocupados.add(candidato.lower())
         nomes.append(candidato)
     tarjados = sum(1 for r in analisados if r.tarjadas)

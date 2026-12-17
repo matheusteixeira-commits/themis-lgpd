@@ -84,6 +84,9 @@ _NS_P14 = "http://schemas.microsoft.com/office/powerpoint/2010/main"
 #: são visíveis, mas permitem correlacionar o arquivo anonimizado com a versão original e com outras.
 _ELEMENTOS_IDENTIFICADORES = frozenset({f"{{{_NS_W14}}}docId", f"{{{_NS_W15}}}docId", f"{{{_NS_P14}}}creationId"})
 _ATRIBUTOS_IDENTIFICADORES = frozenset({f"{{{_NS_W14}}}paraId", f"{{{_NS_W14}}}textId"})
+#: Atributos opcionais removidos do elemento que os contém: a data do seletor de data, que repete em forma
+#: de máquina o texto exibido no controle, e o usuário autorizado a editar um intervalo protegido.
+_ATRIBUTOS_PESSOAIS = {X.q("w", "date"): (X.q("w", "fullDate"),), X.q("w", "permStart"): (X.q("w", "ed"),)}
 #: Pasta e prefixo dos nomes neutros dados às partes de mídia.
 _PREFIXO_MIDIA = "midia"
 
@@ -179,6 +182,8 @@ def _remover_elementos(raiz, ids_removidos: set[str]) -> None:
             if (nome.namespace == X.NS["w"] and nome.localname.startswith("rsid")) or \
                     atributo in _ATRIBUTOS_IDENTIFICADORES:
                 del el.attrib[atributo]
+        for atributo in _ATRIBUTOS_PESSOAIS.get(el.tag, ()):
+            el.attrib.pop(atributo, None)
         # O nome interno de imagens e formas costuma ser o nome do arquivo de origem.
         if etree.QName(el).localname in ("docPr", "cNvPr") and el.get("name"):
             imagens += 1
@@ -295,9 +300,10 @@ def anonimizar_ooxml(dados: bytes, anon: Anonimizador, nome: str, *, formato: st
     arvores: dict[str, object] = {}
     unidades: list[X.Unidade] = []
     revisoes = comentarios = 0
+    partes_xml = pacote.partes_xml()
     for parte in pacote.ordem:
         if (parte not in manter or parte in pacote.relacionamentos or parte in (nucleo, TIPOS_CONTEUDO)
-                or not parte.lower().endswith((".xml", ".vml", ".svg"))):
+                or parte not in partes_xml):
             continue
         raiz = ler_xml(pacote.partes[parte], dtd_externa=parte.lower().endswith(".svg"))
         if isinstance(raiz.tag, str) and raiz.tag.startswith("{" + _NS_STRICT):

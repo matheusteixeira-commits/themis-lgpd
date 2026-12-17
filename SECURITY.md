@@ -40,8 +40,8 @@ vulnerabilidade: use o modelo de issue *Dado pessoal não tarjado*, sempre com e
   (`FalhaOCR`).
 - XML de documentos Office interpretado sem DTD, sem resolução de entidades e sem acesso à rede;
   limites de tamanho descompactado, de entradas, de páginas e de pixels.
-- Dependências fixadas em `requirements/producao.txt`, auditadas por `pip-audit` no CI e atualizadas pelo
-  Dependabot; ações do GitHub fixadas por hash; imagem Docker sem root, com base fixada por digest e
+- Dependências fixadas em `requirements/producao.txt`, atualizadas pelo Dependabot e instaladas com hash
+  conferido, transitivas incluídas (`requirements/*.lock`), auditadas por `pip-audit` no CI; ações do GitHub fixadas por hash; imagem Docker sem root, com base fixada por digest e
   verificada pelo Trivy.
 
 A descrição completa das proteções e dos riscos residuais está em

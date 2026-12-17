@@ -31,6 +31,8 @@ _EMR_EXTTEXTOUTA, _EMR_EXTTEXTOUTW = 83, 84
 _EMR_POLYTEXTOUTA, _EMR_POLYTEXTOUTW = 96, 97
 _EMR_SMALLTEXTOUT = 108
 _ETO_NO_RECT, _ETO_SMALL_CHARS = 0x100, 0x200
+#: A cadeia contém índices de glifo da fonte, não caracteres: o texto não pode ser lido.
+_ETO_GLYPH_INDEX = 0x0010
 # Registros EMF+.
 _EMFPLUS_DRAWSTRING, _EMFPLUS_DRAWDRIVERSTRING = 0x401C, 0x4036
 _DRIVER_STRING_CMAP_LOOKUP = 0x1
@@ -58,8 +60,17 @@ class Trecho:
     largura: int
 
     def texto(self, dados: bytes | bytearray) -> str:
+        """Texto da cadeia, com um caractere por unidade gravada.
+
+        Em UTF-16, cada metade de um par substituto (emojis e outros caracteres fora do plano básico)
+        vira um caractere de substituição: o comprimento do texto é o número de unidades, e as posições
+        das tarjas (ver :meth:`Metarquivo.mascarar`) continuam correspondendo a elas.
+        """
         bruto = bytes(dados[self.posicao:self.posicao + self.caracteres * self.largura])
-        return bruto.decode("utf-16-le", errors="replace") if self.largura == 2 else bruto.decode("cp1252", "replace")
+        if self.largura != 2:
+            return bruto.decode("cp1252", "replace")
+        unidades = struct.unpack(f"<{self.caracteres}H", bruto)
+        return "".join("\ufffd" if 0xD800 <= u <= 0xDFFF else chr(u) for u in unidades)
 
 
 @dataclass
@@ -100,6 +111,14 @@ def _trecho(dados: bytes, posicao: int, caracteres: int, largura: int, limite: i
     return Trecho(posicao, caracteres, largura)
 
 
+def _cadeia(meta: Metarquivo, trecho: Trecho, opcoes: int) -> None:
+    """Registra a cadeia de um registro de texto; em índices de glifo, marca o metarquivo como ilegível."""
+    if opcoes & _ETO_GLYPH_INDEX:
+        meta.ilegivel = meta.ilegivel or trecho.caracteres > 0
+    else:
+        meta.trechos.append(trecho)
+
+
 def _emfplus(dados: bytes, inicio: int, fim: int, meta: Metarquivo) -> None:
     """Registros EMF+ contidos em um comentário EMF."""
     i = inicio
@@ -129,16 +148,17 @@ def _emf(dados: bytes) -> Metarquivo:
         fim = i + tamanho
         if tipo in (_EMR_EXTTEXTOUTA, _EMR_EXTTEXTOUTW):
             largura = 2 if tipo == _EMR_EXTTEXTOUTW else 1
-            meta.trechos.append(_trecho(dados, i + _u32(dados, i + 48), _u32(dados, i + 44), largura, fim))
+            _cadeia(meta, _trecho(dados, i + _u32(dados, i + 48), _u32(dados, i + 44), largura, fim), _u32(dados, i + 52))
         elif tipo in (_EMR_POLYTEXTOUTA, _EMR_POLYTEXTOUTW):
             largura = 2 if tipo == _EMR_POLYTEXTOUTW else 1
             for k in range(_u32(dados, i + 36)):
                 texto = i + 40 + 40 * k
-                meta.trechos.append(_trecho(dados, i + _u32(dados, texto + 12), _u32(dados, texto + 8), largura, fim))
+                _cadeia(meta, _trecho(dados, i + _u32(dados, texto + 12), _u32(dados, texto + 8), largura, fim),
+                        _u32(dados, texto + 16))
         elif tipo == _EMR_SMALLTEXTOUT:
             caracteres, opcoes = _u32(dados, i + 16), _u32(dados, i + 20)
             posicao = i + (36 if opcoes & _ETO_NO_RECT else 52)
-            meta.trechos.append(_trecho(dados, posicao, caracteres, 1 if opcoes & _ETO_SMALL_CHARS else 2, fim))
+            _cadeia(meta, _trecho(dados, posicao, caracteres, 1 if opcoes & _ETO_SMALL_CHARS else 2, fim), opcoes)
         elif tipo == _EMR_COMMENT and tamanho >= 16 and dados[i + 12:i + 16] == b"EMF+":
             _emfplus(dados, i + 16, i + 12 + _u32(dados, i + 8), meta)
         i = fim
@@ -164,7 +184,7 @@ def _wmf(dados: bytes) -> Metarquivo:
         elif funcao == _META_EXTTEXTOUT:
             caracteres, opcoes = _u16(dados, i + 10), _u16(dados, i + 12)
             posicao = i + 14 + (8 if opcoes & (_ETO_OPAQUE | _ETO_CLIPPED) else 0)
-            meta.trechos.append(_trecho(dados, posicao, caracteres, 1, fim))
+            _cadeia(meta, _trecho(dados, posicao, caracteres, 1, fim), opcoes)
         i = fim
     return meta
 

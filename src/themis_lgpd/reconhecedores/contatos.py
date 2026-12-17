@@ -44,8 +44,9 @@ PADROES: list[Padrao] = [
     Padrao("TELEFONE",
            ANTES_NUM + r"(?!(?:19|20)\d{2}[\-.](?:19|20)\d{2})(?:9\s?\d{4}|[2-5]\d{3})[\-.]\d{4}" + DEPOIS_NUM,
            0.7, contexto=CTX_TEL, nome="telefone:local"),
-    # Número sem pontuação logo após a palavra que o identifica ("Tel: 61999990000").
-    Padrao("TELEFONE", r"(?:telefone|tel\.?|fone|celular|whats(?:app)?|zap)\s*[:\-]?\s*(?P<v>\d{8,11})(?!\d)", 0.85,
+    # Número sem pontuação logo após a palavra que o identifica ("Tel: 61999990000"). Os ``\s*+``
+    # possessivos não mudam os achados e mantêm a busca linear num trecho longo de espaços.
+    Padrao("TELEFONE", r"(?:telefone|tel\.?|fone|celular|whats(?:app)?|zap)\s*+[:\-]?\s*+(?P<v>\d{8,11})(?!\d)", 0.85,
            camada=CONTEXTUAL, grupo="v", nome="telefone:contexto"),
     # Perfil "@usuario": não pode fazer parte de um e-mail; o contexto eleva a confiança.
     Padrao("PERFIL_REDE_SOCIAL", r"(?<![\w@.])@[A-Za-z0-9_](?:[A-Za-z0-9_.]{1,28}[A-Za-z0-9_])(?![\w@])", 0.75,

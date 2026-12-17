@@ -16,12 +16,14 @@ falha como "página sem texto" entregaria a página sem tarja.
 from __future__ import annotations
 
 import io
-import shutil
+import os
 import subprocess  # noqa: S404 - executa o binário local do Tesseract, sem shell  # nosec B404
+import sys
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
+from ..executaveis import procurar
 from . import FalhaOCR
 
 #: Tempo máximo de OCR de uma página pelo Tesseract, em segundos.
@@ -49,10 +51,26 @@ class Palavra:
     chars: list[tuple[float, float, float, float]] | None = None
 
 
+#: Local de instalação padrão do Tesseract no Windows, consultado depois do ``PATH``.
+_TESSERACT_WINDOWS = Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")) / "Tesseract-OCR" / "tesseract.exe"
+
+
+def localizar_tesseract() -> str | None:
+    """Executável do Tesseract: ``THEMIS_TESSERACT``, o ``PATH`` (ver :mod:`themis_lgpd.executaveis`) ou o
+    local de instalação padrão do Windows."""
+    configurado = os.environ.get("THEMIS_TESSERACT")
+    if configurado:
+        return configurado if Path(configurado).is_file() else None
+    achado = procurar("tesseract")
+    if achado:
+        return achado
+    return str(_TESSERACT_WINDOWS) if sys.platform == "win32" and _TESSERACT_WINDOWS.is_file() else None
+
+
 @lru_cache(maxsize=1)
 def _tesseract() -> str | None:
     """Caminho do Tesseract, se instalado com o idioma ``por``."""
-    caminho = shutil.which("tesseract")
+    caminho = localizar_tesseract()
     if not caminho:
         return None
     try:

@@ -109,7 +109,8 @@ def test_zip_manifesto(processo):
     assert len(por_arquivo) == 9 and manifesto["perfil"] == "lai"
     requerimento = por_arquivo["Processo de acesso/01 - Requerimento de [NOME].txt"]
     assert requerimento["situacao"] == "anonimizado"
-    assert requerimento["sha256_entrada"] == hashlib.sha256(REQUERIMENTO.encode()).hexdigest()
+    assert "sha256_entrada" not in requerimento
+    assert hashlib.sha256(REQUERIMENTO.encode()).hexdigest() not in texto
     assert requerimento["por_tipo"]["CPF"] == 1 and requerimento["sha256_saida"]
     assert por_arquivo["Processo de acesso/programa.exe"]["situacao"] == "removido"
     assert por_arquivo["Processo de acesso/protegido.pdf"]["motivo"] == "protegido por senha"

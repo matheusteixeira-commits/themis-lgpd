@@ -32,11 +32,13 @@ mantém legível e sinaliza para revisão. Na dúvida, o achado continua pessoal
 
 from __future__ import annotations
 
+from bisect import bisect_left, bisect_right
 from collections import Counter
 from functools import cache, lru_cache
 
 import regex as re
 
+from ..intervalos import Contencao
 from ..texto import dobrar
 from .base import Deteccao
 
@@ -149,8 +151,13 @@ def _rodapes(texto: str) -> tuple[tuple[int, int], ...]:
     return tuple(saida)
 
 
+@lru_cache(maxsize=16)
+def _indice_rodapes(texto: str) -> Contencao:
+    return Contencao(_rodapes(texto))
+
+
 def _em_rodape(texto: str, pos: int) -> bool:
-    return any(a <= pos < b for a, b in _rodapes(texto))
+    return _indice_rodapes(texto).contem_ponto(pos)
 
 
 # --------------------------------------------------------------------------- Contatos
@@ -380,13 +387,29 @@ def _periodo_antes(texto: str, inicio: int, limite: int = 200) -> str:
     return trecho[max(trecho.rfind("\n"), *cortes, -1) + 1:]
 
 
+@lru_cache(maxsize=1024)
+def _pontuacoes_da_linha(texto: str, la: int) -> list[int]:
+    """Posições de ``_FIM_FRASE`` na linha que começa em ``la`` (cada achado é um único caractere)."""
+    return [m.start() for m in _FIM_FRASE.finditer(texto, la, _linha(texto, la)[1])]
+
+
 def _frase(texto: str, inicio: int, fim: int) -> tuple[int, int]:
-    """Limites da frase que contém o trecho, sem atravessar linhas."""
+    """Limites da frase que contém o trecho, sem atravessar linhas.
+
+    Equivale a buscar ``_FIM_FRASE`` de ``la`` a ``inicio`` (o último achado) e de ``fim`` a ``lb`` (o
+    primeiro), usando as pontuações da linha calculadas uma vez. Cada achado é um único caractere decidido
+    pela vizinhança imediata; só o caractere logo antes de ``inicio`` muda quando a busca termina ali (o fim
+    do trecho vale como espaço), e é conferido à parte.
+    """
     la, lb = _linha(texto, inicio)
-    antes = [m.end() for m in _FIM_FRASE.finditer(texto, la, inicio)]
-    a = antes[-1] if antes else la
-    m = _FIM_FRASE.search(texto, fim, lb)
-    return a, (m.start() if m else lb)
+    pontuacoes = _pontuacoes_da_linha(texto, la)
+    if inicio - 1 >= la and _FIM_FRASE.match(texto, inicio - 1, inicio):
+        a = inicio
+    else:
+        k = bisect_right(pontuacoes, inicio - 2)
+        a = pontuacoes[k - 1] + 1 if k else la
+    k = bisect_left(pontuacoes, fim)
+    return a, (pontuacoes[k] if k < len(pontuacoes) else lb)
 
 
 def _sem(texto: str, a: int, b: int, trechos: list[tuple[int, int]]) -> str:
@@ -645,14 +668,53 @@ def endereco_institucional(texto: str, inicio: int) -> bool:
     return bool(_ANUNCIO.search(texto, max(0, a - 1), min(len(texto), b + 200)))
 
 
+_VAZIO_EMPRESA = bool(_CAMPO_EMPRESA.match(""))
+_VAZIO_PESSOA = bool(_CAMPO_PESSOA.match(""))
+
+
+class _CamposDoBloco:
+    """Linhas de um bloco (a partir da linha em branco), examinadas uma vez cada, com indicadores acumulados
+    de campo de empresa e de campo de pessoa."""
+
+    def __init__(self, texto: str, inicio_bloco: int):
+        self.texto, self.proxima = texto, inicio_bloco
+        self.inicios: list[int] = []
+        self.empresa: list[bool] = []
+        self.pessoa: list[bool] = []
+
+    def ate(self, la: int) -> tuple[bool, bool]:
+        """Há campo de empresa? Há campo de pessoa? Nas linhas de ``texto[inicio_bloco:la].split("\\n")``."""
+        while self.proxima < la:
+            fim = self.texto.find("\n", self.proxima, la)
+            fim = la if fim < 0 else fim
+            linha = self.texto[self.proxima:fim]
+            self.inicios.append(self.proxima)
+            self.empresa.append((self.empresa[-1] if self.empresa else False) or bool(_CAMPO_EMPRESA.match(linha)))
+            self.pessoa.append((self.pessoa[-1] if self.pessoa else False) or bool(_CAMPO_PESSOA.match(linha)))
+            self.proxima = fim + 1
+        k = bisect_left(self.inicios, la)
+        # O split termina num trecho vazio depois da última quebra (ou é só ele, num bloco vazio).
+        empresa = (self.empresa[k - 1] if k else False) or _VAZIO_EMPRESA
+        pessoa = (self.pessoa[k - 1] if k else False) or _VAZIO_PESSOA
+        return empresa, pessoa
+
+
+@lru_cache(maxsize=16)
+def _blocos(texto: str) -> dict[int, _CamposDoBloco]:
+    return {}
+
+
 def _bloco_de_empresa(texto: str, inicio: int) -> bool:
     """O endereço é campo de um bloco de formulário que qualifica pessoa jurídica: entre a linha em branco
     anterior e o endereço há campo de empresa ("Razão social:", "CNPJ:") e nenhum campo de pessoa."""
     la, _ = _linha(texto, inicio)
     bloco_ini = texto.rfind("\n\n", 0, la)
-    bloco = texto[bloco_ini + 1 if bloco_ini >= 0 else 0:la]
-    linhas = bloco.split("\n")
-    return any(_CAMPO_EMPRESA.match(x) for x in linhas) and not any(_CAMPO_PESSOA.match(x) for x in linhas)
+    inicio_bloco = bloco_ini + 1 if bloco_ini >= 0 else 0
+    blocos = _blocos(texto)
+    if inicio_bloco not in blocos:
+        blocos[inicio_bloco] = _CamposDoBloco(texto, inicio_bloco)
+    empresa, pessoa = blocos[inicio_bloco].ate(la)
+    return empresa and not pessoa
 
 
 def endereco_de_empresa(texto: str, inicio: int) -> bool:
@@ -691,8 +753,8 @@ def _reclassificar_enderecos(texto: str, deteccoes: list[Deteccao]) -> None:
             d.tipo, d.origem = tipo, d.origem + (":empresa" if tipo == "ENDERECO_EMPRESA" else ":institucional")
     # Nome de pessoa dentro do endereço do órgão é o nome do logradouro ("Rua Doutor Fulano de Tal, 360").
     if orgaos:
-        deteccoes[:] = [d for d in deteccoes
-                        if not (d.tipo == "NOME" and any(o.inicio <= d.inicio and d.fim <= o.fim for o in orgaos))]
+        em_orgao = Contencao((o.inicio, o.fim) for o in orgaos)
+        deteccoes[:] = [d for d in deteccoes if not (d.tipo == "NOME" and em_orgao.contem(d.inicio, d.fim))]
 
 
 def _so_complemento(trecho: str) -> bool:
@@ -784,7 +846,7 @@ def _reclassificar_veiculos(texto: str, deteccoes: list[Deteccao]) -> None:
     veiculos = sorted((d for d in deteccoes if d.tipo in _IDENTIFICADORES_VEICULO), key=lambda d: d.inicio)
     if not veiculos:
         return
-    nomes = [(d.inicio, d.fim) for d in deteccoes if d.tipo == "NOME"]
+    inicios_nomes = sorted(d.inicio for d in deteccoes if d.tipo == "NOME")
     # A citação no singular e a tabela de lotes só valem em documento expedido pelo órgão: no pedido ou na
     # manifestação do cidadão, a placa da viatura costuma apontar o servidor que a conduzia.
     doc_orgao = documento_do_orgao(texto)
@@ -792,28 +854,32 @@ def _reclassificar_veiculos(texto: str, deteccoes: list[Deteccao]) -> None:
     oficiais: set[str] = set()
     linhas_oficiais: set[tuple[int, int]] = set()
     anterior: Deteccao | None = None
-    marcados: list[Deteccao] = []
+    marcados: set[int] = set()  # id() das detecções marcadas
+    frota_oficial: bool | None = None  # _DOC_FROTA_OFICIAL no documento, calculado uma vez, se preciso
     for d in veiculos:
         la, lb = _linha(texto, d.inicio)
         oficial = d.tipo == "PLACA" and bool(_FROTA_ANTES.search(texto[max(0, d.inicio - 120):d.inicio]))
-        if not oficial and d.tipo == "PLACA" and anterior is not None and anterior in marcados:
+        if not oficial and d.tipo == "PLACA" and anterior is not None and id(anterior) in marcados:
             oficial = bool(_ENUMERACAO_PLACA.match(texto[anterior.fim:d.inicio]))
         linha = texto[la:lb]
         if not oficial and "|" in linha:
             # Linha de tabela que associa unidade do órgão ou lote de alienação a placas, sem nome de pessoa.
-            sem_pessoa = not any(la <= x < lb for x, _ in nomes) and not _PESSOAL.search(linha)
-            oficial = sem_pessoa and (doc_frota or (d.tipo == "PLACA" and bool(_DOC_FROTA_OFICIAL.search(texto))
+            k = bisect_left(inicios_nomes, la)
+            sem_pessoa = not (k < len(inicios_nomes) and inicios_nomes[k] < lb) and not _PESSOAL.search(linha)
+            if sem_pessoa and not doc_frota and d.tipo == "PLACA" and frota_oficial is None:
+                frota_oficial = bool(_DOC_FROTA_OFICIAL.search(texto))
+            oficial = sem_pessoa and (doc_frota or (d.tipo == "PLACA" and bool(frota_oficial)
                                                     and bool(_ORGAO_RE.search(linha))))
         if not oficial and "|" not in linha and doc_orgao:
             oficial = _veiculo_do_orgao(texto, d)
         if oficial:
-            marcados.append(d)
+            marcados.add(id(d))
             oficiais.add(_chave_veiculo(texto, d))
             if "|" in linha:
                 linhas_oficiais.add((la, lb))
         anterior = d
     for d in veiculos:
-        if d in marcados or _chave_veiculo(texto, d) in oficiais or _linha(texto, d.inicio) in linhas_oficiais:
+        if id(d) in marcados or _chave_veiculo(texto, d) in oficiais or _linha(texto, d.inicio) in linhas_oficiais:
             if d.tipo == "PLACA":
                 d.tipo, d.origem = "PLACA_OFICIAL", d.origem + ":frota"
             else:

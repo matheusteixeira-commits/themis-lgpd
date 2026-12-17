@@ -148,8 +148,20 @@ def test_configuracao_invalida_impede_o_inicio(monkeypatch, tmp_path):
     _modulo(monkeypatch)  # restaura o módulo para os demais testes
 
 
-def test_processos_de_trabalho(monkeypatch):
+def test_processos_de_trabalho_isolados(monkeypatch):
     modulo = _modulo(monkeypatch, THEMIS_LIMITE_REQ_MINUTO=1000, THEMIS_USAR_NER=0, THEMIS_PROCESSOS=2)
+    with TestClient(modulo.app, base_url="http://127.0.0.1") as cliente:
+        assert modulo.iniciar_carga_do_modelo() is None  # a carga fica nos processos de trabalho
+        assert modulo._supervisor().aguardar_pronto(60)
+        assert cliente.get("/saude").json()["modelo"] == "pronto"
+        r = cliente.post("/v1/anonimizar", json={"texto": f"CPF {CPF}"})
+        assert r.status_code == 200 and r.json()["texto_anonimizado"] == "CPF [CPF]"
+        assert modulo._supervisor().trabalhadores == 2 and modulo._POOL is None
+
+
+def test_processos_de_trabalho_sem_isolamento(monkeypatch):
+    modulo = _modulo(monkeypatch, THEMIS_LIMITE_REQ_MINUTO=1000, THEMIS_USAR_NER=0, THEMIS_PROCESSOS=2,
+                     THEMIS_ISOLAR=0)
     try:
         with TestClient(modulo.app, base_url="http://127.0.0.1") as cliente:
             r = cliente.post("/v1/anonimizar", json={"texto": f"CPF {CPF}"})

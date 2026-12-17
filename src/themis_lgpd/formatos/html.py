@@ -23,7 +23,8 @@ from ..motor import Anonimizador
 from . import ArquivoInvalido, ResultadoArquivo, VazamentoDetectado
 from . import xml_office as X
 from .imagem import analisar_incorporadas, aviso_imagens
-from .midia import limpar_imagens
+from .midia import formato_imagem, limpar_imagens
+from .pacote import gravar_xml, ler_xml
 from .verificacao import texto_visivel, valores_protegidos, valores_tarjados, verificar_ausencia
 
 #: Elementos que iniciam um novo bloco de texto (separador de linha no fluxo).
@@ -39,17 +40,79 @@ _ATRIBUTOS = ("title", "alt", "placeholder", "value", "label", "aria-label", "ar
               "abbr", "download")
 #: Atributos com endereço (URL).
 _ENDERECOS = ("href", "src", "action", "cite", "poster", "background", "longdesc")
-_DATA_URI = re.compile(r"^data:image/[\w.+-]+;base64,(?P<dados>[A-Za-z0-9+/=\s]+)$", re.IGNORECASE)
+_DATA_URI = re.compile(r"^data:image/(?P<tipo>[\w.+-]+);base64,(?P<dados>[A-Za-z0-9+/=\s]+)$", re.IGNORECASE)
+
+
+#: Imagem incorporada como ``data:`` dentro de um valor (``srcset``, ``style``, folha de estilo).
+_DATA_URI_EMBUTIDO = re.compile(r"data:image/(?P<tipo>[\w.+-]+);base64,(?P<dados>[A-Za-z0-9+/=]+)", re.IGNORECASE)
+
+
+def _com_imagens_embutidas(raiz):
+    """Atributos e folhas de estilo com imagens ``data:``: ``(elemento, atributo, trechos)``.
+
+    ``atributo`` é ``None`` para o texto de ``<style>``; cada trecho é ``(início, fim, tipo, base64)``.
+    Em atributo de endereço, o valor inteiro é a imagem (com espaços no base64, se houver).
+    """
+    for el in raiz.iter():
+        if not isinstance(el.tag, str):
+            continue
+        if el.tag == "style" and el.text:
+            trechos = _trechos_data(el.text)
+            if trechos:
+                yield el, None, trechos
+        for atributo, valor in el.attrib.items():
+            m = _DATA_URI.match(valor.strip()) if atributo.lower() in _ENDERECOS else None
+            if m:
+                yield el, atributo, [(0, len(valor), m.group("tipo"), m.group("dados"))]
+                continue
+            trechos = _trechos_data(valor)
+            if trechos:
+                yield el, atributo, trechos
+
+
+def _trechos_data(valor: str) -> list[tuple[int, int, str, str]]:
+    return [(m.start(), m.end(), m.group("tipo"), m.group("dados")) for m in _DATA_URI_EMBUTIDO.finditer(valor)]
+
+
+def _ler_svg(conteudo: bytes):
+    """Árvore de uma imagem SVG incorporada, sem as imagens ``data:`` que ela incorpora; ``None`` se inválida."""
+    try:
+        svg = ler_xml(conteudo, dtd_externa=True)
+    except ArquivoInvalido:
+        return None
+    for el in svg.iter():
+        if isinstance(el.tag, str):
+            for atributo, valor in el.attrib.items():
+                if valor.lstrip().lower().startswith("data:"):
+                    el.set(atributo, "")
+    return svg
+
+
+def _uri(conteudo: bytes, tipo: str | None) -> str:
+    return f"data:image/{tipo or 'png'};base64,{base64.b64encode(conteudo).decode('ascii')}"
+
+
+#: Amostra de marcação usada para conferir se uma codificação declarada é compatível com ASCII.
+_MARCACAO = b'<meta charset="x">'
 
 
 def decodificar(dados: bytes) -> str:
-    """Texto da página: BOM ou ``charset`` declarado; senão UTF-8 e, por fim, Windows-1252."""
+    """Texto da página: BOM ou ``charset`` declarado; senão UTF-8 e, por fim, Windows-1252.
+
+    A declaração só vale para codificações compatíveis com ASCII: se ela pôde ser lida nos bytes, a
+    página não está em UTF-16 nem em outra codificação incompatível (o HTML trata ``utf-16`` declarado
+    sem BOM como UTF-8).
+    """
     if dados.startswith(b"\xef\xbb\xbf"):
         return dados[3:].decode("utf-8")
+    if dados.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return dados.decode("utf-16")
     declarado = re.search(rb"<meta[^>]+charset\s*=\s*[\"']?([\w-]+)", dados[:4096], re.IGNORECASE)
     if declarado:
         try:
-            return dados.decode(declarado.group(1).decode("ascii"))
+            nome = declarado.group(1).decode("ascii")
+            if _MARCACAO.decode(nome) == _MARCACAO.decode("ascii"):
+                return dados.decode(nome)
         except (LookupError, UnicodeDecodeError):
             pass
     try:
@@ -131,31 +194,44 @@ def anonimizar_html(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = 
             for atributo in [a for a in el.attrib if a.lower().startswith("on")]:
                 del el.attrib[atributo]
 
+    from .odf import _aplicador_fluxo, _gravar
+
     elementos, textos = _trechos(raiz)
+    textos = X.corrigir_codificacao(elementos, textos, _gravar)
     unidades: list[X.Unidade] = []
     if any(t.strip() for el, t in zip(elementos, textos) if el is not None):
-        from .odf import _aplicador_fluxo
 
         unidades.append(X.Unidade("".join(textos), _aplicador_fluxo(elementos, textos, anon)))
 
     imagens_dados: dict[str, bytes] = {}
-    portadores: dict[str, object] = {}
+    svgs: dict[str, object] = {}
+    portadores: dict[tuple[object, str | None], list[tuple[int, int, str]]] = {}
+    descartadas = 0
+    for el, atributo, trechos in _com_imagens_embutidas(raiz):
+        for a, b, tipo, b64 in trechos:
+            chave = f"imagem{len(imagens_dados) + len(svgs) + descartadas + 1}"
+            try:
+                conteudo = base64.b64decode(b64)
+            except ValueError as erro:
+                raise ArquivoInvalido("Imagem incorporada ao HTML corrompida.") from erro
+            if formato_imagem(conteudo):
+                imagens_dados[chave] = conteudo
+            elif tipo.lower() == "svg+xml" and (svg := _ler_svg(conteudo)) is not None:
+                svgs[chave] = svg
+                unidades += X.unidades(svg, anon)
+            else:
+                chave, descartadas = "", descartadas + 1
+            portadores.setdefault((el, atributo), []).append((a, b, chave))
     for el in raiz.iter():
         if not isinstance(el.tag, str):
             continue
         for atributo in list(el.attrib):
             valor = el.get(atributo) or ""
             nome_attr = atributo.lower()
+            if (el, atributo) in portadores:
+                continue
             if nome_attr in _ENDERECOS:
-                m = _DATA_URI.match(valor.strip())
-                if m:
-                    chave = f"imagem{len(imagens_dados) + 1}"
-                    try:
-                        imagens_dados[chave] = base64.b64decode(m.group("dados"))
-                    except ValueError as erro:
-                        raise ArquivoInvalido("Imagem incorporada ao HTML corrompida.") from erro
-                    portadores[chave] = (el, atributo)
-                elif valor and not valor.startswith("#"):
+                if valor and not valor.startswith("#"):
                     neutro = "#" if nome_attr == "href" else ""
                     unidades.append(X.Unidade(valor, X.aplicador(lambda _t, el=el, at=atributo, n=neutro:
                                                                   el.set(at, n))))
@@ -179,10 +255,19 @@ def anonimizar_html(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = 
             novas[chave] = analise.codificar(formato)
             tarjadas += 1
     novas.update(limpar_imagens(imagens_dados, [c for c in imagens_dados if c not in novas]))
-    for chave, (el, atributo) in portadores.items():
-        conteudo = novas.get(chave, imagens_dados[chave])
-        tipo = "png" if conteudo.startswith(b"\x89PNG") else "jpeg"
-        el.set(atributo, f"data:image/{tipo};base64,{base64.b64encode(conteudo).decode('ascii')}")
+    uris = {}
+    for chave, conteudo in imagens_dados.items():
+        conteudo = novas.get(chave, conteudo)
+        uris[chave] = _uri(conteudo, formato_imagem(conteudo))
+    uris.update({chave: _uri(gravar_xml(svg), "svg+xml") for chave, svg in svgs.items()})
+    for (el, atributo), trechos in portadores.items():
+        valor = el.text if atributo is None else el.get(atributo)
+        for a, b, chave in sorted(trechos, reverse=True):
+            valor = valor[:a] + uris.get(chave, "") + valor[b:]
+        if atributo is None:
+            el.text = valor
+        else:
+            el.set(atributo, valor)
 
     cabeca = raiz.find("head")
     if cabeca is not None and cabeca.find("meta[@charset]") is None:
@@ -194,6 +279,8 @@ def anonimizar_html(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = 
         avisos.append(f"{removidos} script(s), quadro(s) ou objeto(s) incorporado(s) removido(s) sem análise.")
     if metas:
         avisos.append(f"{metas} metadado(s) da página (<meta>) removido(s).")
+    if descartadas:
+        avisos.append(f"{descartadas} imagem(ns) incorporada(s) em formato não analisável removida(s).")
     avisos += aviso_imagens(len(imagens), tarjadas, ocr)
     if verificar:
         _verificar(saida, resultados, anon)
@@ -208,6 +295,12 @@ def texto_html(dados: bytes) -> str:
         if isinstance(el.tag, str):
             partes += [el.text or "", el.tail or ""]
             partes += [v for a, v in el.attrib.items() if not v.startswith("data:image/")]
+            # O texto das imagens SVG incorporadas é legível por qualquer navegador.
+            for valor in [el.text or "", *el.attrib.values()]:
+                for _a, _b, tipo, b64 in _trechos_data(valor):
+                    if tipo.lower() == "svg+xml":
+                        svg = base64.b64decode(b64).decode("utf-8", errors="ignore")
+                        partes += [re.sub(r"<[^>]*>", " ", svg), *re.findall(r'=\s*"([^"]*)"', svg)]
     return "\n".join(p for p in partes if p and p.strip())
 
 

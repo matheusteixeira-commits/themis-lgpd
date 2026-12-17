@@ -5,6 +5,35 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## Não publicado
 
+### Segurança
+- Cada análise da API, da interface e do lote da linha de comando roda num processo de trabalho com
+  limite de tempo, de memória e de CPU, encerrado à força no limite junto com os programas que iniciou;
+  a vaga de análise volta na hora (`THEMIS_ISOLAR`, `THEMIS_MEMORIA_MB`, `THEMIS_TIMEOUT_ARQUIVO_S`;
+  na CLI, `--limite-tempo`, `--limite-memoria` e `--sem-isolamento`). Na API, o limite de memória
+  responde 422; no lote, o arquivo é rejeitado e os demais seguem.
+- `DELETE /v1/tarefas/{id}` retira da fila a tarefa que ainda não começou e encerra a que está em
+  andamento; o limite de tarefas conta também as execuções em andamento, e a espera por vaga de uma
+  tarefa passa a ter prazo (`THEMIS_TAREFA_TIMEOUT_S`).
+- Limites de leitura por formato: repetição de espaços do ODF; tamanho das abas de planilha
+  (`THEMIS_MAX_CELULAS`); pixels por imagem, conferidos antes da decodificação, e soma de pixels por
+  documento (`THEMIS_MAX_PIXELS_DOCUMENTO`); páginas de TIFF incorporado; comprimento das caixas de
+  JPEG 2000; escala da pré-visualização de páginas de PDF muito grandes; páginas de PDF em composição
+  paralela (`THEMIS_PAGINAS_PARALELAS`); orçamento único de bytes, entradas e profundidade para ZIPs
+  e e-mails aninhados; caminhos de entrada de ZIP; corpo de requisição sem `Content-Length`.
+- Análise de texto com custo proporcional ao tamanho em entradas longas ou repetitivas: consultas a
+  detecções já aceitas, verificações do começo da linha, sequências de nomes, endereços e valores,
+  tabelas e expressões passam a examinar cada trecho uma vez. O modelo de linguagem recebe os
+  trechos sem espaço em partes de até 256 caracteres. Os achados não mudam.
+- O manifesto do ZIP gerado não registra mais o SHA-256 dos arquivos originais, e o que vem depois do
+  último ponto de um nome de arquivo só é tratado como extensão se tiver a forma de uma.
+- Tesseract e LibreOffice são procurados só nas pastas absolutas do `PATH`, fora da pasta atual (no
+  Windows, só arquivos `.exe`). Nova variável `THEMIS_TESSERACT` para indicar o executável do Tesseract.
+- Conversão pelo LibreOffice: perfil temporário sem atualização de links e campos e sem conteúdo ativo;
+  no tempo máximo, todos os processos da conversão são encerrados; no Linux, sem rede quando possível.
+- A imagem Docker e o pacote do Windows instalam as dependências com versão e hash fixados, transitivas
+  incluídas (`requirements/imagem.lock` e `requirements/producao.lock`, gerados por
+  `scripts/gerar_locks.py`), e constroem o Themis sem isolamento de build.
+
 ## 1.1.2 — 2026-12-16
 
 Destaques:

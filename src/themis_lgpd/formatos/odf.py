@@ -25,6 +25,8 @@ manifesto (``META-INF/manifest.xml``), metadados, configurações e imagens. O p
 from __future__ import annotations
 
 import io
+import posixpath
+import re
 import zipfile
 from dataclasses import dataclass
 
@@ -80,6 +82,9 @@ _META_MINIMO = (b'<?xml version="1.0" encoding="UTF-8"?>\n<office:document-meta 
                 b'xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:version="1.3">'
                 b"<office:meta><meta:generator>Themis LGPD</meta:generator></office:meta></office:document-meta>")
 _DATA_FIXA = (1980, 1, 1, 0, 0, 0)
+#: Maior quantidade de espaços considerada num ``text:s``: o atributo ``text:c`` vem do documento, e um
+#: valor enorme faria o texto analisado ocupar gigabytes. Para a análise, mais espaços não mudam nada.
+MAX_ESPACOS = 1024
 
 
 @dataclass
@@ -125,7 +130,7 @@ def _trechos(paragrafo, cobertos: set) -> list[tuple[_Trecho | None, str]]:
             elif filho.tag in _PARAGRAFOS:
                 saida.append((None, "\n"))
             elif filho.tag == q("text", "s"):
-                saida.append((None, " " * int(filho.get(q("text", "c"), "1") or 1)))
+                saida.append((None, " " * _espacos(filho.get(q("text", "c")))))
             elif filho.tag in _SEPARADORES:
                 saida.append((None, _SEPARADORES[filho.tag]))
             else:
@@ -151,6 +156,7 @@ def _unidades(raiz, anon: Anonimizador, celulas: list) -> list[X.Unidade]:
         for trecho, texto in _trechos(paragrafo, cobertos):
             elementos.append(trecho)
             textos.append(texto)
+    textos = X.corrigir_codificacao(elementos, textos, _gravar)
     if any(t.strip() for el, t in zip(elementos, textos) if el is not None):
         unidades.append(X.Unidade("".join(textos), _aplicador_fluxo(elementos, textos, anon)))
 
@@ -190,6 +196,14 @@ def _aplicador_fluxo(elementos: list, textos: list[str], anon: Anonimizador):
     return aplicar
 
 
+def _espacos(valor: str | None) -> int:
+    """Quantidade de espaços de um ``text:s`` (``text:c``), entre 1 e :data:`MAX_ESPACOS`; inválida vale 1."""
+    try:
+        return min(max(int(valor or 1), 1), MAX_ESPACOS)
+    except ValueError:
+        return 1
+
+
 def _texto_celula(celula) -> str:
     return "\n".join("".join(p.itertext()) for p in celula.iter(*_PARAGRAFOS))
 
@@ -202,6 +216,43 @@ def _limpar_valores(celula) -> None:
         celula.set(q("office", "value-type"), "string")
     if celula.get(q("calcext", "value-type")):
         celula.set(q("calcext", "value-type"), "string")
+
+
+#: Destinos externos aceitos como URL; qualquer outro destino externo é caminho de arquivo.
+_URL = re.compile(r"^(?:https?|mailto|ftp|tel):", re.IGNORECASE)
+#: Pasta e prefixo dos nomes neutros dados às imagens.
+_PREFIXO_IMAGEM = "Pictures/imagem"
+
+
+def _remover_links_locais(raiz) -> int:
+    """Troca por ``#`` as referências a arquivos locais, cujo caminho costuma ter o nome do usuário."""
+    removidos = 0
+    for el in raiz.iter():
+        href = el.get(q("xlink", "href")) if isinstance(el.tag, str) else None
+        if href and not _interno(href) and not _URL.match(href.strip()):
+            el.set(q("xlink", "href"), "#")
+            removidos += 1
+    return removidos
+
+
+def _nomes_neutros(partes: list[str]) -> dict[str, str]:
+    """Nome neutro de cada imagem do pacote: o nome original costuma ser o do arquivo no computador do autor."""
+    renomear = {}
+    for parte in partes:
+        if parte.startswith("Pictures/") and not parte.endswith("/"):
+            extensao = posixpath.splitext(parte)[1]
+            extensao = extensao if re.fullmatch(r"\.[A-Za-z0-9]{1,5}", extensao) else ""
+            renomear[parte] = f"{_PREFIXO_IMAGEM}{len(renomear) + 1}{extensao}"
+    return renomear
+
+
+def _renomear_referencias(raiz, renomear: dict[str, str]) -> None:
+    alvos = {**renomear, **{"./" + antigo: "./" + novo for antigo, novo in renomear.items()}}
+    for el in raiz.iter():
+        if isinstance(el.tag, str):
+            for atributo, valor in el.attrib.items():
+                if valor in alvos:
+                    el.set(atributo, alvos[valor])
 
 
 def _interno(href: str) -> bool:
@@ -267,6 +318,7 @@ def anonimizar_odf(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
     celulas: list = []
     comentarios = alteracoes = binarios = 0
     metarquivos: dict[str, M.Metarquivo] = {}
+    ilegiveis = locais = 0
     sem_analise: list[str] = []
     for parte in manter:
         if parte == "mimetype" or parte == "meta.xml":
@@ -285,12 +337,14 @@ def anonimizar_odf(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
                     alteracoes += len(el)
                 _remover(el)
             arvores[parte] = raiz
+            locais += _remover_links_locais(raiz)
             unidades += _unidades(raiz, anon, celulas)
         elif M.tipo_metarquivo(partes[parte]):
             try:
                 meta = M.ler(partes[parte])
             except M.MetarquivoInvalido as erro:
                 raise ArquivoInvalido("O documento contém um metarquivo (EMF/WMF) corrompido.") from erro
+            ilegiveis += meta.ilegivel
             if meta.trechos:
                 from .docx import _aplicador_metarquivo
 
@@ -310,6 +364,9 @@ def anonimizar_odf(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
         if _texto_celula(celula) != texto:
             _limpar_valores(celula)
 
+    renomear = _nomes_neutros(manter)
+    for raiz in arvores.values():
+        _renomear_referencias(raiz, renomear)
     substituir = {parte: gravar_xml(raiz) for parte, raiz in arvores.items()}
     substituir.update({parte: bytes(meta.dados) for parte, meta in metarquivos.items()})
     tarjadas = 0
@@ -323,13 +380,21 @@ def anonimizar_odf(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
     substituir.update(limpar_imagens(partes, [p for p in manter if p not in substituir and p != "mimetype"]))
     if "meta.xml" in manter:
         substituir["meta.xml"] = _META_MINIMO
-    substituir["META-INF/manifest.xml"] = _manifesto(manifesto_bruto, set(manter))
-    saida = _gravar_pacote(partes, manter, substituir)
+    substituir["META-INF/manifest.xml"] = _manifesto(manifesto_bruto, set(manter), renomear)
+    conteudo = {renomear.get(n, n): substituir.get(n, partes.get(n, b"")) for n in manter}
+    conteudo["META-INF/manifest.xml"] = substituir["META-INF/manifest.xml"]
+    saida = _gravar_pacote(conteudo, [renomear.get(n, n) for n in manter], {})
 
     if alteracoes:
         avisos.append(f"{alteracoes} alteração(ões) controlada(s) aceita(s): o texto excluído foi removido do arquivo.")
+    if ilegiveis:
+        avisos.append(f"{ilegiveis} imagem(ns) vetorial(is) com texto em glifos que não pode ser lido: revise-a(s) "
+                      "manualmente.")
     if comentarios:
         avisos.append(f"{comentarios} comentário(s) removido(s).")
+    if locais:
+        avisos.append(f"{locais} referência(s) a arquivos locais removida(s) (o caminho pode conter o nome do "
+                      "usuário ou do servidor).")
     if binarios or sem_analise:
         avisos.append(f"{binarios + len(sem_analise)} objeto(s) ou imagem(ns) em formato não analisável (StarView, "
                       "objetos binários) removido(s); confira se o documento está completo.")
@@ -342,11 +407,14 @@ def anonimizar_odf(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
     return ResultadoArquivo(saida, formato, nome, resultados, avisos)
 
 
-def _manifesto(bruto: bytes, mantidas: set[str]) -> bytes:
-    """Manifesto apenas com as partes mantidas (e as pastas que as contêm)."""
+def _manifesto(bruto: bytes, mantidas: set[str], renomear: dict[str, str] | None = None) -> bytes:
+    """Manifesto apenas com as partes mantidas (e as pastas que as contêm), com os nomes novos."""
     raiz = ler_xml(bruto)
     for entrada in list(raiz.iter(q("manifest", "file-entry"))):
         caminho = entrada.get(q("manifest", "full-path"), "")
+        if caminho in (renomear or {}):
+            entrada.set(q("manifest", "full-path"), renomear[caminho])
+            continue
         if caminho == "/" or caminho in mantidas or (caminho.endswith("/") and any(m.startswith(caminho)
                                                                                      for m in mantidas)):
             continue

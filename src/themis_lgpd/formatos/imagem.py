@@ -15,6 +15,7 @@ Limitações: rostos, assinaturas manuscritas e texto que o OCR não reconhece n
 from __future__ import annotations
 
 import io
+import os
 
 from ..motor import Anonimizador, Resultado
 from . import ArquivoInvalido, FalhaOCR, ResultadoArquivo, VazamentoDetectado
@@ -25,6 +26,10 @@ from .verificacao import texto_visivel, valores_protegidos, valores_tarjados, ve
 
 #: Limite de pixels aceito; protege contra imagens construídas para esgotar a memória ao descompactar.
 MAX_PIXELS = 60_000_000
+#: Soma dos pixels das páginas de um TIFF ou das imagens analisadas de um documento: cada imagem respeita
+#: :data:`MAX_PIXELS`, mas muitas delas juntas também esgotariam a memória. Configurável por
+#: ``THEMIS_MAX_PIXELS_DOCUMENTO``.
+MAX_PIXELS_DOCUMENTO = int(os.environ.get("THEMIS_MAX_PIXELS_DOCUMENTO", "") or 200_000_000)
 
 #: Margem, em pixels, acrescentada a cada tarja: as caixas do OCR são estimadas e podem cortar a borda
 #: dos caracteres.
@@ -38,6 +43,28 @@ MENOR_LADO_ANALISADO = 48
 _FORMATOS_PILLOW = {"jpeg": "JPEG", "png": "PNG", "gif": "GIF", "bmp": "BMP", "tiff": "TIFF", "webp": "WEBP"}
 
 
+def conferir_pixels(tamanho: tuple[int, int], acumulado: int = 0) -> int:
+    """Confere uma imagem contra :data:`MAX_PIXELS` e o acumulado do documento contra
+    :data:`MAX_PIXELS_DOCUMENTO`, antes de decodificá-la.
+
+    O Pillow só recusa imagens acima do dobro de ``Image.MAX_IMAGE_PIXELS`` (entre uma e duas vezes, só
+    emite um aviso): o limite é conferido aqui pelo tamanho declarado.
+
+    Returns:
+        O novo acumulado.
+
+    Raises:
+        ArquivoInvalido: Algum dos limites foi ultrapassado.
+    """
+    pixels = tamanho[0] * tamanho[1]
+    if pixels > MAX_PIXELS:
+        raise ArquivoInvalido(f"Imagem com {pixels:,} pixels, acima do limite de {MAX_PIXELS:,}.".replace(",", "."))
+    if acumulado + pixels > MAX_PIXELS_DOCUMENTO:
+        raise ArquivoInvalido(f"As imagens do documento somam mais de {MAX_PIXELS_DOCUMENTO:,} pixels "
+                              "(THEMIS_MAX_PIXELS_DOCUMENTO).".replace(",", "."))
+    return acumulado + pixels
+
+
 def abrir(dados: bytes):
     """Abre a imagem, aplica a orientação do EXIF e converte para RGB.
 
@@ -49,8 +76,11 @@ def abrir(dados: bytes):
     Image.MAX_IMAGE_PIXELS = MAX_PIXELS
     try:
         img = Image.open(io.BytesIO(dados))
+        conferir_pixels(img.size)
         img.load()
         img = ImageOps.exif_transpose(img)
+    except ArquivoInvalido:
+        raise
     except Exception as erro:
         raise ArquivoInvalido("Imagem inválida ou grande demais.") from erro
     return img.convert("RGB")
@@ -187,6 +217,7 @@ def analisar_incorporadas(partes: dict[str, bytes], nomes, modo: str, *, ocr: bo
     from .midia import formato_imagem
 
     analisadas: dict[str, tuple] = {}
+    acumulado = 0
     for nome in nomes:
         formato = formato_imagem(partes[nome])
         if formato is None:
@@ -194,6 +225,7 @@ def analisar_incorporadas(partes: dict[str, bytes], nomes, modo: str, *, ocr: bo
         img = abrir(partes[nome])
         if min(img.size) < MENOR_LADO_ANALISADO:
             continue
+        acumulado = conferir_pixels(img.size, acumulado)
         if ocr and not mod_ocr.ocr_disponivel():
             raise FalhaOCR("O documento tem imagens, que exigem OCR: instale o Tesseract (idioma 'por') ou "
                            "'pip install themis-lgpd[ocr]', ou desative o OCR para processar sem analisá-las.")
@@ -288,12 +320,16 @@ def _paginas_tiff(dados: bytes, limite_paginas: int) -> tuple[list, str, tuple |
     if total > limite_paginas:
         raise ArquivoInvalido(f"TIFF com {total} páginas, acima do limite de {limite_paginas}.")
     paginas, modos, dpi = [], set(), None
+    acumulado = 0
     try:
         for quadro in ImageSequence.Iterator(original):
+            acumulado = conferir_pixels(quadro.size, acumulado)
             quadro.load()
             dpi = dpi or quadro.info.get("dpi")
             modos.add(quadro.mode)
             paginas.append(ImageOps.exif_transpose(quadro).convert("RGB"))
+    except ArquivoInvalido:
+        raise
     except Exception as erro:
         raise ArquivoInvalido("Imagem TIFF inválida ou grande demais.") from erro
     finally:

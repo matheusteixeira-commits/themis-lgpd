@@ -270,14 +270,17 @@ conteúdo do documento). O identificador é aleatório (192 bits) e a tarefa só
 API que a criou. Nada é gravado em disco: o arquivo enviado e o resultado ficam em memória, e o
 resultado é apagado após o download, após `DELETE /v1/tarefas/{id}` ou `THEMIS_TAREFA_TTL_S` segundos
 depois da conclusão. No máximo `THEMIS_MAX_TAREFAS` tarefas são mantidas; além disso, a rota responde
-503 com `Retry-After`.
+503 com `Retry-After`. Cada cliente (endereço de origem, ou `X-Forwarded-For` com `THEMIS_CONFIAR_PROXY`)
+mantém no máximo metade delas; além disso, 429.
 
 ### Resultados guardados para a revisão
 
 Com `guardar=true` em `/v1/anonimizar` ou `/v1/arquivos/anonimizar`, o resultado fica em memória para
 a interface mostrar as páginas e oferecer os relatórios sem reenviar o documento. Ele é apagado por
 `DELETE /v1/resultados/{id}`, depois de `THEMIS_TAREFA_TTL_S` segundos sem uso ou quando há mais de
-`THEMIS_MAX_RESULTADOS` resultados (o usado há mais tempo sai primeiro). Como nas tarefas, o
+`THEMIS_MAX_RESULTADOS` resultados: sai o usado há mais tempo do cliente que guarda mais (no empate, o do
+cliente que fez o pedido), de modo que os pedidos de um cliente não apagam os resultados de outro. Como nas
+tarefas, o
 identificador é aleatório e só a chave de API que criou o resultado o enxerga.
 
 **Páginas:** `GET /v1/resultados/{id}/paginas/{n}` devolve a página `n` (a partir de 1) do arquivo
@@ -307,18 +310,22 @@ lista `detalhes`.
 | 401 | Chave de API ausente ou inválida | `{"erro": "Chave de API ausente ou inválida."}` |
 | 401 | Token de sessão ausente ou inválido (com `THEMIS_TOKEN_SESSAO`) | `{"erro": "Sessão inválida."}` |
 | 403 | `POST` ou `DELETE` com `Origin` de outro site | `{"erro": "Origem não autorizada."}` |
-| 413 | Corpo maior que `THEMIS_MAX_MB` (verificado pelo cabeçalho `Content-Length`) | `{"erro": "Requisição maior que N MB."}` |
+| 413 | Corpo maior que `THEMIS_MAX_MB` (pelo cabeçalho `Content-Length` ou pelos bytes recebidos, também em corpo enviado em partes) | `{"erro": "Requisição maior que N MB."}` |
 | 413 | Arquivo maior que `THEMIS_MAX_MB` | `{"erro": "Arquivo maior que N MB."}` |
 | 422 | Parâmetros inválidos (perfil ou modo inexistente, texto vazio ou longo demais), em qualquer rota | `{"erro": "Requisição inválida.", "detalhes": [{"campo": "body.perfil", "erro": "..."}]}` |
 | 422 | Arquivo inválido, corrompido, protegido por senha, de formato não suportado ou acima dos limites | `{"erro": "<mensagem>"}` |
+| 422 | A análise passou do limite de memória (`THEMIS_MEMORIA_MB`) ou de CPU e foi interrompida; nenhum arquivo é devolvido | `{"erro": "O processamento excedeu o limite de memória e foi interrompido. …"}` |
 | 429 | Limite de requisições por IP por minuto excedido; cabeçalho `Retry-After: 60` | `{"erro": "Muitas requisições. Tente novamente em instantes."}` |
 | 500 | A verificação final encontrou valor tarjado no arquivo gerado; nenhum arquivo é devolvido | `{"erro": "N trecho(s) tarjado(s) ainda ..."}` |
 | 500 | Erro interno | `{"erro": "Erro interno ao processar."}` |
 | 503 | Concorrência máxima atingida por mais de 15 segundos, ou processamento acima de `THEMIS_TIMEOUT_S` | `{"erro": "Servidor ocupado. Tente novamente."}` ou `{"erro": "Tempo de processamento excedido."}` |
 | 503 | O arquivo exige OCR (PDF digitalizado, imagem ou texto em contornos) e nenhum mecanismo está instalado, ou o OCR falhou | `{"erro": "<mensagem>"}` |
 
-Após o tempo limite, o cliente recebe 503, mas a vaga de concorrência só é liberada quando a análise
-termina de fato: o número de análises em execução nunca excede `THEMIS_CONCORRENCIA`.
+Cada análise roda num processo de trabalho isolado (`THEMIS_ISOLAR`, padrão). No tempo limite, ou acima
+do limite de memória, o processo é encerrado à força, com os programas que ele iniciou (LibreOffice,
+Tesseract), e a vaga de concorrência volta na hora; um novo processo é preparado em seguida. O número de
+análises em execução nunca excede `THEMIS_CONCORRENCIA`. `DELETE /v1/tarefas/{id}` retira da fila uma
+tarefa que ainda não começou e encerra a que está em andamento.
 
 Erros de validação nunca devolvem o valor recebido, e nenhuma mensagem contém trechos do texto ou do
 arquivo enviado.

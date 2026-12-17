@@ -351,7 +351,9 @@ src/themis_lgpd/
   planilha. Uma instância não deve ser compartilhada entre threads quando o modo depende de estado
   (`pseudonimo`).
 - A API limita a concorrência com um semáforo (`THEMIS_CONCORRENCIA`) e o tempo de cada requisição
-  (`THEMIS_TIMEOUT_S`).
+  (`THEMIS_TIMEOUT_S`). Cada análise roda num processo de trabalho (`themis_lgpd.isolamento`), que o
+  supervisor encerra à força acima do tempo ou da memória (`THEMIS_MEMORIA_MB`); o lote da linha de
+  comando usa o mesmo supervisor.
 
 No benchmark esic-ner, o tempo médio fica entre 17 e 22 ms por pedido em CPU comum
 ([BENCHMARKS.md](BENCHMARKS.md)). Em PDFs, a rasterização e o OCR dominam o tempo de processamento.
@@ -380,8 +382,11 @@ legal; tipos desconhecidos são tratados como `DADO_PESSOAL` com prioridade 50.
 
 `themis_lgpd.integracoes.gliner.reconhecedor_gliner()` devolve um `GLiNERRecognizer` do Presidio
 configurado para os tipos do Themis. Requer `pip install "themis-lgpd[ml]"` (PyTorch) e baixa o modelo
-do Hugging Face na primeira execução; depois disso, executa localmente. É a única funcionalidade que
-acessa a internet, e somente quando usada explicitamente.
+do Hugging Face na primeira execução, numa revisão fixa conferida para a versão do Themis; depois
+disso, executa localmente. É a única funcionalidade que acessa a internet, e somente quando usada
+explicitamente. O pacote `gliner` carrega o modelo-base indicado pelo modelo com
+`trust_remote_code=True`, sem revisão fixa: em ambiente sensível, use uma cópia local revisada do
+modelo e do modelo-base, com `HF_HUB_OFFLINE=1`.
 
 ```python
 from themis_lgpd import Anonimizador

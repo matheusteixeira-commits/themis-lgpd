@@ -15,6 +15,15 @@ COM_PAGINAS = frozenset({"pdf", "png", "tiff"})
 
 #: Escala da página do PDF na pré-visualização (1 ponto = 1,3 pixel; A4 ≈ 774 × 1094 px).
 ESCALA_PDF = 1.3
+#: Maior imagem de página na pré-visualização: o tamanho da página vem do arquivo, e uma página enorme
+#: seria desenhada com centenas de milhões de pixels. Acima disso, a escala é reduzida.
+MAX_PIXELS_PREVIA = 16_000_000
+
+
+def escala_pdf(largura: float, altura: float) -> float:
+    """Escala da pré-visualização de uma página de ``largura`` × ``altura`` pontos (no máximo :data:`ESCALA_PDF`)."""
+    area = max(1.0, largura * altura)
+    return min(ESCALA_PDF, (MAX_PIXELS_PREVIA / area) ** 0.5)
 
 
 def paginas(dados: bytes, formato: str) -> int:
@@ -47,7 +56,8 @@ def tamanhos(dados: bytes, formato: str) -> list[tuple[int, int]]:
         doc = pdfium.PdfDocument(dados)
         try:
             # get_size já considera a rotação da página, como a renderização.
-            return [tuple(max(1, round(v * ESCALA_PDF)) for v in doc[i].get_size()) for i in range(len(doc))]
+            return [tuple(max(1, round(v * escala_pdf(*doc[i].get_size()))) for v in doc[i].get_size())
+                    for i in range(len(doc))]
         finally:
             doc.close()
     if formato in ("png", "tiff"):
@@ -75,7 +85,8 @@ def pagina(dados: bytes, formato: str, indice: int):
 
         doc = pdfium.PdfDocument(dados)
         try:
-            return doc[indice].render(scale=ESCALA_PDF).to_pil().convert("RGB")
+            pag = doc[indice]
+            return pag.render(scale=escala_pdf(*pag.get_size())).to_pil().convert("RGB")
         finally:
             doc.close()
     from PIL import Image

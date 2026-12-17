@@ -100,7 +100,9 @@ O pacote é tratado no nível do XML, parte por parte.
 
 **Recusado:** pacotes com entradas duplicadas ou criptografadas, XML com declaração de DTD, documentos
 no formato OOXML Strict e arquivos acima dos limites de tamanho descompactado (300 MB) ou de número de
-entradas (10.000). Documentos protegidos por senha são recusados; o formato antigo `.doc` é
+entradas (10.000), contados para o envio inteiro: pacotes dentro de ZIPs e anexos de e-mail somam-se ao
+mesmo orçamento. Planilhas com abas acima de 2 milhões de células (`THEMIS_MAX_CELULAS`) também são
+recusadas. Documentos protegidos por senha são recusados; o formato antigo `.doc` é
 convertido pelo LibreOffice, quando instalado (ver adiante).
 
 ### PPTX
@@ -184,11 +186,13 @@ pastas (`formatos/compactado.py`):
 - **caminhos** são normalizados: componentes `..`, raiz e letra de unidade são descartados (proteção
   contra *zip slip*), e caracteres inválidos em nomes de arquivo, substituídos;
 - **manifesto** (`manifesto_anonimizacao.json`, na raiz): para cada arquivo, o nome de saída, a
-  situação, o motivo de remoção, o formato, os SHA-256 de entrada e de saída, a contagem de dados
-  tarjados por tipo e os avisos — sem nomes originais nem conteúdo.
+  situação, o motivo de remoção, o formato, o SHA-256 do arquivo gerado, a contagem de dados
+  tarjados por tipo e os avisos — sem nomes originais, conteúdo nem resumo dos arquivos originais.
 
-ZIPs dentro de ZIPs são processados até três níveis; além disso, a entrada é removida e o motivo,
-registrado. Valem os mesmos limites de tamanho descompactado e de número de entradas do DOCX. Os nomes
+ZIPs dentro de ZIPs e mensagens de e-mail anexadas são processados até três níveis, contados juntos;
+além disso, a entrada é removida e o motivo, registrado. Valem os mesmos limites de tamanho
+descompactado e de número de entradas do DOCX, para o envio inteiro. ZIPs com caminhos de entrada
+acima de 1024 caracteres ou de 64 níveis de pasta são recusados. Os nomes
 gravados e o manifesto passam pela verificação final; um nome que deixe escapar valor tarjado
 interrompe a operação (`VazamentoDetectado`).
 
@@ -200,9 +204,12 @@ escapes próprios (`\'e3`). O tipo é identificado pelo conteúdo — inclusive 
 RTF ou HTML, comum em sistemas antigos. Com o LibreOffice instalado (`formatos/conversao.py`), o
 arquivo é convertido para DOCX, XLSX ou PPTX e passa por toda a limpeza daquele formato; o arquivo
 gerado fica no formato novo, com aviso. A conversão roda em processo separado, sem interface, com
-perfil de usuário temporário descartado ao final (macros não são habilitadas) e tempo máximo de 180
-segundos. Sem o LibreOffice, o arquivo é recusado com orientação. O executável é procurado em
-`THEMIS_SOFFICE`, no `PATH` e nos locais de instalação padrão do Windows e do macOS.
+perfil de usuário temporário descartado ao final, configurado para não atualizar links externos nem
+campos ao abrir e com macros e conteúdo ativo desativados, e tempo máximo de 180 segundos, ao fim do
+qual todos os processos iniciados pela conversão são encerrados. No Linux, quando o sistema permite
+espaços de nomes de usuário (`unshare`), a conversão roda sem acesso à rede. Sem o LibreOffice, o arquivo é recusado com orientação. O executável é procurado em
+`THEMIS_SOFFICE`, nas pastas absolutas do `PATH` (nunca na pasta atual; no Windows, só `.exe`) e nos
+locais de instalação padrão do Windows e do macOS. O Tesseract segue a mesma regra, com `THEMIS_TESSERACT`.
 
 **Cópia temporária em disco.** O LibreOffice só converte a partir de um arquivo: o original, ainda
 **sem tarja**, é gravado numa pasta `themis-conversao-*` dentro da pasta temporária do sistema
@@ -255,8 +262,9 @@ O texto é reconhecido por OCR local e as regiões tarjadas são cobertas nos pi
 OCR ativado; sem mecanismo de OCR instalado, ou com falha na execução do OCR, o processamento é
 interrompido com `FalhaOCR`. A imagem é gravada como PNG novo: nenhum metadado do original (EXIF, GPS,
 perfil de cor, miniatura) é copiado. Após a tarja, a imagem gerada passa por novo OCR e nova busca de
-QR codes. O limite de descompressão do Pillow é fixado em 60 milhões de pixels, como proteção contra
-imagens construídas para esgotar a memória.
+QR codes. Cada imagem tem no máximo 60 milhões de pixels, conferidos pelo tamanho declarado antes da
+decodificação, e as páginas de um TIFF ou as imagens analisadas de um documento somam no máximo 200
+milhões (`THEMIS_MAX_PIXELS_DOCUMENTO`), como proteção contra imagens construídas para esgotar a memória.
 
 TIFF de uma ou várias páginas (o formato das digitalizadoras) tem o texto de todas as páginas analisado
 no mesmo lote e é gravado como TIFF novo, com as mesmas páginas, resolução e profundidade de cor —
@@ -377,11 +385,13 @@ fechar a página. Na demonstração pública, o limite de pedidos por cliente é
 orienta a usar só dados fictícios. Vários arquivos enviados de uma vez são processados em memória como um ZIP, com as mesmas
 proteções descritas em [ZIP](#zip-exportação-de-processos).
 
-**API (FastAPI):** limite de corpo (413); arquivo enviado mantido em memória (o Starlette gravaria em
+**API (FastAPI):** limite de corpo (413), conferido pelo cabeçalho e pelos bytes efetivamente
+recebidos, também em corpo enviado em partes; arquivo enviado mantido em memória (o Starlette gravaria em
 disco, sem tarja, todo arquivo acima de 1 MB) e envio de arquivo sem `Content-Length` recusado (411),
 para que nenhum excedente chegue ao disco; limite de requisições por IP por minuto (429), concorrência e
-tempo máximos (503; após o tempo limite, a vaga só é liberada quando a análise termina de fato, de
-modo que o número de análises em execução nunca excede o configurado), OCR indisponível (503), chave
+tempo máximos (503) e memória máxima por análise (422): cada análise roda num processo de trabalho
+encerrado à força no limite, com os programas externos que iniciou, e a vaga volta na hora (o número de
+análises em execução nunca excede o configurado), OCR indisponível (503), chave
 de API opcional com comparação em tempo constante (401), CORS fechado por
 padrão e sem credenciais, cabeçalhos `Cache-Control: no-store`, `X-Content-Type-Options`,
 `Referrer-Policy`, `X-Frame-Options` e CSP; erros de validação sem eco da entrada; documentação
@@ -390,9 +400,9 @@ a chave de API que criou a tarefa; arquivo e resultado só em memória, apagados
 exclusão ou o prazo `THEMIS_TAREFA_TTL_S`; quantidade limitada (`THEMIS_MAX_TAREFAS`). Resultados
 guardados para a revisão na interface (`guardar`): mesmas regras, apagados pela exclusão, após
 `THEMIS_TAREFA_TTL_S` sem uso ou acima de `THEMIS_MAX_RESULTADOS`; o relatório com os valores
-originais exige confirmação explícita no pedido e não existe na demonstração. Com processos
-de trabalho (`THEMIS_PROCESSOS`), o conteúdo transita apenas entre processos da mesma máquina, em
-memória. Detalhes em [API.md](API.md).
+originais exige confirmação explícita no pedido e não existe na demonstração. Nos processos
+de trabalho (`THEMIS_ISOLAR`, `THEMIS_PROCESSOS`), o conteúdo transita apenas entre processos da mesma
+máquina, em memória. Detalhes em [API.md](API.md).
 
 **Demonstração pública:** contêiner sem root, sem capabilities, com sistema de arquivos somente
 leitura e temporários em memória; proxy Caddy com HTTPS, HSTS, limite de corpo, limite por IP, CSP sem
@@ -400,15 +410,19 @@ domínios externos e sem log de acesso. Ver [DEPLOY.md](DEPLOY.md).
 
 ## Cadeia de suprimentos
 
-- Dependências de produção fixadas em `requirements/producao.txt`, auditadas por `pip-audit` no CI e
-  atualizadas pelo Dependabot.
+- Dependências de produção fixadas em `requirements/producao.txt` e atualizadas pelo Dependabot. A imagem,
+  o pacote do Windows, o SBOM e os testes do CI instalam de `requirements/imagem.lock` e
+  `requirements/producao.lock`, gerados por `scripts/gerar_locks.py`: versão e hash de todas as
+  dependências, transitivas incluídas, conferidos na instalação (`--require-hashes`); o próprio Themis é
+  construído com o setuptools desses arquivos, sem isolamento de build. O CI confere que os arquivos
+  correspondem a `producao.txt` e roda o `pip-audit` sobre eles.
 - Ações do GitHub fixadas por hash de commit.
 - Imagem Docker com base fixada por digest, modelo spaCy verificado por hash SHA-256 e varredura pelo
   Trivy.
 - Varredura de segredos no histórico (gitleaks) e análise estática (bandit, ruff e CodeQL, com o
   conjunto `security-extended`); práticas do projeto avaliadas semanalmente pelo OpenSSF Scorecard.
-- Testes em Linux (Python 3.11 a 3.13), Windows e macOS, e com exatamente as versões de
-  `requirements/producao.txt`.
+- Testes em Linux (Python 3.11 a 3.13), Windows e macOS, e com exatamente as versões e os hashes de
+  `requirements/producao.lock`.
 - Publicação (`.github/workflows/release.yml`): SBOM CycloneDX do pacote e SPDX da imagem; PyPI por
   publicação confiável, sem token armazenado; imagem no GHCR assinada com cosign sem chave; atestados
   de proveniência SLSA do pacote e da imagem. Em pull requests que alteram o empacotamento, tudo é

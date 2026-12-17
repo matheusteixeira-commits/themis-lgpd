@@ -58,7 +58,28 @@ def ler_xml(conteudo: bytes, *, dtd_externa: bool = False):
         sem_subconjunto = interna is None or (not list(interna.iterentities()) and not list(interna.elements()))
         if not (dtd_externa and sem_subconjunto):
             raise ArquivoInvalido("O documento contém declaração de DTD, que não é permitida em arquivos Office.")
+    _remover_entidades(raiz)
     return raiz
+
+
+def _remover_entidades(raiz) -> None:
+    """Remove as referências a entidades não resolvidas, preservando o texto que as segue.
+
+    O texto depois de uma referência (``&x;Maria``) fica no ``tail`` do nó da entidade, que não é um
+    elemento e não seria analisado; ele passa para o nó anterior.
+    """
+    from lxml import etree
+
+    for entidade in list(raiz.iter(etree.Entity)):
+        pai, texto = entidade.getparent(), entidade.tail or ""
+        if pai is None:
+            continue
+        anterior = entidade.getprevious()
+        if anterior is not None:
+            anterior.tail = (anterior.tail or "") + texto
+        else:
+            pai.text = (pai.text or "") + texto
+        pai.remove(entidade)
 
 
 def gravar_xml(raiz) -> bytes:
@@ -134,6 +155,31 @@ class Pacote:
         pacote = cls(partes, ordem)
         pacote.relacionamentos = {n: ler_xml(c) for n, c in partes.items() if n.lower().endswith(".rels")}
         return pacote
+
+    def partes_xml(self) -> set[str]:
+        """Partes de conteúdo XML: pela extensão ou pelo tipo declarado em ``[Content_Types].xml``.
+
+        O Office lê a parte pelo tipo declarado, qualquer que seja a extensão do nome ("body.dat",
+        "header1.XML").
+        """
+        xml = {n for n in self.partes if n.lower().endswith((".xml", ".vml", ".svg"))}
+        if TIPOS_CONTEUDO not in self.partes:
+            return xml
+        padroes, especificos = {}, {}
+        for el in ler_xml(self.partes[TIPOS_CONTEUDO]):
+            if not isinstance(el.tag, str):
+                continue
+            tipo = el.get("ContentType") or ""
+            if el.tag == f"{{{NS_TIPOS}}}Default":
+                padroes[(el.get("Extension") or "").lower()] = tipo
+            elif el.tag == f"{{{NS_TIPOS}}}Override":
+                especificos[unquote(el.get("PartName") or "").lstrip("/").lower()] = tipo
+        for nome in self.partes:
+            chave = nome.lower()
+            tipo = especificos.get(chave, padroes.get(posixpath.splitext(chave)[1].lstrip("."), ""))
+            if tipo.endswith(("+xml", "/xml")) or tipo.endswith(".vmlDrawing"):
+                xml.add(nome)
+        return xml
 
     def localizar(self, nome: str) -> str | None:
         """Nome real de uma parte; nomes de partes OPC não distinguem maiúsculas de minúsculas."""

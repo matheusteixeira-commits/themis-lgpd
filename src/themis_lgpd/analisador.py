@@ -33,6 +33,7 @@ Os reconhecedores brasileiros podem ser registrados em qualquer ``AnalyzerEngine
 from __future__ import annotations
 
 import logging
+import re
 import threading
 from bisect import bisect_right
 from collections.abc import Iterable, Sequence
@@ -82,6 +83,39 @@ logging.getLogger("presidio-analyzer").setLevel(logging.WARNING)
 # O pipeline do spaCy não é seguro para uso simultâneo por várias threads; a API e a interface web
 # compartilham a mesma instância.
 _TRAVA_NLP = threading.Lock()
+
+#: Comprimento máximo de um trecho sem espaço entregue ao modelo de linguagem. O tokenizador do spaCy tem
+#: custo quadrático no comprimento de cada trecho sem espaço; num trecho maior, um caractere a cada
+#: ``_TRECHO_MAXIMO`` vira espaço, só na cópia do texto que vai ao modelo. O comprimento não muda, então as
+#: posições continuam válidas, e os reconhecedores por expressão analisam o texto original.
+_TRECHO_MAXIMO = 256
+_TRECHO_LONGO = re.compile(rf"\S{{{_TRECHO_MAXIMO + 1},}}")
+
+
+def _quebrar(trecho: re.Match) -> str:
+    caracteres = list(trecho.group())
+    caracteres[_TRECHO_MAXIMO::_TRECHO_MAXIMO + 1] = " " * len(caracteres[_TRECHO_MAXIMO::_TRECHO_MAXIMO + 1])
+    return "".join(caracteres)
+
+
+class _PalavrasDoDocumento(list):
+    """Lista das palavras-chave do documento (``NlpArtifacts.keywords``) com busca por conjunto.
+
+    O reforço por contexto do Presidio testa ``lema in keywords`` para cada achado; numa lista, cada teste
+    custa o tamanho do documento, e o total cresce com o quadrado dele. O conteúdo e a ordem não mudam.
+    """
+
+    def __init__(self, palavras):
+        super().__init__(palavras)
+        self._conjunto = frozenset(self)
+
+    def __contains__(self, palavra) -> bool:
+        return palavra in self._conjunto
+
+
+def _para_o_modelo(texto: str) -> str:
+    """Cópia do texto para o modelo de linguagem, com os trechos sem espaço limitados a ``_TRECHO_MAXIMO``."""
+    return _TRECHO_LONGO.sub(_quebrar, texto)
 
 #: Rótulos do ``pt_core_news_lg`` e as entidades correspondentes no Presidio. ``MISC`` é mantido porque
 #: o modelo eventualmente rotula nomes de pessoas dessa forma; o filtro de nomes decide se o aceita.
@@ -383,7 +417,11 @@ def analisar_textos(textos: Sequence[str], modelo: str | None, extras: Sequence[
     engine = obter_analisador(modelo)
     blocos: list[tuple[int, int, str]] = [(i, d, parte) for i, t in enumerate(textos) for d, parte in nomes.partes(t)]
     with _TRAVA_NLP:
-        artefatos = [a for _, a in engine.nlp_engine.process_batch([b[2] for b in blocos], IDIOMA, batch_size=32)]
+        artefatos = [a for _, a in engine.nlp_engine.process_batch([_para_o_modelo(b[2]) for b in blocos], IDIOMA,
+                                                                    batch_size=32)]
+    for art in artefatos:
+        if isinstance(getattr(art, "keywords", None), list):
+            art.keywords = _PalavrasDoDocumento(art.keywords)
     saida: list[list[B.Deteccao]] = [[] for _ in textos]
     for (i, desloc, parte), art in zip(blocos, artefatos):
         if not parte.strip():

@@ -12,6 +12,8 @@ palavra-chave, pois o número sozinho não se distingue de outros números.
 
 from __future__ import annotations
 
+from bisect import bisect_left
+
 import regex as re
 
 from .. import validadores as v
@@ -19,10 +21,13 @@ from .base import ANTES_NUM, CONTEXTUAL, DEPOIS_NUM, Deteccao, Padrao
 from .pessoais import DATA_POR_EXTENSO, MES_ROMANO, MESES, NASCEU_SEM_PESSOA
 
 #: Indicação opcional de número entre a palavra-chave e o valor: "nº", "n.", "número", "de número".
-_NUM = r"(?:(?:de\s+)?n(?:[º°o]|úm(?:ero)?|um(?:ero)?)?\.?\s*)?"
+#: Os ``\s*+`` possessivos não mudam os achados (nada do que vem depois começa por espaço) e evitam que o
+#: motor redistribua um trecho longo de espaços entre quantificadores vizinhos, o que tornava a busca
+#: quadrática no comprimento do trecho.
+_NUM = r"(?:(?:de\s+)?n(?:[º°o]|úm(?:ero)?|um(?:ero)?)?\.?\s*+)?"
 #: Separador opcional entre a palavra-chave e o valor: "RG: 123", "RG - 123", "meu RG é 123",
 #: "meu RG é o 123", "inscrito sob o nº 123", "o RG dele é 123".
-_SEP = r"\s*(?:\b(?:dele|dela|deles|delas)\b\s*)?(?:[:\-–]|\b(?:é|e|era|sendo|seria)\b(?:\s+(?:o|a)\b)?|\bsob\s+o\b)?\s*"
+_SEP = r"\s*+(?:\b(?:dele|dela|deles|delas)\b\s*+)?(?:[:\-–]|\b(?:é|e|era|sendo|seria)\b(?:\s+(?:o|a)\b)?|\bsob\s+o\b)?\s*+"
 
 #: Contexto do CPF; "CIC" é a denominação antiga do documento.
 CTX_CPF = ("cpf", r"c\.p\.f\.?", "cadastro de pessoas? f[íi]sicas?", r"inscrit[oa] no", "cic")
@@ -297,8 +302,11 @@ PADROES: list[Padrao | ColunasIdentificadoras] = [
            _NAO_ATO_CONSELHO + r"\b(?:oab|crm|cro|crp|coren|crea|cau|crf|crn|crefito|crmv|crc|cress|cref|crq|creci)\s*[-/]\s*"
            r"[a-z]{2}\b\s*(?:sob\s+o\s+)?" + _NUM + r"[:\-]?\s*(?P<v>(?:\d{1,3}(?:\.\d{3})+|\d{3,})"
            r"(?:\s*[-/]\s*[a-z0-9]{1,2}\b)?)", 0.9, grupo="v", nome="registro:minusculas"),
+    # O lookahead é condição necessária (o número é a sequência inteira de dígitos e pontos antes da sigla)
+    # e não muda os achados; sem ele, a busca é quadrática numa sequência longa de dígitos.
     Padrao("REGISTRO_PROFISSIONAL",
-           r"(?P<v>\b\d{1,3}(?:\.?\d{3})*)\s*[-/]?\s*(?:OAB|CRM|CREA|CRO|CRP|COREN|CAU)\s*[-/]\s*[A-Z]{2}\b", 0.9,
+           r"(?P<v>\b(?=[\d.]++\s*[-/]?\s*(?:OAB|CRM|CREA|CRO|CRP|COREN|CAU))\d{1,3}(?:\.?\d{3})*)\s*[-/]?\s*"
+           r"(?:OAB|CRM|CREA|CRO|CRP|COREN|CAU)\s*[-/]\s*[A-Z]{2}\b", 0.9,
            ignorar_caixa=False, grupo="v", nome="registro:numero-sigla"),
     # ---------------- Data de nascimento: só a data precedida de expressão de nascimento; datas
     # isoladas são frequentes em documentos públicos e não são dado pessoal por si. Formatos: numérico
@@ -339,7 +347,7 @@ PADROES: list[Padrao | ColunasIdentificadoras] = [
     # "registro" ("Data do registro: 12/05/2025") é a data do próprio ato, não um número de documento.
     Padrao("DOCUMENTO",
            r"(?:\bdocumento|\binscri[çc][ãa]o(?: estadual| municipal)?|\bRNE|\bRNM|\bCRNM|\bDPRNM|\bNIRF|\bCAEPF|"
-           r"\bregistro(?: civil)?)\s*(?:de identifica[çc][ãa]o\s*)?" + _SEP + _NUM + _SEP +
+           r"\bregistro(?: civil)?)\s*+(?:de identifica[çc][ãa]o\s*+)?" + _SEP + _NUM + _SEP +
            r"(?P<v>(?:[A-Z]{0,3}\d[\d.\-/]{5,20}\d|(?-i:[A-Z]{1,3})\d{5,6})(?:-(?-i:[0-9A-Z])(?![\w])|-x(?![\w]))?)",
            0.75, camada=CONTEXTUAL, grupo="v", validador=lambda valor: not _DATA.fullmatch(valor),
            nome="documento:contexto"),
@@ -416,6 +424,15 @@ _CELULA_ALINHADA = re.compile(r"\S+(?: \S+)*")
 _DIAS = re.compile(r"\d{1,2}(?: \d{1,2})+")
 #: Complemento numérico separado por um espaço dentro da mesma célula ("024 718305-6").
 _COMPLEMENTO = re.compile(r" [\d.\-/]*\d[\d.\-/]*(?=\s|$)")
+#: Forma linear de :data:`_COMPLEMENTO`: só o fim da sequência inteira de dígitos e pontuação pode estar
+#: diante de espaço ou do fim; o dígito obrigatório é conferido à parte.
+_SEQUENCIA_DO_COMPLEMENTO = re.compile(r" [\d.\-/]++(?=\s|$)")
+
+
+def _complemento(linha: str, pos: int):
+    """Fim de ``_COMPLEMENTO.match(linha, pos)`` ou ``None``."""
+    m = _SEQUENCIA_DO_COMPLEMENTO.match(linha, pos)
+    return m.end() if m and any(c.isdigit() for c in m.group()) else None
 
 
 class ColunasIdentificadoras:
@@ -583,20 +600,20 @@ class ColunasIdentificadoras:
                 continue
             if not colunas or _LINHA_PJ.search(linha):
                 continue
+            # As palavras da linha, uma vez; cada coluna examina a primeira que começa na sua faixa.
+            palavras = [m.span() for m in re.finditer(r"\S+", linha)]
+            inicios = [x for x, _ in palavras]
             for a, b, tipo in colunas:
-                for m in re.finditer(r"\S+", linha):
-                    if m.start() >= b:
-                        break
-                    if m.start() < a - self.DESVIO:
-                        continue
-                    x, y = m.span()
-                    comp = _COMPLEMENTO.match(linha, y)
-                    if comp and _CELULA_ID.fullmatch(linha, x, comp.end()):
-                        y = comp.end()
-                    valor = linha[x:y]
-                    if _CELULA_ID.fullmatch(valor) and not _CELULA_NAO_ID.fullmatch(valor):
-                        achados.append(Deteccao(ini + x, ini + y, tipo, 0.85, self.nome, CONTEXTUAL, None, True))
-                    break
+                k = bisect_left(inicios, a - self.DESVIO)
+                if k == len(palavras) or palavras[k][0] >= b:
+                    continue
+                x, y = palavras[k]
+                comp = _complemento(linha, y)
+                if comp is not None and _CELULA_ID.fullmatch(linha, x, comp):
+                    y = comp
+                valor = linha[x:y]
+                if _CELULA_ID.fullmatch(valor) and not _CELULA_NAO_ID.fullmatch(valor):
+                    achados.append(Deteccao(ini + x, ini + y, tipo, 0.85, self.nome, CONTEXTUAL, None, True))
         return achados
 
     def detectar(self, texto: str) -> list[Deteccao]:

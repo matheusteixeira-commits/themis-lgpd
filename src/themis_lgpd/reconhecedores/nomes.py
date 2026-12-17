@@ -572,11 +572,17 @@ def _lugares_do_documento(texto: str):
     for m in _regioes_df().finditer(texto):
         if _regiao_registravel(texto, m.start(), m.end()):
             chaves.add(_chave_lugar(m.group()))
+    # Item de enumeração no plural já percorrido: dali em diante, o percurso e as chaves seriam os mesmos.
+    percorridos: set[int] = set()
     for m in _LUGAR_OU_LOGRADOURO.finditer(texto):
         pos = m.end()
         while (titulo := _TITULO_LOGRADOURO.match(texto, pos)) is not None:
             pos = titulo.end()
         while (item := _NOME_PROPRIO.match(texto, pos)) is not None:
+            if m.group("plural"):
+                if pos in percorridos:
+                    break
+                percorridos.add(pos)
             if dobrar(item.group().split()[0]) not in NAO_INICIAM_NOME:
                 chaves.add(_chave_lugar(item.group()))
             sep = _SEPARADOR_ENUMERACAO.match(texto, item.end())
@@ -671,23 +677,29 @@ def _nucleo(palavra: str) -> bool:
             or _SIGLA_ESCOLA.fullmatch(palavra) is not None)
 
 
+_CELULA_DE_INSTITUICAO = re.compile(r"[ \t]*(?:(?:\p{Lu}[\p{L}'’-]*|d[aeo]s?)[ \t]+)*")
+
+
 def _continua_celula_de_instituicao(texto: str, inicio: int) -> bool:
     """Indica se a palavra em ``inicio`` continua, na linha de baixo, o nome de instituição da célula
     acima, em tabela alinhada por espaços ("EEF VEREADOR FULANO" / "DE TAL", na mesma coluna)."""
     ini_linha = texto.rfind("\n", 0, inicio) + 1
-    antes = texto[ini_linha:inicio]
     if ini_linha == 0:
         return False
     # A palavra pode estar no meio da célula ("DE TAL"): vale a coluna em que a célula começa.
-    corte = antes.rfind("  ")
-    celula = antes[corte + 2:] if corte >= 0 else antes
-    coluna = len(antes) - len(celula.lstrip(" \t"))
-    if not re.fullmatch(r"[ \t]*(?:(?:\p{Lu}[\p{L}'’-]*|d[aeo]s?)[ \t]+)*", celula):
-        return False
+    corte = texto.rfind("  ", ini_linha, inicio)
+    inicio_celula = corte + 2 if corte >= 0 else ini_linha
+    k = inicio_celula
+    while k < inicio and texto[k] in " \t":
+        k += 1
+    coluna = k - ini_linha
     ini_acima = texto.rfind("\n", 0, ini_linha - 1) + 1
     acima = texto[ini_acima:ini_linha - 1]
     if len(acima) <= coluna or acima[coluna].isspace() or (coluna and not acima[coluna - 1].isspace()) \
             or "  " not in acima.strip():
+        return False
+    # Por último, a verificação mais cara: a célula toda são palavras de nome de instituição.
+    if not _CELULA_DE_INSTITUICAO.fullmatch(texto, inicio_celula, inicio):
         return False
     palavra = _PALAVRA_CADEIA.match(acima, coluna)
     return palavra is not None and _nucleo(palavra.group())
@@ -695,15 +707,49 @@ def _continua_celula_de_instituicao(texto: str, inicio: int) -> bool:
 
 #: Linha de endereço rotulada ("Endereço:", "END.:", "Residência:"): após vírgula ou travessão vêm
 #: complemento, bairro, cidade e UF, não pessoas ("END.: Rua Fulano, 10 – Bairro Beltrano – Cidade/UF").
-_LINHA_DE_ENDERECO = re.compile(
-    r"^[ \t]*(?:endere[çc]o(?:[ \t]+(?:residencial|completo|atual))?|end\.?|resid[êe]ncia|domic[íi]lio|logradouro)"
-    r"[ \t]*:[^\n]*?\d[^\n]*(?:,|[ \t][–—-])[ \t]*$", re.IGNORECASE)
+_ROTULO_ENDERECO = (r"[ \t]*(?:endere[çc]o(?:[ \t]+(?:residencial|completo|atual))?|end\.?|resid[êe]ncia"
+                    r"|domic[íi]lio|logradouro)[ \t]*:")
+_LINHA_DE_ENDERECO = re.compile(r"^" + _ROTULO_ENDERECO + r"[^\n]*?\d[^\n]*(?:,|[ \t][–—-])[ \t]*$", re.IGNORECASE)
+
+
+_ROTULO_DE_ENDERECO = re.compile(_ROTULO_ENDERECO, re.IGNORECASE)
+_DIGITO = re.compile(r"\d")
+
+
+@lru_cache(maxsize=256)
+def _digito_apos_rotulo(texto: str, ini_linha: int) -> tuple[int, int] | None:
+    """Fim do rótulo de endereço que abre a linha e posição do primeiro dígito depois dele (``-1`` se não
+    houver), ou ``None`` se a linha não começa por rótulo de endereço."""
+    rotulo = _ROTULO_DE_ENDERECO.match(texto, ini_linha)
+    if rotulo is None:
+        return None
+    fim_linha = texto.find("\n", rotulo.end())
+    digito = _DIGITO.search(texto, rotulo.end(), fim_linha if fim_linha >= 0 else len(texto))
+    return rotulo.end(), digito.start() if digito else -1
 
 
 def _linha_de_endereco(texto: str, inicio: int) -> bool:
-    """Indica se a palavra em ``inicio`` está numa linha de endereço, após vírgula ou travessão."""
+    """Indica se a palavra em ``inicio`` está numa linha de endereço, após vírgula ou travessão.
+
+    Equivale a :data:`_LINHA_DE_ENDERECO` aplicada a ``texto[início da linha:inicio]``, sem percorrer de
+    novo o começo da linha para cada palavra: o rótulo abre a linha, há um dígito depois dele e o trecho
+    termina em vírgula ou travessão precedido de espaço, seguidos só de espaços.
+    """
     ini_linha = texto.rfind("\n", 0, inicio) + 1
-    return _LINHA_DE_ENDERECO.match(texto[ini_linha:inicio]) is not None
+    rotulo = _digito_apos_rotulo(texto, ini_linha)
+    if rotulo is None or rotulo[0] > inicio:
+        return False
+    fim_rotulo, digito = rotulo
+    j = inicio
+    while j > fim_rotulo and texto[j - 1] in " \t":
+        j -= 1
+    if j > fim_rotulo and texto[j - 1] == ",":
+        separador = j - 1
+    elif j - 2 >= fim_rotulo and texto[j - 1] in "–—-" and texto[j - 2] in " \t":
+        separador = j - 2
+    else:
+        return False
+    return 0 <= digito < separador
 
 
 #: Expressões após as quais vem um nome de pessoa: apresentação ("meu nome é"), papéis processuais
@@ -861,6 +907,15 @@ _RESTO_DE_CELULA = re.compile(r"(?:(?:\p{Lu}[\p{L}'’-]*|d[aeo]s?|e)[ \t]+){0,3
 _INICIO_DE_CELULA = re.compile(r"(?:^|[|\t])[ \t]*$", re.MULTILINE)
 
 
+def _inicio_de_celula(texto: str, inicio_linha: int, fim: int) -> bool:
+    """``_INICIO_DE_CELULA.search(texto, inicio_linha, fim)``, em tempo proporcional aos espaços antes de
+    ``fim``: o trecho começa a linha, ou os espaços finais contêm tabulação ou vêm depois de ``|``."""
+    j = fim
+    while j > inicio_linha and texto[j - 1] in " \t":
+        j -= 1
+    return j == inicio_linha or "\t" in texto[j:fim] or texto[j - 1] == "|"
+
+
 def _inicial(texto: str, tok: tuple[int, int, str]) -> bool:
     """Indica se a palavra é a inicial de um nome ("T." em "Rosângela T. Medeiros")."""
     return len(tok[2]) == 1 and tok[2].isupper() and texto[tok[1]:tok[1] + 1] == "."
@@ -889,7 +944,7 @@ def _ligacao(texto: str, toks, i: int, j: int, pendentes: int, modo_caixa: bool)
         return True
     inicio_linha = texto.rfind("\n", 0, toks[i][0]) + 1
     caixa_alta = all(toks[k][2].isupper() for k in range(i, j))
-    return (_INICIO_DE_CELULA.search(texto, inicio_linha, toks[i][0]) is not None
+    return (_inicio_de_celula(texto, inicio_linha, toks[i][0])
             and (caixa_alta or not proximo.isupper())
             and _RESTO_DE_CELULA.match(texto, b) is not None)
 
@@ -1159,8 +1214,12 @@ _GENTILICOS = (r"(?:(?:brasileir|venezuelan|bolivian|haitian|paraguai|peruan|col
 #: Identificador ou qualificação que segue o nome de uma pessoa em atos e registros oficiais
 #: ("FULANO DE TAL, matrícula", "Fulano de Tal – Matr.", "Fulano de Tal, RG", "Fulano de Tal, 42 anos",
 #: "FULANO DE TAL, venezuelano").
+#: O ``(?<![ \t])`` inicial não muda os achados de ``finditer`` (o achado começa sempre no início do
+#: trecho de espaços) e evita reexaminar o trecho a partir de cada uma das suas posições, o que tornava
+#: a busca quadrática no comprimento do trecho.
 _IDENTIFICADOR_APOS_NOME = re.compile(
-    r"[ \t]*(?:,|[–—-]|\()[ \t]*(?:matr[íi]cula|matr?\.|mat\b|rg\b|r\.g\.|cpf\b|c\.p\.f\.|siape\b|masp\b|rf\b|cns\b|"
+    r"(?<![ \t])[ \t]*(?:,|[–—-]|\()[ \t]*"
+    r"(?:matr[íi]cula|matr?\.|mat\b|rg\b|r\.g\.|cpf\b|c\.p\.f\.|siape\b|masp\b|rf\b|cns\b|"
     r"ctps\b|n[ºo°.]?[ \t]*funcional|identidade\b|inscrit[oa][ \t]+no[ \t]+cpf|portador[a]?[ \t]+d[oa]|"
     r"brasileir[oa]|nascid[oa][ \t]+em|natural[ \t]+de|filh[oa][ \t]+de|\d{1,3}[ \t]+anos\b|"
     r"sexo[ \t]+(?:masculino|feminino)|(?:crm|coren|cress|crp|oab|crea|cro|crf|crefito|crfa)\b|"
@@ -1182,7 +1241,8 @@ _CARGO = (r"(?:(?:vice|sub|pr[óo])-?)?(?:secret(?:[áa]rio|ária)|diretor[a]?|s
           r"legista|economista|administrador[a]?|motorista)\b")
 #: Cargo ou função que segue o nome após vírgula ou travessão ("FULANO – Membro", "Fulano de Tal,
 #: Secretário de Estado").
-_CARGO_APOS_NOME = re.compile(r"[ \t]*(?:,|[–—-])[ \t]*" + _CARGO, re.IGNORECASE)
+#: O ``(?<![ \t])`` inicial tem o mesmo papel que em :data:`_IDENTIFICADOR_APOS_NOME`.
+_CARGO_APOS_NOME = re.compile(r"(?<![ \t])[ \t]*(?:,|[–—-])[ \t]*" + _CARGO, re.IGNORECASE)
 #: Linha de cargo, função ou registro sob o nome no bloco de assinatura.
 _LINHA_DE_CARGO = re.compile(
     r"[ \t]*(?:" + _CARGO + r"|(?:matr[íi]cula|matr?\.|siape|masp|crm|coren|cress|crp|crefito|crfa|cro|crf|crea|"
@@ -1397,6 +1457,28 @@ _NOME_INVERTIDO = re.compile(
     r"(?: (?:d[aeo]s?|D[AEO]S?|\p{Lu}[\p{L}'’-]+|\p{Lu}\.(?![\p{L}]))){0,5})")
 #: Início de célula, de linha ou de item de lista antes do nome invertido.
 _INICIO_DE_ITEM = re.compile(r"(?:^[ \t]*|[\"“;|\t][ \t]*|  [ \t]*|^[ \t]*(?:\d{1,4}[.)º°-]?|[–—•-])[ \t]+)$")
+_MARCADOR_DE_ITEM = re.compile(r"\d{1,4}[.)º°-]?|[–—•-]")
+#: Só caracteres que ``str.strip()`` remove (os de ``str.isspace()``), para testar trechos sem copiá-los.
+_SO_BRANCOS = re.compile("[" + "".join(re.escape(chr(c)) for c in range(0x110000) if chr(c).isspace()) + "]*")
+_SO_ESPACOS = re.compile(r"[ \t]*")
+
+
+def _inicio_de_item(texto: str, ini_linha: int, fim: int) -> bool:
+    """``_INICIO_DE_ITEM.search(texto[ini_linha:fim])``, sem percorrer o começo da linha a cada nome."""
+    j = fim
+    while j > ini_linha and texto[j - 1] in " \t":
+        j -= 1
+    espacos = texto[j:fim]
+    if j == ini_linha or texto[j - 1] in "\"“;|" or "\t" in espacos or "  " in espacos:
+        return True
+    if not espacos:
+        return False
+    # Marcador de item ("1.", "2)", "–") precedido só de espaços desde o início da linha.
+    t = j
+    while t > ini_linha and j - t < 6 and texto[t - 1] not in " \t":
+        t -= 1
+    return (_MARCADOR_DE_ITEM.fullmatch(texto, t, j) is not None
+            and _SO_ESPACOS.fullmatch(texto, ini_linha, t) is not None)
 #: Identificador da pessoa na linha: CPF (inclusive mascarado), RG ou matrícula com dígito, número longo.
 _IDENTIFICADOR_NA_LINHA = re.compile(
     r"(?:\d{3}|\*{3})\.(?:\d{3}|\*{3})\.(?:\d{3}|\*{3})-(?:\d{2}|\*{2})|\b\d{1,3}(?:\.\d{3}){1,2}-[\dXx]\b|\b\d{6,}\b")
@@ -1662,13 +1744,17 @@ class ReconhecedorNomesContexto:
             fim_linha = texto.find("\n", d.fim)
             if fim_linha < 0 or d.inicio in vistos or "\n" in texto[d.inicio:d.fim]:
                 continue
-            antes, depois = texto[ini_linha:d.inicio], texto[d.fim:fim_linha]
-            if (antes.strip() and not antes.endswith("  ")) or (depois.strip() and not depois.startswith("  ")) \
-                    or not (antes.strip() or depois.strip()):
+            # O que vem antes e depois do nome na linha: vazio, ou separado dele por dois espaços.
+            antes_vazio = _SO_BRANCOS.fullmatch(texto, ini_linha, d.inicio) is not None
+            depois_vazio = _SO_BRANCOS.fullmatch(texto, d.fim, fim_linha) is not None
+            if (not antes_vazio and not (d.inicio - 2 >= ini_linha and texto.startswith("  ", d.inicio - 2))) \
+                    or (not depois_vazio and not texto.startswith("  ", d.fim, fim_linha)) \
+                    or (antes_vazio and depois_vazio):
                 continue
             vistos.add(d.inicio)
             coluna = d.inicio - ini_linha
-            proxima = texto[fim_linha + 1:texto.find("\n", fim_linha + 1) if "\n" in texto[fim_linha + 1:] else None]
+            fim_proxima = texto.find("\n", fim_linha + 1)
+            proxima = texto[fim_linha + 1:fim_proxima if fim_proxima >= 0 else None]
             if len(proxima) <= coluna or proxima[:coluna].strip() or proxima[coluna].isspace():
                 continue
             celula = _CELULA_ALINHADA.match(proxima, coluna)
@@ -1791,9 +1877,10 @@ class ReconhecedorNomesContexto:
         """
         pn, sn = prenomes(), sobrenomes()
         saida: list[Deteccao] = []
+        identificador_na_linha: dict[int, bool] = {}
         for m in _NOME_INVERTIDO.finditer(texto):
             ini_linha = texto.rfind("\n", 0, m.start()) + 1
-            if not _INICIO_DE_ITEM.search(texto[ini_linha:m.start()]):
+            if not _inicio_de_item(texto, ini_linha, m.start()):
                 continue
             sobrenomes_ = [dobrar(p) for p in m.group("sobrenome").split() if dobrar(p) not in CONECTORES]
             if any(len(p) < 3 or p in NAO_INICIAM_NOME or p in PALAVRAS_COMUNS or p in _NUCLEOS_INSTITUICAO
@@ -1812,9 +1899,11 @@ class ReconhecedorNomesContexto:
                 if any(d in NAO_INICIAM_NOME or d in PALAVRAS_COMUNS
                        or not (d in pn or d in sn or _forma_de_nome(d, rigorosa=False)) for d in dobradas):
                     continue
-                fim_linha = texto.find("\n", m.end())
-                linha = texto[ini_linha:fim_linha if fim_linha >= 0 else None]
-                if not _IDENTIFICADOR_NA_LINHA.search(linha):
+                if ini_linha not in identificador_na_linha:
+                    fim_linha = texto.find("\n", m.end())
+                    identificador_na_linha[ini_linha] = _IDENTIFICADOR_NA_LINHA.search(
+                        texto, ini_linha, fim_linha if fim_linha >= 0 else len(texto)) is not None
+                if not identificador_na_linha[ini_linha]:
                     if prenomes_.split()[0].isupper() and dobradas[0] not in pn:
                         continue
                     if not any(d in pn or d in sn for d in dobradas):

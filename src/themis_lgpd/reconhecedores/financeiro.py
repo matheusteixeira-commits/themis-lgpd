@@ -19,7 +19,10 @@ from .base import ANTES_NUM, CONTEXTUAL, DEPOIS_NUM, Deteccao, Padrao, Reconhece
 from .documentos import ColunasIdentificadoras
 
 #: Indicação opcional de número: "nº", "n.", "número", "de número".
-_NUM = r"(?:(?:de\s+)?n(?:[º°o]|úm(?:ero)?|um(?:ero)?)?\.?\s*)?"
+#: Os ``\s*+`` possessivos não mudam os achados (nada do que vem depois começa por espaço) e evitam que o
+#: motor redistribua um trecho longo de espaços entre quantificadores vizinhos, o que tornava a busca
+#: quadrática no comprimento do trecho.
+_NUM = r"(?:(?:de\s+)?n(?:[º°o]|úm(?:ero)?|um(?:ero)?)?\.?\s*+)?"
 #: O número não pode vir logo após a designação de norma, edital ou contrato: números de atos
 #: públicos ("Lei nº 12.527/2011", "Edital 85/2009") devem permanecer visíveis, inclusive com a
 #: sigla do órgão emissor entre a designação e o número ("Resolução CONTRAN nº 619/2016",
@@ -30,7 +33,7 @@ _NAO_NORMA = (r"(?<!\b(?:lei|decreto|portaria|resolu[çc][ãa]o|instru[çc][ãa]
               r"(?:\s+(?-i:[A-Z][A-Za-z]*(?:/[A-Z][A-Za-z]*)*)){0,2}\s{1,3}(?:n[º°o.]*\s*)?)")
 #: Separador opcional entre a palavra-chave e o valor: "agência: 1234", "a conta é 5678", "o processo
 #: é o 123", "registrado sob o nº 123".
-_SEP = r"\s*(?:[:\-–]|\b(?:é|e|era|sendo)\b(?:\s+(?:o|a)\b)?|\bsob\s+o\b)?\s*"
+_SEP = r"\s*+(?:[:\-–]|\b(?:é|e|era|sendo)\b(?:\s+(?:o|a)\b)?|\bsob\s+o\b)?\s*+"
 
 #: Conta de ente público ou de entidade que recebe recursos públicos, publicada por dever de
 #: transparência: conta específica de convênio, parceria ou termo de fomento, conta de fundo, para
@@ -146,11 +149,15 @@ class _PadraoVizinhoDeVeiculo(Padrao):
 
     def detectar(self, texto: str) -> list[Deteccao]:
         saida = []
+        vizinhanca: dict[tuple[int, int], bool] = {}  # candidatos da mesma linha têm a mesma janela
         for d in super().detectar(texto):
             a = texto.rfind("\n", 0, max(0, texto.rfind("\n", 0, d.inicio))) + 1
             fim_linha = texto.find("\n", d.fim)
             b = len(texto) if fim_linha < 0 else texto.find("\n", fim_linha + 1)
-            if _PLACA_OU_CHASSI.search(texto, a, len(texto) if b < 0 else b):
+            janela = (a, len(texto) if b < 0 else b)
+            if janela not in vizinhanca:
+                vizinhanca[janela] = _PLACA_OU_CHASSI.search(texto, *janela) is not None
+            if vizinhanca[janela]:
                 saida.append(d)
         return saida
 

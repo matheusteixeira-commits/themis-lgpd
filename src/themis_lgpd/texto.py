@@ -116,6 +116,20 @@ def corrigir_encoding(texto: str) -> tuple[str, bool]:
     return texto, False
 
 
+def corrigir_trecho(texto: str) -> str:
+    """Corrige o mojibake de um trecho de um texto em que :func:`corrigir_encoding` o detectou.
+
+    Serve aos formatos em que o texto analisado é a junção de vários nós: cada nó é corrigido antes
+    da análise, e as posições das tarjas continuam correspondendo a eles.
+    """
+    if ftfy is None or not texto:
+        return texto
+    try:
+        return ftfy.fix_encoding(texto)
+    except Exception:  # pragma: no cover - falha na heurística não deve interromper a anonimização
+        return texto
+
+
 def _eh_letra(c: str) -> bool:
     return c.isalpha()
 
@@ -381,8 +395,11 @@ _ROTULOS_OCR = frozenset({
     "matricula", "nome", "numero", "mae", "mes", "municipio", "nascimento", "nascido", "nascida", "menor",
     "medico", "medica",
 })
-#: Palavra com "rn".
-_PALAVRA_RN = re.compile(r"(?<![\w])[^\W\d_]*[rR][nN][^\W\d_]*(?![\w])")
+#: Palavra: sequência máxima de letras. As que têm "rn" são escolhidas por :data:`_RN`; separar as duas
+#: buscas dá os mesmos achados de uma expressão única e evita que ela experimente cada posição de "rn"
+#: numa palavra longa, o que tornava a busca quadrática no comprimento da palavra.
+_PALAVRA = re.compile(r"(?<![\w])[^\W\d_]++(?![\w])")
+_RN = re.compile(r"[rR][nN]")
 
 
 @lru_cache(maxsize=1)
@@ -405,8 +422,10 @@ def _rn_lido_como_m(texto: str) -> dict[int, str]:
         return {}
     lexico = _lexico_ocr()
     trocas: dict[int, str] = {}
-    for m in _PALAVRA_RN.finditer(texto):
+    for m in _PALAVRA.finditer(texto):
         palavra = m.group()
+        if not _RN.search(palavra):
+            continue
         base = _sem_acento(palavra)
         if base in lexico:
             continue
@@ -576,21 +595,31 @@ def _corrigir_ocr_palavras(texto: str) -> str:
     return _ZERO_EM_PALAVRA.sub(troca, texto)
 
 
+@lru_cache(maxsize=4096)
+def _dobrar_caractere(c: str) -> str:
+    variante = c.translate(HOMOGLIFOS)
+    compativel = unicodedata.normalize("NFKC", variante)
+    if len(compativel) == 1:
+        variante = compativel
+    minus = variante.lower()
+    if len(minus) != 1:
+        minus = variante
+    base = unicodedata.normalize("NFD", minus)[:1]
+    return base if base else minus
+
+
 def dobrar(texto: str) -> str:
     """Converte para minúsculas e remove acentos, preservando o comprimento.
 
     Cada caractere de entrada produz exatamente um caractere de saída, o que permite usar as
-    posições do texto dobrado no texto original.
+    posições do texto dobrado no texto original. Como na normalização (ver :func:`normalizar`),
+    homóglifos cirílicos e gregos viram a letra latina e formas de compatibilidade de um só
+    caractere ("Ｘ", "º") viram a forma comum, para que variantes tipográficas de um valor coincidam.
 
     Example:
         >>> dobrar("São PAULO")
         'sao paulo'
     """
-    out = []
-    for c in texto:
-        minus = c.lower()
-        if len(minus) != 1:
-            minus = c
-        base = unicodedata.normalize("NFD", minus)[:1]
-        out.append(base if base else minus)
-    return "".join(out)
+    if texto.isascii():
+        return texto.lower()
+    return "".join(c.lower() if c < "\x80" else _dobrar_caractere(c) for c in texto)

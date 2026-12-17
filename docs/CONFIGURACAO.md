@@ -69,12 +69,19 @@ A regra de cada perfil por categoria está em [TIPOS_DE_DADOS.md](TIPOS_DE_DADOS
 | `THEMIS_USAR_NER` | `true` | `true` | Usa o modelo de linguagem no reconhecimento de nomes |
 | `THEMIS_MODELO_SPACY` | `pt_core_news_lg` | `pt_core_news_lg` | Pacote do modelo spaCy |
 | `THEMIS_CONFIG` | vazio | vazio | Arquivo `themis.toml` da configuração do órgão |
-| `THEMIS_PROCESSOS` | `1` | `1` | Processos de análise da API (`themis api --processos`); com mais de um, cada análise roda num processo de trabalho, com o próprio modelo (cerca de 1 GB por processo). A concorrência passa a ser o maior entre este valor e `THEMIS_CONCORRENCIA` |
-| `THEMIS_MAX_TAREFAS` | `20` | `2` | Tarefas assíncronas (`/v1/tarefas`) mantidas em memória ao mesmo tempo, incluídas as concluídas ainda não baixadas; acima disso, 503 |
+| `THEMIS_PROCESSOS` | `1` | `1` | Processos de análise da API (`themis api --processos`). A concorrência passa a ser o maior entre este valor e `THEMIS_CONCORRENCIA` |
+| `THEMIS_ISOLAR` | `true` | `true` | Cada análise da API, da interface e do lote roda num processo de trabalho, com o próprio modelo (cerca de 1 GB por processo), encerrado à força quando passa do tempo (`THEMIS_TIMEOUT_S`, `THEMIS_TAREFA_TIMEOUT_S`, `THEMIS_TIMEOUT_ARQUIVO_S`) ou da memória (`THEMIS_MEMORIA_MB`); a vaga volta na hora. `false` analisa no próprio processo, sem esses limites |
+| `THEMIS_MEMORIA_MB` | `4096` | `1400` | Memória máxima de um processo de trabalho, incluído o modelo de linguagem; acima dela, a análise é interrompida (422 na API, arquivo rejeitado no lote). Também o padrão de `--limite-memoria` na CLI |
+| `THEMIS_MAX_CELULAS` | `2000000` | `2000000` | Maior aba de planilha aceita (linhas × colunas, da coluna A); acima disso, o arquivo é recusado |
+| `THEMIS_MAX_PIXELS_DOCUMENTO` | `200000000` | `200000000` | Soma dos pixels das páginas de um TIFF ou das imagens analisadas de um documento; acima disso, o arquivo é recusado |
+| `THEMIS_PAGINAS_PARALELAS` | `2` | `2` | Páginas de PDF rasterizadas em paralelo (cada uma ocupa centenas de MB durante a composição) |
+| `THEMIS_TIMEOUT_ARQUIVO_S` | `1800` | `1800` | Tempo máximo de análise de cada arquivo na linha de comando (`--limite-tempo`) |
+| `THEMIS_MAX_TAREFAS` | `20` | `2` | Tarefas assíncronas (`/v1/tarefas`) mantidas em memória ao mesmo tempo, incluídas as concluídas ainda não baixadas; acima disso, 503. Cada cliente mantém no máximo metade; acima disso, 429 |
 | `THEMIS_TAREFA_TTL_S` | `900` | `900` | Tempo, em segundos, em que o resultado de uma tarefa concluída aguarda o download antes de ser apagado da memória; também o prazo, sem uso, de um resultado guardado para a revisão |
-| `THEMIS_MAX_RESULTADOS` | `20` | `10` | Resultados guardados em memória para a revisão na interface (`guardar` em `/v1/anonimizar` e `/v1/arquivos/anonimizar`); acima disso, o usado há mais tempo é apagado |
+| `THEMIS_MAX_RESULTADOS` | `20` | `10` | Resultados guardados em memória para a revisão na interface (`guardar` em `/v1/anonimizar` e `/v1/arquivos/anonimizar`); acima disso, é apagado o usado há mais tempo do cliente que guarda mais resultados |
 | `THEMIS_TAREFA_TIMEOUT_S` | `3600` | `300` | Tempo máximo de processamento de uma tarefa assíncrona, em segundos |
-| `THEMIS_SOFFICE` | vazio | vazio | Executável do LibreOffice usado para converter `.doc`, `.xls`, `.ppt` e `.rtf` (também na CLI). Vazio: procura no `PATH` e nos locais de instalação padrão |
+| `THEMIS_SOFFICE` | vazio | vazio | Executável do LibreOffice usado para converter `.doc`, `.xls`, `.ppt` e `.rtf` (também na CLI). Vazio: procura nas pastas absolutas do `PATH`, sem a pasta atual, e nos locais de instalação padrão |
+| `THEMIS_TESSERACT` | vazio | vazio | Executável do Tesseract usado no OCR (também na CLI). Vazio: procura nas pastas absolutas do `PATH`, sem a pasta atual, e no local de instalação padrão do Windows |
 
 Valores booleanos aceitam `1`, `true`, `sim`, `yes` e `on` (sem distinção de caixa) como verdadeiro;
 qualquer outro valor é falso. Valores numéricos inválidos são substituídos pelo padrão.
@@ -86,10 +93,11 @@ Os limites efetivamente aplicados por cada interface:
 | `THEMIS_MAX_CARACTERES` | Validação do campo `texto` | Campo de texto |
 | `THEMIS_MAX_MB` | Corpo e arquivo (413) | Envio de arquivo |
 | `THEMIS_MAX_PAGINAS` | Arquivos PDF | Arquivos PDF |
-| `THEMIS_LIMITE_REQ_MINUTO`, `THEMIS_CONCORRENCIA`, `THEMIS_TIMEOUT_S` | Sim | Não¹ |
+| `THEMIS_LIMITE_REQ_MINUTO`, `THEMIS_CONCORRENCIA`, `THEMIS_TIMEOUT_S` | Sim | Sim¹ |
 
-¹ Na interface, o limite de uso é de 40 análises por sessão por hora no modo de demonstração e 10.000
-fora dele. O limite por IP da demonstração pública é aplicado pelo proxy ([DEPLOY.md](DEPLOY.md)).
+¹ A interface usa a mesma API e está sujeita aos mesmos limites, por cliente (endereço de origem, ou
+`X-Forwarded-For` com `THEMIS_CONFIAR_PROXY`). Não há limite de análises por hora. Na demonstração
+pública, o proxy aplica também limites próprios ([DEPLOY.md](DEPLOY.md)).
 
 ## Variáveis da linha de comando
 

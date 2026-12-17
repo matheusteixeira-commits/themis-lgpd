@@ -79,8 +79,8 @@ LibreOffice instalado, DOC, XLS, PPT e RTF. Escolha os arquivos ou arraste-os pa
 
 Escolha os arquivos de uma vez e acione **Anonimizar N arquivos**. O resultado é um ZIP com:
 - os arquivos anonimizados (nomes de arquivo também analisados);
-- o manifesto `manifesto_anonimizacao.json`, com a situação, a contagem de dados tarjados e os SHA-256
-  de cada arquivo.
+- o manifesto `manifesto_anonimizacao.json`, com a situação, a contagem de dados tarjados e o SHA-256
+  de cada arquivo gerado.
 
 A tabela da tela mostra a situação de cada arquivo e o motivo dos que não puderam ser anonimizados. Para
 revisar trecho a trecho ou tarjar regiões, envie um arquivo por vez.

@@ -25,10 +25,13 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess  # noqa: S404 - executa apenas o LibreOffice, com argumentos fixos  # nosec B404
+import sys
 import tempfile
 import time
+from functools import lru_cache
 from pathlib import Path
 
+from ..executaveis import encerrar_grupo, procurar
 from . import ArquivoInvalido
 
 #: Formato gerado pela conversão de cada formato antigo.
@@ -72,7 +75,7 @@ def localizar_soffice() -> str | None:
     if configurado:
         return configurado if Path(configurado).is_file() else None
     for nome in ("soffice", "libreoffice"):
-        achado = shutil.which(nome)
+        achado = procurar(nome)
         if achado:
             return achado
     return next((str(p) for p in _LOCAIS_PADRAO if p.is_file()), None)
@@ -101,6 +104,43 @@ def tipo_ole(dados: bytes) -> str | None:
     return None
 
 
+#: Configuração do perfil temporário: links externos e campos não são atualizados ao abrir, conteúdo ativo
+#: e macros ficam desativados e links de origem não confiável são bloqueados. Chaves que a versão instalada
+#: não conhece são ignoradas pelo LibreOffice.
+_PERFIL_SEGURO = """<?xml version="1.0" encoding="UTF-8"?>
+<oor:items xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<item oor:path="/org.openoffice.Office.Common/Security/Scripting"><prop oor:name="MacroSecurityLevel" oor:op="fuse"><value>3</value></prop></item>
+<item oor:path="/org.openoffice.Office.Common/Security/Scripting"><prop oor:name="DisableActiveContent" oor:op="fuse"><value>true</value></prop></item>
+<item oor:path="/org.openoffice.Office.Common/Security/Scripting"><prop oor:name="BlockUntrustedRefererLinks" oor:op="fuse"><value>true</value></prop></item>
+<item oor:path="/org.openoffice.Office.Writer/Content/Update"><prop oor:name="Link" oor:op="fuse"><value>2</value></prop></item>
+<item oor:path="/org.openoffice.Office.Writer/Content/Update"><prop oor:name="Field" oor:op="fuse"><value>false</value></prop></item>
+<item oor:path="/org.openoffice.Office.Calc/Content/Update"><prop oor:name="Link" oor:op="fuse"><value>1</value></prop></item>
+</oor:items>
+"""
+
+#: Opções do processo da conversão: sessão própria (POSIX) ou grupo de processos próprio (Windows).
+_NOVA_SESSAO = ({"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if sys.platform == "win32"
+                else {"start_new_session": True})
+
+
+@lru_cache(maxsize=1)
+def _sem_rede() -> tuple[str, ...]:
+    """Prefixo que executa a conversão sem acesso à rede, quando o sistema permite (``unshare`` do Linux
+    com espaço de nomes de usuário); vazio nos demais casos."""
+    if not sys.platform.startswith("linux"):
+        return ()
+    unshare = procurar("unshare")
+    if unshare is None:
+        return ()
+    try:
+        ok = subprocess.run([unshare, "--net", "--map-root-user", "true"],  # noqa: S603  # nosec B603
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return ()
+    return (unshare, "--net", "--map-root-user") if ok.returncode == 0 else ()
+
+
 def converter(dados: bytes, origem: str) -> bytes:
     """Converte o arquivo para o formato aberto correspondente (ver :data:`DESTINOS`).
 
@@ -119,17 +159,27 @@ def converter(dados: bytes, origem: str) -> bytes:
         entrada = pasta / f"entrada.{origem}"
         entrada.write_bytes(dados)
         saida = pasta / "saida"
-        comando = [soffice, f"-env:UserInstallation={(pasta / 'perfil').as_uri()}", "--headless", "--invisible",
+        perfil = pasta / "perfil"
+        (perfil / "user").mkdir(parents=True)
+        (perfil / "user" / "registrymodifications.xcu").write_text(_PERFIL_SEGURO, encoding="utf-8")
+        comando = [*_sem_rede(), soffice, f"-env:UserInstallation={perfil.as_uri()}", "--headless", "--invisible",
                    "--norestore", "--nolockcheck", "--nodefault", "--nologo", "--convert-to", destino,
                    "--outdir", str(saida), str(entrada)]
         try:
-            subprocess.run(  # noqa: S603 - argumentos fixos, sem shell  # nosec B603
+            # Sessão própria: no tempo máximo, o grupo inteiro é encerrado (o soffice.bin sobrevive ao
+            # encerramento só do processo iniciado, que é um lançador).
+            processo = subprocess.Popen(  # noqa: S603 - argumentos fixos, sem shell  # nosec B603
                 comando, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                timeout=TEMPO_MAXIMO_S, check=False)
-        except subprocess.TimeoutExpired as erro:
-            raise ArquivoInvalido(f"A conversão do arquivo .{origem} pelo LibreOffice excedeu o tempo máximo.") from erro
+                **_NOVA_SESSAO)
         except OSError as erro:
             raise ArquivoInvalido("Não foi possível executar o LibreOffice para converter o arquivo.") from erro
+        try:
+            processo.wait(timeout=TEMPO_MAXIMO_S)
+        except subprocess.TimeoutExpired as erro:
+            raise ArquivoInvalido(f"A conversão do arquivo .{origem} pelo LibreOffice excedeu o tempo máximo.") from erro
+        finally:
+            encerrar_grupo(processo)
+            processo.wait()
         gerado = saida / f"entrada.{destino}"
         if not gerado.is_file() or gerado.stat().st_size == 0:
             raise ArquivoInvalido(f"O LibreOffice não conseguiu converter o arquivo .{origem}: ele pode estar "

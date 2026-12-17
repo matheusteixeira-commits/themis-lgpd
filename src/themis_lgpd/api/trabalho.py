@@ -140,6 +140,16 @@ def _carregar(sobrepor: dict) -> None:
         _CARGA_LIVRE.set()
 
 
+def preparar_processo(sobrepor: dict) -> None:
+    """Preparação de um processo de trabalho isolado (ver :mod:`themis_lgpd.isolamento`): carrega o modelo."""
+    global _ESTADO_MODELO
+    _ESTADO_MODELO = "carregando"
+    _CARGA_LIVRE.clear()
+    _carregar(sobrepor)
+    if _ESTADO_MODELO == "falhou":
+        raise RuntimeError("Falha ao carregar o modelo de linguagem.")
+
+
 def carregar_modelo_em_segundo_plano(sobrepor: dict) -> threading.Thread | None:
     """Carrega o modelo de linguagem numa thread, sem bloquear o início do serviço.
 

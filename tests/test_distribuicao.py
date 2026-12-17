@@ -58,7 +58,9 @@ def test_saude_so_consulta_enderecos_locais():
 def test_imagem_docker_usa_a_verificacao_e_dispensa_o_rapidocr():
     dockerfile = (RAIZ / "Dockerfile").read_text(encoding="utf-8")
     assert 'CMD ["themis", "saude"]' in dockerfile
-    assert "grep -vE '^(rapidocr|onnxruntime)=='" in dockerfile
+    assert "pip install --require-hashes --no-deps -r /tmp/imagem.lock" in dockerfile
+    imagem = (RAIZ / "requirements" / "imagem.lock").read_text(encoding="utf-8")
+    assert "\nrapidocr==" not in imagem and "\nonnxruntime==" not in imagem
 
 
 def test_composicao_inclui_a_api():

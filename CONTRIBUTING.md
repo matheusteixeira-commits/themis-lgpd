@@ -42,7 +42,8 @@ pytest --cov --cov-report=term-missing:skip-covered    # testes com cobertura
 ruff check src tests benchmark scripts                 # estilo e erros comuns
 bandit -q -r src -c pyproject.toml                     # análise de segurança
 python benchmark/sintetico.py --n 400 --minimo 0.99    # trava de regressão
-pip-audit -r requirements/producao.txt                 # vulnerabilidades em dependências
+python scripts/gerar_locks.py                          # arquivos com hash, depois de mudar producao.txt (requer uv)
+pip-audit --require-hashes --disable-pip -r requirements/producao.lock  # vulnerabilidades em dependências
 ```
 
 Os testes marcados como `lento` (OCR, PDFs grandes) podem ser excluídos durante o desenvolvimento com

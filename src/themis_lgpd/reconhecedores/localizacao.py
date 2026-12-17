@@ -21,7 +21,8 @@ ser tratado como endereço.
 
 from __future__ import annotations
 
-from functools import cache
+from bisect import bisect_left
+from functools import cache, lru_cache
 from importlib import resources
 
 import regex as re
@@ -437,6 +438,38 @@ def _bairro_depois(texto: str, d: Deteccao) -> int | None:
     return m.end()
 
 
+#: Um componente de :data:`_COMPONENTES_DEPOIS` (o padrão é a repetição dele).
+_UM_COMPONENTE = re.compile(
+    rf"{_ESPACO}*[,\-–]?{_ESPACO}*(?:(?:n[oa]|d[ao]){_ESPACO}+)?(?:{_COMPONENTE}|{_COMPONENTE_NOMEADO})", re.IGNORECASE)
+
+
+@lru_cache(maxsize=16)
+def _fins_de_componentes(texto: str) -> dict[int, int]:
+    return {}
+
+
+def _fim_dos_componentes(texto: str, pos: int) -> int:
+    """Fim de ``_COMPONENTES_DEPOIS.match(texto, pos)`` (``pos`` se não houver), um componente por vez.
+
+    Sem nada depois da repetição, o motor nunca volta atrás: cada componente é o primeiro que casa onde o
+    anterior terminou. Os fins já calculados são guardados por posição, e os endereços vizinhos de uma
+    mesma sequência de componentes não a percorrem de novo.
+    """
+    memoria = _fins_de_componentes(texto)
+    caminho = []
+    while pos not in memoria:
+        m = _UM_COMPONENTE.match(texto, pos)
+        if m is None or m.end() == pos:
+            memoria[pos] = pos
+            break
+        caminho.append(pos)
+        pos = m.end()
+    fim = memoria[pos]
+    for p in caminho:
+        memoria[p] = fim
+    return fim
+
+
 def _completar(texto: str, d: Deteccao) -> None:
     """Estende o endereço aos complementos vizinhos: bairro, lote, componentes, CEP e ponto de referência
     depois dele e ordem da via, lote, casa ou bairro imediatamente antes. Endereços de órgãos públicos não
@@ -446,9 +479,13 @@ def _completar(texto: str, d: Deteccao) -> None:
     while True:
         fim = _bairro_depois(texto, d)
         if fim is None:
-            m = (_CEP_DEPOIS.match(texto, d.fim) or _COMPONENTES_DEPOIS.match(texto, d.fim)
-                 or _REFERENCIA_DEPOIS.match(texto, d.fim) or _DESCRICAO_DEPOIS.match(texto, d.fim))
-            fim = m.end() if m else None
+            m = _CEP_DEPOIS.match(texto, d.fim)
+            componentes = _fim_dos_componentes(texto, d.fim) if m is None else d.fim
+            if m is None and componentes > d.fim:
+                fim = componentes
+            else:
+                m = m or _REFERENCIA_DEPOIS.match(texto, d.fim) or _DESCRICAO_DEPOIS.match(texto, d.fim)
+                fim = m.end() if m else None
         if fim is None or fim <= d.fim:
             break
         d.fim = fim
@@ -523,13 +560,18 @@ _FORA_DO_ENDERECO = re.compile(
 def _aparar_valor(texto: str, ini: int, fim: int) -> int:
     """Fim do valor de um campo de endereço sem os segmentos finais que não o integram (município, região
     administrativa do DF, UF, zona rural, território, país)."""
+    # Os separadores são localizados uma vez. Com ``fim`` menor, a busca de ``ini`` a ``fim`` acha os mesmos
+    # separadores que começam antes de ``fim`` (o último pode terminar antes, mas o segmento depois dele é
+    # vazio nos dois casos): basta o último que começa antes de ``fim``.
+    separadores = list(_SEPARADOR_SEGMENTO.finditer(texto, ini, fim))
+    inicios = [m.start() for m in separadores]
     while True:
         while fim > ini and texto[fim - 1] in " \t.;,":
             fim -= 1
-        separadores = list(_SEPARADOR_SEGMENTO.finditer(texto, ini, fim))
-        if not separadores:
+        k = bisect_left(inicios, fim)
+        if not k:
             return fim
-        m = separadores[-1]
+        m = separadores[k - 1]
         segmento = texto[m.end():fim]
         if not segmento or not (_FORA_DO_ENDERECO.match(segmento) or municipio_em(texto, m.end()) == fim
                                 or re.fullmatch(_CIDADE_UF, segmento, re.IGNORECASE) or _LOCALIDADES.fullmatch(segmento)):

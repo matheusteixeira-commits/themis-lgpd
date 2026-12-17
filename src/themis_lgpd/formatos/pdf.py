@@ -217,7 +217,8 @@ def _linhas_invertidas(chars: list[dict], x_off: float, y_off: float, largura: f
     girados = []
     for c in chars:
         x0, top, x1, bottom = girar(c["x0"] - x_off, c["top"] - y_off, c["x1"] - x_off, c["bottom"] - y_off)
-        girados.append({**c, "x0": x0, "x1": x1, "top": top, "bottom": bottom, "doctop": top, "upright": True})
+        girados.append({**c, "x0": x0, "x1": x1, "top": top, "bottom": bottom, "doctop": top, "upright": True,
+                        "themis_desenho": girar(*_caixa_desenhada(c, x_off, y_off))})
     palavras = sorted(extract_words(girados, return_chars=True, x_tolerance=1.5, y_tolerance=2),
                       key=lambda w: (round(w["top"] / 3), w["x0"]))
     linhas: list[list[dict]] = []
@@ -226,9 +227,11 @@ def _linhas_invertidas(chars: list[dict], x_off: float, y_off: float, largura: f
             linhas[-1].append(w)
         else:
             linhas.append([w])
-    return [[(w["text"], girar(w["x0"], w["top"], w["x1"], w["bottom"]),
-              [girar(c["x0"], c["top"], c["x1"], c["bottom"]) for c in w.get("chars", [])])
-             for w in sorted(linha, key=lambda w: w["x0"])]
+    def palavra(w: dict) -> Palavra:
+        cxs = [girar(*_caixa_desenhada(c)) for c in w.get("chars", [])]
+        return w["text"], _envolvente(girar(w["x0"], w["top"], w["x1"], w["bottom"]), cxs), cxs
+
+    return [[palavra(w) for w in sorted(linha, key=lambda w: w["x0"])]
             for linha in sorted(linhas, key=lambda linha: linha[0]["top"])]
 
 
@@ -260,7 +263,7 @@ def _grupos_de_palavra(coluna: list[dict], de_baixo_para_cima: bool) -> list[lis
 
 def _palavra_vertical(grupo: list[dict], x_off: float, y_off: float) -> Palavra:
     """Palavra com a caixa de cada caractere e a caixa que as envolve."""
-    caixas = [(c["x0"] - x_off, c["top"] - y_off, c["x1"] - x_off, c["bottom"] - y_off) for c in grupo]
+    caixas = [_caixa_desenhada(c, x_off, y_off) for c in grupo]
     uniao = (min(c[0] for c in caixas), min(c[1] for c in caixas), max(c[2] for c in caixas),
              max(c[3] for c in caixas))
     return "".join(c["text"] for c in grupo), uniao, caixas
@@ -303,6 +306,59 @@ def _intersecta(a: Caixa, b: Caixa) -> bool:
 
 
 # ---------------------------------------------------------------------------- extração
+def _ampliar_pelo_desenho(doc_pdfium, indice: int, chars: list[dict]) -> None:
+    """Amplia a caixa de cada caractere com a do glifo que o PDFium desenha.
+
+    A altura da caixa calculada pelo pdfminer vem das métricas declaradas no descritor da fonte
+    (``/Descent``), que podem não corresponder ao desenho; o PDFium, que rasteriza a página, calcula a
+    caixa pelo próprio glifo. Os caracteres das duas extrações são associados pela origem (posição no
+    texto da página), que não depende da fonte. A união das duas fica em ``c["themis_desenho"]`` e serve só às
+    tarjas: o agrupamento em palavras continua usando as caixas do pdfminer.
+    """
+    import ctypes
+
+    import pypdfium2.raw as raw
+
+    pagina = doc_pdfium[indice]
+    texto = pagina.get_textpage()
+    try:
+        grade: dict[tuple[int, int], list[tuple[float, ...]]] = {}
+        x, y = ctypes.c_double(), ctypes.c_double()
+        for k in range(texto.count_chars()):
+            if raw.FPDFText_IsGenerated(texto.raw, k) or not raw.FPDFText_GetCharOrigin(texto.raw, k, x, y):
+                continue
+            esquerda, base, direita, topo = texto.get_charbox(k)
+            if direita > esquerda and topo > base:
+                grade.setdefault((round(x.value), round(y.value)), []).append(
+                    (x.value, y.value, esquerda, base, direita, topo))
+    finally:
+        texto.close()
+        pagina.close()
+    for c in chars:
+        matriz = c.get("matrix")
+        if not matriz:
+            continue
+        ox, oy = matriz[4], matriz[5]
+        perto = min((v for dx in (-1, 0, 1) for dy in (-1, 0, 1) for v in grade.get((round(ox) + dx, round(oy) + dy), ())),
+                    key=lambda v: (v[0] - ox) ** 2 + (v[1] - oy) ** 2, default=None)
+        if perto is None or abs(perto[0] - ox) > 0.75 or abs(perto[1] - oy) > 0.75:
+            continue
+        _, _, esquerda, base, direita, topo = perto
+        c["themis_desenho"] = (min(c["x0"], esquerda), c["top"] - max(0.0, topo - c["y1"]),
+                               max(c["x1"], direita), c["bottom"] + max(0.0, c["y0"] - base))
+
+
+def _caixa_desenhada(c: dict, x_off: float = 0.0, y_off: float = 0.0) -> Caixa:
+    """Caixa do caractere para a tarja (ver :func:`_ampliar_pelo_desenho`), deslocada pela origem da página."""
+    x0, top, x1, bottom = c.get("themis_desenho") or (c["x0"], c["top"], c["x1"], c["bottom"])
+    return x0 - x_off, top - y_off, x1 - x_off, bottom - y_off
+
+
+def _envolvente(caixa: Caixa, caixas: list[Caixa]) -> Caixa:
+    return (min([caixa[0], *(c[0] for c in caixas)]), min([caixa[1], *(c[1] for c in caixas)]),
+            max([caixa[2], *(c[2] for c in caixas)]), max([caixa[3], *(c[3] for c in caixas)]))
+
+
 def _extrair(pdf_bytes: bytes, limite_paginas: int, ocr: bool, avisos: list[str]) -> list[Pagina]:
     """Extrai o texto de todas as páginas, com OCR onde a camada de texto não é suficiente."""
     import pdfplumber
@@ -329,14 +385,16 @@ def _extrair(pdf_bytes: bytes, limite_paginas: int, ocr: bool, avisos: list[str]
             x_off, y_off = page.bbox[0], page.bbox[1]
             pag = Pagina(i, float(page.width), float(page.height), int(page.rotation or 0) % 360)
             chars = page.chars
+            if chars:
+                doc_pdfium = doc_pdfium or pdfium.PdfDocument(pdf_bytes)
+                _ampliar_pelo_desenho(doc_pdfium, i, chars)
             horizontais = page.filter(lambda o: o.get("object_type") != "char" or (o.get("upright", True)
                                                                                  and not _invertido(o)))
             palavras: list[Palavra] = []
             for w in horizontais.extract_words(keep_blank_chars=False, use_text_flow=False, return_chars=True,
                                                x_tolerance=1.5, y_tolerance=2):
-                caixa = (w["x0"] - x_off, w["top"] - y_off, w["x1"] - x_off, w["bottom"] - y_off)
-                cxs = [(c["x0"] - x_off, c["top"] - y_off, c["x1"] - x_off, c["bottom"] - y_off)
-                       for c in w.get("chars", [])]
+                cxs = [_caixa_desenhada(c, x_off, y_off) for c in w.get("chars", [])]
+                caixa = _envolvente((w["x0"] - x_off, w["top"] - y_off, w["x1"] - x_off, w["bottom"] - y_off), cxs)
                 palavras.append((w["text"], caixa, cxs))
             if palavras:
                 pag.segmentos.append(_montar_segmento(palavras, "texto"))
@@ -475,11 +533,13 @@ def _imagem_compacta(img):
     """
     import zlib
 
-    import numpy as np
+    from PIL import ImageChops
 
-    arr = np.asarray(img, dtype=np.int16)
-    cinza = (int(np.abs(arr[..., 0] - arr[..., 1]).max()) <= _TOLERANCIA_CINZA
-             and int(np.abs(arr[..., 1] - arr[..., 2]).max()) <= _TOLERANCIA_CINZA)
+    # Diferença absoluta entre canais, em 8 bits, sem copiar a página inteira para 16 bits.
+    r, g, b = img.split()
+    cinza = (ImageChops.difference(r, g).getextrema()[1] <= _TOLERANCIA_CINZA
+             and ImageChops.difference(g, b).getextrema()[1] <= _TOLERANCIA_CINZA)
+    del r, g, b
     base = img.convert("L") if cinza else img
     jpeg = io.BytesIO()
     base.save(jpeg, "JPEG", quality=_QUALIDADE_JPEG, optimize=True)
@@ -507,8 +567,11 @@ def _jpeg_sem_ascii85(pagina) -> None:
             fluxo.write(jpeg, filter=pikepdf.Name.DCTDecode)
 
 
-#: Páginas rasterizadas em paralelo (e, portanto, imagens de página em memória ao mesmo tempo).
-_PAGINAS_EM_PARALELO = max(1, min(4, (os.cpu_count() or 2) - 1))
+#: Páginas rasterizadas em paralelo (e, portanto, imagens de página em memória ao mesmo tempo). O padrão
+#: é no máximo 2: num contêiner com cota de CPU, ``os.cpu_count()`` informa as CPUs do hospedeiro, e cada
+#: página em composição ocupa centenas de MB. Configurável por ``THEMIS_PAGINAS_PARALELAS``.
+_PAGINAS_EM_PARALELO = max(1, int(os.environ.get("THEMIS_PAGINAS_PARALELAS", "") or
+                                  min(2, max(1, (os.cpu_count() or 2) - 1))))
 
 
 def _rasterizar_paginas(doc_pdfium, paginas: list[Pagina]) -> dict[int, bytes]:
@@ -576,12 +639,13 @@ def _pagina_rasterizada(img, pag: Pagina) -> bytes:
 
 
 # ---------------------------------------------------------------------------- saneamento
-# Entradas do catálogo que podem conter dados pessoais ou executar ações ao abrir o arquivo.
-_CHAVES_RAIZ = ("/Metadata", "/Names", "/OpenAction", "/AA", "/AcroForm", "/Outlines", "/StructTreeRoot",
-                "/MarkInfo", "/PieceInfo", "/Threads", "/SpiderInfo", "/URI", "/Perms", "/Collection", "/Dests",
-                "/OCProperties", "/Legal", "/AF", "/DSS")
-# Entradas de página com o mesmo risco (anotações e comentários, miniaturas, ações, metadados).
-_CHAVES_PAGINA = ("/Annots", "/AA", "/Thumb", "/PieceInfo", "/Metadata", "/B", "/StructParents", "/AF")
+#: Entradas mantidas no catálogo e nas páginas; todas as demais são removidas, inclusive chaves fora da
+#: norma, que um leitor não exibe mas que guardam texto qualquer. Saem também ações ao abrir, formulários,
+#: anotações, miniaturas, metadados, estrutura de tags e anexos; sumário e links são regravados depois.
+_CHAVES_RAIZ_MANTIDAS = frozenset({"/Type", "/Pages", "/Version", "/Extensions", "/PageLayout", "/PageMode",
+                                   "/ViewerPreferences", "/Lang", "/OutputIntents"})
+_CHAVES_PAGINA_MANTIDAS = frozenset({"/Type", "/Parent", "/Resources", "/MediaBox", "/CropBox", "/BleedBox",
+                                     "/TrimBox", "/ArtBox", "/Contents", "/Rotate", "/Group", "/UserUnit", "/Tabs"})
 
 
 def _preparar(dados: bytes, avisos: list[str]) -> bytes:
@@ -644,12 +708,12 @@ def _sanear(pdf, geradas: frozenset[int] = frozenset()) -> None:
     if "/Info" in pdf.trailer:
         del pdf.trailer["/Info"]
     raiz = pdf.Root
-    for chave in _CHAVES_RAIZ:
-        if chave in raiz:
+    for chave in list(raiz.keys()):
+        if chave not in _CHAVES_RAIZ_MANTIDAS:
             del raiz[chave]
     for page in pdf.pages:
-        for chave in _CHAVES_PAGINA:
-            if chave in page.obj:
+        for chave in list(page.obj.keys()):
+            if chave not in _CHAVES_PAGINA_MANTIDAS:
                 del page.obj[chave]
     for obj in pdf.objects:
         if isinstance(obj, pikepdf.Dictionary | pikepdf.Stream):

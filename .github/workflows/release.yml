@@ -13,6 +13,7 @@ on:
       - "pyproject.toml"
       - "Dockerfile"
       - "requirements/producao.txt"
+      - "requirements/*.lock"
       - "src/themis_lgpd/_versao.py"
       - "frontend/package.json"
       - "frontend/package-lock.json"
@@ -81,7 +82,8 @@ jobs:
       - name: SBOM (CycloneDX) do pacote com as dependências de produção
         run: |
           python -m venv /tmp/sbom
-          /tmp/sbom/bin/pip install -q -r requirements/producao.txt dist/*.whl
+          /tmp/sbom/bin/pip install -q --require-hashes --no-deps -r requirements/producao.lock
+          /tmp/sbom/bin/pip install -q --no-deps dist/*.whl
           cyclonedx-py environment /tmp/sbom/bin/python --output-format JSON --output-file dist/themis-lgpd.cdx.json
           python -c "import json; d = json.load(open('dist/themis-lgpd.cdx.json')); print(len(d['components']), 'componentes no SBOM')"
       - name: Resumos SHA-256 publicados com a versão

@@ -123,8 +123,11 @@ docker compose --profile api up -d
 O serviço fica acessível na rede interna da composição e no próprio servidor (`127.0.0.1:8000`), para
 integração com sistemas do órgão instalados na mesma máquina, com as mesmas restrições do serviço da
 interface (sistema de arquivos somente leitura, sem capabilities, limites de memória e processos). A
-verificação de saúde da imagem (`themis saude`) consulta a API e a interface. Para análises em
-paralelo, defina `THEMIS_PROCESSOS` (cerca de 1 GB de memória por processo; ajuste `mem_limit`).
+verificação de saúde da imagem (`themis saude`) consulta a API e a interface. Cada vaga de análise
+(`THEMIS_CONCORRENCIA`, ou `THEMIS_PROCESSOS` se maior) é um processo de trabalho com o próprio modelo:
+cerca de 1 GB por vaga, mais a memória da análise, limitada por `THEMIS_MEMORIA_MB`. Mantenha
+`mem_limit` acima de vagas × `THEMIS_MEMORIA_MB` mais cerca de 200 MB (o processo da API). Na demonstração
+(2 vagas de 1400 MB), isso dá os 3 GB da composição.
 
 Para publicar a API pelo proxy, acrescente ao Caddyfile, antes do `reverse_proxy themis:8501` (que
 passa a ficar dentro de um bloco `handle`):
@@ -141,8 +144,8 @@ informado pelo Caddy em `X-Forwarded-For`. Ver [API.md](API.md).
 ## Uso interno sem demonstração
 
 Para uso dentro de uma organização, defina `THEMIS_DEMO=false` no `.env`. Com o modo de demonstração
-desligado, ficam disponíveis o modo HMAC e o relatório interno com valores, e o limite de análises por
-sessão deixa de ser 40 por hora. A composição repassa `THEMIS_MAX_MB`, `THEMIS_MAX_PAGINAS` e
-`THEMIS_MAX_CARACTERES` com os valores da demonstração (5 MB, 10 páginas, 20 mil caracteres) quando
-não estão definidos no `.env`: defina-os explicitamente e ajuste `max_size` em `request_body` no
-Caddyfile para o novo tamanho de arquivo.
+desligado, ficam disponíveis o modo HMAC e o relatório interno com valores, e os limites padrão de
+tarefas, resultados guardados e memória passam aos de uso interno ([CONFIGURACAO.md](CONFIGURACAO.md)).
+A composição repassa `THEMIS_MAX_MB`, `THEMIS_MAX_PAGINAS` e `THEMIS_MAX_CARACTERES` com os valores
+da demonstração (5 MB, 10 páginas, 20 mil caracteres) quando não estão definidos no `.env`: defina-os
+explicitamente e ajuste `max_size` em `request_body` no Caddyfile para o novo tamanho de arquivo.

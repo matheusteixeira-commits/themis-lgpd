@@ -42,6 +42,10 @@ class ImagemInvalida(ValueError):
     """A estrutura da imagem não pôde ser interpretada."""
 
 
+class ImagemGrandeDemais(ImagemInvalida):
+    """Imagem acima dos limites de pixels ou de páginas."""
+
+
 # ---------------------------------------------------------------------------- JPEG
 def _segmentos_jpeg(dados: bytes):
     """Percorre os segmentos de um JPEG.
@@ -212,16 +216,16 @@ def _blocos_gif(dados: bytes):
 
 
 def _manter_gif(tipo: str) -> bool:
+    """Mantém a imagem, o controle de quadro (``f9``) e a extensão de animação; nenhuma outra extensão
+    (comentários, texto simples, dados de aplicativos)."""
     if not tipo.startswith("extensao:"):
         return True
     _, rotulo, aplicativo = tipo.split(":", 2)
-    if rotulo == "fe":
-        return False
-    return rotulo != "ff" or aplicativo.encode("latin-1") in _GIF_ANIMACAO
+    return rotulo == "f9" or (rotulo == "ff" and aplicativo.encode("latin-1") in _GIF_ANIMACAO)
 
 
 def limpar_gif(dados: bytes) -> bytes:
-    """GIF sem comentários e sem extensões de aplicativo além da de animação."""
+    """GIF sem comentários, sem texto simples e sem extensões de aplicativo além da de animação."""
     return b"".join(bloco for tipo, bloco in _blocos_gif(dados) if _manter_gif(tipo))
 
 
@@ -237,31 +241,94 @@ def _blocos_webp(dados: bytes):
         i = fim
 
 
+#: Blocos de WebP que descrevem a imagem; os demais (EXIF, XMP, blocos desconhecidos) são removidos.
+_WEBP_MANTER = frozenset({b"VP8 ", b"VP8L", b"VP8X", b"ALPH", b"ANIM", b"ANMF", b"ICCP"})
+
+
 def limpar_webp(dados: bytes) -> bytes:
-    """WebP sem os blocos EXIF e XMP, com o cabeçalho VP8X atualizado."""
+    """WebP só com os blocos da imagem, com o cabeçalho VP8X atualizado."""
     blocos = []
     for tipo, bloco in _blocos_webp(dados):
         if tipo == b"VP8X":
             bloco = bloco[:8] + bytes([bloco[8] & ~0x0C]) + bloco[9:]  # sem as indicações de EXIF (0x08) e XMP (0x04)
-        if tipo not in (b"EXIF", b"XMP "):
+        if tipo in _WEBP_MANTER:
             blocos.append(bloco)
     corpo = b"WEBP" + b"".join(blocos)
     return b"RIFF" + struct.pack("<I", len(corpo)) + corpo
 
 
+# ---------------------------------------------------------------------------- BMP
+def limpar_bmp(dados: bytes) -> bytes:
+    """BMP regravado só com os pixels: dados depois da imagem e perfis de cor embutidos não são copiados.
+
+    Raises:
+        ImagemGrandeDemais: Pixels acima do limite.
+    """
+    from PIL import Image
+
+    from . import ArquivoInvalido
+    from .imagem import MAX_PIXELS, conferir_pixels
+
+    Image.MAX_IMAGE_PIXELS = MAX_PIXELS
+    try:
+        original = Image.open(io.BytesIO(dados))
+    except Image.DecompressionBombError as erro:
+        raise ImagemGrandeDemais("Imagem BMP acima do limite de pixels.") from erro
+    with original:
+        try:
+            conferir_pixels(original.size)
+        except ArquivoInvalido as erro:
+            raise ImagemGrandeDemais(str(erro)) from erro
+        modo = original.mode if original.mode in ("1", "L", "P", "RGB", "RGBA") else "RGB"
+        pixels = original.convert(modo)
+        saida = io.BytesIO()
+        pixels.save(saida, "BMP")
+    return saida.getvalue()
+
+
 # ---------------------------------------------------------------------------- TIFF
+#: Páginas aceitas num TIFF incorporado a um documento (o TIFF avulso tem o limite de páginas do pedido).
+MAX_PAGINAS_TIFF = 500
+
+
 def limpar_tiff(dados: bytes) -> bytes:
-    """TIFF regravado apenas com os pixels de cada página (compressão sem perdas)."""
+    """TIFF regravado apenas com os pixels de cada página (compressão sem perdas).
+
+    As páginas são convertidas e gravadas uma a uma, sem manter todas em memória.
+
+    Raises:
+        ImagemGrandeDemais: Páginas ou pixels acima dos limites.
+    """
     from PIL import Image, ImageSequence
 
-    with Image.open(io.BytesIO(dados)) as original:
-        paginas = []
-        for quadro in ImageSequence.Iterator(original):
-            modo = quadro.mode if quadro.mode in ("1", "L", "RGB", "RGBA", "CMYK") else "RGB"
-            pixels = quadro.convert(modo)
-            paginas.append(Image.frombytes(modo, pixels.size, pixels.tobytes()))
-    saida = io.BytesIO()
-    paginas[0].save(saida, format="TIFF", save_all=True, append_images=paginas[1:], compression="tiff_deflate")
+    from . import ArquivoInvalido
+    from .imagem import MAX_PIXELS, conferir_pixels
+
+    Image.MAX_IMAGE_PIXELS = MAX_PIXELS
+    try:
+        original = Image.open(io.BytesIO(dados))
+    except Image.DecompressionBombError as erro:
+        raise ImagemGrandeDemais("Imagem TIFF acima do limite de pixels.") from erro
+    with original:
+        if getattr(original, "n_frames", 1) > MAX_PAGINAS_TIFF:
+            raise ImagemGrandeDemais(f"Imagem TIFF com mais de {MAX_PAGINAS_TIFF} páginas.")
+        try:
+            total = 0
+            for quadro in ImageSequence.Iterator(original):
+                total = conferir_pixels(quadro.size, total)
+        except ArquivoInvalido as erro:
+            raise ImagemGrandeDemais(str(erro)) from erro
+
+        def paginas():
+            for quadro in ImageSequence.Iterator(original):
+                modo = quadro.mode if quadro.mode in ("1", "L", "RGB", "RGBA", "CMYK") else "RGB"
+                pixels = quadro.convert(modo)
+                yield Image.frombytes(modo, pixels.size, pixels.tobytes())
+
+        sequencia = paginas()
+        primeira = next(sequencia)
+        saida = io.BytesIO()
+        primeira.save(saida, format="TIFF", save_all=True, append_images=sequencia, compression="tiff_deflate")
     return saida.getvalue()
 
 
@@ -284,10 +351,16 @@ def limpar_jp2(dados: bytes) -> bytes:
     while i + 8 <= len(dados):
         tamanho = struct.unpack(">I", dados[i:i + 4])[0]
         tipo = dados[i + 4:i + 8]
+        cabecalho = 8
         if tamanho == 1:
-            tamanho = struct.unpack(">Q", dados[i + 8:i + 16])[0]
+            if i + 16 > len(dados):
+                raise ImagemInvalida("Caixa JPEG 2000 truncada.")
+            tamanho, cabecalho = struct.unpack(">Q", dados[i + 8:i + 16])[0], 16
         elif tamanho == 0:
             tamanho = len(dados) - i
+        # O comprimento declarado cobre ao menos o cabeçalho e cabe no arquivo: o laço sempre avança.
+        if tamanho < cabecalho or i + tamanho > len(dados):
+            raise ImagemInvalida("Caixa JPEG 2000 com comprimento inválido.")
         if tipo in manter:
             saida.append(dados[i:i + tamanho])
         i += tamanho
@@ -320,7 +393,7 @@ def limpar_imagem(dados: bytes) -> bytes:
     """
     formato = formato_imagem(dados)
     limpadores = {"jpeg": limpar_jpeg, "png": limpar_png, "gif": limpar_gif, "webp": limpar_webp,
-                  "tiff": limpar_tiff}
+                  "tiff": limpar_tiff, "bmp": limpar_bmp}
     return limpadores[formato](dados) if formato in limpadores else dados
 
 
@@ -344,6 +417,8 @@ def limpar_imagens(partes: Mapping[str, bytes], nomes: Iterable[str]) -> dict[st
         if formato_imagem(partes[nome]):
             try:
                 novas[nome] = limpar_imagem(partes[nome])
+            except ImagemGrandeDemais as erro:
+                raise ArquivoInvalido(f"O documento contém uma imagem grande demais: {erro}") from erro
             except (ImagemInvalida, OSError, struct.error, IndexError) as erro:
                 raise ArquivoInvalido("O documento contém uma imagem corrompida.") from erro
     return novas
@@ -359,7 +434,7 @@ def metadados_restantes(dados: bytes) -> list[str]:
     if formato == "gif":
         return [t for t, _ in _blocos_gif(dados) if not _manter_gif(t)]
     if formato == "webp":
-        return [f"bloco {t.decode('latin-1').strip()}" for t, _ in _blocos_webp(dados) if t in (b"EXIF", b"XMP ")]
+        return [f"bloco {t.decode('latin-1').strip()}" for t, _ in _blocos_webp(dados) if t not in _WEBP_MANTER]
     if formato == "tiff":
         return _restantes_tiff(dados)
     return []
