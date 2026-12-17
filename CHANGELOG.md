@@ -20,6 +20,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
   JPEG 2000; escala da pré-visualização de páginas de PDF muito grandes; páginas de PDF em composição
   paralela (`THEMIS_PAGINAS_PARALELAS`); orçamento único de bytes, entradas e profundidade para ZIPs
   e e-mails aninhados; caminhos de entrada de ZIP; corpo de requisição sem `Content-Length`.
+- Análise de texto com custo proporcional ao tamanho em entradas longas ou repetitivas: consultas a
+  detecções já aceitas, verificações do começo da linha, sequências de nomes, endereços e valores,
+  tabelas e expressões passam a examinar cada trecho uma vez. O modelo de linguagem recebe os
+  trechos sem espaço em partes de até 256 caracteres. Os achados não mudam.
 
 ## 1.1.2 — 2026-12-16
 
