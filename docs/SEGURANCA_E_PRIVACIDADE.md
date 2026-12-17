@@ -206,7 +206,8 @@ arquivo é convertido para DOCX, XLSX ou PPTX e passa por toda a limpeza daquele
 gerado fica no formato novo, com aviso. A conversão roda em processo separado, sem interface, com
 perfil de usuário temporário descartado ao final (macros não são habilitadas) e tempo máximo de 180
 segundos. Sem o LibreOffice, o arquivo é recusado com orientação. O executável é procurado em
-`THEMIS_SOFFICE`, no `PATH` e nos locais de instalação padrão do Windows e do macOS.
+`THEMIS_SOFFICE`, nas pastas absolutas do `PATH` (nunca na pasta atual; no Windows, só `.exe`) e nos
+locais de instalação padrão do Windows e do macOS. O Tesseract segue a mesma regra, com `THEMIS_TESSERACT`.
 
 **Cópia temporária em disco.** O LibreOffice só converte a partir de um arquivo: o original, ainda
 **sem tarja**, é gravado numa pasta `themis-conversao-*` dentro da pasta temporária do sistema

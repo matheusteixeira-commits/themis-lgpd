@@ -80,7 +80,8 @@ A regra de cada perfil por categoria está em [TIPOS_DE_DADOS.md](TIPOS_DE_DADOS
 | `THEMIS_TAREFA_TTL_S` | `900` | `900` | Tempo, em segundos, em que o resultado de uma tarefa concluída aguarda o download antes de ser apagado da memória; também o prazo, sem uso, de um resultado guardado para a revisão |
 | `THEMIS_MAX_RESULTADOS` | `20` | `10` | Resultados guardados em memória para a revisão na interface (`guardar` em `/v1/anonimizar` e `/v1/arquivos/anonimizar`); acima disso, é apagado o usado há mais tempo do cliente que guarda mais resultados |
 | `THEMIS_TAREFA_TIMEOUT_S` | `3600` | `300` | Tempo máximo de processamento de uma tarefa assíncrona, em segundos |
-| `THEMIS_SOFFICE` | vazio | vazio | Executável do LibreOffice usado para converter `.doc`, `.xls`, `.ppt` e `.rtf` (também na CLI). Vazio: procura no `PATH` e nos locais de instalação padrão |
+| `THEMIS_SOFFICE` | vazio | vazio | Executável do LibreOffice usado para converter `.doc`, `.xls`, `.ppt` e `.rtf` (também na CLI). Vazio: procura nas pastas absolutas do `PATH`, sem a pasta atual, e nos locais de instalação padrão |
+| `THEMIS_TESSERACT` | vazio | vazio | Executável do Tesseract usado no OCR (também na CLI). Vazio: procura nas pastas absolutas do `PATH`, sem a pasta atual, e no local de instalação padrão do Windows |
 
 Valores booleanos aceitam `1`, `true`, `sim`, `yes` e `on` (sem distinção de caixa) como verdadeiro;
 qualquer outro valor é falso. Valores numéricos inválidos são substituídos pelo padrão.

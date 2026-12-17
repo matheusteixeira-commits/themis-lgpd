@@ -26,6 +26,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
   trechos sem espaço em partes de até 256 caracteres. Os achados não mudam.
 - O manifesto do ZIP gerado não registra mais o SHA-256 dos arquivos originais, e o que vem depois do
   último ponto de um nome de arquivo só é tratado como extensão se tiver a forma de uma.
+- Tesseract e LibreOffice são procurados só nas pastas absolutas do `PATH`, fora da pasta atual (no
+  Windows, só arquivos `.exe`). Nova variável `THEMIS_TESSERACT` para indicar o executável do Tesseract.
 
 ## 1.1.2 — 2026-12-16
 

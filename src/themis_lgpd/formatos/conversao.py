@@ -29,6 +29,7 @@ import tempfile
 import time
 from pathlib import Path
 
+from ..executaveis import procurar
 from . import ArquivoInvalido
 
 #: Formato gerado pela conversão de cada formato antigo.
@@ -72,7 +73,7 @@ def localizar_soffice() -> str | None:
     if configurado:
         return configurado if Path(configurado).is_file() else None
     for nome in ("soffice", "libreoffice"):
-        achado = shutil.which(nome)
+        achado = procurar(nome)
         if achado:
             return achado
     return next((str(p) for p in _LOCAIS_PADRAO if p.is_file()), None)
