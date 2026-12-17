@@ -98,6 +98,21 @@ def _quebrar(trecho: re.Match) -> str:
     return "".join(caracteres)
 
 
+class _PalavrasDoDocumento(list):
+    """Lista das palavras-chave do documento (``NlpArtifacts.keywords``) com busca por conjunto.
+
+    O reforço por contexto do Presidio testa ``lema in keywords`` para cada achado; numa lista, cada teste
+    custa o tamanho do documento, e o total cresce com o quadrado dele. O conteúdo e a ordem não mudam.
+    """
+
+    def __init__(self, palavras):
+        super().__init__(palavras)
+        self._conjunto = frozenset(self)
+
+    def __contains__(self, palavra) -> bool:
+        return palavra in self._conjunto
+
+
 def _para_o_modelo(texto: str) -> str:
     """Cópia do texto para o modelo de linguagem, com os trechos sem espaço limitados a ``_TRECHO_MAXIMO``."""
     return _TRECHO_LONGO.sub(_quebrar, texto)
@@ -404,6 +419,9 @@ def analisar_textos(textos: Sequence[str], modelo: str | None, extras: Sequence[
     with _TRAVA_NLP:
         artefatos = [a for _, a in engine.nlp_engine.process_batch([_para_o_modelo(b[2]) for b in blocos], IDIOMA,
                                                                     batch_size=32)]
+    for art in artefatos:
+        if isinstance(getattr(art, "keywords", None), list):
+            art.keywords = _PalavrasDoDocumento(art.keywords)
     saida: list[list[B.Deteccao]] = [[] for _ in textos]
     for (i, desloc, parte), art in zip(blocos, artefatos):
         if not parte.strip():
