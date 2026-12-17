@@ -230,8 +230,10 @@ Depois de instalado, o Themis não faz nenhuma requisição de rede:
   texto com nome, e-mail e URLs, confirmando que nenhuma conexão é tentada.
 
 A única exceção é o reconhecedor GLiNER opcional (extra `ml`), que baixa o modelo do Hugging Face na
-primeira execução quando é explicitamente ativado. Para uso em ambiente isolado, baixe o modelo
-previamente e informe o caminho local em `reconhecedor_gliner(modelo=...)`.
+primeira execução quando é explicitamente ativado, numa revisão fixa. Para uso em ambiente isolado ou
+sensível, baixe e revise o modelo e o modelo-base que ele indica (o pacote `gliner` carrega o modelo-base
+com `trust_remote_code=True`), informe o caminho local em `reconhecedor_gliner(modelo=...)` e defina
+`HF_HUB_OFFLINE=1`.
 
 Para instalar em máquina sem internet, gere os pacotes em uma máquina com acesso e copie-os:
 

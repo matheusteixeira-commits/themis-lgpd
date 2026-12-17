@@ -382,8 +382,11 @@ legal; tipos desconhecidos são tratados como `DADO_PESSOAL` com prioridade 50.
 
 `themis_lgpd.integracoes.gliner.reconhecedor_gliner()` devolve um `GLiNERRecognizer` do Presidio
 configurado para os tipos do Themis. Requer `pip install "themis-lgpd[ml]"` (PyTorch) e baixa o modelo
-do Hugging Face na primeira execução; depois disso, executa localmente. É a única funcionalidade que
-acessa a internet, e somente quando usada explicitamente.
+do Hugging Face na primeira execução, numa revisão fixa conferida para a versão do Themis; depois
+disso, executa localmente. É a única funcionalidade que acessa a internet, e somente quando usada
+explicitamente. O pacote `gliner` carrega o modelo-base indicado pelo modelo com
+`trust_remote_code=True`, sem revisão fixa: em ambiente sensível, use uma cópia local revisada do
+modelo e do modelo-base, com `HF_HUB_OFFLINE=1`.
 
 ```python
 from themis_lgpd import Anonimizador
