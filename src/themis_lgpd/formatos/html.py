@@ -92,14 +92,27 @@ def _uri(conteudo: bytes, tipo: str | None) -> str:
     return f"data:image/{tipo or 'png'};base64,{base64.b64encode(conteudo).decode('ascii')}"
 
 
+#: Amostra de marcação usada para conferir se uma codificação declarada é compatível com ASCII.
+_MARCACAO = b'<meta charset="x">'
+
+
 def decodificar(dados: bytes) -> str:
-    """Texto da página: BOM ou ``charset`` declarado; senão UTF-8 e, por fim, Windows-1252."""
+    """Texto da página: BOM ou ``charset`` declarado; senão UTF-8 e, por fim, Windows-1252.
+
+    A declaração só vale para codificações compatíveis com ASCII: se ela pôde ser lida nos bytes, a
+    página não está em UTF-16 nem em outra codificação incompatível (o HTML trata ``utf-16`` declarado
+    sem BOM como UTF-8).
+    """
     if dados.startswith(b"\xef\xbb\xbf"):
         return dados[3:].decode("utf-8")
+    if dados.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return dados.decode("utf-16")
     declarado = re.search(rb"<meta[^>]+charset\s*=\s*[\"']?([\w-]+)", dados[:4096], re.IGNORECASE)
     if declarado:
         try:
-            return dados.decode(declarado.group(1).decode("ascii"))
+            nome = declarado.group(1).decode("ascii")
+            if _MARCACAO.decode(nome) == _MARCACAO.decode("ascii"):
+                return dados.decode(nome)
         except (LookupError, UnicodeDecodeError):
             pass
     try:
