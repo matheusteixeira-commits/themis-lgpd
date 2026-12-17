@@ -123,6 +123,15 @@ def _python_incorporavel(versao: str, cache: Path) -> Path:
     return arquivo
 
 
+def _bloco_do_lock(lock: Path, pacote: str) -> str:
+    """Linhas de um pacote (versão e hashes) no arquivo de dependências com hash."""
+    blocos = re.split(r"\n(?=[A-Za-z0-9])", lock.read_text(encoding="utf-8"))
+    bloco = next((b for b in blocos if re.match(rf"{re.escape(pacote)}==", b, re.IGNORECASE)), None)
+    if bloco is None:
+        raise SystemExit(f"{pacote} não está em {lock.name}: rode scripts/gerar_locks.py")
+    return bloco.strip() + "\n"
+
+
 def _pip(*args: str) -> None:
     subprocess.run([sys.executable, "-m", "pip", "--disable-pip-version-check", *args], check=True)  # noqa: S603  # nosec B603
 
@@ -159,9 +168,19 @@ def montar(saida: Path, compactar: bool = True) -> Path:
     rodas = saida / ".cache" / "rodas"
     if rodas.exists():
         shutil.rmtree(rodas)
-    _pip("wheel", "--no-deps", "--wheel-dir", str(rodas), str(RAIZ))
+    # Dependências com versão e hash fixados, transitivas incluídas (scripts/gerar_locks.py): um pacote
+    # trocado no índice interrompe a montagem. A roda do Themis é construída com o setuptools do mesmo
+    # arquivo, também conferido, sem isolamento de build.
+    lock = RAIZ / "requirements" / "producao.lock"
+    construcao = saida / ".cache" / "construcao.lock"
+    construcao.parent.mkdir(parents=True, exist_ok=True)
+    construcao.write_text(_bloco_do_lock(lock, "setuptools"), encoding="utf-8")
+    _pip("install", "--require-hashes", "--no-deps", "-r", str(construcao))
+    _pip("wheel", "--no-deps", "--no-build-isolation", "--wheel-dir", str(rodas), str(RAIZ))
     _pip("install", "--no-warn-script-location", "--no-compile", "--target", str(site),
-         "-r", str(RAIZ / "requirements" / "producao.txt"), MODELO, *[str(r) for r in rodas.glob("themis_lgpd-*.whl")])
+         "--require-hashes", "--no-deps", "-r", str(lock))
+    _pip("install", "--no-warn-script-location", "--no-compile", "--target", str(site), "--no-deps",
+         MODELO, *[str(r) for r in rodas.glob("themis_lgpd-*.whl")])
     # Fora do pacote: executáveis de console (o pacote usa os .bat) e bytecode compilado, que alongam os
     # caminhos sem uso em execução.
     shutil.rmtree(site / "bin", ignore_errors=True)

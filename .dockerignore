@@ -4,6 +4,6 @@
 !README.md
 !LICENSE
 !NOTICE
-!requirements/producao.txt
+!requirements/imagem.lock
 !src/
 src/**/__pycache__

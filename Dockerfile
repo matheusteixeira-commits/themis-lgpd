@@ -17,10 +17,12 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY requirements/producao.txt /tmp/producao.txt
-RUN grep -vE '^(rapidocr|onnxruntime)==' /tmp/producao.txt > /tmp/imagem.txt \
- && pip install -r /tmp/imagem.txt \
- && pip install "pt_core_news_lg @ https://github.com/explosion/spacy-models/releases/download/pt_core_news_lg-3.8.0/pt_core_news_lg-3.8.0-py3-none-any.whl#sha256=2561c9a72a938d37141e9694e1a36d25061a44ce7e4f3bad2d3fa3bb836191af"
+# Dependências com versão e hash fixados, transitivas incluídas (scripts/gerar_locks.py, a partir de
+# requirements/producao.txt, sem o RapidOCR e o ONNX Runtime): um pacote trocado no índice interrompe o build.
+COPY requirements/imagem.lock /tmp/imagem.lock
+RUN pip install --require-hashes --no-deps -r /tmp/imagem.lock \
+ && pip install --no-deps "pt_core_news_lg @ https://github.com/explosion/spacy-models/releases/download/pt_core_news_lg-3.8.0/pt_core_news_lg-3.8.0-py3-none-any.whl#sha256=2561c9a72a938d37141e9694e1a36d25061a44ce7e4f3bad2d3fa3bb836191af" \
+ && pip check
 
 COPY pyproject.toml README.md LICENSE NOTICE ./
 COPY src ./src
@@ -28,7 +30,8 @@ COPY src ./src
 # `npm ci && npm run build` em frontend/: sem ela, a imagem não teria o que servir em `themis interface`.
 RUN test -f src/themis_lgpd/web/estatico/index.html \
     || { echo "Interface não compilada: rode 'npm ci && npm run build' em frontend/ antes do docker build." >&2; exit 1; } \
- && pip install --no-deps . && rm -rf /app/src /tmp/producao.txt /tmp/imagem.txt
+# Sem isolamento de build: o setuptools usado é o do arquivo de dependências, com hash conferido.
+ && pip install --no-deps --no-build-isolation . && rm -rf /app/src /tmp/imagem.lock
 
 # Usuário sem privilégios; o sistema de arquivos pode (e deve) ser montado como somente leitura.
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin themis

@@ -13,6 +13,7 @@ on:
       - "scripts/empacotar_windows.py"
       - "scripts/verificar_pacote_windows.py"
       - "requirements/producao.txt"
+      - "requirements/producao.lock"
       - "frontend/package-lock.json"
       - "src/themis_lgpd/web/**"
   workflow_dispatch:

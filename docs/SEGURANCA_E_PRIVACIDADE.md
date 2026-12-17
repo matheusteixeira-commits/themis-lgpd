@@ -410,15 +410,19 @@ domínios externos e sem log de acesso. Ver [DEPLOY.md](DEPLOY.md).
 
 ## Cadeia de suprimentos
 
-- Dependências de produção fixadas em `requirements/producao.txt`, auditadas por `pip-audit` no CI e
-  atualizadas pelo Dependabot.
+- Dependências de produção fixadas em `requirements/producao.txt` e atualizadas pelo Dependabot. A imagem,
+  o pacote do Windows, o SBOM e os testes do CI instalam de `requirements/imagem.lock` e
+  `requirements/producao.lock`, gerados por `scripts/gerar_locks.py`: versão e hash de todas as
+  dependências, transitivas incluídas, conferidos na instalação (`--require-hashes`); o próprio Themis é
+  construído com o setuptools desses arquivos, sem isolamento de build. O CI confere que os arquivos
+  correspondem a `producao.txt` e roda o `pip-audit` sobre eles.
 - Ações do GitHub fixadas por hash de commit.
 - Imagem Docker com base fixada por digest, modelo spaCy verificado por hash SHA-256 e varredura pelo
   Trivy.
 - Varredura de segredos no histórico (gitleaks) e análise estática (bandit, ruff e CodeQL, com o
   conjunto `security-extended`); práticas do projeto avaliadas semanalmente pelo OpenSSF Scorecard.
-- Testes em Linux (Python 3.11 a 3.13), Windows e macOS, e com exatamente as versões de
-  `requirements/producao.txt`.
+- Testes em Linux (Python 3.11 a 3.13), Windows e macOS, e com exatamente as versões e os hashes de
+  `requirements/producao.lock`.
 - Publicação (`.github/workflows/release.yml`): SBOM CycloneDX do pacote e SPDX da imagem; PyPI por
   publicação confiável, sem token armazenado; imagem no GHCR assinada com cosign sem chave; atestados
   de proveniência SLSA do pacote e da imagem. Em pull requests que alteram o empacotamento, tudo é

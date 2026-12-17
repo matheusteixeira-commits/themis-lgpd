@@ -30,6 +30,9 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
   Windows, só arquivos `.exe`). Nova variável `THEMIS_TESSERACT` para indicar o executável do Tesseract.
 - Conversão pelo LibreOffice: perfil temporário sem atualização de links e campos e sem conteúdo ativo;
   no tempo máximo, todos os processos da conversão são encerrados; no Linux, sem rede quando possível.
+- A imagem Docker e o pacote do Windows instalam as dependências com versão e hash fixados, transitivas
+  incluídas (`requirements/imagem.lock` e `requirements/producao.lock`, gerados por
+  `scripts/gerar_locks.py`), e constroem o Themis sem isolamento de build.
 
 ## 1.1.2 — 2026-12-16
 
