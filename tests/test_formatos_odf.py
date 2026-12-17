@@ -72,7 +72,9 @@ def test_odt_link_com_dado_pessoal_neutralizado(odt):
 
 
 def test_odt_imagem_sem_metadados(odt):
-    foto = odf.entradas(odt.dados)["Pictures/foto.jpg"]
+    entradas = odf.entradas(odt.dados)
+    assert "Pictures/foto.jpg" not in entradas
+    foto = entradas["Pictures/imagem1.jpg"]
     assert metadados_restantes(foto) == []
 
 

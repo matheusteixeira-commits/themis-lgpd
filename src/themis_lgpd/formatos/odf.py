@@ -25,6 +25,8 @@ manifesto (``META-INF/manifest.xml``), metadados, configurações e imagens. O p
 from __future__ import annotations
 
 import io
+import posixpath
+import re
 import zipfile
 from dataclasses import dataclass
 
@@ -216,6 +218,43 @@ def _limpar_valores(celula) -> None:
         celula.set(q("calcext", "value-type"), "string")
 
 
+#: Destinos externos aceitos como URL; qualquer outro destino externo é caminho de arquivo.
+_URL = re.compile(r"^(?:https?|mailto|ftp|tel):", re.IGNORECASE)
+#: Pasta e prefixo dos nomes neutros dados às imagens.
+_PREFIXO_IMAGEM = "Pictures/imagem"
+
+
+def _remover_links_locais(raiz) -> int:
+    """Troca por ``#`` as referências a arquivos locais, cujo caminho costuma ter o nome do usuário."""
+    removidos = 0
+    for el in raiz.iter():
+        href = el.get(q("xlink", "href")) if isinstance(el.tag, str) else None
+        if href and not _interno(href) and not _URL.match(href.strip()):
+            el.set(q("xlink", "href"), "#")
+            removidos += 1
+    return removidos
+
+
+def _nomes_neutros(partes: list[str]) -> dict[str, str]:
+    """Nome neutro de cada imagem do pacote: o nome original costuma ser o do arquivo no computador do autor."""
+    renomear = {}
+    for parte in partes:
+        if parte.startswith("Pictures/") and not parte.endswith("/"):
+            extensao = posixpath.splitext(parte)[1]
+            extensao = extensao if re.fullmatch(r"\.[A-Za-z0-9]{1,5}", extensao) else ""
+            renomear[parte] = f"{_PREFIXO_IMAGEM}{len(renomear) + 1}{extensao}"
+    return renomear
+
+
+def _renomear_referencias(raiz, renomear: dict[str, str]) -> None:
+    alvos = {**renomear, **{"./" + antigo: "./" + novo for antigo, novo in renomear.items()}}
+    for el in raiz.iter():
+        if isinstance(el.tag, str):
+            for atributo, valor in el.attrib.items():
+                if valor in alvos:
+                    el.set(atributo, alvos[valor])
+
+
 def _interno(href: str) -> bool:
     """Referência a uma parte do próprio pacote ("Pictures/…", "./Object 1") ou a um marcador interno."""
     return href.startswith(("#", "./Object", "Object ", "Pictures/", "./Pictures/"))
@@ -279,7 +318,7 @@ def anonimizar_odf(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
     celulas: list = []
     comentarios = alteracoes = binarios = 0
     metarquivos: dict[str, M.Metarquivo] = {}
-    ilegiveis = 0
+    ilegiveis = locais = 0
     sem_analise: list[str] = []
     for parte in manter:
         if parte == "mimetype" or parte == "meta.xml":
@@ -298,6 +337,7 @@ def anonimizar_odf(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
                     alteracoes += len(el)
                 _remover(el)
             arvores[parte] = raiz
+            locais += _remover_links_locais(raiz)
             unidades += _unidades(raiz, anon, celulas)
         elif M.tipo_metarquivo(partes[parte]):
             try:
@@ -324,6 +364,9 @@ def anonimizar_odf(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
         if _texto_celula(celula) != texto:
             _limpar_valores(celula)
 
+    renomear = _nomes_neutros(manter)
+    for raiz in arvores.values():
+        _renomear_referencias(raiz, renomear)
     substituir = {parte: gravar_xml(raiz) for parte, raiz in arvores.items()}
     substituir.update({parte: bytes(meta.dados) for parte, meta in metarquivos.items()})
     tarjadas = 0
@@ -337,8 +380,10 @@ def anonimizar_odf(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
     substituir.update(limpar_imagens(partes, [p for p in manter if p not in substituir and p != "mimetype"]))
     if "meta.xml" in manter:
         substituir["meta.xml"] = _META_MINIMO
-    substituir["META-INF/manifest.xml"] = _manifesto(manifesto_bruto, set(manter))
-    saida = _gravar_pacote(partes, manter, substituir)
+    substituir["META-INF/manifest.xml"] = _manifesto(manifesto_bruto, set(manter), renomear)
+    conteudo = {renomear.get(n, n): substituir.get(n, partes.get(n, b"")) for n in manter}
+    conteudo["META-INF/manifest.xml"] = substituir["META-INF/manifest.xml"]
+    saida = _gravar_pacote(conteudo, [renomear.get(n, n) for n in manter], {})
 
     if alteracoes:
         avisos.append(f"{alteracoes} alteração(ões) controlada(s) aceita(s): o texto excluído foi removido do arquivo.")
@@ -347,6 +392,9 @@ def anonimizar_odf(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
                       "manualmente.")
     if comentarios:
         avisos.append(f"{comentarios} comentário(s) removido(s).")
+    if locais:
+        avisos.append(f"{locais} referência(s) a arquivos locais removida(s) (o caminho pode conter o nome do "
+                      "usuário ou do servidor).")
     if binarios or sem_analise:
         avisos.append(f"{binarios + len(sem_analise)} objeto(s) ou imagem(ns) em formato não analisável (StarView, "
                       "objetos binários) removido(s); confira se o documento está completo.")
@@ -359,11 +407,14 @@ def anonimizar_odf(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
     return ResultadoArquivo(saida, formato, nome, resultados, avisos)
 
 
-def _manifesto(bruto: bytes, mantidas: set[str]) -> bytes:
-    """Manifesto apenas com as partes mantidas (e as pastas que as contêm)."""
+def _manifesto(bruto: bytes, mantidas: set[str], renomear: dict[str, str] | None = None) -> bytes:
+    """Manifesto apenas com as partes mantidas (e as pastas que as contêm), com os nomes novos."""
     raiz = ler_xml(bruto)
     for entrada in list(raiz.iter(q("manifest", "file-entry"))):
         caminho = entrada.get(q("manifest", "full-path"), "")
+        if caminho in (renomear or {}):
+            entrada.set(q("manifest", "full-path"), renomear[caminho])
+            continue
         if caminho == "/" or caminho in mantidas or (caminho.endswith("/") and any(m.startswith(caminho)
                                                                                      for m in mantidas)):
             continue
