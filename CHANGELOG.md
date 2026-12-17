@@ -5,6 +5,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## Não publicado
 
+### Alterado — opções na lateral
+
+- Em telas largas, a entrada (texto ou arquivos) ocupa cerca de 3/4 da largura e as opções ficam numa
+  lateral à direita: perfil e a descrição dele, forma de substituição, "Mais opções" e o botão de
+  executar. A entrada termina na linha do botão, e as duas abas têm a mesma altura, de modo que trocar
+  de aba não desloca nada. Abaixo de 960 px, tudo em uma coluna, na mesma ordem.
+- A área de envio de arquivos tem a altura da caixa de texto: o alvo de arrastar fica maior.
+- Em telas de toque, o atalho "Ctrl+Enter" não aparece.
+
 ## 1.1.1 — 2026-12-16
 
 Destaques:

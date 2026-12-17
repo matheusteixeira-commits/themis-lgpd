@@ -696,9 +696,77 @@ header.verde {
 .abas {
   margin-top: 0;
 }
-/* As opções ficam dentro do painel, entre a entrada (texto ou arquivos) e o botão de executar. */
-.painel .opcoes {
+/* Entrada e opções lado a lado: a entrada com cerca de 3/4 da largura; na lateral, perfil, substituição,
+ * "Mais opções" e o botão de executar, na ordem da jornada. A lateral tem a mesma estrutura nas duas
+ * abas, então trocar de aba não desloca as opções; a caixa de texto tem altura própria e não muda quando
+ * a descrição do perfil muda. Abaixo de 960 px, tudo em uma coluna, na mesma ordem. */
+.entrada-e-opcoes {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr);
+  gap: var(--e-6);
+  align-items: start;
+}
+/* A entrada termina na mesma linha do botão de executar (com a descrição do perfil padrão), e a área de
+ * envio tem a altura da caixa de texto: trocar de aba não muda a altura do bloco nem desloca o que vem
+ * abaixo, e o alvo de arrastar fica grande. */
+.entrada > .rotulo {
+  margin-top: 0;
+}
+.entrada .area,
+.entrada .soltar {
+  min-height: 444px;
+}
+.entrada .soltar {
+  align-content: center;
+}
+.lateral .opcoes-linha {
+  grid-template-columns: 1fr;
+  row-gap: var(--e-4);
+}
+.lateral .mais-opcoes {
+  margin-top: 0;
+  justify-self: start;
+}
+.lateral .campo-perfil {
+  order: 1;
+}
+.lateral .opcoes-descricao {
+  order: 2;
+  max-width: none;
+  margin-top: calc(var(--e-2) - var(--e-4)); /* junto do campo que descreve */
+  font-size: 15px;
+}
+.lateral .opcoes-linha > :not(.campo-perfil, .opcoes-descricao) {
+  order: 3;
+}
+.lateral .acoes {
   margin-top: var(--e-5);
+  /* O botão e a linha do atalho (Ctrl+Enter, só no texto): a mesma altura nas duas abas. */
+  min-height: 82px;
+  align-content: flex-start;
+}
+.lateral .acoes .botao-primario {
+  flex: 1 1 100%;
+  justify-content: center;
+}
+.lateral .acoes .estado-modelo {
+  flex-basis: 100%;
+}
+@media (max-width: 960px) {
+  .entrada-e-opcoes {
+    grid-template-columns: 1fr;
+    gap: var(--e-5);
+  }
+  .entrada .area,
+  .entrada .soltar {
+    min-height: 0;
+  }
+}
+/* Sem teclado físico, o atalho Ctrl+Enter não serve. */
+@media (hover: none) and (pointer: coarse) {
+  #texto-atalho {
+    display: none;
+  }
 }
 .abas-lista {
   position: relative;

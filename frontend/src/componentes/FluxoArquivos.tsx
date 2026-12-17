@@ -160,92 +160,99 @@ export function FluxoArquivos({ opcoes, demo, ocr, modelo, qualidade, limites, c
 
   return (
     <>
-      <p className="rotulo" id={`${id}-rotulo`}>
-        Envie um ou mais arquivos
-      </p>
-      <div
-        className="soltar"
-        data-arrastando={arrastando || undefined}
-        onDragOver={(e) => {
-          e.preventDefault();
-          setArrastando(true);
-        }}
-        onDragLeave={(e) => {
-          // Passar por cima do botão ou do texto dentro da área também dispara dragleave: só sair dela conta.
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setArrastando(false);
-        }}
-        onDrop={soltar}
-      >
-        <input
-          id={`${id}-arquivos`}
-          className="soltar-campo"
-          type="file"
-          multiple
-          accept={aceitas?.join(",")}
-          aria-describedby={`${id}-rotulo ${id}-limites`}
-          disabled={ocupado}
-          onChange={(e) => {
-            if (e.target.files?.length) escolher(Array.from(e.target.files));
-            e.target.value = ""; // permite escolher o mesmo arquivo de novo
-          }}
-        />
-        <label htmlFor={`${id}-arquivos`} className="botao botao-contorno">
-          Escolher arquivos
-        </label>
-        <span className="soltar-texto">ou arraste para cá</span>
-        <p id={`${id}-limites`} className="dado soltar-limites">
-          PDF, Office, ODF, HTML, e-mail, imagem e ZIP · até {maxMb} MB por envio · até {maxArquivos} arquivos
-          {limites?.max_paginas ? <> · PDFs com até {limites.max_paginas} páginas</> : null}
-        </p>
-        {/* Texto fixo, e não um aviso que surge no clique: nada abaixo do botão se move ao processar. */}
-        <p className="nota-apoio soltar-nota">
-          {ocr === false
-            ? "O OCR não está disponível nesta instalação: PDFs digitalizados e imagens não terão o texto reconhecido."
-            : "PDFs digitalizados e imagens passam por OCR e podem levar alguns minutos."}
-        </p>
-      </div>
+      {/* Entrada à esquerda (cerca de 3/4); opções e o botão de executar na lateral, na ordem da jornada. */}
+      <div className="entrada-e-opcoes">
+        <div className="entrada">
+          <p className="rotulo" id={`${id}-rotulo`}>
+            Envie um ou mais arquivos
+          </p>
+          <div
+            className="soltar"
+            data-arrastando={arrastando || undefined}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setArrastando(true);
+            }}
+            onDragLeave={(e) => {
+              // Passar por cima do botão ou do texto dentro da área também dispara dragleave: só sair dela conta.
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setArrastando(false);
+            }}
+            onDrop={soltar}
+          >
+            <input
+              id={`${id}-arquivos`}
+              className="soltar-campo"
+              type="file"
+              multiple
+              accept={aceitas?.join(",")}
+              aria-describedby={`${id}-rotulo ${id}-limites`}
+              disabled={ocupado}
+              onChange={(e) => {
+                if (e.target.files?.length) escolher(Array.from(e.target.files));
+                e.target.value = ""; // permite escolher o mesmo arquivo de novo
+              }}
+            />
+            <label htmlFor={`${id}-arquivos`} className="botao botao-contorno">
+              Escolher arquivos
+            </label>
+            <span className="soltar-texto">ou arraste para cá</span>
+            <p id={`${id}-limites`} className="dado soltar-limites">
+              PDF, Office, ODF, HTML, e-mail, imagem e ZIP · até {maxMb} MB por envio · até {maxArquivos} arquivos
+              {limites?.max_paginas ? <> · PDFs com até {limites.max_paginas} páginas</> : null}
+            </p>
+            {/* Texto fixo, e não um aviso que surge no clique: nada abaixo do botão se move ao processar. */}
+            <p className="nota-apoio soltar-nota">
+              {ocr === false
+                ? "O OCR não está disponível nesta instalação: PDFs digitalizados e imagens não terão o texto reconhecido."
+                : "PDFs digitalizados e imagens passam por OCR e podem levar alguns minutos."}
+            </p>
+          </div>
 
-      {arquivos.length > 0 && (
-        <ul className="escolhidos" aria-label="Arquivos escolhidos">
-          {arquivos.map((a, i) => (
-            <li key={`${a.name}-${a.size}-${a.lastModified}-${i}`}>
-              <span className="escolhido-nome">{a.name}</span>
-              <span className="dado">{tamanho(a.size)}</span>
-              <button
-                type="button"
-                className="botao-texto"
-                aria-label={`Retirar ${a.name}`}
-                disabled={ocupado}
-                onClick={() => retirar(i)}
-              >
-                Retirar
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      {problema && (
-        <p className="erro" role="alert">
-          {problema}
-        </p>
-      )}
+          {arquivos.length > 0 && (
+            <ul className="escolhidos" aria-label="Arquivos escolhidos">
+              {arquivos.map((a, i) => (
+                <li key={`${a.name}-${a.size}-${a.lastModified}-${i}`}>
+                  <span className="escolhido-nome">{a.name}</span>
+                  <span className="dado">{tamanho(a.size)}</span>
+                  <button
+                    type="button"
+                    className="botao-texto"
+                    aria-label={`Retirar ${a.name}`}
+                    disabled={ocupado}
+                    onClick={() => retirar(i)}
+                  >
+                    Retirar
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {problema && (
+            <p className="erro" role="alert">
+              {problema}
+            </p>
+          )}
 
-      {configuracao}
-      <div className="acoes">
-        <button
-          type="button"
-          className="botao botao-primario"
-          disabled={!arquivos.length || !!problema || ocupado}
-          aria-busy={ocupado}
-          onClick={anonimizar}
-        >
-          <RotuloTroca
-            ocupado={ocupado}
-            normal={lote ? `Anonimizar ${arquivos.length} arquivos` : "Anonimizar arquivo"}
-            durante="Processando…"
-          />
-        </button>
-        <EstadoDoModelo modelo={modelo} />
+        </div>
+        <div className="lateral">
+          {configuracao}
+          <div className="acoes">
+            <button
+              type="button"
+              className="botao botao-primario"
+              disabled={!arquivos.length || !!problema || ocupado}
+              aria-busy={ocupado}
+              onClick={anonimizar}
+            >
+              <RotuloTroca
+                ocupado={ocupado}
+                normal={lote ? `Anonimizar ${arquivos.length} arquivos` : "Anonimizar arquivo"}
+                durante="Processando…"
+              />
+            </button>
+            <EstadoDoModelo modelo={modelo} />
+          </div>
+        </div>
       </div>
       {lote && !execucao && (
         <p className="nota-apoio">

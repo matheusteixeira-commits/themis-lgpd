@@ -47,7 +47,11 @@ def _axe(p) -> list[str]:
     p.wait_for_function("() => document.getAnimations().length === 0")
     # evaluate não passa pela CSP da página, que recusaria um <script> injetado.
     p.evaluate(AXE.read_text(encoding="utf-8"))
-    violacoes = p.evaluate("async t => (await axe.run(document, {runOnly: {type: 'tag', values: t}})).violations"
+    # Os guardas de foco da Base UI (spans com tabindex=0 e aria-hidden, nas bordas de seletores e popovers
+    # abertos) existem só para devolver o foco ao componente: não são conteúdo. O axe os avalia conforme a
+    # posição da lista na tela (inconclusivo num lugar, violação noutro); ficam fora, o resto da página não.
+    violacoes = p.evaluate("async t => (await axe.run({exclude: [['[data-base-ui-focus-guard]']]},"
+                           " {runOnly: {type: 'tag', values: t}})).violations"
                            ".map(v => v.id + ': ' + v.nodes.map(n => n.target.join(' ')).join(', '))", ETIQUETAS)
     return violacoes
 

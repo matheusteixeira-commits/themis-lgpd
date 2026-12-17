@@ -183,3 +183,29 @@ def test_jornada_entrada_depois_opcoes_depois_executar(navegador, servidor):
                     painel.get_by_role("button", name="Anonimizar arquivo"))
     assert p.problemas == []
     p.context.close()
+
+
+def test_lateral_em_tela_larga_sem_deslocamento_ao_trocar_de_aba(navegador, servidor):
+    """Em 1400 px, as opções e o botão de executar ficam numa lateral à direita da entrada; a entrada termina
+    na linha do botão; trocar de aba não muda a altura do bloco (nada abaixo dele se desloca)."""
+    p = abrir_pagina(navegador, servidor)
+    visivel = "[role=tabpanel]:not([hidden]) "
+
+    def medidas(alvo_entrada: str, botao: str) -> tuple[float, float, float]:
+        sync_api.expect(p.locator(visivel + alvo_entrada)).to_be_visible()
+        entrada = p.locator(visivel + alvo_entrada).bounding_box()
+        lateral = p.locator(visivel + ".lateral").bounding_box()
+        acao = p.locator(visivel + ".lateral").get_by_role("button", name=botao).bounding_box()
+        assert lateral["x"] >= entrada["x"] + entrada["width"]  # a lateral fica à direita da entrada
+        assert entrada["width"] > 2.5 * lateral["width"]  # a entrada ocupa cerca de 3/4
+        return entrada["y"] + entrada["height"], acao["y"] + acao["height"], \
+            p.locator(visivel + ".entrada-e-opcoes").bounding_box()["height"]
+
+    base_texto, base_botao, altura_texto = medidas(".entrada .area", "Analisar")
+    assert abs(base_texto - base_botao) <= 1
+    p.get_by_role("tab", name="Arquivos").click()
+    sync_api.expect(p.locator(visivel).get_by_label("Cole o texto")).to_have_count(0)
+    _, _, altura_arquivos = medidas(".entrada .soltar", "Anonimizar arquivo")
+    assert abs(altura_texto - altura_arquivos) <= 1
+    assert p.problemas == []
+    p.context.close()
