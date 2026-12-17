@@ -10,11 +10,17 @@ from __future__ import annotations
 
 import importlib
 import multiprocessing as mp
-import resource
-import subprocess
+import os
 import sys
 import time
 from dataclasses import dataclass
+
+from themis_lgpd.isolamento import memoria_mb
+
+try:  # só em sistemas POSIX
+    import resource
+except ImportError:  # pragma: no cover - Windows
+    resource = None
 
 _CTX = mp.get_context("spawn")
 
@@ -28,15 +34,13 @@ class Medida:
 
 
 def _rss_mb(pid: int) -> float:
-    try:
-        saida = subprocess.run(["ps", "-o", "rss=", "-p", str(pid)],  # noqa: S603,S607
-                               capture_output=True, text=True, timeout=5).stdout.strip()
-        return int(saida) / 1024 if saida else 0.0
-    except (OSError, ValueError, subprocess.TimeoutExpired):
-        return 0.0
+    return memoria_mb(pid) or 0.0
 
 
 def _maxrss_mb() -> float:
+    """Pico de memória do próprio processo; no Windows, sem ``resource``, a memória atual."""
+    if resource is None:
+        return _rss_mb(os.getpid())
     v = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     return v / (1024 * 1024) if sys.platform == "darwin" else v / 1024
 
