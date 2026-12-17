@@ -144,8 +144,8 @@ informado pelo Caddy em `X-Forwarded-For`. Ver [API.md](API.md).
 ## Uso interno sem demonstração
 
 Para uso dentro de uma organização, defina `THEMIS_DEMO=false` no `.env`. Com o modo de demonstração
-desligado, ficam disponíveis o modo HMAC e o relatório interno com valores, e o limite de análises por
-sessão deixa de ser 40 por hora. A composição repassa `THEMIS_MAX_MB`, `THEMIS_MAX_PAGINAS` e
-`THEMIS_MAX_CARACTERES` com os valores da demonstração (5 MB, 10 páginas, 20 mil caracteres) quando
-não estão definidos no `.env`: defina-os explicitamente e ajuste `max_size` em `request_body` no
-Caddyfile para o novo tamanho de arquivo.
+desligado, ficam disponíveis o modo HMAC e o relatório interno com valores, e os limites padrão de
+tarefas, resultados guardados e memória passam aos de uso interno ([CONFIGURACAO.md](CONFIGURACAO.md)).
+A composição repassa `THEMIS_MAX_MB`, `THEMIS_MAX_PAGINAS` e `THEMIS_MAX_CARACTERES` com os valores
+da demonstração (5 MB, 10 páginas, 20 mil caracteres) quando não estão definidos no `.env`: defina-os
+explicitamente e ajuste `max_size` em `request_body` no Caddyfile para o novo tamanho de arquivo.

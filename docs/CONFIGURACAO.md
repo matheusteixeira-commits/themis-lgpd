@@ -92,10 +92,11 @@ Os limites efetivamente aplicados por cada interface:
 | `THEMIS_MAX_CARACTERES` | Validação do campo `texto` | Campo de texto |
 | `THEMIS_MAX_MB` | Corpo e arquivo (413) | Envio de arquivo |
 | `THEMIS_MAX_PAGINAS` | Arquivos PDF | Arquivos PDF |
-| `THEMIS_LIMITE_REQ_MINUTO`, `THEMIS_CONCORRENCIA`, `THEMIS_TIMEOUT_S` | Sim | Não¹ |
+| `THEMIS_LIMITE_REQ_MINUTO`, `THEMIS_CONCORRENCIA`, `THEMIS_TIMEOUT_S` | Sim | Sim¹ |
 
-¹ Na interface, o limite de uso é de 40 análises por sessão por hora no modo de demonstração e 10.000
-fora dele. O limite por IP da demonstração pública é aplicado pelo proxy ([DEPLOY.md](DEPLOY.md)).
+¹ A interface usa a mesma API e está sujeita aos mesmos limites, por cliente (endereço de origem, ou
+`X-Forwarded-For` com `THEMIS_CONFIAR_PROXY`). Não há limite de análises por hora. Na demonstração
+pública, o proxy aplica também limites próprios ([DEPLOY.md](DEPLOY.md)).
 
 ## Variáveis da linha de comando
 
