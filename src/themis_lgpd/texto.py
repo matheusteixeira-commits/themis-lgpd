@@ -381,8 +381,11 @@ _ROTULOS_OCR = frozenset({
     "matricula", "nome", "numero", "mae", "mes", "municipio", "nascimento", "nascido", "nascida", "menor",
     "medico", "medica",
 })
-#: Palavra com "rn".
-_PALAVRA_RN = re.compile(r"(?<![\w])[^\W\d_]*[rR][nN][^\W\d_]*(?![\w])")
+#: Palavra: sequência máxima de letras. As que têm "rn" são escolhidas por :data:`_RN`; separar as duas
+#: buscas dá os mesmos achados de uma expressão única e evita que ela experimente cada posição de "rn"
+#: numa palavra longa, o que tornava a busca quadrática no comprimento da palavra.
+_PALAVRA = re.compile(r"(?<![\w])[^\W\d_]++(?![\w])")
+_RN = re.compile(r"[rR][nN]")
 
 
 @lru_cache(maxsize=1)
@@ -405,8 +408,10 @@ def _rn_lido_como_m(texto: str) -> dict[int, str]:
         return {}
     lexico = _lexico_ocr()
     trocas: dict[int, str] = {}
-    for m in _PALAVRA_RN.finditer(texto):
+    for m in _PALAVRA.finditer(texto):
         palavra = m.group()
+        if not _RN.search(palavra):
+            continue
         base = _sem_acento(palavra)
         if base in lexico:
             continue

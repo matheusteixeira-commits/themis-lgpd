@@ -543,7 +543,10 @@ _NUMERAL = (r"(?:um|uma|dois|duas|tr[êe]s|quatro|cinco|seis|sete|oito|nove|dez|
             r"setecent[oa]s|oitocent[oa]s|novecent[oa]s|mil|milh(?:[ãa]o|[õo]es)|"
             r"tres|cuatro|siete|ocho|nueve|diez|veinte|treinta|cuarenta|cincuenta|sesenta|ochenta|cien|ciento|"
             r"doscientos|trescientos|cuatrocientos|quinientos|seiscientos|setecientos|ochocientos|novecientos)")
-_EXTENSO_VALOR = r"\b" + _NUMERAL + r"(?:\s+(?:(?:e|y)\s+)?" + _NUMERAL + r")*"
+#: Valor por extenso: numerais separados por espaço ou por "e"/"y". Cada numeral precisa ser seguido de
+#: espaço, e a sequência é possessiva: como nenhum numeral nem o "e"/"y" começa o nome da moeda, os achados
+#: são os mesmos da sequência sem essas restrições, e uma tentativa percorre a sequência uma vez.
+_EXTENSO_VALOR = r"\b" + _NUMERAL + r"(?=\s)(?:\s+(?:(?:e|y)\s+)?" + _NUMERAL + r"(?=\s))*+"
 _CENTENA = (r"(?:cem|cento|duzent[oa]s|trezent[oa]s|quatrocent[oa]s|quinhent[oa]s|seiscent[oa]s|setecent[oa]s|"
             r"oitocent[oa]s|novecent[oa]s)")
 #: Quantia em algarismos: "1.234,56", "600", "2 mil", "1,5 milhão".
@@ -571,6 +574,55 @@ _PERCENTUAL = (r"\b\d{1,3}(?:,\d{1,2})?\s?%(?:\s*\([^()\n]{3,60}\))?(?=\s+d[oa]s
                r"remunera[çc](?:[ãa]o|[õo]es)|proventos|vencimentos)\b(?!\s+(?:inicial|iniciais|base|b[áa]sico)\b))")
 _VALOR = re.compile(r"(?P<reais>" + _REAIS + r")|(?P<salarios>" + _SALARIOS + r")|(?P<percentual>" + _PERCENTUAL + r")",
                     re.IGNORECASE)
+#: :data:`_VALOR` sem o valor por extenso seguido da moeda, cujos inícios :func:`_inicios_por_extenso` calcula.
+_EXTENSO_COM_MOEDA = _EXTENSO_VALOR + r"\s+" + _MOEDA + r"|"
+_VALOR_SEM_EXTENSO = re.compile(r"(?P<reais>" + _REAIS.replace(_EXTENSO_COM_MOEDA, "", 1) + r")|(?P<salarios>"
+                                + _SALARIOS + r")|(?P<percentual>" + _PERCENTUAL + r")", re.IGNORECASE)
+_NUMERAL_ISOLADO = re.compile(r"\b" + _NUMERAL + r"(?=\s)", re.IGNORECASE)
+_LIGA_NUMERAIS = re.compile(r"\s+(?:(?:e|y)\s+)?", re.IGNORECASE)
+_MOEDA_DEPOIS = re.compile(r"\s+" + _MOEDA, re.IGNORECASE)
+
+
+def _inicios_por_extenso(texto: str) -> list[int]:
+    """Posições em que começa um valor por extenso seguido da moeda ("duzentos e dez reais").
+
+    Um numeral inicia o valor se a moeda vier logo depois dele ou se ele estiver ligado ao numeral seguinte
+    e este iniciar o valor. Percorridos do fim para o começo, os numerais são examinados uma vez cada.
+    """
+    numerais = [m.span() for m in _NUMERAL_ISOLADO.finditer(texto)]
+    inicios: list[int] = []
+    seguinte_inicia, seguinte = False, -1
+    for ini, fim in reversed(numerais):
+        inicia = (_MOEDA_DEPOIS.match(texto, fim) is not None
+                  or (seguinte_inicia and _LIGA_NUMERAIS.fullmatch(texto, fim, seguinte) is not None))
+        if inicia:
+            inicios.append(ini)
+        seguinte_inicia, seguinte = inicia, ini
+    inicios.reverse()
+    return inicios
+
+
+def _valores(texto: str) -> Iterator[re.Match]:
+    """Os mesmos achados de ``_VALOR.finditer(texto)``.
+
+    A busca direta recomeçaria o valor por extenso em cada numeral de uma sequência longa. Aqui, os inícios
+    dele vêm de :func:`_inicios_por_extenso`, as demais formas de :data:`_VALOR_SEM_EXTENSO`, e cada achado é
+    obtido com :data:`_VALOR` na posição mais à esquerda entre as duas.
+    """
+    inicios = _inicios_por_extenso(texto)
+    k, pos, outro, outros_acabaram = 0, 0, None, False
+    while True:
+        while k < len(inicios) and inicios[k] < pos:
+            k += 1
+        if not outros_acabaram and (outro is None or outro.start() < pos):
+            outro = _VALOR_SEM_EXTENSO.search(texto, pos)
+            outros_acabaram = outro is None
+        candidatos = ([inicios[k]] if k < len(inicios) else []) + ([outro.start()] if outro is not None else [])
+        if not candidatos:
+            return
+        m = _VALOR.match(texto, min(candidatos))
+        yield m
+        pos = m.end()
 
 #: Expressões que vinculam o valor a uma pessoa: o que ela recebe, paga, deve ou perdeu.
 _FORTE = (
@@ -903,7 +955,7 @@ class ReconhecedorValores:
 
         indefinidos = []
         celulas = Contencao(em_tabela)
-        for m in _VALOR.finditer(texto):
+        for m in _valores(texto):
             ini, fim = m.span()
             if celulas.contem_ponto(ini):
                 continue

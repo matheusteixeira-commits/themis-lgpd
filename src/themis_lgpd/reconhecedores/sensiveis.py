@@ -827,13 +827,17 @@ _ROTULO_IDENTIFICACAO = (r"data\s+de\s+nascimento|nascimento|(?-i:DN)|idade|sexo
                          r"matr[íi]cula(?:\s+\w+)?|filia[çc][ãa]o|nome\s+da\s+m[ãa]e|m[ãa]e|naturalidade|estado\s+civil|ra[çc]a/cor|"
                          r"escolaridade|leito|genitor[a]?|iniciais|resid[êe]ncia|endere[çc]o(?:\s+\w+)?|telefone(?:\s+\w+)?")
 #: Campo ou seção que identifica a pessoa de quem o documento trata.
-_CAMPO_TITULAR = re.compile(r"(?:^|\s{2,}|\||\t)[ \t]*(?:\d{1,2}[.)]\s*)?(?:" + _ROTULO_TITULAR + r")(?:\([ao]s?\))?\s*(?:n[º°o.]\s*)?:"
+#: Abertura de :data:`_CAMPO_TITULAR` e :data:`_CAMPO_IDENTIFICACAO`: um trecho de espaços é examinado a
+#: partir do seu início, e os quantificadores possessivos não redistribuem os espaços entre si. Os achados
+#: são os mesmos das versões sem lookbehind e sem possessivos; o custo deixa de ser cúbico no comprimento
+#: do trecho.
+_CAMPO_TITULAR = re.compile(r"(?:^|(?<!\s)\s{2,}+|\||(?<![ \t])\t)[ \t]*+(?:\d{1,2}[.)]\s*)?(?:" + _ROTULO_TITULAR + r")(?:\([ao]s?\))?\s*(?:n[º°o.]\s*)?:"
                             r"|^[ \t]*(?:\d{1,2}[.)]\s*)?(?:identifica[çc][ãa]o(?:\s+d[oa]\s+(?:caso|paciente|usu[áa]ri[oa]|pessoa(?:\s+\w+)?|"
                             r"crian[çc]a|adolescente|periciand[oa]|requerente|servidor[a]?|segurad[oa]|benefici[áa]ri[oa]|acolhid[oa]))?|"
                             r"caso\s+[íi]ndice|dados\s+d[oa]\s+(?:paciente|pessoa\s+\w+|crian[çc]a|adolescente|usu[áa]ri[oa]|caso|"
                             r"periciand[oa]|requerente|segurad[oa]|acolhid[oa]))[ \t]*$",
                             re.IGNORECASE | re.MULTILINE)
-_CAMPO_IDENTIFICACAO = re.compile(r"(?:^|\s{2,}|\||\t)[ \t]*(?:\d{1,2}[.)]\s*)?(?P<rotulo>" + _ROTULO_IDENTIFICACAO
+_CAMPO_IDENTIFICACAO = re.compile(r"(?:^|(?<!\s)\s{2,}+|\||(?<![ \t])\t)[ \t]*+(?:\d{1,2}[.)]\s*)?(?P<rotulo>" + _ROTULO_IDENTIFICACAO
                                   + r")\s*(?:n[º°o.]\s*)?:", re.IGNORECASE | re.MULTILINE)
 #: Fórmula de atestação ou declaração sobre uma pessoa ("Atesto … que a Sra. Fulana", "que YURI …").
 _ATESTACAO = re.compile(r"\b(?:atesto|declaro|certifico)\b[^.\n]{0,220}?\bque\s+(?:[oa]\s+)?(?:(?-i:Sr|Sra|Dr|Dra)\b|"
@@ -867,7 +871,9 @@ _SECAO_CLINICA = re.compile(
 _MOTIVO_DE_LICENCA = re.compile(r"\b(?:licen[çc]a|afastamento|tratamento\s+d[ae]\s+(?:pr[óo]pria\s+)?sa[úu]de|"
                                 r"motivo\s+de\s+(?:doen[çc]a|sa[úu]de))", re.IGNORECASE)
 #: Linha de título: sem minúsculas, com ao menos duas palavras e sem ponto final no meio.
-_TITULO = re.compile(r"^[ \t]*(?:\d{1,2}[.)]\s*|[IVX]{1,4}\s*[–-]\s*)?(?=[^\n]*[A-ZÀ-Ú]{5}|[^\n]*[A-ZÀ-Ú]{3}[^\n]*\s[^\n]*"
+#: O primeiro lookahead repete o limite de comprimento do título, que a expressão já exige no fim; com ele, a
+#: procura de maiúsculas só percorre linhas curtas, e o custo deixa de ser quadrático no comprimento da linha.
+_TITULO = re.compile(r"^[ \t]*(?:\d{1,2}[.)]\s*|[IVX]{1,4}\s*[–-]\s*)?(?=[^\n]{5,90}$)(?=[^\n]*[A-ZÀ-Ú]{5}|[^\n]*[A-ZÀ-Ú]{3}[^\n]*\s[^\n]*"
                      r"[A-ZÀ-Ú]{3})[^a-zà-ÿ\n.:?]{5,90}$", re.MULTILINE)
 
 #: Instituição, programa ou norma citados pelo nome próprio ("Hospital Universitário", "Programa de
