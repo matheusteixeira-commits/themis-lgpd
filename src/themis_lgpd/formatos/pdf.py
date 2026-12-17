@@ -639,12 +639,13 @@ def _pagina_rasterizada(img, pag: Pagina) -> bytes:
 
 
 # ---------------------------------------------------------------------------- saneamento
-# Entradas do catálogo que podem conter dados pessoais ou executar ações ao abrir o arquivo.
-_CHAVES_RAIZ = ("/Metadata", "/Names", "/OpenAction", "/AA", "/AcroForm", "/Outlines", "/StructTreeRoot",
-                "/MarkInfo", "/PieceInfo", "/Threads", "/SpiderInfo", "/URI", "/Perms", "/Collection", "/Dests",
-                "/OCProperties", "/Legal", "/AF", "/DSS")
-# Entradas de página com o mesmo risco (anotações e comentários, miniaturas, ações, metadados).
-_CHAVES_PAGINA = ("/Annots", "/AA", "/Thumb", "/PieceInfo", "/Metadata", "/B", "/StructParents", "/AF")
+#: Entradas mantidas no catálogo e nas páginas; todas as demais são removidas, inclusive chaves fora da
+#: norma, que um leitor não exibe mas que guardam texto qualquer. Saem também ações ao abrir, formulários,
+#: anotações, miniaturas, metadados, estrutura de tags e anexos; sumário e links são regravados depois.
+_CHAVES_RAIZ_MANTIDAS = frozenset({"/Type", "/Pages", "/Version", "/Extensions", "/PageLayout", "/PageMode",
+                                   "/ViewerPreferences", "/Lang", "/OutputIntents"})
+_CHAVES_PAGINA_MANTIDAS = frozenset({"/Type", "/Parent", "/Resources", "/MediaBox", "/CropBox", "/BleedBox",
+                                     "/TrimBox", "/ArtBox", "/Contents", "/Rotate", "/Group", "/UserUnit", "/Tabs"})
 
 
 def _preparar(dados: bytes, avisos: list[str]) -> bytes:
@@ -707,12 +708,12 @@ def _sanear(pdf, geradas: frozenset[int] = frozenset()) -> None:
     if "/Info" in pdf.trailer:
         del pdf.trailer["/Info"]
     raiz = pdf.Root
-    for chave in _CHAVES_RAIZ:
-        if chave in raiz:
+    for chave in list(raiz.keys()):
+        if chave not in _CHAVES_RAIZ_MANTIDAS:
             del raiz[chave]
     for page in pdf.pages:
-        for chave in _CHAVES_PAGINA:
-            if chave in page.obj:
+        for chave in list(page.obj.keys()):
+            if chave not in _CHAVES_PAGINA_MANTIDAS:
                 del page.obj[chave]
     for obj in pdf.objects:
         if isinstance(obj, pikepdf.Dictionary | pikepdf.Stream):
