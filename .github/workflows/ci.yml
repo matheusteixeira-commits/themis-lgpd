@@ -158,7 +158,7 @@ jobs:
           pip install --require-hashes --no-deps -r requirements/producao.lock
           pip install "pt_core_news_lg @ https://github.com/explosion/spacy-models/releases/download/pt_core_news_lg-3.8.0/pt_core_news_lg-3.8.0-py3-none-any.whl#sha256=2561c9a72a938d37141e9694e1a36d25061a44ce7e4f3bad2d3fa3bb836191af"
           pip install --no-deps -e .
-          pip install pytest httpx faker segno python-pptx
+          pip install pytest pytest-timeout httpx faker segno python-pptx
           pip check
       - name: Testes
         run: pytest -q -p no:cov -o addopts=""
