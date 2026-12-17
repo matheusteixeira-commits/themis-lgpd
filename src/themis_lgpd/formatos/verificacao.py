@@ -180,16 +180,22 @@ def sem_ocorrencia_visivel(valores: Mapping[str, str], visivel: str) -> dict[str
 def _contextos_visiveis(visivel: str, valores: Iterable[str]) -> list[str]:
     """Ocorrências dos valores em ``visivel``, cada uma com até duas palavras de cada lado na mesma linha.
 
-    As palavras de um rótulo de tarja ("[DADO DE SAÚDE]") não entram no contexto.
+    Sem palavra de um dos lados na mesma linha (valor sozinho na linha, no começo ou no fim dela), o
+    contexto desse lado vem das linhas vizinhas: sem isso, o contexto seria o próprio valor, e todas
+    as cópias dele no arquivo seriam desconsideradas. As palavras de um rótulo de tarja ("[DADO DE
+    SAÚDE]") não entram no contexto.
     """
     padroes = [p for p in map(_padrao, valores) if p is not None]
+    linhas = visivel.splitlines()
     contextos = []
-    for linha in visivel.splitlines():
+    for k, linha in enumerate(linhas):
         dobrada = dobrar(linha)
         for padrao in padroes:
             for m in padrao.finditer(dobrada):
-                antes = _vizinhas(reversed(linha[:m.start()].split()))[::-1]
-                depois = _vizinhas(linha[m.end():].split())
+                antes = _vizinhas(reversed(linha[:m.start()].split()))[::-1] or \
+                    _vizinhas(p for anterior in reversed(linhas[:k]) for p in reversed(anterior.split()))[::-1]
+                depois = _vizinhas(linha[m.end():].split()) or \
+                    _vizinhas(p for seguinte in linhas[k + 1:] for p in seguinte.split())
                 contextos.append(" ".join([*antes, linha[m.start():m.end()], *depois]))
     return contextos
 
