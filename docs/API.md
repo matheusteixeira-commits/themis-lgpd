@@ -87,7 +87,7 @@ permite gerar clientes para sistemas como o SEI ou portais de transparência.
 ### `GET /saude`
 
 ```json
-{"status": "ok", "versao": "1.1.1", "ocr": true, "demo": false, "contato": null, "processos": 1,
+{"status": "ok", "versao": "1.1.2", "ocr": true, "demo": false, "contato": null, "processos": 1,
  "configuracao_do_orgao": false, "modelo": "pronto"}
 ```
 

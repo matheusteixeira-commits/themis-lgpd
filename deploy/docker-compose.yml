@@ -8,7 +8,7 @@ services:
   themis:
     # Imagem da versão publicada (verificável com cosign, ver docs/DEPLOY.md). Para uma imagem construída
     # localmente, defina THEMIS_IMAGEM no .env (a interface precisa ser compilada antes, em frontend/).
-    image: "${THEMIS_IMAGEM:-ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.1}"
+    image: "${THEMIS_IMAGEM:-ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.2}"
     restart: unless-stopped
     environment:
       THEMIS_DEMO: "${THEMIS_DEMO:-true}"
@@ -41,7 +41,7 @@ services:
   # próprio servidor (127.0.0.1:8000), para integração com sistemas do órgão; para publicá-la pelo
   # proxy, ver docs/DEPLOY.md. A verificação de saúde da imagem ("themis saude") vale também para ela.
   api:
-    image: "${THEMIS_IMAGEM:-ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.1}"
+    image: "${THEMIS_IMAGEM:-ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.2}"
     profiles: ["api"]
     restart: unless-stopped
     depends_on: [themis]

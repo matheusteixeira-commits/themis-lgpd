@@ -3,7 +3,11 @@
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto adota
 [versionamento semântico](https://semver.org/lang/pt-BR/).
 
-## Não publicado
+## 1.1.2 — 2026-12-16
+
+Destaques:
+- **Opções numa lateral:** em telas largas, a entrada (texto ou arquivos) ocupa cerca de 3/4 da
+  largura, e perfil, substituição e o botão de executar ficam à direita, na ordem de uso.
 
 ### Alterado — opções na lateral
 
