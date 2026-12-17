@@ -274,8 +274,13 @@ def processar(tarefa: Tarefa) -> dict:
             para_revisar=sum(len(r.alertas) for r in res.resultados), avisos=avisos,
         )
         resultados = res.resultados
-    except (ArquivoInvalido, VazamentoDetectado, FalhaOCR, OSError, ValueError) as erro:
+    except (ArquivoInvalido, VazamentoDetectado, FalhaOCR) as erro:
         linha.update(situacao=REJEITADO, mensagem=str(erro))
+    except OSError as erro:
+        # A mensagem de bibliotecas de leitura pode citar trechos do documento: só o motivo do sistema.
+        linha.update(situacao=REJEITADO, mensagem=f"erro de leitura ou gravação ({erro.strerror or type(erro).__name__})")
+    except ValueError as erro:
+        linha.update(situacao=REJEITADO, mensagem=f"conteúdo inválido ({type(erro).__name__}); nenhum arquivo foi gerado")
     except Exception as erro:  # noqa: BLE001 - registrado no manifesto; o lote segue para o próximo arquivo
         linha.update(situacao=ERRO, mensagem=f"erro interno ({type(erro).__name__}); nenhum arquivo foi gerado")
     linha["duracao_s"] = round(time.perf_counter() - inicio, 3)
