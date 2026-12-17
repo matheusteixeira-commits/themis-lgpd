@@ -204,8 +204,10 @@ escapes próprios (`\'e3`). O tipo é identificado pelo conteúdo — inclusive 
 RTF ou HTML, comum em sistemas antigos. Com o LibreOffice instalado (`formatos/conversao.py`), o
 arquivo é convertido para DOCX, XLSX ou PPTX e passa por toda a limpeza daquele formato; o arquivo
 gerado fica no formato novo, com aviso. A conversão roda em processo separado, sem interface, com
-perfil de usuário temporário descartado ao final (macros não são habilitadas) e tempo máximo de 180
-segundos. Sem o LibreOffice, o arquivo é recusado com orientação. O executável é procurado em
+perfil de usuário temporário descartado ao final, configurado para não atualizar links externos nem
+campos ao abrir e com macros e conteúdo ativo desativados, e tempo máximo de 180 segundos, ao fim do
+qual todos os processos iniciados pela conversão são encerrados. No Linux, quando o sistema permite
+espaços de nomes de usuário (`unshare`), a conversão roda sem acesso à rede. Sem o LibreOffice, o arquivo é recusado com orientação. O executável é procurado em
 `THEMIS_SOFFICE`, nas pastas absolutas do `PATH` (nunca na pasta atual; no Windows, só `.exe`) e nos
 locais de instalação padrão do Windows e do macOS. O Tesseract segue a mesma regra, com `THEMIS_TESSERACT`.
 

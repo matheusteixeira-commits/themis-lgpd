@@ -28,6 +28,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
   último ponto de um nome de arquivo só é tratado como extensão se tiver a forma de uma.
 - Tesseract e LibreOffice são procurados só nas pastas absolutas do `PATH`, fora da pasta atual (no
   Windows, só arquivos `.exe`). Nova variável `THEMIS_TESSERACT` para indicar o executável do Tesseract.
+- Conversão pelo LibreOffice: perfil temporário sem atualização de links e campos e sem conteúdo ativo;
+  no tempo máximo, todos os processos da conversão são encerrados; no Linux, sem rede quando possível.
 
 ## 1.1.2 — 2026-12-16
 

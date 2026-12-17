@@ -27,3 +27,24 @@ def procurar(nome: str) -> str | None:
         if os.path.isfile(candidato) and os.access(candidato, os.X_OK):
             return candidato
     return None
+
+
+def taskkill() -> str:
+    """Caminho absoluto do ``taskkill`` do Windows, na pasta do sistema (nunca procurado no ``PATH``)."""
+    return os.path.join(os.environ.get("SYSTEMROOT", r"C:\Windows"), "System32", "taskkill.exe")
+
+
+def encerrar_grupo(processo) -> None:
+    """Encerra à força um processo iniciado em sessão própria (``start_new_session``) e tudo o que ele iniciou."""
+    import contextlib
+    import signal
+    import subprocess  # noqa: S404 - só taskkill do Windows, com argumentos fixos  # nosec B404
+
+    if sys.platform == "win32":
+        subprocess.run([taskkill(), "/PID", str(processo.pid), "/T", "/F"],  # noqa: S603  # nosec B603
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+    else:
+        with contextlib.suppress(ProcessLookupError, PermissionError):
+            os.killpg(processo.pid, signal.SIGKILL)
+    with contextlib.suppress(OSError):
+        processo.kill()

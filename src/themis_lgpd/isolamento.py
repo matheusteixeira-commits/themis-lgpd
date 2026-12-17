@@ -230,7 +230,9 @@ def _encerrar_arvore(processo) -> None:
     if processo is None or processo.pid is None:
         return
     if sys.platform == "win32":
-        subprocess.run(["taskkill", "/PID", str(processo.pid), "/T", "/F"],  # noqa: S603,S607  # nosec B603 B607
+        from .executaveis import taskkill
+
+        subprocess.run([taskkill(), "/PID", str(processo.pid), "/T", "/F"],  # noqa: S603  # nosec B603
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
     else:
         with contextlib.suppress(ProcessLookupError, PermissionError):
