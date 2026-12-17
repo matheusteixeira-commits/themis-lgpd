@@ -3,7 +3,6 @@
 import pytest
 from _limite import executar
 
-
 GRAVES = {
     "documento_e_espacos": (lambda c: "documento" + " " * c + "x", 10_000),
     "processo_e_espacos": (lambda c: "processo" + " " * c + "x", 10_000),
