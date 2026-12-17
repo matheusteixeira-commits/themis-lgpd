@@ -279,6 +279,7 @@ def anonimizar_odf(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
     celulas: list = []
     comentarios = alteracoes = binarios = 0
     metarquivos: dict[str, M.Metarquivo] = {}
+    ilegiveis = 0
     sem_analise: list[str] = []
     for parte in manter:
         if parte == "mimetype" or parte == "meta.xml":
@@ -303,6 +304,7 @@ def anonimizar_odf(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
                 meta = M.ler(partes[parte])
             except M.MetarquivoInvalido as erro:
                 raise ArquivoInvalido("O documento contém um metarquivo (EMF/WMF) corrompido.") from erro
+            ilegiveis += meta.ilegivel
             if meta.trechos:
                 from .docx import _aplicador_metarquivo
 
@@ -340,6 +342,9 @@ def anonimizar_odf(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = T
 
     if alteracoes:
         avisos.append(f"{alteracoes} alteração(ões) controlada(s) aceita(s): o texto excluído foi removido do arquivo.")
+    if ilegiveis:
+        avisos.append(f"{ilegiveis} imagem(ns) vetorial(is) com texto em glifos que não pode ser lido: revise-a(s) "
+                      "manualmente.")
     if comentarios:
         avisos.append(f"{comentarios} comentário(s) removido(s).")
     if binarios or sem_analise:
