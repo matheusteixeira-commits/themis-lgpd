@@ -231,6 +231,29 @@ def _distribuir(elementos: list, textos: list[str], substituicoes: list[dict], g
         gravar(elementos[k], texto)
 
 
+def corrigir_codificacao(elementos: list, textos: list[str], gravar=None) -> list[str]:
+    """Corrige o mojibake nó a nó, antes da análise, quando o texto do fluxo o tem.
+
+    O texto analisado passa a ser a junção dos textos corrigidos dos nós: as tarjas continuam
+    correspondendo a eles, e a análise do fluxo inteiro mantém o contexto do documento.
+
+    Returns:
+        Os textos dos nós, corrigidos ou não; os nós corrigidos já foram regravados.
+    """
+    from ..texto import corrigir_encoding, corrigir_trecho
+
+    if not corrigir_encoding("".join(textos))[1]:
+        return textos
+    gravar = gravar or _gravar_texto
+    novos = []
+    for el, t in zip(elementos, textos):
+        corrigido = corrigir_trecho(t) if el is not None else t
+        if corrigido != t:
+            gravar(el, corrigido)
+        novos.append(corrigido)
+    return novos
+
+
 def _aplicador_fluxo(elementos: list, textos: list[str], anon: Anonimizador) -> Callable[[Resultado], list[Resultado]]:
     def aplicar(r: Resultado) -> list[Resultado]:
         if r.original == "".join(textos):
@@ -259,10 +282,11 @@ def unidades(raiz, anon: Anonimizador) -> list[Unidade]:
     """Unidades de análise de uma parte XML (ver a descrição do módulo)."""
     lista: list[Unidade] = []
     elementos, textos = _fluxo(raiz)
+    textos = corrigir_codificacao(elementos, textos)
     if any(t.strip() for el, t in zip(elementos, textos) if el is not None):
         lista.append(Unidade("".join(textos), _aplicador_fluxo(elementos, textos, anon)))
     for nos in _instrucoes(raiz):
-        textos_instr = [n.text or "" for n in nos]
+        textos_instr = corrigir_codificacao(nos, [n.text or "" for n in nos])
         if any(t.strip() for t in textos_instr):
             lista.append(Unidade("".join(textos_instr), _aplicador_fluxo(nos, textos_instr, anon)))
     for v in raiz.iter(q("c", "v")):

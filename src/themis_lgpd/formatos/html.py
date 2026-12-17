@@ -181,10 +181,12 @@ def anonimizar_html(dados: bytes, anon: Anonimizador, nome: str, *, ocr: bool = 
             for atributo in [a for a in el.attrib if a.lower().startswith("on")]:
                 del el.attrib[atributo]
 
+    from .odf import _aplicador_fluxo, _gravar
+
     elementos, textos = _trechos(raiz)
+    textos = X.corrigir_codificacao(elementos, textos, _gravar)
     unidades: list[X.Unidade] = []
     if any(t.strip() for el, t in zip(elementos, textos) if el is not None):
-        from .odf import _aplicador_fluxo
 
         unidades.append(X.Unidade("".join(textos), _aplicador_fluxo(elementos, textos, anon)))
 

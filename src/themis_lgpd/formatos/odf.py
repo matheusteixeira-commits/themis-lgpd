@@ -154,6 +154,7 @@ def _unidades(raiz, anon: Anonimizador, celulas: list) -> list[X.Unidade]:
         for trecho, texto in _trechos(paragrafo, cobertos):
             elementos.append(trecho)
             textos.append(texto)
+    textos = X.corrigir_codificacao(elementos, textos, _gravar)
     if any(t.strip() for el, t in zip(elementos, textos) if el is not None):
         unidades.append(X.Unidade("".join(textos), _aplicador_fluxo(elementos, textos, anon)))
 

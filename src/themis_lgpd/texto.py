@@ -116,6 +116,20 @@ def corrigir_encoding(texto: str) -> tuple[str, bool]:
     return texto, False
 
 
+def corrigir_trecho(texto: str) -> str:
+    """Corrige o mojibake de um trecho de um texto em que :func:`corrigir_encoding` o detectou.
+
+    Serve aos formatos em que o texto analisado é a junção de vários nós: cada nó é corrigido antes
+    da análise, e as posições das tarjas continuam correspondendo a eles.
+    """
+    if ftfy is None or not texto:
+        return texto
+    try:
+        return ftfy.fix_encoding(texto)
+    except Exception:  # pragma: no cover - falha na heurística não deve interromper a anonimização
+        return texto
+
+
 def _eh_letra(c: str) -> bool:
     return c.isalpha()
 
