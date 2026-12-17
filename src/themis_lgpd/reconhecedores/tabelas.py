@@ -265,7 +265,10 @@ _NAO_ID = re.compile(r"\d{1,2}/\d{1,2}(?:/\d{2,4})?|\d{1,2}:\d{2}|.*,\d{2}|(?:19
 _CNPJ = re.compile(r"(?<!\d)\d{2}\.?\d{3}\.?\d{3}/\d{4}-?\d{2}(?!\d)")
 _TELEFONE = re.compile(r"(?:\+?55\s?)?(?:\(?\d{2}\)?[\s.]?)?9?\s?\d{4}[\s.\-]?\d{4}")
 _CEP = re.compile(r"\d{5}-?\d{3}|\d{2}\.\d{3}-\d{3}")
-_EMAIL = re.compile(r"[\w.+\-]+@[\w\-]+(?:\.[\w\-]+)+")
+#: Todo início dentro de uma mesma sequência de caracteres do usuário chega ao mesmo "@": a primeira
+#: correspondência começa no início da sequência ou onde a busca recomeçou (``\G``). Restringir os inícios a
+#: essas posições dá os mesmos achados sem tentar de novo a partir de cada caractere.
+_EMAIL = re.compile(r"(?:(?<![\w.+\-])|\G)[\w.+\-]+@[\w\-]+(?:\.[\w\-]+)+")
 _PLACA = re.compile(r"[A-Z]{3}-?\d[A-Z0-9]\d{2}", re.IGNORECASE)
 _CHASSI = re.compile(r"[A-HJ-NPR-Z0-9]{17}", re.IGNORECASE)
 #: Cor, raça ou etnia numa célula (classificação do IBGE e autodeclarações usuais).
@@ -647,8 +650,9 @@ class _Alinhada:
             tokens[bisect_right(fronteiras, x - a) - 1].append((x, y))
         trechos = _trechos(self.texto, a, b)
         if len(trechos) == n:
-            por_coluna = [sum(1 for x, _ in trechos if any(t[0] == x for t in toks)) for toks in tokens]
-            if any(c > 1 for c in por_coluna):
+            # Quantos trechos começam em algum token de cada coluna (os inícios são distintos).
+            inicios = {x for x, _ in trechos}
+            if any(sum(1 for t in toks if t[0] in inicios) > 1 for toks in tokens):
                 tokens = [_tokens(self.texto, x, y) for x, y in trechos]
         cheias = [i for i, toks in enumerate(tokens) if toks]
         continuacao = not tokens[0] or (n > 1 and len(cheias) == 1
@@ -695,12 +699,13 @@ class _Alinhada:
                     nomes_anteriores = nomes_da_linha
 
 
-def _linha_de_pj(texto: str, a: int, b: int, colunas: list[_Coluna],
-                 trechos: list[tuple[int, int] | None]) -> bool:
+def _linha_de_pj(texto: str, a: int, b: int, colunas: list[_Coluna], trechos,
+                 indices: list[int] | None = None) -> bool:
     """Linha de pessoa jurídica numa tabela de pessoas: CNPJ na linha ou razão social na coluna de nome."""
     if _CNPJ.search(texto, a, b):
         return True
-    for col, trecho in zip(colunas, trechos):
+    for i in range(len(colunas)) if indices is None else indices:
+        col, trecho = colunas[i], trechos[i]
         if col.tipo == "NOME" and trecho is not None and _PJ.search(texto, *trecho):
             return True
     return False
@@ -727,20 +732,24 @@ class _Achados:
             origem = "endereco:" + origem
         self.deteccoes.append(Deteccao(x, y, tipo, 0.85, origem, CONTEXTUAL, None, True))
 
-    def linha(self, texto: str, colunas: list[_Coluna], tokens: list[list[tuple[int, int]]],
-              trechos: list[tuple[int, int] | None], origem: str, valores: bool = True,
-              fragmentos: set[int] = frozenset()) -> set[int]:
+    def linha(self, texto: str, colunas: list[_Coluna], tokens, trechos, origem: str, valores: bool = True,
+              fragmentos: set[int] = frozenset(), indices: list[int] | None = None) -> set[int]:
         """Registra uma linha de tabela: os valores das colunas tipificadas (se ``valores``) e as células
         das colunas de unidade.
 
         Args:
+            tokens: Tokens de cada coluna (lista, ou dicionário pelas colunas de ``indices``).
+            trechos: Trecho de cada coluna, ``None`` se vazia (idem).
             fragmentos: Colunas cuja célula continua o nome reconhecido na linha anterior.
+            indices: Colunas examinadas; o padrão são todas. Só as tipificadas e as de unidade produzem
+                achados.
 
         Returns:
             As colunas em que um nome foi reconhecido.
         """
         com_nome: set[int] = set()
-        for i, (col, toks, trecho) in enumerate(zip(colunas, tokens, trechos)):
+        for i in range(len(colunas)) if indices is None else indices:
+            col, toks, trecho = colunas[i], tokens[i], trechos[i]
             if col.unidade and toks:
                 self.unidades.append((toks[0][0], toks[-1][1], col.unidade))
             if col.tipo and valores:
@@ -852,27 +861,31 @@ def _linhas_com_separador(texto: str, cab: _Cabecalho, corpo: list[tuple[int, in
                           achados: _Achados) -> None:
     """Registra as linhas de uma tabela com separador (ver :func:`_tabelas_com_separador`)."""
     colunas = cab.colunas
+    # Só as colunas tipificadas e as de unidade produzem achados: as demais não são guardadas (um cabeçalho
+    # com milhares de colunas vazias não multiplica a memória e o tempo por linha).
+    uteis = [i for i, col in enumerate(colunas) if col.tipo or col.unidade]
     registros = []
     for a, b, celulas in corpo:
         # Linhas com colunas vazias no fim ("a;b;;;") são completadas; as de outra largura, ignoradas.
-        celulas = celulas + [(b, b)] * (len(colunas) - len(celulas))
-        if len(celulas) != len(colunas) and any(x < y for x, y in celulas[len(colunas):]):
+        if len(celulas) > len(colunas) and any(x < y for x, y in celulas[len(colunas):]):
             continue
         celulas = celulas[:len(colunas)]
-        tokens = [_tokens(texto, x, y) for x, y in celulas]
-        registros.append((a, b, tokens, [(x, y) if x < y else None for x, y in celulas]))
+        tokens = {i: _tokens(texto, *celulas[i]) if i < len(celulas) else [] for i in {0, *uteis}}
+        trechos = {i: celulas[i] if i < len(celulas) and celulas[i][0] < celulas[i][1] else None for i in uteis}
+        algum = any(_tokens(texto, x, y) for x, y in celulas)
+        registros.append((a, b, tokens, trechos, algum))
     if not cab.identificada and not any(_nome_confirmado(texto, *trechos[i])
-                                        for _, _, _, trechos in registros
-                                        for i, col in enumerate(colunas) if col.tipo == "NOME" and trechos[i]):
+                                        for _, _, _, trechos, _ in registros
+                                        for i in uteis if colunas[i].tipo == "NOME" and trechos[i]):
         return
     ignorar = False
     nomes_anteriores: set[int] = set()
-    for a, b, tokens, trechos in registros:
-        continuacao = not tokens[0] and any(tokens)
+    for a, b, tokens, trechos, algum in registros:
+        continuacao = not tokens[0] and algum
         if not continuacao:
-            ignorar = _linha_de_pj(texto, a, b, colunas, trechos)
+            ignorar = _linha_de_pj(texto, a, b, colunas, trechos, indices=uteis)
         nomes_da_linha = achados.linha(texto, colunas, tokens, trechos, "tabela:separador", valores=not ignorar,
-                                       fragmentos=nomes_anteriores if continuacao else set())
+                                       fragmentos=nomes_anteriores if continuacao else set(), indices=uteis)
         if not continuacao:
             nomes_anteriores = nomes_da_linha
 

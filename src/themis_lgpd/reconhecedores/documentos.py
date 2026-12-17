@@ -12,6 +12,8 @@ palavra-chave, pois o número sozinho não se distingue de outros números.
 
 from __future__ import annotations
 
+from bisect import bisect_left
+
 import regex as re
 
 from .. import validadores as v
@@ -416,6 +418,15 @@ _CELULA_ALINHADA = re.compile(r"\S+(?: \S+)*")
 _DIAS = re.compile(r"\d{1,2}(?: \d{1,2})+")
 #: Complemento numérico separado por um espaço dentro da mesma célula ("024 718305-6").
 _COMPLEMENTO = re.compile(r" [\d.\-/]*\d[\d.\-/]*(?=\s|$)")
+#: Forma linear de :data:`_COMPLEMENTO`: só o fim da sequência inteira de dígitos e pontuação pode estar
+#: diante de espaço ou do fim; o dígito obrigatório é conferido à parte.
+_SEQUENCIA_DO_COMPLEMENTO = re.compile(r" [\d.\-/]++(?=\s|$)")
+
+
+def _complemento(linha: str, pos: int):
+    """Fim de ``_COMPLEMENTO.match(linha, pos)`` ou ``None``."""
+    m = _SEQUENCIA_DO_COMPLEMENTO.match(linha, pos)
+    return m.end() if m and any(c.isdigit() for c in m.group()) else None
 
 
 class ColunasIdentificadoras:
@@ -583,20 +594,20 @@ class ColunasIdentificadoras:
                 continue
             if not colunas or _LINHA_PJ.search(linha):
                 continue
+            # As palavras da linha, uma vez; cada coluna examina a primeira que começa na sua faixa.
+            palavras = [m.span() for m in re.finditer(r"\S+", linha)]
+            inicios = [x for x, _ in palavras]
             for a, b, tipo in colunas:
-                for m in re.finditer(r"\S+", linha):
-                    if m.start() >= b:
-                        break
-                    if m.start() < a - self.DESVIO:
-                        continue
-                    x, y = m.span()
-                    comp = _COMPLEMENTO.match(linha, y)
-                    if comp and _CELULA_ID.fullmatch(linha, x, comp.end()):
-                        y = comp.end()
-                    valor = linha[x:y]
-                    if _CELULA_ID.fullmatch(valor) and not _CELULA_NAO_ID.fullmatch(valor):
-                        achados.append(Deteccao(ini + x, ini + y, tipo, 0.85, self.nome, CONTEXTUAL, None, True))
-                    break
+                k = bisect_left(inicios, a - self.DESVIO)
+                if k == len(palavras) or palavras[k][0] >= b:
+                    continue
+                x, y = palavras[k]
+                comp = _complemento(linha, y)
+                if comp is not None and _CELULA_ID.fullmatch(linha, x, comp):
+                    y = comp
+                valor = linha[x:y]
+                if _CELULA_ID.fullmatch(valor) and not _CELULA_NAO_ID.fullmatch(valor):
+                    achados.append(Deteccao(ini + x, ini + y, tipo, 0.85, self.nome, CONTEXTUAL, None, True))
         return achados
 
     def detectar(self, texto: str) -> list[Deteccao]:
