@@ -581,21 +581,31 @@ def _corrigir_ocr_palavras(texto: str) -> str:
     return _ZERO_EM_PALAVRA.sub(troca, texto)
 
 
+@lru_cache(maxsize=4096)
+def _dobrar_caractere(c: str) -> str:
+    variante = c.translate(HOMOGLIFOS)
+    compativel = unicodedata.normalize("NFKC", variante)
+    if len(compativel) == 1:
+        variante = compativel
+    minus = variante.lower()
+    if len(minus) != 1:
+        minus = variante
+    base = unicodedata.normalize("NFD", minus)[:1]
+    return base if base else minus
+
+
 def dobrar(texto: str) -> str:
     """Converte para minúsculas e remove acentos, preservando o comprimento.
 
     Cada caractere de entrada produz exatamente um caractere de saída, o que permite usar as
-    posições do texto dobrado no texto original.
+    posições do texto dobrado no texto original. Como na normalização (ver :func:`normalizar`),
+    homóglifos cirílicos e gregos viram a letra latina e formas de compatibilidade de um só
+    caractere ("Ｘ", "º") viram a forma comum, para que variantes tipográficas de um valor coincidam.
 
     Example:
         >>> dobrar("São PAULO")
         'sao paulo'
     """
-    out = []
-    for c in texto:
-        minus = c.lower()
-        if len(minus) != 1:
-            minus = c
-        base = unicodedata.normalize("NFD", minus)[:1]
-        out.append(base if base else minus)
-    return "".join(out)
+    if texto.isascii():
+        return texto.lower()
+    return "".join(c.lower() if c < "\x80" else _dobrar_caractere(c) for c in texto)
