@@ -177,12 +177,12 @@ identidade do workflow de publicação) e com atestado de proveniência SLSA. An
 produção, confira as duas coisas:
 
 ```bash
-IMAGEM=ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.2
+IMAGEM=ghcr.io/matheusteixeira-commits/themis-lgpd:1.1.3
 cosign verify "$IMAGEM"   --certificate-identity-regexp '^https://github.com/matheusteixeira-commits/themis-lgpd/\.github/workflows/release\.yml@refs/tags/v'   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 gh attestation verify "oci://$IMAGEM" --repo matheusteixeira-commits/themis-lgpd
 ```
 
-Os pacotes do PyPI têm atestado equivalente (`gh attestation verify themis_lgpd-1.1.2-py3-none-any.whl
+Os pacotes do PyPI têm atestado equivalente (`gh attestation verify themis_lgpd-1.1.3-py3-none-any.whl
 --repo matheusteixeira-commits/themis-lgpd`), e cada versão traz o SBOM (CycloneDX) das dependências.
 
 ## Instalação para desenvolvimento

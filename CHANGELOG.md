@@ -3,7 +3,14 @@
 O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto adota
 [versionamento semântico](https://semver.org/lang/pt-BR/).
 
-## Não publicado
+## 1.1.3 — 2026-12-17
+
+Destaques:
+- **Análise em processo isolado:** cada análise da API, da interface e do lote roda num processo de
+  trabalho com limite de tempo, memória e CPU, encerrado no limite sem afetar as demais.
+- **Leitura mais robusta e limpeza reforçada** de documentos Office, ODF, HTML, PDF, metarquivos,
+  imagens e ZIP, com custo de análise proporcional ao tamanho do texto. Os achados não mudam.
+- **Dependências instaladas com versão e hash fixados** na imagem Docker e no pacote do Windows.
 
 ### Segurança
 - Cada análise da API, da interface e do lote da linha de comando roda num processo de trabalho com
