@@ -76,9 +76,9 @@ A regra de cada perfil por categoria está em [TIPOS_DE_DADOS.md](TIPOS_DE_DADOS
 | `THEMIS_MAX_PIXELS_DOCUMENTO` | `200000000` | `200000000` | Soma dos pixels das páginas de um TIFF ou das imagens analisadas de um documento; acima disso, o arquivo é recusado |
 | `THEMIS_PAGINAS_PARALELAS` | `2` | `2` | Páginas de PDF rasterizadas em paralelo (cada uma ocupa centenas de MB durante a composição) |
 | `THEMIS_TIMEOUT_ARQUIVO_S` | `1800` | `1800` | Tempo máximo de análise de cada arquivo na linha de comando (`--limite-tempo`) |
-| `THEMIS_MAX_TAREFAS` | `20` | `2` | Tarefas assíncronas (`/v1/tarefas`) mantidas em memória ao mesmo tempo, incluídas as concluídas ainda não baixadas; acima disso, 503 |
+| `THEMIS_MAX_TAREFAS` | `20` | `2` | Tarefas assíncronas (`/v1/tarefas`) mantidas em memória ao mesmo tempo, incluídas as concluídas ainda não baixadas; acima disso, 503. Cada cliente mantém no máximo metade; acima disso, 429 |
 | `THEMIS_TAREFA_TTL_S` | `900` | `900` | Tempo, em segundos, em que o resultado de uma tarefa concluída aguarda o download antes de ser apagado da memória; também o prazo, sem uso, de um resultado guardado para a revisão |
-| `THEMIS_MAX_RESULTADOS` | `20` | `10` | Resultados guardados em memória para a revisão na interface (`guardar` em `/v1/anonimizar` e `/v1/arquivos/anonimizar`); acima disso, o usado há mais tempo é apagado |
+| `THEMIS_MAX_RESULTADOS` | `20` | `10` | Resultados guardados em memória para a revisão na interface (`guardar` em `/v1/anonimizar` e `/v1/arquivos/anonimizar`); acima disso, é apagado o usado há mais tempo do cliente que guarda mais resultados |
 | `THEMIS_TAREFA_TIMEOUT_S` | `3600` | `300` | Tempo máximo de processamento de uma tarefa assíncrona, em segundos |
 | `THEMIS_SOFFICE` | vazio | vazio | Executável do LibreOffice usado para converter `.doc`, `.xls`, `.ppt` e `.rtf` (também na CLI). Vazio: procura no `PATH` e nos locais de instalação padrão |
 

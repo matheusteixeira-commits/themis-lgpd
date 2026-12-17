@@ -270,14 +270,17 @@ conteúdo do documento). O identificador é aleatório (192 bits) e a tarefa só
 API que a criou. Nada é gravado em disco: o arquivo enviado e o resultado ficam em memória, e o
 resultado é apagado após o download, após `DELETE /v1/tarefas/{id}` ou `THEMIS_TAREFA_TTL_S` segundos
 depois da conclusão. No máximo `THEMIS_MAX_TAREFAS` tarefas são mantidas; além disso, a rota responde
-503 com `Retry-After`.
+503 com `Retry-After`. Cada cliente (endereço de origem, ou `X-Forwarded-For` com `THEMIS_CONFIAR_PROXY`)
+mantém no máximo metade delas; além disso, 429.
 
 ### Resultados guardados para a revisão
 
 Com `guardar=true` em `/v1/anonimizar` ou `/v1/arquivos/anonimizar`, o resultado fica em memória para
 a interface mostrar as páginas e oferecer os relatórios sem reenviar o documento. Ele é apagado por
 `DELETE /v1/resultados/{id}`, depois de `THEMIS_TAREFA_TTL_S` segundos sem uso ou quando há mais de
-`THEMIS_MAX_RESULTADOS` resultados (o usado há mais tempo sai primeiro). Como nas tarefas, o
+`THEMIS_MAX_RESULTADOS` resultados: sai o usado há mais tempo do cliente que guarda mais (no empate, o do
+cliente que fez o pedido), de modo que os pedidos de um cliente não apagam os resultados de outro. Como nas
+tarefas, o
 identificador é aleatório e só a chave de API que criou o resultado o enxerga.
 
 **Páginas:** `GET /v1/resultados/{id}/paginas/{n}` devolve a página `n` (a partir de 1) do arquivo

@@ -39,7 +39,7 @@ import secrets
 import threading
 import time
 import zipfile
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from concurrent.futures import Future, ProcessPoolExecutor
 from dataclasses import dataclass, field
 from functools import partial
@@ -581,6 +581,7 @@ class _Guardado:
     usado_em: float
     arquivo: ResultadoArquivo | None = None
     paginas: int = 0
+    cliente: str = ""
 
 
 _RESULTADOS: dict[str, _Guardado] = {}
@@ -594,13 +595,28 @@ def _expurgar_resultados() -> None:
             _RESULTADOS.pop(g.id, None)
 
 
+def _cota(total: int) -> int:
+    """Parte de um limite global que cabe a cada cliente."""
+    return max(1, total // 2)
+
+
 def _guardar(request: Request, resultados: list[Resultado], nome: str, arquivo: ResultadoArquivo | None = None,
              paginas: int = 0) -> _Guardado:
-    """Guarda um resultado; acima de ``THEMIS_MAX_RESULTADOS``, apaga o usado há mais tempo."""
+    """Guarda um resultado; acima de ``THEMIS_MAX_RESULTADOS``, apaga um antes.
+
+    O apagado é o usado há mais tempo do cliente (ver :func:`_cliente`) que guarda mais resultados; no
+    empate, o do próprio cliente que fez o pedido. Um usuário sozinho usa o limite inteiro, e muitos
+    pedidos de um cliente apagam os resultados dele, não os dos outros.
+    """
     _expurgar_resultados()
+    cliente = _cliente(request)
     while len(_RESULTADOS) >= CFG.max_resultados:
-        del _RESULTADOS[min(_RESULTADOS.values(), key=lambda g: g.usado_em).id]
-    g = _Guardado(secrets.token_urlsafe(24), _dono(request), nome, resultados, time.monotonic(), arquivo, paginas)
+        por_cliente = Counter(g.cliente for g in _RESULTADOS.values())
+        maior = max(_RESULTADOS.values(),
+                    key=lambda g: (por_cliente[g.cliente], g.cliente == cliente, -g.usado_em))
+        del _RESULTADOS[maior.id]
+    g = _Guardado(secrets.token_urlsafe(24), _dono(request), nome, resultados, time.monotonic(), arquivo, paginas,
+                  cliente)
     _RESULTADOS[g.id] = g
     return g
 
@@ -801,6 +817,7 @@ class _Tarefa:
     id: str
     dono: str
     resposta: str
+    cliente: str = ""
     situacao: str = "na_fila"
     concluida_em: float | None = None
     resultado: ResultadoArquivo | None = None
@@ -877,9 +894,13 @@ async def criar_tarefa(
     if max(len(_TAREFAS), len(_EXECUCOES)) >= CFG.max_tarefas:
         raise HTTPException(status_code=503, detail="Limite de tarefas em andamento atingido. Tente mais tarde.",
                             headers={"Retry-After": "60"})
+    cliente = _cliente(request)
+    if sum(t.cliente == cliente for t in _TAREFAS.values()) >= _cota(CFG.max_tarefas):
+        raise HTTPException(status_code=429, detail="Limite de tarefas deste cliente atingido: baixe ou apague as "
+                            "anteriores.", headers={"Retry-After": "60"})
     pedido = await _pedido_arquivo(arquivo, perfil, modo, permitir, bloquear, preservar_agentes_publicos,
                                    coluna_integral, ocr, resposta, pdfa, regiao)
-    t = _Tarefa(id=secrets.token_urlsafe(24), dono=_dono(request), resposta=pedido.resposta)
+    t = _Tarefa(id=secrets.token_urlsafe(24), dono=_dono(request), resposta=pedido.resposta, cliente=cliente)
     _TAREFAS[t.id] = t
     execucao = asyncio.create_task(_rodar(t, pedido))
     t.execucao = execucao
