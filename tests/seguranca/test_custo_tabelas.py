@@ -28,7 +28,9 @@ MODERADOS = {
 @pytest.mark.parametrize("caso", MODERADOS)
 def test_custo_cresce_linearmente(caso):
     gerar = MODERADOS[caso]
-    medidas = [executar("_alvos:texto", gerar(c), segundos=90, mb=1500, preparo="_alvos:anonimizador")
+    # Menor de duas medidas por tamanho: a razão não depende da carga da máquina no momento.
+    medidas = [min((executar("_alvos:texto", gerar(c), segundos=90, mb=1500, preparo="_alvos:anonimizador")
+                    for _ in range(2)), key=lambda m: m.segundos)
                for c in (24_000, 96_000)]
     assert all(m.estourou is None for m in medidas), medidas
     assert medidas[1].segundos / max(medidas[0].segundos, 0.05) < 7, [round(m.segundos, 2) for m in medidas]

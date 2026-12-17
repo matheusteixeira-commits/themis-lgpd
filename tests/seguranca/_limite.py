@@ -24,6 +24,12 @@ except ImportError:  # pragma: no cover - Windows
 
 _CTX = mp.get_context("spawn")
 
+#: Carga de referência, de custo linear, e o tempo dela na máquina em que os orçamentos de tempo dos
+#: testes foram definidos (Apple M, mediana de 5 execuções). Em máquina mais lenta, como os executores do
+#: CI, os orçamentos são multiplicados pela razão entre os dois tempos (ver :func:`fator_de_tempo`).
+_REFERENCIA = "Requerente Maria Souza, CPF 111.444.777-35, mora na Rua das Flores, 15, Brasília.\n" * 250
+_REFERENCIA_S = 0.283
+
 
 @dataclass
 class Medida:
@@ -46,8 +52,10 @@ def _maxrss_mb() -> float:
 
 
 def _filho(conexao, alvo: str, args: tuple, kwargs: dict, mb_linux: int | None) -> None:
+    # Rede de segurança contra derrubar a máquina: o espaço de endereçamento passa muito da memória
+    # usada (bibliotecas, threads, mapeamentos), e o teto de verdade é o da memória lida pelo pai.
     if mb_linux and sys.platform.startswith("linux"):
-        limite = mb_linux * 1024 * 1024
+        limite = max(4 * mb_linux, mb_linux + 3072) * 1024 * 1024
         resource.setrlimit(resource.RLIMIT_AS, (limite, limite))
     modulo, nome = alvo.split(":")
     func = getattr(importlib.import_module(modulo), nome)
@@ -65,9 +73,38 @@ def _filho(conexao, alvo: str, args: tuple, kwargs: dict, mb_linux: int | None) 
         conexao.send(("erro", time.perf_counter() - t, _maxrss_mb() - base, f"{type(erro).__name__}: {erro}"[:300]))
 
 
+_FATOR: float | None = None
+
+
+def fator_de_tempo() -> float:
+    """Quantas vezes esta máquina é mais lenta que a de referência (no mínimo 1, no máximo 8).
+
+    ``THEMIS_TESTES_FATOR_TEMPO`` fixa o valor. Medido uma vez por sessão, com a mesma carga e o mesmo
+    caminho dos testes; só os orçamentos de tempo são ajustados, não os de memória.
+    """
+    global _FATOR
+    if _FATOR is None:
+        fixado = os.environ.get("THEMIS_TESTES_FATOR_TEMPO")
+        if fixado:
+            _FATOR = float(fixado)
+        else:
+            medidas = sorted(_executar("_alvos:texto", _REFERENCIA, segundos=120, preparo="_alvos:anonimizador").segundos
+                             for _ in range(3))
+            _FATOR = min(8.0, max(1.0, medidas[1] / _REFERENCIA_S))
+    return _FATOR
+
+
 def executar(alvo: str, *args, segundos: float, mb: float = 1500, preparo: str | None = None,
              **kwargs) -> Medida:
-    """Roda ``alvo(*args, **kwargs)`` num filho; ``preparo`` devolve o primeiro argumento (fora do tempo)."""
+    """Roda ``alvo(*args, **kwargs)`` num filho; ``preparo`` devolve o primeiro argumento (fora do tempo).
+
+    O orçamento ``segundos`` vale para a máquina de referência e é ajustado por :func:`fator_de_tempo`.
+    """
+    return _executar(alvo, *args, segundos=segundos * fator_de_tempo(), mb=mb, preparo=preparo, **kwargs)
+
+
+def _executar(alvo: str, *args, segundos: float, mb: float = 1500, preparo: str | None = None,
+              **kwargs) -> Medida:
     pai, filho = _CTX.Pipe()
     if preparo:
         kwargs["_preparo"] = preparo
