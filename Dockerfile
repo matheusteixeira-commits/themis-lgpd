@@ -1,6 +1,6 @@
 # Themis LGPD — imagem para uso local, servidor do órgão ou demonstração pública (atrás do proxy em deploy/).
 # Roda 100% offline depois de construída: o modelo de linguagem e o OCR vêm dentro da imagem.
-FROM python:3.11-slim-bookworm@sha256:ef56ae98435cc40d8a27020b0b32a9941515acd5840f0fba34858bb34dd362d1
+FROM python:3.15-slim-bookworm@sha256:d774b04182cb28e408cc2857045ca7de23fcd4e813e901ea7c7038c0f43c8017
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
