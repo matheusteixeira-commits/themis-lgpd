@@ -22,7 +22,7 @@ opencv-python-headless==5.1.0.95
 rapidocr==3.10.1
 onnxruntime==1.32.0
 fastapi==0.168.0
-starlette==1.10.0
+starlette==1.11.2
 uvicorn[standard]==0.56.0
 python-multipart==0.0.34
 # Janela do `themis app` no Windows (pacote portátil); na imagem Docker, Linux, não entra.
